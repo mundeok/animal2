@@ -566,11 +566,15 @@
         .lab-ground { background-color: #e5ddc3; border: none !important; box-shadow: none; transform: none; filter: none; color: transparent; }
         .lab-ground::after { display: none; }
         .lab-ground.tile-portal { animation: none; }
+        .tile.world-ground { position:relative; background-color:transparent; background-size:100% 100%; background-position:center; background-repeat:no-repeat; border:0 !important; border-radius:0; box-shadow:none; transform:none; filter:none; animation:none; color:transparent; overflow:visible; }
+        .tile.world-ground::before, .tile.world-ground::after { display:none; }
+        .world-water { position:absolute; inset:0; background-size:100% 100%; image-rendering:pixelated; }
         #player { width: calc(100% / 9); height: calc(100% / 9 * 1.25); margin-top: calc(-100% / 9 * .25); }
         #player::before { content: ''; position: absolute; bottom: -2%; left: 23%; width: 54%; height: 14%; background: #273e3445; border-radius: 50%; }
         #player-inner { background-size: 100% 100%; }
 
     </style>
+    <script src="static/world-art.js"></script>
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
@@ -1896,7 +1900,7 @@
                     shinyDB            = sData.shinyDB            || {};
                     // ★ 맵 위치 복원
                     if (sData.mapName) {
-                        const mapLookup = { lab, garden, pond, desert, polar, sea, underground, jungle, deepsea };
+                        const mapLookup = { lab, garden, pond, desert, polar, sea, underground, jungle, deepsea, forest };
                         if (mapLookup[sData.mapName]) {
                             mapName = sData.mapName;
                             curMap  = mapLookup[sData.mapName];
@@ -2239,6 +2243,7 @@
             [ 3, 3, 3, 3, 3, 3, 3,10,10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
         ];
 
+        Object.entries({pond,desert,polar,sea,deepsea,jungle,forest,underground}).forEach(([name,map])=>WorldArt.prepare(name,map));
         let curMap = lab;
 
         function updatePlayerUI() {
@@ -2280,6 +2285,8 @@
             const grid = document.getElementById('map-grid');
             if (!grid) return;
             if (mapName === 'garden') prepareGardenLandscape();
+            const worldTheme = WorldArt.themes[mapName];
+            if(worldTheme) [px,py]=WorldArt.safePosition(curMap,px,py,animalDB['개구리'].isCaught,mapName);
             grid.innerHTML = '';
             document.getElementById('map-bg').dataset.area = mapName;
             const MAP_W = curMap[0].length, MAP_H = curMap.length, VIEW = 9;
@@ -2288,7 +2295,7 @@
             grid.style.width  = (MAP_W / VIEW * 100) + '%';
             grid.style.height = (MAP_H / VIEW * 100) + '%';
             const bgMap = { garden: '#d2b48c', pond: '#60a5fa', desert: '#fcd34d', polar: '#f0fdfa', lab: '#94a3b8', underground: '#3e2723', sea: '#1a237e', deepsea: '#04072e', jungle: '#14532d' };
-            document.getElementById('map-bg').style.backgroundColor = bgMap[mapName];
+            document.getElementById('map-bg').style.backgroundColor = worldTheme?.color || bgMap[mapName];
             const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree', 'tile-cabinet'];
             // 전경 레이어(플레이어 앞에 그려야 할 타일) 인덱스
             const FG_TILES = new Set([3, 11, 13, 15, 16, 21, 31, 32]); // tree, rock, cactus, snowtree, igloo, npc, jtree, cabinet
@@ -2346,14 +2353,16 @@
                             d.style.backgroundRepeat='no-repeat';
                         }
                     }
-                    const emoji = !['garden','lab'].includes(mapName) ? ((t===10 || isReturnPortal) ? '🌀' : t===21 ? '👨‍🔬' : null) : null;
+                    if(worldTheme) WorldArt.paintTile(d,mapName,curMap,x,y);
+                    const emoji = !worldTheme && !['garden','lab'].includes(mapName) ? ((t===10 || isReturnPortal) ? '🌀' : t===21 ? '👨‍🔬' : null) : null;
                     if (emoji) d.innerText = emoji;
-                    if (FG_TILES.has(t) && !['garden','lab'].includes(mapName)) _fgTiles.push({cls: tileCls, x, y, emoji, background: ''});
+                    if (FG_TILES.has(t) && !worldTheme && !['garden','lab'].includes(mapName)) _fgTiles.push({cls: tileCls, x, y, emoji, background: ''});
                     grid.appendChild(d);
                 }
             }
             if (mapName === 'garden') appendGardenScenery(grid, MAP_W, MAP_H);
             if (mapName === 'lab') appendLabScenery(grid, MAP_W, MAP_H);
+            if (worldTheme) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
             visualX = px; visualY = py;   // ★ 맵 전환 시 시각 위치 스냅
             updateVisualPos();
         }
