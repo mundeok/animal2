@@ -65,6 +65,8 @@ const WorldArt = (() => {
         }
         // Old saves and both directions of travel share these arrival points.
         for(const y of [1,12]) if(y<h-1) for(let x=7;x<=10;x++) map[y][x]=theme.path;
+        // Preserve the surface under rocks and vegetation for shore compositing.
+        map.groundTiles=map.map(row=>row.slice());
         const obstacle={pond:3,sea:11,deepsea:28,jungle:31,desert:11,polar:16,underground:25,forest:3}[name];
         for(const [x,y] of spots[name]) map[y][x]=obstacle;
         if(name==='underground') {
@@ -98,6 +100,7 @@ const WorldArt = (() => {
     function paintTile(el,name,map,x,y) {
         const t=map[y][x],th=themes[name];
         el.classList.add('world-ground');
+        if([5,8,10].includes(t)) el.classList.add('world-structure');
         el.style.backgroundImage=`url('${surface(name,t,x,y)}')`;
         if(t===0) {
             el.style.backgroundImage=`url('${terrain(th,0)}')`;
@@ -122,9 +125,100 @@ const WorldArt = (() => {
             el.appendChild(layer);
         }
         if(t===5||t===10) {
-            el.style.backgroundImage=`url('static/garden-gpt-v2/portal-${t===5?0:1}.png'), ${el.style.backgroundImage}`;
-            el.style.backgroundSize='78% 78%,100% 100%';
+            const portal=`url('static/garden-gpt-v2/portal-${t===5?0:1}.png')`;
+            el.style.backgroundImage=name==='sea'?portal:`${portal}, ${el.style.backgroundImage}`;
+            el.style.backgroundSize=name==='sea'?'78% 78%':'78% 78%,100% 100%';
         }
+    }
+    const coastTextures = new Map();
+    const coastCanvases = new WeakMap();
+    function loadCoastTexture(url) {
+        if(!coastTextures.has(url)) {
+            const task=new Promise((resolve,reject)=>{
+                const img=new Image();
+                img.onload=()=>resolve(img);
+                img.onerror=()=>reject(new Error(`Coast texture failed: ${url}`));
+                img.src=url;
+            });
+            coastTextures.set(url,task);
+            task.catch(()=>coastTextures.delete(url));
+        }
+        return coastTextures.get(url);
+    }
+    function coastMaterial(map,x,y) {
+        const h=map.length,w=map[0].length;
+        x=Math.max(1,Math.min(w-2,x)); y=Math.max(1,Math.min(h-2,y));
+        const ground=map.groundTiles || map;
+        let t=ground[y][x];
+        if(t===8) t=ground[y-1]?.[x] ?? 29;
+        return t===6?3:[28,29].includes(t)?2:[0,12,5,10].includes(t)?0:1;
+    }
+    function coastPixelWeights(map,wx,wy) {
+        const gx=wx-.5,gy=wy-.5,x=Math.floor(gx),y=Math.floor(gy),u=gx-x,v=gy-y;
+        const weights=[0,0,0,0];
+        for(const [dx,dy,weight] of [[0,0,(1-u)*(1-v)],[1,0,u*(1-v)],[0,1,(1-u)*v],[1,1,u*v]])
+            weights[coastMaterial(map,x+dx,y+dy)]+=weight;
+        // Sampling at tile centers keeps each playable cell recognizable, while
+        // the shared interpolation rounds corners across adjacent cells.
+        return weights;
+    }
+    async function buildCoastCanvas(map) {
+        const size=32,w=map[0].length,h=map.length;
+        const images=await Promise.all(Array.from({length:8},(_,i)=>loadCoastTexture(`static/coast-gpt-v2/terrain-${i%4}-${Math.floor(i/4)}.png`)));
+        const textures=images.map(img=>{
+            const tile=document.createElement('canvas');tile.width=tile.height=size;
+            const ctx=tile.getContext('2d');ctx.imageSmoothingEnabled=false;
+            ctx.drawImage(img,0,0,size,size);
+            return ctx.getImageData(0,0,size,size).data;
+        });
+        const canvas=document.createElement('canvas');canvas.width=w*size;canvas.height=h*size;
+        const ctx=canvas.getContext('2d'),output=ctx.createImageData(canvas.width,canvas.height);
+        for(let py=0;py<canvas.height;py++) for(let px=0;px<canvas.width;px++) {
+            const weights=coastPixelWeights(map,(px+.5)/size,(py+.5)/size);
+            // A tiny irregular dither gives the blended PNG textures a pixel edge
+            // instead of a blurred seam. The pixel colors all come from GPT art.
+            const hash=((Math.floor(px/2)*374761393) ^ (Math.floor(py/2)*668265263))>>>0;
+            const jitter=(((hash ^ (hash>>>13))>>>0)%101/100-.5)*.12;
+            let sum=0;
+            for(let i=0;i<4;i++) {
+                const blend=Math.max(0,Math.min(1,(weights[i]-.12)/.76 + (weights[i]>0&&weights[i]<1?jitter:0)));
+                weights[i]=Math.round(blend*8)/8;sum+=weights[i];
+            }
+            // Keep one variant across the field: alternating subtly different
+            // atlas lighting per cell would reintroduce a checkerboard seam.
+            const variant=0;
+            const src=((py%size)*size+(px%size))*4,dst=(py*canvas.width+px)*4;
+            for(let channel=0;channel<3;channel++) {
+                let color=0;
+                for(let i=0;i<4;i++)color+=textures[i+variant*4][src+channel]*weights[i]/sum;
+                output.data[dst+channel]=Math.round(color);
+            }
+            output.data[dst+3]=255;
+        }
+        ctx.putImageData(output,0,0);
+        return canvas;
+    }
+    function appendGround(grid,name,map) {
+        if(name!=='sea') return;
+        const canvas=document.createElement('canvas');
+        canvas.className='world-composite';canvas.setAttribute('aria-hidden','true');
+        grid.appendChild(canvas);
+        if(!coastCanvases.has(map)) {
+            const task=buildCoastCanvas(map);
+            coastCanvases.set(map,task);
+            task.catch(()=>coastCanvases.delete(map));
+        }
+        coastCanvases.get(map).then(source=>{
+            // A map transition can remove this canvas while its images load.
+            if(!canvas.isConnected) return;
+            canvas.width=source.width;canvas.height=source.height;
+            canvas.getContext('2d').drawImage(source,0,0);
+            grid.classList.add('blended-coast');
+            grid.dataset.groundReady='true';
+        }).catch(error=>{
+            // Keep the ordinary tile renderer as a usable fallback.
+            canvas.remove();console.warn(error.message);
+        });
     }
     function scenery(name,map) {
         const th=themes[name],h=map.length,w=map[0].length,props=[];
@@ -181,5 +275,5 @@ const WorldArt = (() => {
         }
         return [7,1];
     }
-    return {themes,prepare,paintTile,scenery,safePosition};
+    return {themes,prepare,paintTile,scenery,safePosition,appendGround,coastMaterial,coastPixelWeights};
 })();

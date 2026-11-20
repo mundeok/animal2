@@ -265,10 +265,10 @@
         #combo-display.combo-pop { transform:scale(1.6); }
         #combo-display.combo-hidden { opacity:0; }
         /* 퀘스트 패널 */
-        #quest-tab-btn { position:absolute; top:10px; left:10px; background:rgba(0,0,0,0.75);
+        #quest-tab-btn { position:absolute; top:52px; right:10px; background:rgba(0,0,0,0.75);
             border:3px solid #fbbf24; border-radius:8px; padding:5px 10px; z-index:51;
             color:#fbbf24; font-weight:900; font-size:clamp(11px,2.2vmin,15px); cursor:pointer; }
-        #quest-panel { position:absolute; top:44px; left:10px; background:rgba(0,0,0,0.88);
+        #quest-panel { position:absolute; top:90px; right:10px; background:rgba(0,0,0,0.88);
             border:3px solid #fbbf24; border-radius:10px; padding:8px 12px; z-index:50;
             min-width:200px; max-width:260px; color:#fff; font-size:clamp(11px,2.2vmin,15px); pointer-events:auto; }
         #quest-panel.qp-hidden { display:none !important; }
@@ -569,6 +569,10 @@
         .tile.world-ground { position:relative; background-color:transparent; background-size:100% 100%; background-position:center; background-repeat:no-repeat; border:0 !important; border-radius:0; box-shadow:none; transform:none; filter:none; animation:none; color:transparent; overflow:visible; }
         .tile.world-ground::before, .tile.world-ground::after { display:none; }
         .world-water { position:absolute; inset:0; background-size:100% 100%; image-rendering:pixelated; }
+        .world-composite { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; image-rendering:pixelated; }
+        .blended-coast > .world-ground:not(.world-structure) { background-image:none !important; background-color:transparent !important; }
+        .blended-coast > .world-ground > .world-water { display:none; }
+        .blended-coast > .world-structure { z-index:2; }
         #player { width: calc(100% / 9); height: calc(100% / 9 * 1.25); margin-top: calc(-100% / 9 * .25); }
         #player::before { content: ''; position: absolute; bottom: -2%; left: 23%; width: 54%; height: 14%; background: #273e3445; border-radius: 50%; }
         #player-inner { background-size: 100% 100%; }
@@ -701,7 +705,7 @@
         <div id="map-view" class="view-section">
             <div class="status-bar" id="ride-status">👟 도보 탐사 중 | 🏅 <span id="badge-count-text">0</span>개 | <span onclick="openStats()" style="cursor:pointer;color:#4ade80;">📊 기록</span></div>
             <div id="map-progress">
-                <div class="prog-label" id="prog-label">화단 0/6</div>
+                <div class="prog-label" id="prog-label">과학실</div>
                 <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog-bar-fill" style="width:0%"></div></div>
             </div>
             
@@ -1055,6 +1059,8 @@
         let earnedBadges = [];
         let inventory = { "포충망": 0, "낚싯대": 3, "물고기 떡밥": 10, "특제 영양식": 10, "마스터 포충망": 0 };
         let pLevel = 1, pExp = 0, maxExp = 100;
+        const MAP_LABELS = {lab:'과학실',garden:'화단',underground:'땅속',pond:'연못',desert:'사막',polar:'극지',sea:'바다',deepsea:'바닷속',jungle:'열대우림',forest:'숲'};
+        const MAP_SEARCH_HINTS = {lab:'박사님에게 말을 걸어 탐험을 준비해요.',garden:'풀밭과 꽃밭을 걸으면 동물을 만날 수 있어요.',underground:'흙과 뿌리 주변에서 동물을 찾아보세요.',pond:'물가 풀밭에서 개구리를 찾고, 물속도 탐험해요.',desert:'모래와 선인장 주변에서 동물을 찾아보세요.',polar:'눈밭과 얼음 위에서 동물을 찾아보세요.',sea:'갯벌과 얕은 물에서 동물을 찾아보세요.',deepsea:'해초와 바다 밑바닥에서 동물을 찾아보세요.',jungle:'흙길을 벗어나 풀숲에서 동물을 찾아보세요.',forest:'풀밭과 나무 그늘에서 동물을 찾아보세요.'};
         let mapName = 'lab', px = 7, py = 12, locked = false, wait = false, curA, stg, hp, inQuizMode = false;
         let hardMode = false, quizTimer = null, currentHardModeCorrectQ = -1;
         let reEncounterMode = true; // true=일반(재조우 허용), false=안전(잡은 동물 미출현)
@@ -1193,8 +1199,7 @@
                 return;
             }
             if (btn) btn.style.display = 'block';
-            const mapKo = {garden:'화단',underground:'땅속',pond:'연못',desert:'사막',
-                           polar:'극지',sea:'바다',deepsea:'바닷속',jungle:'열대우림',forest:'숲'};
+            const mapKo = MAP_LABELS;
             let html = `<div class="qp-title">📋 ${mapKo[mapName]||''} 퀘스트</div>`;
             qs.forEach(q => {
                 const done = completedQuests.has(q.id);
@@ -2288,6 +2293,8 @@
             const worldTheme = WorldArt.themes[mapName];
             if(worldTheme) [px,py]=WorldArt.safePosition(curMap,px,py,animalDB['개구리'].isCaught,mapName);
             grid.innerHTML = '';
+            grid.classList.remove('blended-coast');
+            delete grid.dataset.groundReady;
             document.getElementById('map-bg').dataset.area = mapName;
             const MAP_W = curMap[0].length, MAP_H = curMap.length, VIEW = 9;
             grid.style.gridTemplateColumns = `repeat(${MAP_W}, 1fr)`;
@@ -2362,9 +2369,13 @@
             }
             if (mapName === 'garden') appendGardenScenery(grid, MAP_W, MAP_H);
             if (mapName === 'lab') appendLabScenery(grid, MAP_W, MAP_H);
+            if (worldTheme) WorldArt.appendGround(grid,mapName,curMap);
             if (worldTheme) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
             visualX = px; visualY = py;   // ★ 맵 전환 시 시각 위치 스냅
             updateVisualPos();
+            updateMapProgress();
+            renderQuestPanel();
+            document.dispatchEvent(new CustomEvent('game-map-change', {detail:mapName}));
         }
 
         // ★ 부드러운 픽셀 이동 (move() 대체)
@@ -2565,8 +2576,8 @@
                 return;
             }
 
-            // 가운데 통로(열 7·8, 포탈 경로) — 몬스터 조우 없는 안전 구역
-            if (px === 7 || px === 8) return;
+            // Paths follow their terrain, not the old fixed columns 7 and 8.
+            if (isSafeExplorationTile(t)) return;
 
             // ★ 깜짝 라이벌 배틀 조우 판정: 걸음당 1.0% 확률 (튜토리얼 완료 후, 과학실 이외 맵)
             if (mapName !== 'lab' && isTutorialDone && Math.random() < 0.01) {
@@ -3444,30 +3455,32 @@
             }
         }
 
+        function isSafeExplorationTile(t) {
+            return mapName === 'lab' || [0,5,8,10,23,26].includes(t);
+        }
+
         function updateMapProgress() {
-            const mapAnimals = {
-                'garden':     ["배추흰나비","달팽이","벌","메뚜기","무당벌레","사마귀","거미","참새","제비"],
-                'underground':["개미","지렁이","땅강아지","매미 애벌레","두더지"],
-                'pond':       ["개구리","소금쟁이","붕어","수달","미꾸라지","다슬기","잠자리","물방개","도롱뇽"],
-                'desert':     ["낙타","사막여우","이집트 땅거북","전갈","도마뱀"],
-                'polar':      ["펭귄","북극곰","순록","북극여우","바다표범"],
-                'sea':        ["게","짱뚱어","조개","상어","갈매기","펠리컨"],
-                'deepsea':    ["불가사리","해파리","문어","오징어"],
-                'jungle':     ["고릴라","앵무새","카멜레온","나무늘보","피라냐"]
-            };
-            const mapKo = {'garden':'화단','underground':'땅속','pond':'연못','desert':'사막','polar':'극지','sea':'바다','deepsea':'바닷속','jungle':'열대우림'};
-            const list = mapAnimals[mapName];
+            const label = MAP_LABELS[mapName] || mapName;
+            const list = Object.values(animalDB).filter(d => !d.isBoss && d.habitat === label);
             const prog = document.getElementById('map-progress');
-            if (!list || !prog) { if (prog) prog.style.display = 'none'; return; }
+            if (!prog) return;
             prog.style.display = 'block';
-            const caught = list.filter(n => animalDB[n]?.isCaught).length;
-            const pct = Math.round((caught / list.length) * 100);
-            const bossEntry = Object.values(animalDB).find(d => d.isBoss && d.habitat === mapKo[mapName]);
+            const caught = list.filter(d => d.isCaught).length;
+            const pct = list.length ? Math.round((caught / list.length) * 100) : 0;
+            const bossEntry = Object.values(animalDB).find(d => d.isBoss && d.habitat === label);
             const bossTag = bossEntry ? (bossEntry.isCaught ? ' ⚠️✅' : ' ⚠️?') : '';
-            document.getElementById('prog-label').innerText = `${mapKo[mapName]} ${caught}/${list.length}마리${bossTag}`;
+            document.getElementById('prog-label').innerText = list.length ? `${label} ${caught}/${list.length}마리${bossTag}` : label;
             const fill = document.getElementById('prog-bar-fill');
             fill.style.width = pct + '%';
-            fill.className = 'prog-bar-fill' + (caught === list.length && (!bossEntry || bossEntry.isCaught) ? ' full' : '');
+            fill.parentElement.style.display = list.length ? '' : 'none';
+            fill.className = 'prog-bar-fill' + (list.length && caught === list.length && (!bossEntry || bossEntry.isCaught) ? ' full' : '');
+            let hint = document.getElementById('map-search-hint');
+            if (!hint) {
+                hint = document.createElement('div'); hint.id = 'map-search-hint';
+                hint.style.cssText = 'font-size:.8em;max-width:180px;margin-top:4px;line-height:1.4';
+                prog.appendChild(hint);
+            }
+            hint.textContent = MAP_SEARCH_HINTS[mapName] || '';
         }
 
         function openPokedex() { document.getElementById('map-view').style.display = 'none'; document.getElementById('pokedex-view').style.display = 'flex'; updateDex(); }
@@ -3747,7 +3760,7 @@
                         msg(`⚡ <b>오프닝 튜토리얼</b><br>화면 아무 곳이나 가고 싶은 방향으로 터치(클릭)해서 <b>[👨‍🔬 박사님]</b>께 말을 거세요!`);
                     });
                 } else {
-                    const _areas = { lab:'과학실', garden:'화단', underground:'땅속', pond:'연못', desert:'사막', polar:'극지', sea:'바다', jungle:'열대우림' };
+                    const _areas = MAP_LABELS;
                     msg(`👦 <b>${playerName}</b> 탐험가님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);
                 }
             }, 550);
