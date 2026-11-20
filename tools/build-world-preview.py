@@ -18,11 +18,12 @@ const previewStorage = {
     }
 };
 </script>'''
-html = html.replace('<script src="static/world-art.js"></script>', storage+'\n<script src="static/world-art.js"></script>', 1)
+html = re.sub(r'(<script src="static/world-art\.js[^\"]*"></script>)', lambda m: storage+'\n'+m[1], html, count=1)
 start = '''
             const previewMaps={lab,garden,pond,desert,polar,sea,deepsea,jungle,forest,underground};
             const previewNames=MAP_LABELS;
             const params=new URLSearchParams(location.search);
+            const overview=params.get('overview')==='1';
             mapName=previewMaps[params.get('room')]?params.get('room'):'garden';
             curMap=previewMaps[mapName];
             const positions={lab:[8,4],garden:[7,5],pond:[12,6],desert:[15,7],polar:[13,7],sea:[12,8],deepsea:[14,9],jungle:[14,6],forest:[13,7],underground:[7,8]};
@@ -59,7 +60,26 @@ start = '''
                 summary.textContent=MAP_LABELS[mapName]+' · 맵 선택';
             });
             document.body.appendChild(toolbar);
+            const overviewLink=document.createElement('a');
+            overviewLink.href='?room='+mapName+(overview?'':'&overview=1');
+            overviewLink.textContent=overview?'플레이 화면 보기':'전체 지도 보기';
+            overviewLink.style.cssText='display:block;color:#fff;margin-top:10px';
+            toolbar.appendChild(overviewLink);
+            if(overview) {
+                const style=document.createElement('style');
+                style.textContent=`
+                    .game-container { width:100vw!important;height:100dvh!important;max-width:none!important;border:0!important;background:#233f3b!important; }
+                    #map-view { padding:0!important;align-items:center;justify-content:center;height:100%!important; }
+                    #map-view > :not(.map-wrapper), #dpad { display:none!important; }
+                    .map-wrapper { width:min(768px,96vw,115dvh)!important;max-width:none!important;height:auto!important;aspect-ratio:24/20;flex:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important; }
+                    #map-bg { width:100%!important;height:100%!important;border:0!important; }
+                    #map-grid { width:100%!important;height:100%!important;transform:none!important; }
+                    #map-bg > :not(#map-grid) { display:none!important; }
+                `;
+                document.head.appendChild(style);
+            }
             draw();updatePlayerUI();saveGame();msg('플레이 미리보기 — '+MAP_SEARCH_HINTS[mapName]+' 본게임과 별도로 저장돼요.');
+            if(overview) locked=true; // Review only: no hidden character movement.
             //'''
 assert 'initOpeningScreen();   //' in html
 html = html.replace('initOpeningScreen();   //', start, 1)

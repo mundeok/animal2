@@ -568,6 +568,18 @@
         .lab-ground.tile-portal { animation: none; }
         .tile.world-ground { position:relative; background-color:transparent; background-size:100% 100%; background-position:center; background-repeat:no-repeat; border:0 !important; border-radius:0; box-shadow:none; transform:none; filter:none; animation:none; color:transparent; overflow:visible; }
         .tile.world-ground::before, .tile.world-ground::after { display:none; }
+
+        /* Coastal overlay IDs 33–42, in atlas order. WorldArt retains the ground. */
+        .tile-sea-rock-1 { background-image:url('static/sea-tiles-v1/rock-1.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-rock-2 { background-image:url('static/sea-tiles-v1/rock-2.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-rock-3 { background-image:url('static/sea-tiles-v1/rock-3.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-foam-rock { background-image:url('static/sea-tiles-v1/foam-rock.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-pier-end { background-image:url('static/sea-tiles-v1/pier-end.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-boat { background-image:url('static/sea-tiles-v1/boat.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-shell { background-image:url('static/sea-tiles-v1/shell.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-starfish { background-image:url('static/sea-tiles-v1/starfish.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-seaweed { background-image:url('static/sea-tiles-v1/seaweed.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
+        .tile-sea-crab-hole { background-image:url('static/sea-tiles-v1/crab-hole.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
         .world-water { position:absolute; inset:0; background-size:100% 100%; image-rendering:pixelated; }
         .world-composite { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; image-rendering:pixelated; }
         .blended-coast > .world-ground:not(.world-structure) { background-image:none !important; background-color:transparent !important; }
@@ -578,7 +590,7 @@
         #player-inner { background-size: 100% 100%; }
 
     </style>
-    <script src="static/world-art.js"></script>
+    <script src="static/world-art.js?v=sea-tiles-v1-2"></script>
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
@@ -2068,6 +2080,7 @@
                 const el = document.createElement('div');
                 el.className = 'map-scenery';
                 el.style.cssText = `left:${prop.left/mapWidth*100}%;top:${prop.top/mapHeight*100}%;width:${prop.w/mapWidth*100}%;height:${prop.h/mapHeight*100}%;background-image:url('${prop.image}');z-index:16`;
+                if(prop.rotation) el.style.transform=`rotate(${prop.rotation}deg)`;
                 grid.appendChild(el);
             });
         }
@@ -2112,6 +2125,7 @@
                 const el=document.createElement('div');
                 el.className='map-scenery';
                 el.style.cssText=`left:${x*tw}%;top:${y*tw}%;width:${prop.w*tw}%;height:${prop.h*tw}%;background-image:url('${prop.image}')`;
+                if(prop.rotation) el.style.transform=`rotate(${prop.rotation}deg)`;
                 fg.appendChild(el);
             });
         }
@@ -2303,7 +2317,7 @@
             grid.style.height = (MAP_H / VIEW * 100) + '%';
             const bgMap = { garden: '#d2b48c', pond: '#60a5fa', desert: '#fcd34d', polar: '#f0fdfa', lab: '#94a3b8', underground: '#3e2723', sea: '#1a237e', deepsea: '#04072e', jungle: '#14532d' };
             document.getElementById('map-bg').style.backgroundColor = worldTheme?.color || bgMap[mapName];
-            const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree', 'tile-cabinet'];
+            const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree', 'tile-cabinet', 'tile-sea-rock-1', 'tile-sea-rock-2', 'tile-sea-rock-3', 'tile-sea-foam-rock', 'tile-sea-pier-end', 'tile-sea-boat', 'tile-sea-shell', 'tile-sea-starfish', 'tile-sea-seaweed', 'tile-sea-crab-hole'];
             // 전경 레이어(플레이어 앞에 그려야 할 타일) 인덱스
             const FG_TILES = new Set([3, 11, 13, 15, 16, 21, 31, 32]); // tree, rock, cactus, snowtree, igloo, npc, jtree, cabinet
             _fgTiles = [];
@@ -2416,7 +2430,7 @@
                 }, 400);
                 return;
             }
-            if ([3, 4, 11, 16, 19, 22, 31, 32].includes(t)) return;
+            if (WorldArt.isBlocked(t)) return;
             if (mapName === 'lab' && t === 20) return;
             // ★ 바닷속 맵의 tile 6은 물벽(이동 불가) — 개구리 소지 여부 무관
             if (t === 6 && mapName === 'deepsea') return;
@@ -2450,7 +2464,7 @@
                     isMoving = false;
                     if (!heldDir) { walkStartedAt = null; charFrame = 0; setPlayerFrame(0, charDir); }
                     updateVisualPos();
-                    check(t);
+                    check(WorldArt.encounterTile(mapName,curMap,nx,ny));
                     // 방향 유지 중이면 즉시 다음 칸 이동
                     if (heldDir && !locked) requestAnimationFrame(() => dpadMove(heldDir));
                 }

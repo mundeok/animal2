@@ -2,6 +2,35 @@
    their encounter/collision meaning in the main game. */
 const WorldArt = (() => {
     const root = 'static/world-gpt-v1/';
+    // Tile IDs 33–42 follow the atlas order; underlying terrain stays separate.
+    const seaTileNames=['rock-1','rock-2','rock-3','foam-rock','pier-end','boat','shell','starfish','seaweed','crab-hole'];
+    const isSeaProp=t=>Number.isInteger(t)&&t>=33&&t<=42;
+    const seaImage=t=>`static/sea-tiles-v1/${seaTileNames[t-33]}.png`;
+    const blockedTiles=new Set([3,4,11,16,19,22,31,32,33,34,35,36,38]);
+    const isBlocked=t=>blockedTiles.has(t);
+    function decorateSea(map) {
+        const h=map.length,w=map[0].length;
+        for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+            if(x!==0&&y!==0&&x!==w-1&&y!==h-1) continue;
+            if([5,10].includes(map[y][x])) continue;
+            const sx=Math.max(1,Math.min(w-2,x)),sy=Math.max(1,Math.min(h-2,y));
+            const seaSide=x===w-1 || [6,28,29].includes(map.groundTiles[sy][sx]);
+            const hash=(x*374761393+y*668265263)>>>0;
+            map[y][x]=seaSide?36:33+((hash^(hash>>>13))>>>0)%3;
+        }
+        // Preserve every existing internal prop position, including the tide pool.
+        spots.sea.forEach(([x,y],i)=>{map[y][x]=[33,34,35,41,41][i];});
+        // The existing east end is (20,10); the boat floats beside it at (21,10).
+        map[10][20]=37;
+        map[10][21]=38;
+        for(const [x,y,t] of [[3,2,39],[5,5,42],[2,8,40],[5,10,41],[2,17,39],[5,18,42]]) {
+            if(map[y][x]===27) map[y][x]=t;
+        }
+    }
+    function encounterTile(name,map,x,y) {
+        const t=map[y][x];
+        return name==='sea'&&isSeaProp(t)?(t===37?8:map.groundTiles[y][x]):t;
+    }
     const themes = {
         pond: {group:'wet',row:0,base:9,border:3,path:0,color:'#779854'},
         sea: {group:'wet',row:1,base:27,border:11,path:12,color:'#b49d70'},
@@ -75,6 +104,7 @@ const WorldArt = (() => {
             map[0][7]=5; map[0][8]=5;
             map[h-1][7]=10; map[h-1][8]=10;
         }
+        if(name==='sea') decorateSea(map);
         map.worldArtReady=true;
     }
     const terrain=(theme,col)=>`${root}${theme.group}-${theme.row}-${col}.png`;
@@ -100,6 +130,16 @@ const WorldArt = (() => {
     function paintTile(el,name,map,x,y) {
         const t=map[y][x],th=themes[name];
         el.classList.add('world-ground');
+        if(name==='sea'&&isSeaProp(t)) {
+            // Props are drawn by scenery above the coast canvas, never erased by
+            // blended-coast's background suppression. The pier remains walkable.
+            el.style.backgroundImage=`url('${surface(name,map.groundTiles[y][x],x,y)}')`;
+            if(t===37) {
+                el.classList.add('world-structure');
+                el.style.backgroundImage=`url('${seaImage(t)}'), ${el.style.backgroundImage}`;
+            }
+            return;
+        }
         if([5,8,10].includes(t)) el.classList.add('world-structure');
         el.style.backgroundImage=`url('${surface(name,t,x,y)}')`;
         if(t===0) {
@@ -228,6 +268,11 @@ const WorldArt = (() => {
         });
         for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
             const t=map[y][x],border=x===0||y===0||x===w-1||y===h-1;
+            if(name==='sea'&&isSeaProp(t)) {
+                if(t!==37) props.push({left:x,top:y,w:1,h:1,foot:y+.85,image:seaImage(t),
+                    rotation:border&&y>0&&y<h-1&&(x===0||x===w-1)?90:0});
+                continue;
+            }
             if(border) {
                 if(t===5||t===10||name==='deepsea'||name==='underground') continue;
                 // Boundary objects sit inside their cells so openings stay legible.
@@ -263,7 +308,7 @@ const WorldArt = (() => {
     function safePosition(map,x,y,canSwim,name) {
         x=Math.max(0,Math.min(map[0].length-1,Math.round(Number(x)||0)));
         y=Math.max(0,Math.min(map.length-1,Math.round(Number(y)||0)));
-        const pass=(x,y)=>map[y]?.[x]!==undefined && ![3,4,11,16,19,22,31,32].includes(map[y][x]) && (map[y][x]!==6||(canSwim&&name!=='deepsea'));
+        const pass=(x,y)=>map[y]?.[x]!==undefined && !isBlocked(map[y][x]) && (map[y][x]!==6||(canSwim&&name!=='deepsea'));
         const queue=[[x,y]],seen=new Set([`${x},${y}`]);
         for(let i=0;i<queue.length;i++) {
             const [cx,cy]=queue[i];
@@ -275,5 +320,5 @@ const WorldArt = (() => {
         }
         return [7,1];
     }
-    return {themes,prepare,paintTile,scenery,safePosition,appendGround,coastMaterial,coastPixelWeights};
+    return {themes,prepare,paintTile,scenery,safePosition,appendGround,coastMaterial,coastPixelWeights,isBlocked,encounterTile};
 })();

@@ -9,7 +9,7 @@ const sandbox={}; vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(root,'static/world-art.js'),'utf8')+';this.art=WorldArt;',sandbox);
 const names=['pond','desert','polar','sea','deepsea','jungle','forest','underground'];
 const habitats={pond:[9,7,6],desert:[12,13],polar:[14,15,17],sea:[27,28,29],deepsea:[28,29],jungle:[30],forest:[1,2],underground:[24,25]};
-const blocked=new Set([3,4,11,16,19,22,31,32]);
+const blocked=new Set([3,4,11,16,19,22,31,32,33,34,35,36,38]);
 function walk(map,sx,sy,swim,name){
     const queue=[[sx,sy]],seen=new Set([`${sx},${sy}`]);
     for(let i=0;i<queue.length;i++){

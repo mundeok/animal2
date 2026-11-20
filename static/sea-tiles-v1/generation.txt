@@ -1,0 +1,23 @@
+Generated with the built-in GPT image generation tool, transparent background enabled.
+The original is source-atlas.png (5 columns, 2 rows). tools/import-sea-tiles.py
+mechanically slices/resizes it into ten RGBA 32x32 PNGs and ../sea-tiles-v1.png.
+No objects are painted or synthesized by the importer.
+
+Tile IDs in order: 33 rock-1 (blocked), 34 rock-2 (blocked), 35 rock-3 (blocked),
+36 foam-rock (blocked), 37 pier-end (walkable), 38 boat (blocked),
+39 shell, 40 starfish, 41 seaweed, 42 crab-hole (all walkable).
+The map retains groundTiles under overlays for coastal blending and encounters.
+
+Prompt:
+Use case: stylized-concept. Production sprite atlas for a top-down children's handheld pixel RPG coastal map. Create exactly TEN sprites in a precise FIVE COLUMN by TWO ROW grid, each equal square cell, transparent RGBA background with absolutely no background painting or glow. Output 1600x640 if possible. Coherent muted sandy beige, warm gray stone, weathered honey wood and sea-glass green palette. Crisp chunky pixel clusters suitable for nearest-neighbor reduction to 32x32 per sprite, no antialias blur, no text, no characters, no labels, no grid lines. Each sprite fully contained in its cell with transparent margins; no cross-cell overlap. Fixed cell order left to right:
+Top row 1: wide low cluster of 3 warm gray coastal rocks, near full width.
+Top row 2: differently shaped low rock cluster with a tiny beach grass tuft, near full width.
+Top row 3: irregular low rock cluster with a short piece of weathered driftwood, near full width.
+Top row 4: low coastal rock cluster surrounded by a thin white pixel sea foam rim, transparent around the foam, no water rectangle.
+Top row 5: EAST end-cap of a horizontal wooden pier, horizontal planks matching a honey-brown dock; open connection at LEFT edge, two small mooring posts at upper-right and lower-right, walkway through middle, flat top-down view.
+Bottom row 1: a small top-down wooden rowing boat, bow to right, two seats and oars INSIDE hull, short rope reaching LEFT toward pier, fits within one square cell.
+Bottom row 2: two tiny pale seashells, centered and occupying just the middle half of the cell.
+Bottom row 3: one small muted coral starfish, centered occupying middle half.
+Bottom row 4: low small clump of olive-green seaweed, middle half, flat lying on ground.
+Bottom row 5: two tiny dark crab burrow holes with subtle sand rims, middle half.
+Use the existing game artwork only as style reference; these are NEW individual transparent tile overlays, not a full map. Consistent light from upper-left, compact dark outlines, no large shadows. No surrounding sand or sea backgrounds.
