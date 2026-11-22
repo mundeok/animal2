@@ -20,9 +20,6 @@ const WorldArt = (() => {
         }
         // Preserve every existing internal prop position, including the tide pool.
         spots.sea.forEach(([x,y],i)=>{map[y][x]=[33,34,35,41,41][i];});
-        // The existing east end is (20,10); the boat floats beside it at (21,10).
-        map[10][20]=37;
-        map[10][21]=38;
         for(const [x,y,t] of [[3,2,39],[5,5,42],[2,8,40],[5,10,41],[2,17,39],[5,18,42]]) {
             if(map[y][x]===27) map[y][x]=t;
         }
@@ -70,7 +67,6 @@ const WorldArt = (() => {
         } else if(name==='sea') {
             patch(18,9,6.5,8,29); patch(20,8,4,6,6);
             patch(13,8,2.6,4,28); patch(5,14,3,2.5,28);
-            for(let x=9;x<=20;x++) map[10][x]=8;
         } else if(name==='deepsea') {
             patch(5,6,3.5,3,28); patch(17,11,4,4,28);
         } else if(name==='jungle') {

@@ -9,8 +9,11 @@ const art=game.WorldArt;
 const map=JSON.parse(html.match(/const sea = (\[[\s\S]*?\]);/)[1]);
 art.prepare('sea',map);
 assert.equal(map.length,20);assert.equal(map[0].length,24);
-// Recorded before this change: covers all water shapes, the tide pool and path.
-assert.equal(crypto.createHash('sha256').update(JSON.stringify(map.groundTiles)).digest('hex'),
+// The former pier cells now retain their natural water. All other ground stays
+// identical to the original snapshot, including the tide pool and sand path.
+const previousGround=map.groundTiles.map(row=>row.slice());
+for(let x=11;x<=20;x++)previousGround[10][x]=8;
+assert.equal(crypto.createHash('sha256').update(JSON.stringify(previousGround)).digest('hex'),
     '889fd9a862a097e70134a95e670db2e7e15d2f7863fe5442de531b2774176b54');
 for(let y=0;y<20;y++)for(let x=0;x<24;x++){
     const t=map[y][x],g=map.groundTiles[y][x];
@@ -21,14 +24,13 @@ for(let y=0;y<20;y++)for(let x=0;x<24;x++){
         else assert(art.isBlocked(t),`Border gap ${x},${y}`);
     }
 }
-assert.equal(map[10][20],37);assert.equal(map[10][21],38);
-for(let x=11;x<20;x++)assert.equal(map[10][x],8,'Pier length changed');
+assert(!map.flat().some(t=>[8,37,38].includes(t)),'Sea must have no pier or moored boat');
+for(let x=11;x<=21;x++)assert([6,28,29].includes(map[10][x]),'Former pier must be water');
 for(let y=0;y<20;y++)assert.equal(map[y][23],36);
 for(const [x,y] of [[3,4],[18,3],[21,12],[4,15],[15,16]])assert(map[y][x]>=33);
 assert.deepEqual(Array.from(art.safePosition(map,12,8,false,'sea')),[12,8]);
 assert.deepEqual(Array.from(art.safePosition(map,7,1,false,'sea')),[7,1]);
 assert.deepEqual(Array.from(art.safePosition(map,7,12,false,'sea')),[7,12]);
-assert.equal(art.encounterTile('sea',map,20,10),8,'Pier end is a safe path');
 for(const [x,y] of [[3,2],[5,5],[2,8],[5,10],[2,17],[5,18],[4,15],[15,16]])
     assert.equal(art.encounterTile('sea',map,x,y),map.groundTiles[y][x],'Decoration must retain encounters');
 const props=art.scenery('sea',map);
@@ -62,4 +64,4 @@ assert.equal(names.length,43);
 for(let t=33;t<=42;t++)assert(html.includes('.'+names[t]+' {'),`Missing CSS for ${t}`);
 const preview=fs.readFileSync(path.join(root,'preview-garden.html'),'utf8');
 assert(preview.includes('WorldArt.isBlocked(t)'));assert(preview.includes(classes));
-console.log('PASS: unchanged sea terrain/portals/spawns, continuous border, pier, sprites, encounters and actual movement for IDs 33–42.');
+console.log('PASS: pier/boat removed, remaining terrain/portals/spawns preserved, border, sprites, encounters and movement for IDs 33–42.');
