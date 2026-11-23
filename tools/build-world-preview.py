@@ -26,7 +26,7 @@ start = '''
             const overview=params.get('overview')==='1';
             mapName=previewMaps[params.get('room')]?params.get('room'):'garden';
             curMap=previewMaps[mapName];
-            const positions={lab:[8,4],garden:[7,5],pond:[12,6],desert:[15,7],polar:[13,7],sea:[12,8],deepsea:[14,9],jungle:[14,6],forest:[13,7],underground:[7,8]};
+            const positions={lab:[8,4],garden:[7,5],pond:[9,10],desert:[15,7],polar:[13,7],sea:[12,8],deepsea:[14,9],jungle:[14,6],forest:[13,7],underground:[7,8]};
             [px,py]=positions[mapName];
             isTutorialDone=true;locked=false;
             if(!previewStorage.getItem('beastGame_player')) {
@@ -48,7 +48,7 @@ start = '''
                 const button=document.createElement('button');button.textContent=label;
                 button.dataset.map=key;
                 button.style.cssText='padding:7px 10px;border:0;border-radius:6px;background:#d6e4d7;color:#20392a;cursor:pointer';
-                button.onclick=()=>location.href='?room='+key;
+                button.onclick=()=>location.href='?room='+key+(overview?'&overview=1':'');
                 links.appendChild(button);
             }
             document.addEventListener('game-map-change',()=>{
@@ -58,6 +58,7 @@ start = '''
                     button.setAttribute('aria-pressed',String(active));
                 });
                 summary.textContent=MAP_LABELS[mapName]+' · 맵 선택';
+                overviewLink.href='?room='+mapName+(overview?'':'&overview=1');
             });
             document.body.appendChild(toolbar);
             const overviewLink=document.createElement('a');
@@ -71,7 +72,7 @@ start = '''
                     .game-container { width:100vw!important;height:100dvh!important;max-width:none!important;border:0!important;background:#233f3b!important; }
                     #map-view { padding:0!important;align-items:center;justify-content:center;height:100%!important; }
                     #map-view > :not(.map-wrapper), #dpad { display:none!important; }
-                    .map-wrapper { width:min(768px,96vw,115dvh)!important;max-width:none!important;height:auto!important;aspect-ratio:24/20;flex:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important; }
+                    .map-wrapper { width:min(768px,96vw,115dvh)!important;max-width:none!important;height:auto!important;aspect-ratio:${curMap[0].length}/${curMap.length};flex:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important; }
                     #map-bg { width:100%!important;height:100%!important;border:0!important; }
                     #map-grid { width:100%!important;height:100%!important;transform:none!important; }
                     #map-bg > :not(#map-grid) { display:none!important; }

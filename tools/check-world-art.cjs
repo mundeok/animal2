@@ -45,6 +45,30 @@ for(const name of names){
         sandbox.art.paintTile(el,name,map,x,y);assets.add(el.style.backgroundImage);
     }
     for(const p of sandbox.art.scenery(name,map))assets.add(`url('${p.image}')`);
+    if(['pond','deepsea','desert','jungle'].includes(name)){
+        for(let i=0;i<4;i++)assets.add(`url('static/habitat-gpt-v2/${name}-ground-${i}.png')`);
+        for(let y=0;y<map.length;y++)for(let x=0;x<map[y].length;x++){
+            const weights=sandbox.art.coastPixelWeights(map,x+.25,y+.75,name);
+            assert(weights.every(v=>Number.isFinite(v)&&v>=0));
+            assert(Math.abs(weights.reduce((a,b)=>a+b,0)-1)<1e-8,'Ground weights must not leave gaps');
+        }
+        for(const p of sandbox.art.scenery(name,map)){
+            assert(p.left>=0&&p.top>=0&&p.left+p.w<=map[0].length&&p.top+p.h<=map.length,`${name}: prop outside map`);
+            for(const y of [0,map.length-1])for(const x of [7,8])
+                assert(!(x+.5>p.left&&x+.5<p.left+p.w&&y+.5>p.top&&y+.5<p.top+p.h),`${name}: portal covered by scenery`);
+        }
+    }
+    if(name==='pond'){
+        assert.equal(map.flat().filter(t=>t===8).length,5,'Footbridge must stay short');
+        assert.equal(map[17][1],9,'West bridge landing must be dry land');
+        assert.equal(map[17][7],0,'East bridge landing must connect to trail');
+        assert.equal(sandbox.art.groundMaterial('pond',map,4,17),2,'Bridge must retain water below');
+        for(let x=11;x<=21;x++)assert.notEqual(map[7][x],8,'Old main-pond bridge must be removed');
+        const [rx,ry]=sandbox.art.safePosition(map,13,7,false,'pond');
+        assert(walk(map,rx,ry,false,'pond').seen.has('7,0'),'Old bridge saves must not get stranded');
+        for(const p of sandbox.art.scenery(name,map).filter(p=>p.image.endsWith('pond-prop-0.png')))
+            assert.equal(map[Math.floor(p.foot)][Math.floor(p.left+p.w/2)],9,'Reeds belong on banks');
+    }
     console.log(`${name}: travel, habitats, restore positions OK`);
 }
 for(const css of assets)for(const m of css.matchAll(/url\('([^']+)'\)/g))assert(fs.existsSync(path.join(root,m[1])),`Missing asset: ${m[1]}`);

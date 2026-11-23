@@ -1,0 +1,11 @@
+Generated with the built-in GPT image generation tool, transparent background enabled.
+pond-bridge-source.png is sliced into three 32x32 RGBA cells by tools/import-habitat-art.py.
+The five-tile bridge uses west, middle, middle, middle, east at (2..6,17).
+
+Prompt:
+Use case: stylized-concept. Create a production 3-piece modular small wooden footbridge sprite atlas for a top-down pixel-art pond in a children's 16-bit RPG. EXACTLY THREE equal square cells side by side in ONE horizontal row, transparent background. Each cell is one tile at logical 32x32 pixels, drawn with crisp square pixel clusters (enlarged output okay), no blur, no perspective diamonds, no ground rectangle, no water, no text, no characters. Cohesive muted weathered beige-brown wood, dark warm gray outlines, restrained shadows, simple rustic appearance, NOT orange or gold, not ornate.
+The bridge runs horizontally left-to-right across the pond. IMPORTANT: planks run VERTICALLY across the deck (perpendicular to walking direction), so when the middle cell repeats left-to-right they form a continuous walkway. Deck sits between y=9 and y=25 of each logical32px cell; slim wooden handrails along y=7 and y=26, with open walkable middle. Transparent above/below. The horizontal rails and deck must align EXACTLY across all 3 cell edges.
+Cell1 WEST landing: open entrance at LEFT, two modest square mooring/handrail posts at left top and left bottom, short deck extends continuously through RIGHT edge, horizontal top/bottom handrails connect right.
+Cell2 MIDDLE repeat tile: full-width flat deck of vertical boards connecting BOTH left and right edges, slim continuous top/bottom rails, no large support posts, no end cap, no gap, no side perspective.
+Cell3 EAST landing: mirror of west landing, open entrance at RIGHT with two small posts at right top/right bottom; deck and rails connect through LEFT edge.
+Fill each cell horizontally to its connection edges. No margin between cells. No fences closing the entrances. Flat game asset, clean transparency, simple readable quiet pixels.

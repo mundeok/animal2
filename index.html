@@ -582,15 +582,15 @@
         .tile-sea-crab-hole { background-image:url('static/sea-tiles-v1/crab-hole.png'); background-color:transparent; background-size:100% 100%; background-repeat:no-repeat; image-rendering:pixelated; }
         .world-water { position:absolute; inset:0; background-size:100% 100%; image-rendering:pixelated; }
         .world-composite { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; image-rendering:pixelated; }
-        .blended-coast > .world-ground:not(.world-structure) { background-image:none !important; background-color:transparent !important; }
-        .blended-coast > .world-ground > .world-water { display:none; }
-        .blended-coast > .world-structure { z-index:2; }
+        .blended-ground > .world-ground:not(.world-structure) { background-image:none !important; background-color:transparent !important; }
+        .blended-ground > .world-ground > .world-water { display:none; }
+        .blended-ground > .world-structure { z-index:2; }
         #player { width: calc(100% / 9); height: calc(100% / 9 * 1.25); margin-top: calc(-100% / 9 * .25); }
         #player::before { content: ''; position: absolute; bottom: -2%; left: 23%; width: 54%; height: 14%; background: #273e3445; border-radius: 50%; }
         #player-inner { background-size: 100% 100%; }
 
     </style>
-    <script src="static/world-art.js?v=sea-no-pier-v1"></script>
+    <script src="static/world-art.js?v=habitats-v2-bridge"></script>
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
@@ -2307,7 +2307,7 @@
             const worldTheme = WorldArt.themes[mapName];
             if(worldTheme) [px,py]=WorldArt.safePosition(curMap,px,py,animalDB['개구리'].isCaught,mapName);
             grid.innerHTML = '';
-            grid.classList.remove('blended-coast');
+            grid.classList.remove('blended-coast','blended-ground');
             delete grid.dataset.groundReady;
             document.getElementById('map-bg').dataset.area = mapName;
             const MAP_W = curMap[0].length, MAP_H = curMap.length, VIEW = 9;

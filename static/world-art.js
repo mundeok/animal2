@@ -2,6 +2,8 @@
    their encounter/collision meaning in the main game. */
 const WorldArt = (() => {
     const root = 'static/world-gpt-v1/';
+    const habitatRoot='static/habitat-gpt-v2/';
+    const refreshed=new Set(['pond','deepsea','desert','jungle']);
     // Tile IDs 33–42 follow the atlas order; underlying terrain stays separate.
     const seaTileNames=['rock-1','rock-2','rock-3','foam-rock','pier-end','boat','shell','starfish','seaweed','crab-hole'];
     const isSeaProp=t=>Number.isInteger(t)&&t>=33&&t<=42;
@@ -39,11 +41,11 @@ const WorldArt = (() => {
         forest: {group:'dry',row:3,base:1,border:3,path:0,color:'#7d9a4e'}
     };
     const spots = {
-        pond: [[3,3],[18,3],[20,9],[3,12],[16,16]],
+        pond: [[3,3],[4,3],[21,3],[21,4],[2,11],[17,15],[18,16]],
         sea: [[3,4],[18,3],[21,12],[4,15],[15,16]],
-        deepsea: [[3,3],[16,3],[20,8],[3,12],[16,14]],
-        jungle: [[3,4],[12,3],[19,4],[16,8],[3,10],[20,13],[12,15],[4,17]],
-        desert: [[3,4],[16,3],[20,7],[4,10],[14,12],[19,16],[3,16]],
+        deepsea: [[4,5],[6,5],[5,7],[3,7],[7,8],[16,10],[18,10],[17,12],[19,13],[16,14]],
+        jungle: [[2,3],[4,3],[3,5],[2,6],[18,3],[20,3],[21,5],[19,6],[20,6],[3,12],[2,14],[4,14],[3,16],[5,17],[19,11],[21,12],[19,14],[21,15],[18,16],[14,5],[15,6],[14,8],[16,8],[14,12],[15,13]],
+        desert: [[3,4],[4,4],[20,3],[21,4],[3,15],[4,16],[18,16]],
         polar: [[3,3],[17,4],[20,8],[3,11],[14,14],[19,16]],
         underground: [[3,3],[11,3],[12,10],[3,11]],
         forest: [[3,3],[12,4],[18,3],[20,8],[3,9],[15,10],[4,15],[12,16],[19,16]]
@@ -63,18 +65,22 @@ const WorldArt = (() => {
         if(name==='pond') {
             patch(15,6,5.5,3.7,6); patch(4,15,3,2.6,6);
             [[12,4],[16,4],[19,6],[13,8],[4,14],[5,16]].forEach(([x,y])=>map[y][x]=7);
-            for(let x=10;x<=20;x++) map[7][x]=8;
+            // A short footbridge crosses the narrow end of the smaller pool.
+            // Keep the main pond open and connect directly to the walking trail.
+            map.bridgeGround=map.map(row=>row.slice());
+            for(let x=2;x<=6;x++) map[17][x]=8;
         } else if(name==='sea') {
             patch(18,9,6.5,8,29); patch(20,8,4,6,6);
             patch(13,8,2.6,4,28); patch(5,14,3,2.5,28);
         } else if(name==='deepsea') {
-            patch(5,6,3.5,3,28); patch(17,11,4,4,28);
+            patch(5,6,3.1,2.5,28); patch(6,8,2.6,2.2,28);
+            patch(17,11,3.2,3,28); patch(19,14,2.4,2.2,28);
         } else if(name==='jungle') {
             patch(5,6,3,2,2); patch(17,13,4,3,2);
             // Jungle encounters use tile 30 even in leafy clearings.
             map.forEach(row=>row.forEach((t,x)=>{if(t===2)row[x]=30;}));
         } else if(name==='desert') {
-            [[14,4],[18,5],[12,7],[16,9],[19,8],[4,13],[5,16]].forEach(([x,y])=>map[y][x]=13);
+            [[15,4],[16,4],[15,5],[19,11],[20,11],[20,12],[4,10],[5,11],[5,12]].forEach(([x,y])=>map[y][x]=13);
         } else if(name==='polar') {
             patch(16,6,5,3.5,17); patch(4,15,3,2.5,17);
             patch(4,5,2.5,2,15); patch(16,14,3,2,15);
@@ -107,6 +113,14 @@ const WorldArt = (() => {
     function surface(name,t,x,y) {
         const th=themes[name];
         let col=0;
+        if(name==='pond'&&t===8)return `${habitatRoot}pond-bridge-${x===2?'west':x===6?'east':'middle'}.png`;
+        if(refreshed.has(name)&&t!==8) {
+            if(name==='pond')col=[6,7].includes(t)?2:[0,5,10].includes(t)?3:0;
+            if(name==='deepsea')col=t===6?2:t===28?1:0;
+            if(name==='desert')col=[0,5,10].includes(t)?3:0;
+            if(name==='jungle')col=[0,5,10].includes(t)?2:0;
+            return `${habitatRoot}${name}-ground-${col}.png`;
+        }
         if(name==='pond') col=[6,7].includes(t)?1:t===8?3:t===0?2:0;
         if(name==='sea') {
             if(t===6)return `${root}wet-2-3.png`;
@@ -162,8 +176,8 @@ const WorldArt = (() => {
         }
         if(t===5||t===10) {
             const portal=`url('static/garden-gpt-v2/portal-${t===5?0:1}.png')`;
-            el.style.backgroundImage=name==='sea'?portal:`${portal}, ${el.style.backgroundImage}`;
-            el.style.backgroundSize=name==='sea'?'78% 78%':'78% 78%,100% 100%';
+            el.style.backgroundImage=name==='sea'||refreshed.has(name)?portal:`${portal}, ${el.style.backgroundImage}`;
+            el.style.backgroundSize=name==='sea'||refreshed.has(name)?'78% 78%':'78% 78%,100% 100%';
         }
     }
     const coastTextures = new Map();
@@ -189,18 +203,43 @@ const WorldArt = (() => {
         if(t===8) t=ground[y-1]?.[x] ?? 29;
         return t===6?3:[28,29].includes(t)?2:[0,12,5,10].includes(t)?0:1;
     }
-    function coastPixelWeights(map,wx,wy) {
+    function groundMaterial(name,map,x,y) {
+        if(name==='sea')return coastMaterial(map,x,y);
+        const h=map.length,w=map[0].length,inset=name==='deepsea'?0:1;
+        x=Math.max(inset,Math.min(w-1-inset,x));y=Math.max(inset,Math.min(h-1-inset,y));
+        const ground=map.groundTiles||map;
+        let t=name==='deepsea'?map[y][x]:ground[y][x];
+        if(t===8)t=map.bridgeGround?.[y]?.[x]??6;
+        if(name==='pond') {
+            if([0,5,10].includes(t))return 3;
+            if([6,7].includes(t))return 2;
+            const wet=(x,y)=>[6,7].includes((map.bridgeGround||ground)[y]?.[x]);
+            return wet(x-1,y)||wet(x+1,y)||wet(x,y-1)||wet(x,y+1)?1:0;
+        }
+        if(name==='deepsea')return t===6?2:t===28?1:0;
+        if([0,5,10].includes(t))return name==='desert'?3:2;
+        if(name==='desert')return Math.sin(x*.32)+Math.cos(y*.39)>.7?1:0;
+        if(name==='jungle') {
+            if(x<3||x>w-4||y<2||y>h-3)return 3;
+            return Math.sin(x*.41)+Math.cos(y*.36)>.65?1:0;
+        }
+        return 0;
+    }
+    function coastPixelWeights(map,wx,wy,name='sea') {
         const gx=wx-.5,gy=wy-.5,x=Math.floor(gx),y=Math.floor(gy),u=gx-x,v=gy-y;
         const weights=[0,0,0,0];
         for(const [dx,dy,weight] of [[0,0,(1-u)*(1-v)],[1,0,u*(1-v)],[0,1,(1-u)*v],[1,1,u*v]])
-            weights[coastMaterial(map,x+dx,y+dy)]+=weight;
+            weights[groundMaterial(name,map,x+dx,y+dy)]+=weight;
         // Sampling at tile centers keeps each playable cell recognizable, while
         // the shared interpolation rounds corners across adjacent cells.
         return weights;
     }
-    async function buildCoastCanvas(map) {
+    async function buildCoastCanvas(map,name='sea') {
         const size=32,w=map[0].length,h=map.length;
-        const images=await Promise.all(Array.from({length:8},(_,i)=>loadCoastTexture(`static/coast-gpt-v2/terrain-${i%4}-${Math.floor(i/4)}.png`)));
+        const urls=name==='sea'
+            ?Array.from({length:8},(_,i)=>`static/coast-gpt-v2/terrain-${i%4}-${Math.floor(i/4)}.png`)
+            :Array.from({length:4},(_,i)=>`${habitatRoot}${name}-ground-${i}.png`);
+        const images=await Promise.all(urls.map(loadCoastTexture));
         const textures=images.map(img=>{
             const tile=document.createElement('canvas');tile.width=tile.height=size;
             const ctx=tile.getContext('2d');ctx.imageSmoothingEnabled=false;
@@ -210,7 +249,7 @@ const WorldArt = (() => {
         const canvas=document.createElement('canvas');canvas.width=w*size;canvas.height=h*size;
         const ctx=canvas.getContext('2d'),output=ctx.createImageData(canvas.width,canvas.height);
         for(let py=0;py<canvas.height;py++) for(let px=0;px<canvas.width;px++) {
-            const weights=coastPixelWeights(map,(px+.5)/size,(py+.5)/size);
+            const weights=coastPixelWeights(map,(px+.5)/size,(py+.5)/size,name);
             // A tiny irregular dither gives the blended PNG textures a pixel edge
             // instead of a blurred seam. The pixel colors all come from GPT art.
             const hash=((Math.floor(px/2)*374761393) ^ (Math.floor(py/2)*668265263))>>>0;
@@ -235,12 +274,12 @@ const WorldArt = (() => {
         return canvas;
     }
     function appendGround(grid,name,map) {
-        if(name!=='sea') return;
+        if(name!=='sea'&&!refreshed.has(name)) return;
         const canvas=document.createElement('canvas');
         canvas.className='world-composite';canvas.setAttribute('aria-hidden','true');
         grid.appendChild(canvas);
         if(!coastCanvases.has(map)) {
-            const task=buildCoastCanvas(map);
+            const task=buildCoastCanvas(map,name);
             coastCanvases.set(map,task);
             task.catch(()=>coastCanvases.delete(map));
         }
@@ -249,14 +288,58 @@ const WorldArt = (() => {
             if(!canvas.isConnected) return;
             canvas.width=source.width;canvas.height=source.height;
             canvas.getContext('2d').drawImage(source,0,0);
-            grid.classList.add('blended-coast');
+            grid.classList.add('blended-ground');
+            if(name==='sea')grid.classList.add('blended-coast');
             grid.dataset.groundReady='true';
         }).catch(error=>{
             // Keep the ordinary tile renderer as a usable fallback.
             canvas.remove();console.warn(error.message);
         });
     }
+    function habitatScenery(name,map) {
+        const h=map.length,w=map[0].length,props=[];
+        const add=(x,y,col,width=1,height=1)=>props.push({
+            left:x+.5-width/2,top:y+.94-height,w:width,h:height,foot:y+.94,
+            image:`${habitatRoot}${name}-prop-${col}.png`
+        });
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++) {
+            const t=map[y][x],border=x===0||y===0||x===w-1||y===h-1;
+            const seed=(x*374761393+y*668265263)>>>0;
+            const hash=(seed^(seed>>>13)^(x*y*31))>>>0;
+            if(t===5||t===10)continue;
+            if(border) {
+                const col=name==='pond'?(hash%4===0?2:3):name==='deepsea'?hash%4:name==='desert'?3:hash%3;
+                // Every boundary sprite stays inside one tile; exits stay open.
+                add(x,y,col,.86+(hash%3)*.05,.74+(hash%4)*.045);
+                continue;
+            }
+            if(name==='pond') {
+                if(t===3)add(x,y,2,1.05,.85);
+                if(t===7)add(x,y,1,.85,.7);
+                const wet=(x,y)=>[6,7].includes(map[y]?.[x]);
+                if(t===9&&(wet(x-1,y)||wet(x+1,y)||wet(x,y-1)||wet(x,y+1))&&hash%3===0)
+                    add(x,y,0,.6,.8);
+                if(t===9&&[[3,5],[4,5],[19,16],[20,16],[2,10]].some(([a,b])=>a===x&&b===y))add(x,y,3,.7,.55);
+            } else if(name==='deepsea') {
+                if(spots.deepsea.some(([a,b])=>a===x&&b===y))add(x,y,hash%4,.8+(hash%3)*.1,.8+(hash%2)*.2);
+                if(t===28&&hash%11===0&&!spots.deepsea.some(([a,b])=>a===x&&b===y))add(x,y,2,.55,.7);
+            } else if(name==='desert') {
+                if(t===11)add(x,y,3,1.1,.8);
+                if(t===13)add(x,y,hash%2,hash%2?.9:.65,hash%2?.65:1.1);
+                if(t===12&&[[2,7],[6,14],[17,5],[21,14],[13,16]].some(([a,b])=>a===x&&b===y))add(x,y,2,.5,.42);
+            } else if(name==='jungle') {
+                if(t===31) {
+                    if(hash%5===0) add(x,y,3,1.1,.6);
+                    else if(hash%3===0) add(x,y,0,1.05,.95);
+                    else props.push({left:x-.2,top:y-.55,w:1.4,h:1.5,foot:y+.94,image:`${root}wet-prop-3-0.png`});
+                }
+                if(t===30&&[[4,5],[5,4],[18,4],[19,6],[4,13],[18,14],[20,16],[5,16]].some(([a,b])=>a===x&&b===y))add(x,y,1+(hash%2),.65,.55);
+            }
+        }
+        return props;
+    }
     function scenery(name,map) {
+        if(refreshed.has(name))return habitatScenery(name,map);
         const th=themes[name],h=map.length,w=map[0].length,props=[];
         const add=(x,y,col,width,height)=>props.push({
             left:x+.5-width/2,top:y+.94-height,w:width,h:height,foot:y+.94,
@@ -304,7 +387,17 @@ const WorldArt = (() => {
     function safePosition(map,x,y,canSwim,name) {
         x=Math.max(0,Math.min(map[0].length-1,Math.round(Number(x)||0)));
         y=Math.max(0,Math.min(map.length-1,Math.round(Number(y)||0)));
-        const pass=(x,y)=>map[y]?.[x]!==undefined && !isBlocked(map[y][x]) && (map[y][x]!==6||(canSwim&&name!=='deepsea'));
+        const pass=(x,y)=>{
+            const t=map[y]?.[x];
+            if(t===undefined||isBlocked(t)||t===6&&(!canSwim||name==='deepsea'))return false;
+            // With no swimming ability, restoring onto an isolated lily pad
+            // would trap a player whose save used to be on the removed bridge.
+            if(name==='pond'&&t===7&&!canSwim)return [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{
+                const next=map[y+dy]?.[x+dx];
+                return next!==undefined&&!isBlocked(next)&&![6,7].includes(next);
+            });
+            return true;
+        };
         const queue=[[x,y]],seen=new Set([`${x},${y}`]);
         for(let i=0;i<queue.length;i++) {
             const [cx,cy]=queue[i];
@@ -316,5 +409,5 @@ const WorldArt = (() => {
         }
         return [7,1];
     }
-    return {themes,prepare,paintTile,scenery,safePosition,appendGround,coastMaterial,coastPixelWeights,isBlocked,encounterTile};
+    return {themes,prepare,paintTile,scenery,safePosition,appendGround,coastMaterial,coastPixelWeights,groundMaterial,isBlocked,encounterTile};
 })();
