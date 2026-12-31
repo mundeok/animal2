@@ -1,39 +1,43 @@
 {
-  "id": "desert-v1",
-  "title": "모래 사막 탐험",
+  "id": "polar-v1",
+  "title": "극지 탐험",
   "baseBranch": "remaster",
   "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
   "files": [
     {
-      "path": "static/desert-v1/map.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/desert-v1/map.webp"
+      "path": "static/polar-v1/map.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/polar-v1/map.webp"
     },
     {
-      "path": "static/desert-v1/day.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/desert-v1/day.webp"
+      "path": "static/polar-v1/day.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/polar-v1/day.webp"
     },
     {
-      "path": "static/desert-v1/night.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/desert-v1/night.webp"
+      "path": "static/polar-v1/night.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/polar-v1/night.webp"
     },
     {
-      "path": "static/desert-v1/alpine.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/desert-v1/alpine.webp"
+      "path": "static/polar-v1/channel.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/polar-v1/channel.webp"
     },
     {
-      "path": "tools/desert-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-v1/README.md"
+      "path": "tools/polar-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/polar-v1/README.md"
     },
     {
-      "path": "tools/desert-v1/layout-proposal.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-v1/layout-proposal.json"
+      "path": "tools/polar-v1/layout-proposal.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/polar-v1/layout-proposal.json"
     },
     {
-      "path": "tools/desert-check.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-check.html"
+      "path": "tools/polar-check.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/polar-check.html"
     }
   ],
   "previous": [
+    {
+      "id": "desert-v1",
+      "manifest": "tools/desert-v1/manifest.json"
+    },
     {
       "id": "forest-v1",
       "manifest": "tools/forest-v1/manifest.json"

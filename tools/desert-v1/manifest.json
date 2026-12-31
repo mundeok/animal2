@@ -1,0 +1,46 @@
+{
+  "id": "desert-v1",
+  "title": "모래 사막 탐험",
+  "baseBranch": "remaster",
+  "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
+  "files": [
+    {
+      "path": "static/desert-v1/map.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/desert-v1/map.webp"
+    },
+    {
+      "path": "static/desert-v1/day.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/desert-v1/day.webp"
+    },
+    {
+      "path": "static/desert-v1/night.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/desert-v1/night.webp"
+    },
+    {
+      "path": "static/desert-v1/alpine.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/desert-v1/alpine.webp"
+    },
+    {
+      "path": "tools/desert-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-v1/README.md"
+    },
+    {
+      "path": "tools/desert-v1/layout-proposal.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-v1/layout-proposal.json"
+    },
+    {
+      "path": "tools/desert-check.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-check.html"
+    }
+  ],
+  "previous": [
+    {
+      "id": "forest-v1",
+      "manifest": "tools/forest-v1/manifest.json"
+    },
+    {
+      "id": "underground-v1",
+      "manifest": "tools/underground-v1/manifest.json"
+    }
+  ]
+}

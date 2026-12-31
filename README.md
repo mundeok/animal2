@@ -1,17 +1,18 @@
 # 동물의 세계 · 그래픽 공유
 
-[최신 자료 목록](./latest.json) · [사막 적용 안내](./tools/desert-v1/README.md) · [배치 좌표](./tools/desert-v1/layout-proposal.json) · [사막 미리보기](https://gpt-art.animal2.pages.dev/tools/desert-check)
+[최신 자료 목록](./latest.json) · [극지 적용 안내](./tools/polar-v1/README.md) · [배치 좌표](./tools/polar-v1/layout-proposal.json) · [극지 미리보기](https://gpt-art.animal2.pages.dev/tools/polar-check)
 
-## 모래 사막 1차
+## 극지 1차
 
-굴 앞의 작은 발자국, 오아시스 쪽으로 이어지는 두 갈래 발자국, 꽃밭 옆 굽은 자국을 찾아보세요. 흔적을 누르고 ‘동물 만나기’를 열면 그 흔적과 어울리는 동물이 나옵니다. 설표범을 고르면 고산지대도 볼 수 있어요.
+얼음 동굴 앞의 작은 발자국과 얼음 구멍, 두 갈래 발굽 자국을 눌러 보세요. ‘동물 만나기’를 열면 단서와 어울리는 동물이 나와요. ‘밤으로’를 누르면 오로라가 펼쳐지고 일각고래를 선택하면 빙하 사이 바다로 이동해요.
 
-| [지도](./static/desert-v1/map.webp) | [낮](./static/desert-v1/day.webp) | [밤](./static/desert-v1/night.webp) | [고산지대](./static/desert-v1/alpine.webp) |
+| [지도](./static/polar-v1/map.webp) | [얼음 동굴](./static/polar-v1/day.webp) | [오로라](./static/polar-v1/night.webp) | [북극해](./static/polar-v1/channel.webp) |
 | --- | --- | --- | --- |
-| ![사막 지도](./static/desert-v1/map.webp) | ![낮](./static/desert-v1/day.webp) | ![밤](./static/desert-v1/night.webp) | ![바위산](./static/desert-v1/alpine.webp) |
+| ![극지 지도](./static/polar-v1/map.webp) | ![낮](./static/polar-v1/day.webp) | ![밤](./static/polar-v1/night.webp) | ![북극해](./static/polar-v1/channel.webp) |
 
 ## 이전 자료
 
+- [사막 1차](./tools/desert-v1/README.md) · [파일 목록](./tools/desert-v1/manifest.json) · [사막 미리보기](https://gpt-art.animal2.pages.dev/tools/desert-check)
 - [가을 숲 1차](./tools/forest-v1/README.md) · [파일 목록](./tools/forest-v1/manifest.json) · [숲 미리보기](https://gpt-art.animal2.pages.dev/tools/forest-check)
 - [땅속 탐험 1차](./tools/underground-v1/README.md) · [파일 목록](./tools/underground-v1/manifest.json) · [땅속 그림](./static/underground-v1/)
 
@@ -22,7 +23,7 @@
 ```sh
 git fetch origin refs/heads/gpt-art
 git show FETCH_HEAD:latest.json
-git show FETCH_HEAD:tools/desert-v1/README.md
+git show FETCH_HEAD:tools/polar-v1/README.md
 ```
 
 적용 요청을 받으면 최신 `remaster`와 목록에 있는 파일만 비교하세요. 이 브랜치의 다른 게임 파일은 이전 사본이므로 브랜치 전체를 병합하면 작업 중인 변경과 겹칠 수 있습니다.
