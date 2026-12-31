@@ -254,7 +254,7 @@ const TeamBattle = (() => {
         const answer = await Promise.race([wait4, new Promise(done => { late.onclick = () => { $('#tb-choices').replaceChildren(); done(null); }; $('#tb-choices').appendChild(late); })]);
         clearTimeout(timer); quiz = null;
         const ok = answer === right;
-        try {
+        if (!job.demo) try {
             if (ok) localStorage.setItem('quizCorrect', String(parseInt(localStorage.getItem('quizCorrect') || '0') + 1));
             else localStorage.setItem('wrongQ_' + name + '_' + animalDB[name].q.indexOf(q), '1');
         } catch (e) {}
