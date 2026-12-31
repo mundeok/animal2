@@ -317,7 +317,7 @@ const TeamBattle = (() => {
         sides = [R.side(mine, 1), R.side(job.foes, boost)]; names = [job.demo ? '나' : playerName, job.rival.name];
         deck = {}; turnNo = 0;
         $$('.tb-side').forEach(b => delete b.dataset.pct);
-        $('#tb-stage').dataset.area = job.area;
+        $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
         $('#tb-choices').replaceChildren(); $$('.tb-spot').forEach(s => { s.classList.remove('in', 'down'); s.style.visibility = 'hidden'; });
         const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in';
         show('fight'); drawTop(); GameAudio.play('boss');

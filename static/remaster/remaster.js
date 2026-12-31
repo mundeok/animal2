@@ -166,6 +166,7 @@
             f(...args);
             if (mapName === 'pond') PondView.stage(field, args[0]);
             if (mapName === 'garden') GardenView.stage(field, curA);
+            if (mapName === 'underground') UndergroundView.stage(field, curA);
             curtain.className = 'open';
             setTimeout(() => { curtain.className = ''; }, 420);
         }, 430);
@@ -178,6 +179,7 @@
             document.querySelector('.battle-field').className = 'battle-field ' + (mapName === 'lab' ? 'garden' : mapName);
             if (mapName === 'pond') PondView.stage(field, curA);
             if (mapName === 'lab' || mapName === 'garden') GardenView.stage(field, curA);
+            if (mapName === 'underground') UndergroundView.stage(field, curA);
             $('msg-box-battle').classList.add('split');
             $('quiz-box').style.display = 'grid';
             $('enemy-hp-panel').style.display = $('player-hp-panel').style.display = 'block';

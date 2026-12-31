@@ -110,9 +110,13 @@ const GardenView = (() => {
     }
 
     function stage(field, subject) {
+        place(field, actors[/민수|수진/.exec(subject)?.[0] || subject] || other);
+    }
+
+    // Puts one actor's feet and shadow on the painted ground. Also used by UndergroundView.
+    function place(field, a) {
         PondView.prepareExplorers();
-        const name = /민수|수진/.exec(subject)?.[0] || subject;
-        const a = actors[name] || other, [left, top, w, h] = a.box;
+        const [left, top, w, h] = a.box;
         field.dataset.gardenSubject = a.type;
         const set = (key, value) => field.style.setProperty('--g-' + key, value);
         set('w', w); set('h', h); set('iw', a.size[0]); set('ih', a.size[1]);
@@ -122,5 +126,5 @@ const GardenView = (() => {
         set('shadow', a.type === 'air' ? .57 : .82);
     }
 
-    return { layout, props, prepare, paint, safePosition, stage };
+    return { layout, props, prepare, paint, safePosition, stage, place };
 })();

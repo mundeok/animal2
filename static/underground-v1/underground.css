@@ -1,0 +1,5 @@
+/* Underground map, registered to the 16 by 16 game grid. Encounter placement is shared with garden.css. */
+.underground-landscape { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none; }
+.underground-exit { z-index: 1; background: url('../world-gpt-v1/dry-prop-2-1.png') center / 90% 90% no-repeat; }
+.battle-field.underground { background-image: url('roots.webp'), url('../remaster/scenes/underground.png') !important; }
+.battle-field.underground[data-underground-scene="leaves"] { background-image: url('leaves.webp'), url('../remaster/scenes/underground.png') !important; }

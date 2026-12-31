@@ -95,7 +95,8 @@
 #tb-stage[data-area="desert"] { background-image: url('../remaster/scenes/desert.png'); } #tb-stage[data-area="polar"] { background-image: url('../remaster/scenes/polar.png'); }
 #tb-stage[data-area="sea"] { background-image: url('../remaster/scenes/sea.png'); } #tb-stage[data-area="deepsea"] { background-image: url('../remaster/scenes/deepsea.png'); }
 #tb-stage[data-area="jungle"] { background-image: url('../remaster/scenes/jungle.png'); } #tb-stage[data-area="forest"] { background-image: url('../remaster/scenes/forest.png'); }
-#tb-stage[data-area="underground"] { background-image: url('../remaster/scenes/underground.png'); }
+#tb-stage[data-area="underground"] { background-image: url('../underground-v1/roots.webp'), url('../remaster/scenes/underground.png'); background-size: 100% 100%; image-rendering: auto; --x0: 23%; --x1: 70%; --y1: 45%; --s1: .8; }
+#tb-stage[data-area="underground"][data-rival="sujin"] { background-image: url('../underground-v1/leaves.webp'), url('../remaster/scenes/underground.png'); }
 .tb-spot { position: absolute; width: var(--w); height: var(--w); margin-left: calc(var(--w) / -2); left: var(--x0); bottom: var(--y0); --toward: 1; }
 .tb-spot[data-side="1"] { left: var(--x1); bottom: var(--y1); --toward: -1; width: calc(var(--w) * var(--s1)); height: calc(var(--w) * var(--s1)); margin-left: calc(var(--w) * var(--s1) / -2); }
 .tb-shadow { position: absolute; left: 10%; right: 10%; bottom: -5%; height: 13%; border-radius: 50%; background: radial-gradient(ellipse, #14261cb8, #1c302470 55%, transparent 72%); }
@@ -170,7 +171,7 @@
 
 @media (max-width: 760px) and (orientation: portrait) {
     #tb-stage { --w: min(42vw, 30vh); --x0: 26%; --x1: 74%; --y0: 12%; --y1: 12%; }
-    #tb-stage[data-area="garden"] { --x0: 25%; --x1: 71%; --y0: 9%; --y1: 45%; --s1: .84; }
+    #tb-stage:is([data-area="garden"], [data-area="underground"]) { --x0: 25%; --x1: 71%; --y0: 9%; --y1: 45%; --s1: .84; }
     #tb-stage[data-area="pond"] { --y0: 6%; --y1: 6%; }
     .tb-side { padding: 8px 9px; } #tb-turn { padding: 0 6px; font-size: 13px; }
     .tb-name small { flex-basis: 100%; } .tb-chips span { width: 30px; height: 30px; } .tb-row { gap: 8px; } .tb-energy i { width: 10px; height: 10px; } .tb-state { font-size: 14px; min-width: 0; }

@@ -27,6 +27,12 @@
 - 새 배치에서 막힌 칸에 있던 저장은 가장 가까운 일반 칸에서 시작한다. 출현 규칙, 랭킹, 저장 형식은 기존 로직을 그대로 쓴다.
 - 서버에서 `/tools/garden-check.html`을 열면 저장 없이 지도와 12개 장면을 볼 수 있다.
 
+## 땅속
+
+- `static/underground-v1/`이 땅속 지도(`map.webp`, 16×16칸)와 조우 장면(`roots.webp`, `leaves.webp`)을 표시한다. 그림만 바꾸며 이동 칸, 출현 규칙, 출구, 저장 위치는 기존 땅속 지도를 그대로 쓴다. 그래서 탐험가는 뿌리와 개미집 위로도 걸을 수 있다.
+- 동물별 장면과 발 위치는 `underground.js`의 `actors`에 있고, 배치 계산은 화단의 `GardenView.place`와 `garden.css`를 함께 쓴다. 땅속 라이벌전은 수진이면 낙엽, 그 밖에는 뿌리 장면이다.
+- 그림이 준비되지 않으면 기존 타일과 배경을 쓴다. 고친 뒤 `node tools/check-underground.cjs`로 확인한다. 원본 안내는 `tools/underground-v1/README.md`에 있다.
+
 ## 라이벌 팀 배틀
 
 - 라이벌전은 `static/team-battle/`에 있다. `team-data.js`(동물 62종의 서식지, 능력치, 기술), `team-rules.js`(피해, 순서, 라이벌의 선택), `team-battle.js`와 `team-battle.css`(팀 고르기, 배틀 화면, 지도 위 라이벌).

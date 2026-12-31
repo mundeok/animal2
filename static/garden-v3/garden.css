@@ -10,36 +10,37 @@
 @media (prefers-reduced-motion: reduce) { .garden-burrow::after { animation: none; } }
 .map-scenery.garden-front { image-rendering: auto; transition: opacity .15s; }
 
-/* Encounters. Everything is a share of the battle field, so feet and shadows stay together at any size. */
-.battle-field.garden {
+/* Encounters. Everything is a share of the battle field, so feet and shadows stay together at any size.
+   The underground scenes in underground-v1 use the same rules. */
+.battle-field.garden { background-image: url('encounter.webp'), url('../remaster/scenes/garden.png') !important; }
+.battle-field:is(.garden, .underground) {
     container-type: size;
     --me: min(31cqw, 44cqh);
     --px1: min(var(--g-mw) * 1cqw / var(--g-w), var(--g-mh) * 1cqh / var(--g-h));
     --foe: calc(var(--px1) * var(--g-h));
-    background-image: url('encounter.webp'), url('../remaster/scenes/garden.png') !important;
     background-size: 100% 100% !important;
     image-rendering: auto;
 }
-.battle-field.garden .sprite-enemy { right: auto; bottom: auto; image-rendering: pixelated;
+.battle-field:is(.garden, .underground) .sprite-enemy { right: auto; bottom: auto; image-rendering: pixelated;
     width: calc(var(--px1) * var(--g-iw)); height: calc(var(--px1) * var(--g-ih));
     left: calc(var(--g-x) - var(--px1) * var(--g-cx)); top: calc(var(--g-y) - var(--px1) * var(--g-foot)); }
-.battle-field.garden[data-garden-subject="rival"] .sprite-enemy { filter: saturate(.72) sepia(.13) contrast(.94); }
-.battle-field.garden .sprite-player { width: calc(var(--me) * .75); left: calc(23.3% - var(--me) * .375);
+.battle-field:is(.garden, .underground)[data-garden-subject="rival"] .sprite-enemy { filter: saturate(.72) sepia(.13) contrast(.94); }
+.battle-field:is(.garden, .underground) .sprite-player { width: calc(var(--me) * .75); left: calc(23.3% - var(--me) * .375);
     bottom: calc(14.1% - var(--me) * .04); image-rendering: pixelated;
     background-image: var(--pond-portraits, url('../eco-v1/portraits.webp')); }
-.battle-field.garden::before, .battle-field.garden::after { transform: translate(-50%, -50%); right: auto; bottom: auto;
+.battle-field:is(.garden, .underground)::before, .battle-field:is(.garden, .underground)::after { transform: translate(-50%, -50%); right: auto; bottom: auto;
     background: radial-gradient(ellipse, #1d371dbb, #2b411e85 46%, transparent 72%); }
-.battle-field.garden::before { left: 23.3%; top: 85.9%; width: calc(var(--me) * .51); height: calc(var(--me) * .0765); }
-.battle-field.garden::after { left: var(--g-x); top: var(--g-ground);
+.battle-field:is(.garden, .underground)::before { left: 23.3%; top: 85.9%; width: calc(var(--me) * .51); height: calc(var(--me) * .0765); }
+.battle-field:is(.garden, .underground)::after { left: var(--g-x); top: var(--g-ground);
     width: calc(var(--px1) * var(--g-w) * var(--g-shadow)); height: calc(var(--px1) * var(--g-w) * var(--g-shadow) * .15); }
-.battle-field.garden .pop-text { right: auto; left: var(--g-x); bottom: calc(100% - var(--g-y) + var(--foe) * .8); }
+.battle-field:is(.garden, .underground) .pop-text { right: auto; left: var(--g-x); bottom: calc(100% - var(--g-y) + var(--foe) * .8); }
 @media (orientation: portrait) {
-    .battle-field.garden .enemy-status, .battle-field.garden .player-status { width: 52%; padding: 7px 8px; }
-    .battle-field.garden .enemy-status { left: 10px; top: 10px; }
-    .battle-field.garden .player-status { right: 10px; bottom: 10px; }
-    .battle-field.garden #player-name-level { overflow-wrap: anywhere; }
-    .battle-field.garden #boss-indicator { top: 12px; left: auto; right: 10px; transform: none; font-size: 12px; padding: 6px 8px; }
+    .battle-field:is(.garden, .underground) .enemy-status, .battle-field:is(.garden, .underground) .player-status { width: 52%; padding: 7px 8px; }
+    .battle-field:is(.garden, .underground) .enemy-status { left: 10px; top: 10px; }
+    .battle-field:is(.garden, .underground) .player-status { right: 10px; bottom: 10px; }
+    .battle-field:is(.garden, .underground) #player-name-level { overflow-wrap: anywhere; }
+    .battle-field:is(.garden, .underground) #boss-indicator { top: 12px; left: auto; right: 10px; transform: none; font-size: 12px; padding: 6px 8px; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
-    .battle-field.garden .player-status { width: min(37%, 210px); }
+    .battle-field:is(.garden, .underground) .player-status { width: min(37%, 210px); }
 }

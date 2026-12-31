@@ -597,6 +597,8 @@
     <script src="static/pond-v1/pond.js"></script>
     <link rel="stylesheet" href="static/garden-v3/garden.css">
     <script src="static/garden-v3/garden.js"></script>
+    <link rel="stylesheet" href="static/underground-v1/underground.css">
+    <script src="static/underground-v1/underground.js"></script>
     <link rel="stylesheet" href="static/team-battle/team-battle.css">
     <!-- Firebase SDK -->
     <script type="module">
@@ -2070,7 +2072,7 @@
 
         // 화면 크기에 맞춘 시야: 짧은 변에 9칸, 긴 변은 화면이 허락하는 만큼 넓게 보인다.
         const view = { tile: 48, w: 9, h: 9, camX: 0, camY: 0 };
-        let _fgNodes = [];
+        let _fgNodes = [], _undergroundPainted = false;
         function measureView() {
             const screen = document.getElementById('map-bg');
             const W = screen.clientWidth, H = screen.clientHeight;
@@ -2098,7 +2100,7 @@
             const x = Math.round(visualX * tile) - cx, y = Math.round(visualY * tile) - cy;
             p.style.left = x + 'px';
             p.style.top  = y + 'px';
-            if (mapName === 'pond' || mapName === 'garden' && garden.painted) PondView.footing(p, curMap, visualX, visualY);
+            if (mapName === 'pond' || mapName === 'garden' && garden.painted || mapName === 'underground' && _undergroundPainted) PondView.footing(p, curMap, visualX, visualY);
             else if (p.dataset.pondFoot) delete p.dataset.pondFoot;
             const screen = document.getElementById('map-bg');
             screen.style.setProperty('--px', x + tile / 2 + 'px');
@@ -2327,7 +2329,8 @@
             _mapScenery = [];
             const paintedPond = mapName === 'pond' && PondView.paint(grid, curMap);
             const paintedGarden = mapName === 'garden' && GardenView.paint(grid, garden);
-            if (!paintedPond && !paintedGarden) for (let y = 0; y < MAP_H; y++) {
+            _undergroundPainted = mapName === 'underground' && UndergroundView.paint(grid, underground);
+            if (!paintedPond && !paintedGarden && !_undergroundPainted) for (let y = 0; y < MAP_H; y++) {
                 for (let x = 0; x < MAP_W; x++) {
                     const t = curMap[y][x];
                     // t===5는 lab 이외 맵에서 "이전 맵으로" 포탈 → 포탈 이미지로 표시
@@ -2388,8 +2391,8 @@
             if (paintedGarden) _mapScenery = GardenView.props;
             else if (mapName === 'garden') appendGardenScenery(grid, MAP_W, MAP_H);
             if (mapName === 'lab') appendLabScenery(grid, MAP_W, MAP_H);
-            if (worldTheme && !paintedPond) WorldArt.appendGround(grid,mapName,curMap);
-            if (worldTheme && !paintedPond) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
+            if (worldTheme && !paintedPond && !_undergroundPainted) WorldArt.appendGround(grid,mapName,curMap);
+            if (worldTheme && !paintedPond && !_undergroundPainted) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
             TeamBattle.placeRival(grid, MAP_W, MAP_H);
             visualX = px; visualY = py;   // ★ 맵 전환 시 시각 위치 스냅
             buildForeground(MAP_W, MAP_H);
