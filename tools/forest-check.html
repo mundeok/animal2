@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>가을 숲 미리보기 · 동물의 세계</title>
+<style>
+@font-face{font-family:Garden;src:url(static/remaster/font/Galmuri11-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#192f30;--paper:#fff8df;--leaf:#225740;--gold:#ffcf56}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#122c29;color:var(--ink);font:700 16px Garden,system-ui,sans-serif;padding:18px}
+main{width:min(100%,calc(112dvh + 308px),1300px);display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:18px;align-items:center}
+#view{position:relative;overflow:hidden;border-radius:9px;box-shadow:0 0 0 3px #091c19,0 6px 0 2px #091c19;aspect-ratio:6/5;touch-action:manipulation;background:#466637}
+#world,#scene,#layer{position:absolute;inset:0}
+#world{background:url(static/forest-v1/map.webp) center/100% 100%;cursor:crosshair;transform-origin:top left}
+#layer{width:100%;height:100%;pointer-events:none}
+#scene{background:url(static/forest-v1/day.webp) center/100% 100%;cursor:pointer}
+#walker{width:4.167%;height:6.67%;background:var(--pond-walk,url(static/eco-v1/walk.webp)) 0 0/500% 800%;transform:translate(-50%,-94%)}
+#hero{background:var(--pond-portraits,url(static/eco-v1/portraits.webp)) 0 100%/200% 200%;transform:translate(-50%,-96%);left:23.3%;top:85.9%}
+#walker,#hero,#animal,.shadow,#point{position:absolute;pointer-events:none;image-rendering:pixelated}
+.shadow{border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#1d371dbb,#2b411e85 46%,transparent 72%)}
+#foot{width:2.6%;height:.95%}
+#point{width:3%;aspect-ratio:1;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #15351c66}
+#label{position:absolute;top:4%;left:4%;color:var(--ink);background:var(--paper);padding:8px 12px;border-radius:5px;box-shadow:0 0 0 3px var(--ink);font-size:clamp(13px,2vw,21px)}
+aside{display:grid;gap:14px;padding:20px;border-radius:10px;background:var(--paper);box-shadow:inset 0 -5px #d3c596,0 0 0 3px #091c19}
+h1{display:flex;align-items:center;gap:9px;margin:0;font-size:23px;letter-spacing:-1px}
+h1 img{width:46px;image-rendering:pixelated}
+nav,.row{display:flex;gap:8px}
+button,select{color:var(--ink);cursor:pointer;background:#e9e5c8;min-height:44px;min-width:0;border:none;box-shadow:inset 0 -3px #122d2b2d;font:inherit;border-radius:5px;padding:8px 6px;touch-action:manipulation}
+button{flex:1}button:active{transform:translateY(1px)}button:focus-visible,select:focus-visible{outline:3px solid #d58304}
+button[aria-pressed=true]{background:var(--gold)}
+nav button[aria-pressed=true]{color:white;background:var(--leaf)}
+#hint{font:600 14px/1.55 system-ui,sans-serif;word-break:keep-all;color:#3c5648;margin:0;min-height:43px}
+#prev,#next{flex:0 0 44px}select{flex:1;background:#fffef3;border:2px solid #c6b88b;text-align:center;max-width:100%}
+#swap{font-size:14px;background:transparent;border:2px solid #978f68;box-shadow:none}
+@media(max-width:760px) and (orientation:portrait),(max-width:620px){
+ body{padding:12px 10px 20px}main{grid-template-columns:1fr;gap:15px;max-width:590px}aside{grid-template-columns:1fr 1fr;gap:10px;padding:13px}
+ h1{font-size:19px;gap:4px}h1 img{width:32px}nav,.row,#hint{grid-column:1/-1}#swap{grid-area:1/2}#hint{min-height:0;font-size:13px}
+}
+@media(max-height:510px) and (min-width:621px){body{padding:9px}main{gap:11px;grid-template-columns:minmax(0,1fr) 246px;width:min(100%,calc(112dvh + 257px))}aside{gap:8px;padding:10px}h1{font-size:20px}#hint{font-size:13px}}
+body{grid-template-columns:minmax(0,1fr)}#view.battle{aspect-ratio:3/2}#world,#scene{image-rendering:pixelated}
+ .modes{display:flex;gap:8px}.modes button{font-size:14px}#time{color:#fff;background:#2d4463}#time[aria-pressed=true]{color:#472613;background:#ffd770}#time:disabled{opacity:.5}
+ #world::after{content:'';pointer-events:none;position:absolute;inset:0;background:transparent}
+ #world.moon::after{background:linear-gradient(130deg,#09114c8c,#273f7344);mix-blend-mode:multiply}
+ #world.moon #layer{position:relative;z-index:1}#world.moon #walker,#world.moon #point{z-index:2}
+ #scene.moon #hero,#scene.moon #animal{filter:brightness(.95) drop-shadow(0 0 1px #abdfdc)}
+ button{word-break:keep-all}
+ @media(max-width:760px) and (orientation:portrait),(max-width:620px){main{grid-template-columns:minmax(0,1fr)}.modes{grid-column:1/-1;grid-row:2}.modes button{grid-area:auto!important}aside{grid-template-columns:minmax(0,1fr)}h1{justify-content:center}nav{grid-row:3}}
+</style>
+
+</head>
+<body>
+<main>
+<div id="view">
+<div id="world" aria-label="가을 숲 지도">
+ <canvas id="layer" width="1344" height="1120" hidden></canvas>
+ <div class="shadow" id="foot"></div><div id="point" hidden></div><div id="walker"></div>
+</div>
+<div id="scene" hidden><div id="label"></div><div class="shadow" id="shadow"></div><img id="animal" alt=""><div class="shadow" id="ourShadow"></div><div id="hero"></div></div>
+</div>
+<aside>
+<h1><img src="static/remaster/thumbs/squirrel.png" alt="">가을 숲</h1>
+<nav><button id="explore" aria-pressed="true">지도 탐험</button><button id="encounter" aria-pressed="false">동물 만나기</button></nav>
+<div class="row" id="mapTools"><button id="zoom" aria-pressed="false">확대</button><button id="show" aria-pressed="false">길 보기</button></div>
+<div class="row" id="picker" hidden><button id="prev" aria-label="이전 장면">◀</button><select id="who" aria-label="만날 동물이나 친구"></select><button id="next" aria-label="다음 장면">▶</button></div>
+<p id="hint" role="status">숲을 여는 중이에요.</p>
+<div class="modes"><button id="swap">탐험가 바꾸기</button><button id="time" aria-pressed="false">밤으로</button></div>
+</aside>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),world=$('world'),scene=$('scene'),hint=$('hint');
+const dirs=[[0,1],[-1,0],[1,0],[0,-1]],keys=['ArrowDown','ArrowLeft','ArrowRight','ArrowUp'];
+let prepared = false;
+    function prepareExplorers() {
+        if (prepared) return;
+        prepared = true;
+        function sheet(name, cols, rows, size) {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = cols * size * 3;
+                canvas.height = rows * size * 4;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                try {
+                    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const p = pixels.data;
+                    // Crisp silhouettes, four bits per channel and cool forest shadows.
+                    const shade = value => Math.round(value / 17) * 17;
+                    for (let i = 0; i < p.length; i += 4) {
+                        if (p[i+3] < 112) { p[i+3] = 0; continue; }
+                        const edge = p[i+3] < 218;
+                        const light = p[i+1] / 255;
+                        p[i]   = edge ? 51 : shade(p[i] * .94 + light * 14);
+                        p[i+1] = edge ? 34 : shade(p[i+1] * .94 + 15);
+                        p[i+2] = edge ? 34 : shade(p[i+2] * .89 + 18 - light * 12);
+                        p[i+3] = 255;
+                    }
+                    ctx.putImageData(pixels, 0, 0);
+                    document.documentElement.style.setProperty('--pond-' + name, 'url("' + canvas.toDataURL() + '")');
+                } catch (_) { /* Local files may restrict canvas export. The original CSS sheet stays active. */ }
+            };
+            img.src = 'static/eco-v1/' + name + '.webp';
+        }
+        sheet('walk', 5, 8, 12);
+        sheet('portraits', 2, 2, 17);
+    }
+
+    
+const order=["다람쥐","토끼","고슴도치","독수리","부엉이","반달가슴곰","민수","수진"];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let night=false;const tips='가고 싶은 곳을 눌러 봐. 도토리와 발자국을 찾을 수 있을까?';
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+let grid,actors,x=7,y=1,fx=x,fy=y,girl=false,facing=0,frame=0,zoom=1,busy=false,path=[],turn=0;
+const pass=t=>[0,1,2].includes(t);
+function route(g,x,y,a,b){
+ const q=[[x,y,[]]],seen=new Set([y*24+x]);
+ for(const [u,v,steps] of q){
+  if(u===a&&v===b)return steps;
+  for(const [dx,dy] of dirs){
+   let i=u+dx,j=v+dy,k=j*24+i;
+   if(!pass(g[j]?.[i])||seen.has(k))continue;
+   seen.add(k);q.push([i,j,steps.concat([[i,j]])]);
+  }
+ }
+ return null;
+}
+function place(el,x,y){el.style.left=x+'%';el.style.top=y+'%'}
+function draw(){
+ const u=(fx+.5)/24,v=(fy+.69)/20;
+ for(const el of [$('walker'),$('foot')])place(el,100*u,100*v);
+ $('walker').style.backgroundPosition=(frame*25)+'% '+((facing+(girl?4:0))*100/7)+'%';
+ world.style.transform='translate('+100*clamp(.5-u*zoom,1-zoom,0)+'%,'+100*clamp(.5-v*zoom,1-zoom,0)+'%) scale('+zoom+')';
+}
+function step(){
+ if(!path.length){busy=false;frame=0;$('point').hidden=true;draw();return}
+ busy=true;let [a,b]=path.shift(),u=x,v=y,start;
+ facing=a<x?1:a>x?2:b<y?3:0;x=a;y=b;
+ const stride=turn++%2?[0,1,2,1,0]:[0,3,4,3,0];
+ function move(now){
+  start??=now;let t=reduced?1:Math.min(1,(now-start)/125);
+  fx=u+(a-u)*t;fy=v+(b-v)*t;frame=stride[Math.round(t*4)];draw();
+  if(t===1)step();else requestAnimationFrame(move);
+ }
+ requestAnimationFrame(move);
+}
+function go(a,b){
+ const t=grid[b]?.[a];
+ const near=a>15&&b<6?'바위굴로 발자국이 이어져. 누구 발자국일까?':a<=5&&b>=8&&b<=10?'통나무 옆에 도토리가 떨어져 있어.':a<6&&b>=13?'그루터기 옆에 버섯이 자랐어.':'';
+ const msg={5:'위쪽 길은 열대우림으로 이어져.',10:'아래쪽 길은 화단으로 이어져.'};
+ hint.textContent=msg[t]||near||(t===3?'나무와 바위를 돌아가 보자.':t===2?(night?'나무 그늘이야. 부엉이가 보일까?':'그늘진 풀밭에 들어왔어.'):tips);
+ if(!pass(t))return;
+ path=route(grid,x,y,a,b)||[];place($('point'),(a+.5)/24*100,(b+.5)/20*100);$('point').hidden=false;
+ if(!busy)step();
+}
+function encounter(){
+ if(scene.hidden||!actors)return;
+ let a=actors[$('who').selectedIndex],el=$('animal'),w=scene.clientWidth,h=scene.clientHeight;
+ const [l,t,r,b]=a.visibleRectPx,[iw,ih]=a.sourcePx,s=Math.min(w*a.maxVisibleWidth/r,h*a.maxVisibleHeight/b);
+ el.src=a.file;el.alt=a.name;
+ Object.assign(el.style,{left:(a.anchor[0]*w-(l+r/2)*s)+'px',top:(a.anchor[1]*h-(t+b)*s)+'px',width:iw*s+'px',height:ih*s+'px',filter:a.type==='rival'?'saturate(.72) sepia(.13) contrast(.94)':'none'});
+ $('label').textContent=(a.type==='rival'?'라이벌 · ':a.name==='반달가슴곰'?'희귀 · ':'')+a.name;
+ function shadow(id,u,v,len){let o=$(id);place(o,u*100,v*100);o.style.width=len+'px';o.style.height=len*.15+'px'}
+ shadow('shadow',a.anchor[0],a.shadowY,s*r*(a.type==='air'?.57:.82));
+ let m=Math.min(.31*w,.44*h);shadow('ourShadow',.233,.859,m*.51);
+ Object.assign($('hero').style,{width:m*.75+'px',height:m+'px',backgroundPosition:(girl?'100%':'0%')+' 100%'});
+}
+function mode(show){
+ $('view').classList.toggle('battle',show);world.hidden=show;scene.hidden=!show;$('picker').hidden=!show;$('mapTools').hidden=show;
+ $('explore').setAttribute('aria-pressed',String(!show));$('encounter').setAttribute('aria-pressed',String(show));
+ path=[];hint.textContent=show?'그림을 누르면 다음 동물이나 친구가 나와. 낮과 밤도 바꿔 봐.':tips;
+ if(show)encounter();else draw();
+}
+async function setup(){
+ const r=await fetch('tools/forest-v1/layout-proposal.json');if(!r.ok)throw Error('map');
+ const data=await r.json();grid=data.grid;actors=order.map(n=>data.actors.find(a=>a.name===n));
+ // Reuse the remaster pixel sheets, without entering a game or initializing ranking or storage.
+ prepareExplorers();
+ const c=$('layer').getContext('2d');
+ grid.forEach((row,j)=>row.forEach((t,i)=>{
+  if(t===3){c.fillStyle='#54272b99';c.fillRect(i*56,j*56,56,56)}
+  if([0,5,10,23].includes(t)){c.fillStyle=t===0?'#fffcddae':'#30ebee';c.beginPath();c.arc(i*56+28,j*56+28,t===0?6:15,0,Math.PI*2);c.fill()}
+ }));
+ actors.forEach(a=>$('who').add(new Option(a.name)));
+ $('who').onchange=encounter;
+ function cycle(n){$('who').selectedIndex=($('who').selectedIndex+n+actors.length)%actors.length;encounter()}
+ $('prev').onclick=()=>cycle(-1);$('next').onclick=scene.onclick=()=>cycle(1);
+ $('encounter').onclick=()=>mode(true);$('explore').onclick=()=>mode(false);
+ $('time').onclick=()=>{
+  night=!night;
+  for(const view of [world,scene])view.classList.toggle('moon',night);
+  scene.style.backgroundImage='url('+data.scenes[night?'night':'day']+')';
+  $('time').textContent=night?'낮으로':'밤으로';$('time').setAttribute('aria-pressed',String(night));
+  hint.textContent=scene.hidden?(night?'달빛이 비치는 숲이야. 나무 그늘로 가 볼까?':tips):'같은 동물의 낮과 밤 모습을 비교해 봐.';
+ };
+ $('swap').onclick=()=>{girl=!girl;draw();encounter()};
+ $('zoom').onclick=()=>{zoom=zoom===1?2.25:1;$('zoom').setAttribute('aria-pressed',String(zoom>1));$('zoom').textContent=zoom>1?'전체 지도':'확대';draw()};
+ $('show').onclick=()=>{const layer=$('layer');layer.hidden=!layer.hidden;$('show').setAttribute('aria-pressed',String(!layer.hidden));hint.textContent=layer.hidden?tips:'흰 점은 흙길, 파란 점은 입구야. 어두운 칸은 지나갈 수 없어.'};
+ world.onclick=e=>{const r=world.getBoundingClientRect();go(Math.floor((e.clientX-r.left)*24/r.width),Math.floor((e.clientY-r.top)*20/r.height))};
+ document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+  let d=keys.indexOf(e.key);if(d<0)return;e.preventDefault();
+  if(!scene.hidden){if(!e.repeat)cycle(d===1||d===3?-1:1);return}
+  if(!busy)go(x+dirs[d][0],y+dirs[d][1]);
+ });
+ new ResizeObserver(encounter).observe(scene);
+ mode(false);
+}
+setup().catch(()=>{hint.textContent='미리보기를 열지 못했어. 새로고침해 줘.'});
+</script>
+</body></html>
