@@ -1,0 +1,83 @@
+/* The same explorer sheet is used throughout the fullscreen edition. */
+#player-inner { inset: -8% -1% 0; width: auto; height: auto; image-rendering: auto;
+    background: url('../eco-v1/walk.webp') 0 0 / 500% 800% no-repeat; }
+.sprite-player, .explorer-portrait { --side: 0%; image-rendering: auto;
+    background: url('../eco-v1/portraits.webp') var(--side) 100% / 200% 200% no-repeat; }
+.sprite-player[data-explorer="girl"], [data-character="girl"] .explorer-portrait { --side: 100%; }
+.sprite-player { width: calc(var(--me) * .75); }
+.explorer-portrait { display: block; height: min(33dvh, 184px); max-width: 100%; aspect-ratio: 3/4;
+    background-position-y: 0%; margin: 0 auto 12px; }
+#title-main { white-space: nowrap; font-size: clamp(30px, 10.5vmin, 92px); }
+#title-animals { gap: min(2vw, 22px); }
+#title-buttons .t-btn { padding-inline: 12px; }
+@media (max-height: 520px) {
+    #title-content { gap: 12px; padding: 8px; }
+    #title-footer { display: none; }
+    #title-buttons .t-btn { min-width: min(170px, 28vw); padding: 9px 8px; font-size: 15px; }
+    #title-sound { right: 6px; top: 6px; padding: 6px; font-size: 12px; }
+    #title-sub { margin-top: 8px; }
+    #character-options { gap: 10px; }
+    .character-option { padding: 8px; }
+    #modal-character > div { padding: 16px; }
+}
+@media (max-width: 480px) {
+    #title-content { padding-inline: 6px; }
+    #title-main { -webkit-text-stroke-width: 6px; }
+    #title-animals img { max-width: 16vw; }
+    .character-option { font-size: 14px; }
+}
+
+/* The trail and boardwalk are registered to the 24 by 20 game grid. */
+.pond-landscape { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none; }
+.pond-exit { z-index: 1; background: center / 78% 78% no-repeat; }
+#player[data-pond-foot] { margin-top: calc(var(--tile) * -.46); }
+#player[data-pond-foot="bridge"] { margin-top: calc(var(--tile) * -.51); }
+#player[data-pond-foot="swim"] #player-inner { clip-path: inset(0 0 27% 0); }
+#player[data-pond-foot="swim"]::before { bottom: 22%; left: 6%; width: 88%; height: 18%;
+    background: #1b706a99; border: 2px solid #c2fcf1; box-shadow: 0 0 0 3px #9deee063; }
+
+/* Sprite feet and shadows use the same anchor. Keep the question panel outside this area. */
+.battle-field.pond {
+    container-type: size;
+    --foe-x: 74%; --foe-y: 38%; --me-x: 20%; --me-y: 90%;
+    --foe: min(23cqw, 34cqh); --me: min(31cqw, 46cqh);
+    background-image: url('shore.webp') !important;
+    background-size: 100% 100% !important;
+    image-rendering: auto;
+}
+.battle-field.pond[data-pond-scene="surface"] { background-image: url('surface.webp') !important; --foe-y: 48%; }
+.battle-field.pond[data-pond-scene="under"] { background-image: url('under.webp') !important; --foe-y: 54%; --foe-x: 66%; }
+.battle-field.pond[data-pond-position="bottom"] { --foe-y: 88%; --foe-x: 40%; --foe: min(20cqw,30cqh); }
+.battle-field.pond .sprite-enemy { right: auto; bottom: auto; left: calc(var(--foe-x) - var(--foe) / 2);
+    top: calc(var(--foe-y) - var(--foe)); image-rendering: pixelated; }
+.battle-field.pond::after { right: auto; bottom: auto; width: calc(var(--foe) * .84);
+    left: calc(var(--foe-x) - var(--foe) * .42); top: calc(var(--foe-y) - var(--foe) * .085); height: calc(var(--foe) * .14); }
+.battle-field.pond[data-pond-scene="surface"]::after { border: 2px solid #bcfff199; background: #04333944; }
+.battle-field.pond[data-pond-position="air"]::after { top: 55%; border: 0; }
+.battle-field.pond[data-pond-scene="under"][data-pond-position="normal"]::after { display: none; }
+.battle-field.pond .sprite-player { left: calc(var(--me-x) - var(--me) * .375); bottom: calc(100% - var(--me-y) - var(--me) * .04); }
+.battle-field.pond::before { width: calc(var(--me) * .5); height: calc(var(--me) * .085);
+    left: calc(var(--me-x) - var(--me) * .25); bottom: calc(100% - var(--me-y) - var(--me) * .04); }
+.battle-field.pond[data-pond-scene="under"]::before { display: none; }
+/* Underwater scenes use an observer portrait instead of an explorer standing on the bottom. */
+.battle-field.pond[data-pond-scene="under"] .sprite-player {
+    --port: min(20cqw, 25cqh, 126px); width: var(--port); height: var(--port); left: 6%; bottom: 8%;
+    border-radius: 50%; border: 3px solid var(--paper); background-color: #fff4cc;
+    background-size: 232% 309.33%; background-position: calc(var(--side) * .88 + 6%) 0;
+    box-shadow: 0 0 0 3px var(--ink), 0 4px 0 3px #12354166;
+}
+@media (orientation: portrait) {
+    .battle-field.pond { --me-y: 85%; --foe-x: 76%; --foe-y: 41%; --foe: min(34cqw, 30cqh); }
+    .battle-field.pond[data-pond-scene="under"] { --foe-x: 73%; --foe-y: 55%; }
+    .battle-field.pond[data-pond-scene="under"] .sprite-player { left: 4%; --port: min(18cqw, 25cqh, 126px); }
+    .battle-field.pond[data-pond-position="bottom"] { --foe-x: 34%; --foe-y: 81%; --foe: min(19cqw, 23cqh); }
+    .battle-field.pond .enemy-status, .battle-field.pond .player-status { width: 52%; padding: 7px 8px; }
+    .battle-field.pond .enemy-status { left: 10px; top: 10px; }
+    .battle-field.pond .player-status { right: 10px; bottom: 10px; }
+    .battle-field.pond #player-name-level { overflow-wrap: anywhere; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+    .battle-field.pond { --foe-x: 72%; --me-x: 15%; }
+    .battle-field.pond[data-pond-position="bottom"] { --foe-x: 41%; }
+    .battle-field.pond .player-status { width: min(37%,210px); }
+}

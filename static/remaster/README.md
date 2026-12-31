@@ -8,7 +8,9 @@
 - `scenes/`, `thumbs/`, `rival-*.png`: 저장소의 기존 그림으로 `python3 tools/build-remaster-art.py`가 생성
 - `font/`: Galmuri11 (SIL OFL 1.1, https://github.com/quiple/galmuri)
 
-## 주인공 그림
+## 주인공과 연못
 
-`static/characters/{boy,girl}/{방향}-{프레임}.png` (방향 0 앞, 1 왼쪽, 2 오른쪽, 3 뒤). 지금 그림은 기존 탐험가의 색을 바꾼 임시 그림이다.
-새 그림은 투명 배경 한 장에 윗줄 남자, 아랫줄 여자를 앞, 뒤, 왼쪽, 오른쪽 순서로 놓고 `python3 tools/import-characters.py 그림.png`를 실행하면 걷는 동작까지 만들어진다.
+- 시작할 때 고른 탐험가는 기록 창에서 바꿀 수 있다. 기존 저장의 `explorerId`와 `playerChar`를 모두 읽고 함께 저장한다.
+- `static/eco-v1/walk.webp`는 두 탐험가의 방향별 걷기 동작, `portraits.webp`는 선택창과 조우 장면에 쓰는 앞뒤 모습이다.
+- `static/pond-v1/pond.js`와 `pond.css`가 연못 지도와 물가·수면·물속 장면을 표시한다. 물속에서는 탐험가를 작은 관찰창에 표시한다.
+- 지도는 `static/world-art.js`의 24×20칸과 맞춘다. 0부터 세어 다리는 x=2~6, y=17이고 출입구는 x=7~8, y=0과 19다. 그림이 준비되지 않으면 기존 타일을 그린다. 충돌, 출현, 점수 판정은 기존 로직을 그대로 쓴다.

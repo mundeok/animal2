@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>동물의 세계</title>
+    <link rel="preload" as="image" href="static/eco-v1/portraits.webp">
+    <link rel="preload" as="image" href="static/eco-v1/walk.webp">
     <style>
         #fade-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #000; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease-in-out; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'NeoDunggeunmo', monospace; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -590,7 +592,9 @@
 
     </style>
     <link rel="stylesheet" href="static/remaster/remaster.css">
+    <link rel="stylesheet" href="static/pond-v1/pond.css">
     <script src="static/world-art.js?v=habitats-v2-bridge"></script>
+    <script src="static/pond-v1/pond.js"></script>
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
@@ -697,13 +701,13 @@
             </div>
             <div id="title-buttons">
                 <!-- 저장 있을 때: 계속하기 + 새 게임 -->
-                <div id="t-continue" class="t-btn t-btn-primary" style="display:none">
+                <button type="button" id="t-continue" class="t-btn t-btn-primary" style="display:none">
                     <span>▶ 계속하기</span>
                     <span id="t-save-info"></span>
-                </div>
+                </button>
                 <!-- 저장 없을 때: 시작하기만 -->
-                <div id="t-start" class="t-btn t-btn-primary">▶ 시작하기</div>
-                <div id="t-newgame" class="t-btn t-btn-secondary" style="display:none">✦ 새 게임</div>
+                <button type="button" id="t-start" class="t-btn t-btn-primary">▶ 시작하기</button>
+                <button type="button" id="t-newgame" class="t-btn t-btn-secondary" style="display:none">✦ 새 게임</button>
                 <div id="t-ranking" class="t-btn t-btn-secondary" onclick="openRanking()" style="display:none; border-color:#fbbf24; color:#fbbf24;">🏆 명예의 전당</div>
             </div>
             <div id="title-footer">2026 과학탐구 · 동물의 세계 탐험 프로젝트</div>
@@ -1348,7 +1352,8 @@
         let isMoving = false;            // 이동 애니메이션 진행 중 여부
         let heldDir = null;              // 현재 누르고 있는 방향
         const TILE_MOVE_MS = 180;
-        let walkStartedAt = null;        // 타일 1칸 이동 시간 (ms)
+        let nextFoot = 0;
+        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
         let playerName = "탐험가"; 
         let isTutorialDone = false;  
         let currentBattleQuizzes = []; 
@@ -1375,7 +1380,7 @@
 
         function closeShinyTrophyCabinet() {
             document.getElementById('shiny-trophy-overlay').style.display = 'none';
-            document.getElementById('map-view').style.display = 'flex';
+            document.getElementById('map-view').style.display = 'grid';
         }
 
         function renderTrophyCabinet() {
@@ -1898,7 +1903,7 @@
         function saveGame() {
             const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught);
             const data = { pLevel, pExp, maxExp, inventory, earnedBadges, playerName, isTutorialDone, hardMode, reEncounterMode, finalQuizBestScore, shinyDB,
-                           mapName, px, py, charDir, playerChar }; // ★ 맵 위치, 주인공 저장
+                           mapName, px, py, charDir, playerChar, explorerId: playerChar }; // ★ 맵 위치, 주인공 저장
             localStorage.setItem('beastGame_animals', JSON.stringify(caught));
             localStorage.setItem('beastGame_player', JSON.stringify(data));
             updateRanking();
@@ -1921,7 +1926,7 @@
                     };
                     earnedBadges = sData.earnedBadges || [];
                     playerName = sData.playerName || "탐험가";
-                    if (CHARACTERS[sData.playerChar]) playerChar = sData.playerChar;
+                    playerChar = (sData.explorerId ?? sData.playerChar) === 'girl' ? 'girl' : 'boy';
                     isTutorialDone    = sData.isTutorialDone    || false;
                     hardMode          = sData.hardMode          || false;
                     reEncounterMode   = sData.reEncounterMode   !== undefined ? sData.reEncounterMode : true;
@@ -1935,7 +1940,7 @@
                             curMap  = mapLookup[sData.mapName];
                             px = sData.px ?? 7;
                             py = sData.py ?? 12;
-                            charDir = sData.charDir ?? 0;
+                            charDir = [0, 1, 2, 3].includes(sData.charDir) ? sData.charDir : 0;
                         }
                     }
                 }
@@ -2027,10 +2032,9 @@
         const CHARACTERS = { boy: '남자 탐험가', girl: '여자 탐험가' };
         let playerChar = 'boy';   // 이 항목이 없는 예전 저장은 남자 탐험가로 이어진다
         function setCharacter(id) {
-            playerChar = CHARACTERS[id] ? id : 'boy';
-            for (let dir = 0; dir < 4; dir++) for (let f = 0; f < 4; f++) new Image().src = `static/characters/${playerChar}/${dir}-${f}.png`;
-            document.getElementById('player-sprite').style.backgroundImage = `url('static/characters/${playerChar}/3-0.png')`;
-            setPlayerFrame(charFrame, charDir);
+            playerChar = id === 'girl' ? 'girl' : 'boy';
+            document.getElementById('player-sprite').dataset.explorer = playerChar;
+            setPlayerFrame(0, charDir);
         }
 
         function showCharacterPicker(callback) {
@@ -2042,22 +2046,31 @@
                 btn.type = 'button';
                 btn.className = 'character-option' + (id === playerChar ? ' current' : '');
                 btn.dataset.character = id;
-                btn.innerHTML = `<img src="static/characters/${id}/0-0.png" alt=""><span>${label}</span>`;
+                btn.innerHTML = `<span class="explorer-portrait" aria-hidden="true"></span><span>${label}</span>`;
                 btn.onclick = () => { modal.style.display = 'none'; setCharacter(id); callback(id); };
                 list.appendChild(btn);
             });
             modal.style.display = 'flex';
+            list.querySelector('.current')?.focus();
         }
         function changeCharacter() {
             closeStats();
-            showCharacterPicker(id => { saveGame(); msg(`이제 <b>${CHARACTERS[id]}</b>로 탐험해요!`); });
+            showCharacterPicker(id => {
+                // 외형을 바꿀 때 위치나 점수를 다시 저장하지 않는다.
+                const key = 'beastGame_player';
+                try {
+                    const saved = JSON.parse(localStorage.getItem(key));
+                    if (saved) localStorage.setItem(key, JSON.stringify({ ...saved, playerChar: id, explorerId: id }));
+                } catch (e) { console.warn('탐험가 선택을 저장하지 못했습니다.', e); }
+                msg(`이제 <b>${CHARACTERS[id]}</b>로 탐험해요!`);
+            });
         }
 
         function setPlayerFrame(frame, dir) {
-            const inner = document.getElementById('player-inner');
-            if (!inner) return;
-            // 방향: 0 앞, 1 왼쪽, 2 오른쪽, 3 뒤
-            inner.style.backgroundImage = `url('static/characters/${playerChar}/${dir}-${frame}.png')`;
+            // 5열(정지, 두 발의 중간·최대 보폭) × 8행(아래·왼쪽·오른쪽·위 × 두 탐험가).
+            const row = (playerChar === 'girl' ? 4 : 0) + dir;
+            charFrame = frame;
+            document.getElementById('player-inner').style.backgroundPosition = `${frame * 25}% ${row * 100 / 7}%`;
         }
 
         // 나무/장애물 레이어 데이터 (draw()에서 채워짐)
@@ -2157,6 +2170,8 @@
             const x = Math.round(visualX * tile) - cx, y = Math.round(visualY * tile) - cy;
             p.style.left = x + 'px';
             p.style.top  = y + 'px';
+            if (mapName === 'pond') PondView.footing(p, curMap, visualX, visualY);
+            else if (p.dataset.pondFoot) delete p.dataset.pondFoot;
             const screen = document.getElementById('map-bg');
             screen.style.setProperty('--px', x + tile / 2 + 'px');
             screen.style.setProperty('--py', y + tile / 2 + 'px');
@@ -2182,24 +2197,26 @@
             });
         }
 
+        const directions = { down: [0,1,0], left: [-1,0,1], right: [1,0,2], up: [0,-1,3] };
         function dpadMove(dir) {
+            if (!directions[dir] || document.getElementById('modal-character').style.display === 'flex' || document.getElementById('title-view').style.display !== 'none' ||
+                document.getElementById('modal-name').style.display === 'flex' ||
+                document.getElementById('modal-confirm').style.display === 'flex') return;
             if (document.getElementById('battle-view') && document.getElementById('battle-view').style.display === 'flex') return;
             if (document.getElementById('pokedex-view') && document.getElementById('pokedex-view').style.display === 'flex') return;
-            const p = document.getElementById('player');
-            let dx = 0, dy = 0;
-            if (dir === 'down')  { dy =  1; charDir = 0; p.style.transform = "scaleX(1)"; }
-            if (dir === 'left')  { dx = -1; charDir = 1; p.style.transform = "scaleX(1)"; }
-            if (dir === 'right') { dx =  1; charDir = 2; p.style.transform = "scaleX(1)"; }
-            if (dir === 'up')    { dy = -1; charDir = 3; p.style.transform = "scaleX(1)"; }
             heldDir = dir;
-            if (!isMoving && !locked) doMove(dx, dy);
+            if (isMoving || locked) return;
+            const [dx, dy, facing] = directions[dir];
+            charDir = facing;
+            setPlayerFrame(0, charDir);
+            doMove(dx, dy);
         }
 
 /* 🚀 하이브리드 이동 엔진 */
         // 방향 해제 → 현재 애니메이션이 끝난 후 자동으로 멈춤
         function stopAllMovement() {
             heldDir = null;
-            if (!isMoving) { walkStartedAt = null; charFrame = 0; setPlayerFrame(0, charDir); }
+            if (!isMoving) setPlayerFrame(0, charDir);
         }
 
         let _hybridInited = false;
@@ -2372,7 +2389,8 @@
             document.getElementById('map-bg').style.backgroundColor = worldTheme?.color || bgMap[mapName];
             const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree', 'tile-cabinet', 'tile-sea-rock-1', 'tile-sea-rock-2', 'tile-sea-rock-3', 'tile-sea-foam-rock', 'tile-sea-pier-end', 'tile-sea-boat', 'tile-sea-shell', 'tile-sea-starfish', 'tile-sea-seaweed', 'tile-sea-crab-hole'];
             _mapScenery = [];
-            for (let y = 0; y < MAP_H; y++) {
+            const paintedPond = mapName === 'pond' && PondView.paint(grid, curMap);
+            if (!paintedPond) for (let y = 0; y < MAP_H; y++) {
                 for (let x = 0; x < MAP_W; x++) {
                     const t = curMap[y][x];
                     // t===5는 lab 이외 맵에서 "이전 맵으로" 포탈 → 포탈 이미지로 표시
@@ -2432,8 +2450,8 @@
             }
             if (mapName === 'garden') appendGardenScenery(grid, MAP_W, MAP_H);
             if (mapName === 'lab') appendLabScenery(grid, MAP_W, MAP_H);
-            if (worldTheme) WorldArt.appendGround(grid,mapName,curMap);
-            if (worldTheme) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
+            if (worldTheme && !paintedPond) WorldArt.appendGround(grid,mapName,curMap);
+            if (worldTheme && !paintedPond) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
             visualX = px; visualY = py;   // ★ 맵 전환 시 시각 위치 스냅
             buildForeground(MAP_W, MAP_H);
             measureView();
@@ -2496,14 +2514,14 @@
             isMoving = true;
             const startX = visualX, startY = visualY;
             let startTime = carried;
+            const stride = nextFoot ? [0, 3, 4, 3, 0] : [0, 1, 2, 1, 0];
+            nextFoot = 1 - nextFoot;
 
             function animStep(now) {
-                if (!startTime) startTime = now;
+                if (startTime === null) startTime = now;
                 const ratio = Math.min((now - startTime) / TILE_MOVE_MS, 1);
-                // 걷기 프레임 자동 순환
-                if (walkStartedAt === null) walkStartedAt = now;
-                const f = [0, 1, 0, 3][Math.floor((now - walkStartedAt) / 105) % 4];
-                if (f !== charFrame) { charFrame = f; setPlayerFrame(charFrame, charDir); }
+                const f = reducedMotion?.matches ? 0 : stride[Math.round(ratio * 4)];
+                if (f !== charFrame) setPlayerFrame(f, charDir);
                 // 보간 이동
                 visualX = startX + dx * ratio;
                 visualY = startY + dy * ratio;
@@ -2515,12 +2533,11 @@
                     px = nx; py = ny;
                     visualX = nx; visualY = ny;
                     isMoving = false;
-                    if (!heldDir) { walkStartedAt = null; charFrame = 0; setPlayerFrame(0, charDir); }
                     updateVisualPos();
                     check(WorldArt.encounterTile(mapName,curMap,nx,ny));
                     // 방향 유지 중이면 즉시 다음 칸 이동
                     if (heldDir && !locked) { doMove.carry = startTime + TILE_MOVE_MS; dpadMove(heldDir); }
-                    if (!isMoving) { walkStartedAt = null; charFrame = 0; setPlayerFrame(0, charDir); }
+                    if (!isMoving) setPlayerFrame(0, charDir);
                 }
             }
             requestAnimationFrame(animStep);
@@ -3493,7 +3510,7 @@
             const _ceE = document.getElementById('combo-display'); if (_ceE) { _ceE.textContent=''; _ceE.classList.add('combo-hidden'); }
             clearBattleRuntimeState();
             document.getElementById('battle-view').style.display = 'none';
-            document.getElementById('map-view').style.display = 'flex';
+            document.getElementById('map-view').style.display = 'grid';
             locked = false; draw(); updateMapProgress();
         }
 
@@ -3556,7 +3573,7 @@
         }
 
         function openPokedex() { document.getElementById('map-view').style.display = 'none'; document.getElementById('pokedex-view').style.display = 'flex'; updateDex(); }
-        function closePokedex() { document.getElementById('pokedex-view').style.display = 'none'; document.getElementById('map-view').style.display = 'flex'; }
+        function closePokedex() { document.getElementById('pokedex-view').style.display = 'none'; document.getElementById('map-view').style.display = 'grid'; }
         let dexFilter = 'all';
 
         function setDexFilter(f, btn) {
@@ -3767,7 +3784,7 @@
             const newBtn    = document.getElementById('t-newgame');
             const saveInfo  = document.getElementById('t-save-info');
 
-            const hasSave = !!(localStorage.getItem('beastGame_player') && isTutorialDone);
+            const hasSave = !!localStorage.getItem('beastGame_player');
             if (hasSave) {
                 const caught = Object.values(animalDB).filter(d => d.isCaught).length;
                 const normalTotal = Object.values(animalDB).filter(d => !d.isBoss).length;
@@ -3800,6 +3817,7 @@
 
         function _startFromTitle(isNew) {
             const titleEl = document.getElementById('title-view');
+            if (titleEl.style.opacity === '0' || document.getElementById('modal-confirm').style.display === 'flex') return;
             if (isNew) {
                 const _rankBak2 = localStorage.getItem('beastGame_rankings');
                 localStorage.clear();
@@ -3818,6 +3836,7 @@
                 const _rBtn = document.getElementById('reenc-btn');
                 if (_rBtn) { _rBtn.classList.remove('safe'); _rBtn.innerText = '🔁 재조우'; }
             }
+            setPlayerFrame(0, charDir);
             // 맵 먼저 그려두고 타이틀 페이드아웃
             draw(); updatePlayerUI(); initHybridControls();
             try { localStorage.setItem('visited_lab', '1'); localStorage.setItem('visited_garden', '1'); } catch(e) {}
@@ -3831,14 +3850,19 @@
                         saveGame();
                         msg(`⚡ <b>오프닝 튜토리얼</b><br>화면 아무 곳이나 가고 싶은 방향으로 터치(클릭)해서 <b>[👨‍🔬 박사님]</b>께 말을 거세요!`);
                     }));
+                } else if (!isTutorialDone && mapName === 'lab') {
+                    msg('🌿 과학실 위쪽에 있는 <b>박사님</b>께 가서 탐험 장비를 받아요!');
                 } else {
                     const _areas = MAP_LABELS;
-                    msg(`👦 <b>${playerName}</b> 탐험가님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);
+                    msg(`🌿 <b>${playerName}</b> 탐험가님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);
                 }
             }, 550);
         }
 
         window.onkeydown = (e) => {
+            if (document.getElementById('title-view').style.display !== 'none' ||
+                document.getElementById('modal-character').style.display === 'flex' ||
+                document.getElementById('modal-name').style.display === 'flex') return;
             // 파이널 퀴즈 중 숫자키로 답 선택
             const fqOverlay = document.getElementById('final-quiz-overlay');
             if (fqOverlay && fqOverlay.style.display === 'flex') {
@@ -3856,8 +3880,7 @@
         };
         window.onkeyup = (e) => {
             if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)) {
-                heldDir = null;
-                if (!isMoving) { walkStartedAt = null; charFrame = 0; setPlayerFrame(0, charDir); }
+                stopAllMovement();
             }
         };
 
