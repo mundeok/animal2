@@ -21,6 +21,11 @@ for (const a of D.RING) {
     assert.deepEqual([to.filter(x => x > 1).length, to.filter(x => x < 1).length], [1, 1], 'One strength and one weakness each');
 }
 
+// 대결장: 이름에 섞인 태그는 빼고, 잘못된 팀은 버린다.
+const raw = { id: 'a', name: '<b>개굴</b>', team: ['개구리', '벌', '게'], cheer: 99, explorer: 'x', level: 'x' };
+assert.deepEqual(R.friendCard(raw), { id: 'a', name: 'b개굴/b', team: raw.team, explorer: 'boy', cheer: 0, level: 1 });
+for (const bad of [null, {}, { ...raw, name: ' ' }, { ...raw, team: ['개구리', '벌'] }, { ...raw, team: ['벌', '벌', '게'] }, { ...raw, team: ['개구리', '벌', 'constructor'] }]) assert.equal(R.friendCard(bad), null);
+
 // 지도 위 라이벌은 둘레 여덟 칸이 모두 걸을 수 있는 땅이어야 길을 막지 않는다.
 const vm = require('vm'), box = { Image: function () { return {}; }, PondView: { prepareExplorers() {} }, document: { createElement: () => ({ style: {} }) } }; vm.createContext(box);
 for (const f of ['static/world-art.js', 'static/garden-v3/garden.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), box);

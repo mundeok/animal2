@@ -88,6 +88,8 @@ const TeamData = (() => {
         '부엉이': ['sky', 104, 1.08, 6, ['밤눈 발톱', 'hit', '어두운 밤에도 잘 봐요'], ['소리 없는 날갯짓', 'swift', '깃털 덕분에 소리 없이 날아요']],
         '반달가슴곰': ['grass', 120, 1.08, 4, ['나무 타는 앞발', 'hit', '나무를 잘 타요'], ['겨울잠 준비', 'heal', '겨울잠을 자기 전에 많이 먹어요']]
     };
-    return { RING, HABITATS, KINDS, ANIMALS };
+    // 대결장 한마디. 아이들이 직접 쓰지 않고 고르기만 한다. 등록된 팀은 번호로 기억하므로 순서를 바꾸지 말고 뒤에만 더한다.
+    const CHEERS = ['내 팀에 도전해 봐!', '우리 동물들은 정말 용감해!', '상성을 잘 보고 와!', '즐겁게 겨루자!', '쉽게 지지 않을걸?', '이기면 네가 최고 탐험가!'];
+    return { RING, HABITATS, KINDS, ANIMALS, CHEERS };
 })();
 if (typeof module !== 'undefined') module.exports = TeamData;

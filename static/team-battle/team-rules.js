@@ -68,6 +68,14 @@ const TeamRules = (data => {
         }
         return { skill: 0 };
     }
-    return { matchup, side, active, beaten, canUse, order, swap, use, bestNext, choose, BIG_COST, MAX_ENERGY };
+    // 대결장에 등록된 팀은 다른 기기에서 온 자료다. 이름의 특수 기호를 빼고, 모르는 동물이나 겹치는 동물이 있으면 버린다.
+    function friendCard(raw) {
+        const name = String(raw?.name ?? '').replace(/[<>&"'`]/g, '').trim().slice(0, 8), team = raw?.team;
+        if (!raw?.id || !name || !Array.isArray(team) || team.length !== 3 || new Set(team).size !== 3) return null;
+        if (!team.every(k => typeof k === 'string' && Object.hasOwn(data.ANIMALS, k))) return null;
+        return { id: String(raw.id), name, team: [...team], explorer: raw.explorer === 'girl' ? 'girl' : 'boy',
+            cheer: data.CHEERS[raw.cheer] ? raw.cheer : 0, level: Number.isInteger(raw.level) && raw.level > 0 ? Math.min(raw.level, 999) : 1 };
+    }
+    return { friendCard, matchup, side, active, beaten, canUse, order, swap, use, bestNext, choose, BIG_COST, MAX_ENERGY };
 })(typeof TeamData !== 'undefined' ? TeamData : require('./team-data.js'));
 if (typeof module !== 'undefined') module.exports = TeamRules;

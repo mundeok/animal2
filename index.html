@@ -602,7 +602,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, getDocs, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, getDocs, getDocsFromServer, serverTimestamp, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCgPdzy4U3ForAWlc_zYrKn3PLXkFXwF9Q",
@@ -665,6 +665,20 @@
                 console.warn("랭킹 로드 실패:", e);
                 return [];
             }
+        };
+
+        // 대결장: 기기마다 팀 하나를 arenaTeams에 둔다. 랭킹 자료(rankings)와는 따로다. 필요한 보안 규칙은 tools/arena.rules에 있다.
+        // 실패하면 그대로 던지고, 안내는 team-battle.js가 한다.
+        window._fbSaveTeam = async function(entry) {
+            await _authReady;
+            const user = auth.currentUser || (await signInAnonymously(auth)).user;
+            await setDoc(doc(db, "arenaTeams", user.uid), { ...entry, updatedAt: serverTimestamp() });
+        };
+        window._fbLoadTeams = async function() {
+            await _authReady;
+            const snap = await getDocsFromServer(query(collection(db, "arenaTeams"), orderBy("updatedAt", "desc"), limit(60)));
+            const me = auth.currentUser && auth.currentUser.uid;
+            return snap.docs.filter(d => d.id !== me).map(d => ({ ...d.data(), id: d.id }));
         };
     </script>
 </head>
@@ -750,6 +764,7 @@
                     <div class="btn-ui" id="cabinet-btn" style="background:#fbbf24 !important; display:none;" onclick="openShinyTrophyCabinet()">🔍 조사하기</div>
                     <div class="btn-ui pokedex-btn" onclick="openPokedex()">📖 도감</div>
                     <div class="btn-ui" id="team-btn" onclick="TeamBattle.openTeam()">🐾 팀</div>
+                    <div class="btn-ui" id="arena-btn" onclick="TeamBattle.openArena()">⚔️ 대결장</div>
                     <div class="btn-ui" id="hard-mode-btn" onclick="toggleHardMode()">🔬 박사</div>
                     <div class="btn-ui" id="reenc-btn" onclick="toggleReEncounter()">🔁 재조우</div>
                     <div class="btn-ui" style="background:#92400e !important;" onclick="openRanking()">🏆 랭킹</div>
