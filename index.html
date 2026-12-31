@@ -865,6 +865,14 @@
         </div>
     </div>
 
+    <!-- 주인공 고르기 -->
+    <div id="modal-character" style="display:none">
+        <div>
+            <p>함께 탐험할 주인공을 골라요!</p>
+            <div id="character-options"></div>
+        </div>
+    </div>
+
     <!-- 리셋 확인 모달 -->
     <div id="modal-confirm" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center;">
         <div style="background:#fff; border:8px solid #1a1a1a; border-radius:16px; padding:30px 25px; width:90%; max-width:420px; text-align:center; font-family:'NeoDunggeunmo',monospace;">
@@ -1890,7 +1898,7 @@
         function saveGame() {
             const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught);
             const data = { pLevel, pExp, maxExp, inventory, earnedBadges, playerName, isTutorialDone, hardMode, reEncounterMode, finalQuizBestScore, shinyDB,
-                           mapName, px, py, charDir }; // ★ 맵 위치 저장
+                           mapName, px, py, charDir, playerChar }; // ★ 맵 위치, 주인공 저장
             localStorage.setItem('beastGame_animals', JSON.stringify(caught));
             localStorage.setItem('beastGame_player', JSON.stringify(data));
             updateRanking();
@@ -1913,6 +1921,7 @@
                     };
                     earnedBadges = sData.earnedBadges || [];
                     playerName = sData.playerName || "탐험가";
+                    if (CHARACTERS[sData.playerChar]) playerChar = sData.playerChar;
                     isTutorialDone    = sData.isTutorialDone    || false;
                     hardMode          = sData.hardMode          || false;
                     reEncounterMode   = sData.reEncounterMode   !== undefined ? sData.reEncounterMode : true;
@@ -2015,11 +2024,40 @@
             });
         }
 
+        const CHARACTERS = { boy: '남자 탐험가', girl: '여자 탐험가' };
+        let playerChar = 'boy';   // 이 항목이 없는 예전 저장은 남자 탐험가로 이어진다
+        function setCharacter(id) {
+            playerChar = CHARACTERS[id] ? id : 'boy';
+            for (let dir = 0; dir < 4; dir++) for (let f = 0; f < 4; f++) new Image().src = `static/characters/${playerChar}/${dir}-${f}.png`;
+            document.getElementById('player-sprite').style.backgroundImage = `url('static/characters/${playerChar}/3-0.png')`;
+            setPlayerFrame(charFrame, charDir);
+        }
+
+        function showCharacterPicker(callback) {
+            const modal = document.getElementById('modal-character');
+            const list = document.getElementById('character-options');
+            list.innerHTML = '';
+            Object.entries(CHARACTERS).forEach(([id, label]) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'character-option' + (id === playerChar ? ' current' : '');
+                btn.dataset.character = id;
+                btn.innerHTML = `<img src="static/characters/${id}/0-0.png" alt=""><span>${label}</span>`;
+                btn.onclick = () => { modal.style.display = 'none'; setCharacter(id); callback(id); };
+                list.appendChild(btn);
+            });
+            modal.style.display = 'flex';
+        }
+        function changeCharacter() {
+            closeStats();
+            showCharacterPicker(id => { saveGame(); msg(`이제 <b>${CHARACTERS[id]}</b>로 탐험해요!`); });
+        }
+
         function setPlayerFrame(frame, dir) {
             const inner = document.getElementById('player-inner');
             if (!inner) return;
-            // 개별 PNG → CSS contain으로 표시 (방향별 크기 달라도 항상 풀 캐릭터 표시)
-            inner.style.backgroundImage = `url('static/garden-gpt-v1/explorer-${dir}-${frame}.png')`;
+            // 방향: 0 앞, 1 왼쪽, 2 오른쪽, 3 뒤
+            inner.style.backgroundImage = `url('static/characters/${playerChar}/${dir}-${frame}.png')`;
         }
 
         // 나무/장애물 레이어 데이터 (draw()에서 채워짐)
@@ -3788,11 +3826,11 @@
             setTimeout(() => {
                 titleEl.style.display = 'none';
                 if (isNew) {
-                    showNamePrompt("과학실에 오신 것을 환영합니다!\n당신의 탐험가 이름을 입력하세요!", "홍길동", (nameInput) => {
+                    showCharacterPicker(() => showNamePrompt("과학실에 오신 것을 환영합니다!\n당신의 탐험가 이름을 입력하세요!", "홍길동", (nameInput) => {
                         playerName = (nameInput && nameInput.trim()) ? nameInput.trim() : "지우";
                         saveGame();
                         msg(`⚡ <b>오프닝 튜토리얼</b><br>화면 아무 곳이나 가고 싶은 방향으로 터치(클릭)해서 <b>[👨‍🔬 박사님]</b>께 말을 거세요!`);
-                    });
+                    }));
                 } else {
                     const _areas = MAP_LABELS;
                     msg(`👦 <b>${playerName}</b> 탐험가님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);
@@ -3973,12 +4011,8 @@
         }
 
         window.onload = () => {
-            // 스프라이트 사전 로드
-            [0, 1, 2, 3].forEach(dir => {
-                for (let f = 0; f < 4; f++) new Image().src = `static/garden-gpt-v1/explorer-${dir}-${f}.png`;
-            });
-            setPlayerFrame(charFrame, charDir);
             loadGame();
+            setCharacter(playerChar);
             loadQuestState();
             renderQuestPanel();
             // 저장된 모드 설정 → 버튼 UI 반영
@@ -4020,6 +4054,7 @@
             <h2>📊 내 탐험 기록</h2>
             <div id="stats-content"></div>
             <button id="review-wrong-btn" onclick="startWrongReview()">❌ 틀린 문제 다시 풀기</button>
+            <button id="change-character-btn" onclick="changeCharacter()">🧭 주인공 바꾸기</button>
             <button onclick="closeStats()" style="background:#374151;border:none;border-radius:8px;color:#fff;padding:10px 18px;font-size:clamp(13px,2.8vmin,17px);font-weight:900;font-family:inherit;cursor:pointer;margin-top:8px;width:100%">닫기</button>
         </div>
     </div>

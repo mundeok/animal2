@@ -82,7 +82,7 @@ body { background: var(--ink); }
 .battle-field::after { width: calc(var(--foe) * 1.05); height: calc(var(--foe) * .16); right: calc(12% - var(--foe) * .025); bottom: calc(30% - var(--foe) * .07); }
 .battle-field::before { width: calc(var(--me) * .75); height: calc(var(--me) * .13); left: calc(8% + var(--me) * .02); bottom: 0; }
 .sprite-enemy { width: var(--foe); height: var(--foe); top: auto; right: 12%; bottom: 30%; z-index: 3; }
-.sprite-player { width: calc(var(--me) * .8); height: var(--me); left: 8%; bottom: 1%; background-image: url('../garden-gpt-v1/explorer-3-0.png'); z-index: 4; animation: meIn .5s steps(10) both; }
+.sprite-player { width: calc(var(--me) * .8); height: var(--me); left: 8%; bottom: 1%; z-index: 4; animation: meIn .5s steps(10) both; }
 @keyframes meIn { from { transform: translateX(-120%); } to { transform: none; } }
 .enemy-floating { animation: breathe 1.8s infinite steps(6); transform-origin: bottom; }
 @keyframes breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.015, .97); } }
@@ -251,3 +251,15 @@ body { background: var(--ink); }
 }
 /* The title screen sits at 10000, so its "new game" confirmation must be above it. */
 #modal-name, #modal-confirm { z-index: 12000 !important; }
+
+/* ---------- Choosing the explorer ---------- */
+.sprite-player { background-image: url('../characters/boy/3-0.png'); }
+#modal-character { position: fixed; inset: 0; z-index: 12000; background: rgba(16, 26, 34, .85); justify-content: center; align-items: center; padding: 20px; }
+#modal-character > div { background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 0 0 0 4px var(--sun-d), 0 0 0 9px var(--ink); padding: 26px; width: min(520px, 100%); text-align: center; }
+#modal-character p { font-size: clamp(17px, 3.4vmin, 24px); font-weight: 700; margin-bottom: 20px; }
+#character-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.character-option { border: 0; border-radius: 4px; padding: 18px 8px 20px; cursor: pointer; color: var(--ink); font-size: clamp(15px, 2.8vmin, 20px); font-weight: 700; background: linear-gradient(#bfe3ee 60%, #a9cf86 60%, #a9cf86 78%, #fff 78%); box-shadow: inset 0 -6px 0 var(--paper-2), inset 0 0 0 3px var(--line); }
+.character-option img { display: block; max-width: 100%; object-fit: contain; height: min(34vh, 190px); margin: 0 auto 16px; image-rendering: pixelated; }
+.character-option:hover, .character-option:focus-visible, .character-option.current { outline: 4px solid var(--sun-d); }
+.character-option:active { transform: translateY(2px); }
+#change-character-btn { width: 100%; margin-top: 12px; padding: 10px 18px; border: 0; border-radius: 4px; background: var(--leaf-d); color: #fff; font-size: clamp(13px, 2.8vmin, 17px); font-weight: 700; cursor: pointer; }
