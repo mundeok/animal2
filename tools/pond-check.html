@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>연못 미리보기 · 동물의 세계</title>
+<style id="game-css"></style>
+<link rel="stylesheet" href="static/remaster/remaster.css">
+<link rel="stylesheet" href="static/pond-v1/pond.css">
+<style>
+    [hidden] { display: none !important }
+    body { margin: 0; color: var(--paper) }
+    #preview { height: 100dvh; display: flex; flex-direction: column; width: 100%; }
+    #preview .ui-panel { display: grid; place-content: center; gap: clamp(10px,2vh,17px); cursor: default; }
+    nav { display: flex; justify-content: center; gap: 8px; }
+    nav > * { border: 0; border-radius: 5px; font-size: clamp(13px, 3.4vmin, 18px); font-weight: 700;
+        background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer;
+        padding: 0 clamp(9px,3vw,21px); min-height: 44px; display: grid; place-items: center;
+        box-shadow: inset 0 -4px 0 var(--paper-2); }
+    nav [aria-pressed="true"] { background: var(--sun); box-shadow: inset 0 -4px 0 var(--sun-d); }
+    nav a { background: var(--leaf); color: white; box-shadow: inset 0 -4px 0 var(--leaf-d); }
+    #trail { position: relative; flex: 1; overflow: hidden; container-type: size; }
+    #board { position: absolute; --tile: max(8.5cqw, 15cqh); width: calc(24 * var(--tile)); height: calc(20 * var(--tile));
+        left: calc(50% - 6.5 * var(--tile)); top: calc(50% - 16.5 * var(--tile)); background: url('static/pond-v1/map.webp') center / 100% 100%; }
+    #board #player { left: calc(6 * var(--tile)); top: calc(17 * var(--tile)); }
+</style>
+<script src="static/pond-v1/pond.js"></script>
+</head>
+<body>
+<main id="preview" class="battle-container">
+    <section id="trail" hidden><div id="board"><div id="player" data-pond-foot="bridge"><div id="player-inner"></div></div></div></section>
+    <div class="ui-panel">
+        <nav id="scenes" aria-label="연못 미리보기">
+            <button>개구리</button><button>민수</button><button>수진</button><button>지도</button>
+        </nav>
+        <nav><button id="swap">탐험가 바꾸기</button><a href="./">게임 열기</a></nav>
+    </div>
+</main>
+<script>
+    // Use the live layout without starting a game, loading Firebase or touching saves.
+    async function preview() {
+        const response = await fetch('./');
+        if (!response.ok) throw Error('game');
+        const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const $ = id => document.getElementById(id);
+        $('game-css').textContent = source.querySelector('style').textContent;
+        const field = source.querySelector('.battle-field');
+        field.classList.add('pond');
+        $('preview').prepend(field);
+        $('enemy-hp-panel').style.display = $('player-hp-panel').style.display = 'block';
+        $('player-name-level').textContent = '탐험가 Lv.1';
+        const buttons = Array.from($('scenes').children);
+        const names = ['야생의 개구리', '👦 라이벌 민수', '👧 과학부 수진'];
+        const images = ['frog.png', 'remaster/rival-a.png', 'remaster/rival-b.png'];
+        function show(i) {
+            buttons.forEach((b,j) => b.setAttribute('aria-pressed', String(i === j)));
+            const rival = i === 1 || i === 2;
+            $('preview').classList.toggle('is-boss', rival);
+            $('trail').hidden = i !== 3;
+            field.hidden = i === 3;
+            if (field.hidden) return;
+            $('enemy-name').textContent = names[i];
+            $('enemy-sprite').style.backgroundImage = 'url(static/' + images[i] + ')';
+            PondView.stage(field, rival ? null : '개구리', rival);
+        }
+        buttons.forEach((b,i) => b.onclick = () => show(i));
+        $('swap').onclick = () => {
+            const player = $('player-sprite').dataset;
+            player.explorer = player.explorer === 'girl' ? 'boy' : 'girl';
+            $('player-inner').style.backgroundPosition = '0 ' + (player.explorer === 'girl' ? 400/7 : 0) + '%';
+        };
+        show(0);
+    }
+    preview().catch(() => { document.getElementById('scenes').textContent = '미리보기를 열지 못했어요. 새로고침해 주세요.'; });
+</script>
+</body></html>

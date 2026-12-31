@@ -164,7 +164,7 @@
         curtain.className = 'close';
         setTimeout(() => {
             f(...args);
-            if (mapName === 'pond') PondView.stage(field, args[0]);
+            if (mapName === 'pond') PondView.stage(field, args[0], isRivalBattle);
             curtain.className = 'open';
             setTimeout(() => { curtain.className = ''; }, 420);
         }, 430);

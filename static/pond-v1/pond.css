@@ -30,6 +30,14 @@
 /* The trail and boardwalk are registered to the 24 by 20 game grid. */
 .pond-landscape { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none; }
 .pond-exit { z-index: 1; background: center / 78% 78% no-repeat; }
+#player[data-pond-foot] #player-inner {
+    background-image: var(--pond-walk, url('../eco-v1/walk.webp'));
+    image-rendering: pixelated;
+}
+#player[data-pond-foot]:not([data-pond-foot="swim"])::before {
+    left: 20%; bottom: -1%; width: 60%; height: 13%;
+    background: radial-gradient(ellipse, #142a1da8 10%, #253c23a0 38%, #29482550 68%, transparent 72%);
+}
 #player[data-pond-foot] { margin-top: calc(var(--tile) * -.46); }
 #player[data-pond-foot="bridge"] { margin-top: calc(var(--tile) * -.51); }
 #player[data-pond-foot="swim"] #player-inner { clip-path: inset(0 0 27% 0); }
@@ -80,4 +88,34 @@
     .battle-field.pond { --foe-x: 72%; --me-x: 15%; }
     .battle-field.pond[data-pond-position="bottom"] { --foe-x: 41%; }
     .battle-field.pond .player-status { width: min(37%,210px); }
+}
+
+/* Keep both feet on the sunlit part of the bank. Sprite boxes include transparent padding. */
+.battle-field.pond[data-pond-scene="shore"] {
+    --foe-x: 71%; --foe-y: 34%; --foe: min(26cqw, 26cqh);
+    --me-x: 23.5%; --me-y: 84.5%; --shadow-width: .68; --toe: .025;
+}
+.battle-field.pond[data-pond-subject="frog"] {
+    --foe: min(29cqw, 29cqh); --shadow-width: .8; --toe: .008;
+}
+.battle-field.pond[data-pond-subject="rival"] {
+    --foe-x: 70.5%; --foe-y: 34.2%; --foe: min(31cqw, 30cqh);
+    --shadow-width: .44; --toe: .026;
+}
+.battle-field.pond[data-pond-subject="rival"] .sprite-enemy {
+    filter: saturate(.72) sepia(.13) contrast(.94);
+}
+.battle-field.pond[data-pond-scene="shore"]::after {
+    width: calc(var(--foe) * var(--shadow-width));
+    left: calc(var(--foe-x) - var(--foe) * var(--shadow-width) / 2);
+    top: calc(var(--foe-y) - var(--foe) * (var(--toe) + .046));
+    height: calc(var(--foe) * .092);
+}
+.battle-field.pond[data-pond-scene="shore"]::after,
+.battle-field.pond:not([data-pond-scene="under"])::before {
+    background: radial-gradient(ellipse, #172e1fb0, #243d2580 45%, #2f47293b 70%, transparent 73%);
+}
+.battle-field.pond:not([data-pond-scene="under"]) .sprite-player {
+    background-image: var(--pond-portraits, url('../eco-v1/portraits.webp'));
+    image-rendering: pixelated;
 }
