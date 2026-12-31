@@ -165,6 +165,7 @@
         setTimeout(() => {
             f(...args);
             if (mapName === 'pond') PondView.stage(field, args[0], isRivalBattle);
+            if (mapName === 'garden') GardenView.stage(field, curA);
             curtain.className = 'open';
             setTimeout(() => { curtain.className = ''; }, 420);
         }, 430);
@@ -177,6 +178,7 @@
             // The review can be opened from the map, so it needs the same staging as a normal battle.
             document.querySelector('.battle-field').className = 'battle-field ' + (mapName === 'lab' ? 'garden' : mapName);
             if (mapName === 'pond') PondView.stage(field, curA);
+            if (mapName === 'lab' || mapName === 'garden') GardenView.stage(field, curA);
             $('msg-box-battle').classList.add('split');
             $('quiz-box').style.display = 'grid';
             $('enemy-hp-panel').style.display = $('player-hp-panel').style.display = 'block';

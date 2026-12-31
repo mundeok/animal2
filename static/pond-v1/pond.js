@@ -79,5 +79,5 @@ const PondView = (() => {
         field.dataset.pondPosition = ['다슬기', '미꾸라지'].includes(animal) ? 'bottom'
             : animal === '잠자리' ? 'air' : 'normal';
     }
-    return { paint, footing, stage };
+    return { paint, footing, stage, prepareExplorers };
 })();

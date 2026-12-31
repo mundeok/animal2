@@ -1,0 +1,45 @@
+/* School garden map. The painting is registered to the 24 by 20 game grid. */
+.garden-landscape { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none; }
+.garden-exit { z-index: 1; background: center / 78% 78% no-repeat; }
+/* The burrow itself is painted one tile to the left; this only points at it. */
+.garden-burrow { z-index: 1; position: relative; }
+.garden-burrow::after { content: ''; position: absolute; left: 54%; top: 46%; width: 34%; height: 34%; background: #fff9ea;
+    clip-path: polygon(0 50%, 55% 0, 55% 30%, 100% 30%, 100% 70%, 55% 70%, 55% 100%);
+    filter: drop-shadow(0 2px 0 #20303c); animation: burrowHint 1.2s infinite steps(5) alternate; }
+@keyframes burrowHint { to { transform: translateX(-22%); } }
+@media (prefers-reduced-motion: reduce) { .garden-burrow::after { animation: none; } }
+.map-scenery.garden-front { image-rendering: auto; transition: opacity .15s; }
+
+/* Encounters. Everything is a share of the battle field, so feet and shadows stay together at any size. */
+.battle-field.garden {
+    container-type: size;
+    --me: min(31cqw, 44cqh);
+    --px1: min(var(--g-mw) * 1cqw / var(--g-w), var(--g-mh) * 1cqh / var(--g-h));
+    --foe: calc(var(--px1) * var(--g-h));
+    background-image: url('encounter.webp'), url('../remaster/scenes/garden.png') !important;
+    background-size: 100% 100% !important;
+    image-rendering: auto;
+}
+.battle-field.garden .sprite-enemy { right: auto; bottom: auto; image-rendering: pixelated;
+    width: calc(var(--px1) * var(--g-iw)); height: calc(var(--px1) * var(--g-ih));
+    left: calc(var(--g-x) - var(--px1) * var(--g-cx)); top: calc(var(--g-y) - var(--px1) * var(--g-foot)); }
+.battle-field.garden[data-garden-subject="rival"] .sprite-enemy { filter: saturate(.72) sepia(.13) contrast(.94); }
+.battle-field.garden .sprite-player { width: calc(var(--me) * .75); left: calc(23.3% - var(--me) * .375);
+    bottom: calc(14.1% - var(--me) * .04); image-rendering: pixelated;
+    background-image: var(--pond-portraits, url('../eco-v1/portraits.webp')); }
+.battle-field.garden::before, .battle-field.garden::after { transform: translate(-50%, -50%); right: auto; bottom: auto;
+    background: radial-gradient(ellipse, #1d371dbb, #2b411e85 46%, transparent 72%); }
+.battle-field.garden::before { left: 23.3%; top: 85.9%; width: calc(var(--me) * .51); height: calc(var(--me) * .0765); }
+.battle-field.garden::after { left: var(--g-x); top: var(--g-ground);
+    width: calc(var(--px1) * var(--g-w) * var(--g-shadow)); height: calc(var(--px1) * var(--g-w) * var(--g-shadow) * .15); }
+.battle-field.garden .pop-text { right: auto; left: var(--g-x); bottom: calc(100% - var(--g-y) + var(--foe) * .8); }
+@media (orientation: portrait) {
+    .battle-field.garden .enemy-status, .battle-field.garden .player-status { width: 52%; padding: 7px 8px; }
+    .battle-field.garden .enemy-status { left: 10px; top: 10px; }
+    .battle-field.garden .player-status { right: 10px; bottom: 10px; }
+    .battle-field.garden #player-name-level { overflow-wrap: anywhere; }
+    .battle-field.garden #boss-indicator { top: 12px; left: auto; right: 10px; transform: none; font-size: 12px; padding: 6px 8px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+    .battle-field.garden .player-status { width: min(37%, 210px); }
+}

@@ -1,0 +1,186 @@
+{
+  "draft": true,
+  "source": "mundeok/animal2@acb0152",
+  "cols": 24,
+  "rows": 20,
+  "origin": "top-left, zero-based [x,y]",
+  "legend": {
+    "0": "path",
+    "1": "grass",
+    "2": "flower",
+    "3": "blocked",
+    "5": "lab",
+    "10": "pond",
+    "23": "burrow"
+  },
+  "spawn": [
+    [7,1],
+    [7,8],
+    [7,18]
+  ],
+  "counts": {
+    "0": 44,
+    "1": 146,
+    "2": 136,
+    "3": 149,
+    "5": 2,
+    "10": 2,
+    "23": 1
+  },
+  "grid": [
+    [3,3,3,3,3,3,3,5,5,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],
+    [3,3,3,3,3,3,3,0,0,1,1,3,2,2,2,2,2,2,2,2,1,1,3,3],
+    [3,3,3,3,3,3,3,0,0,1,2,2,2,2,2,2,2,2,2,1,1,1,3,3],
+    [3,3,3,3,3,3,3,0,0,2,2,2,2,2,2,2,1,1,1,1,1,1,1,3],
+    [3,2,2,2,2,0,0,0,0,2,2,2,2,2,2,2,1,1,2,2,2,2,2,3],
+    [3,1,1,2,2,2,1,0,0,1,2,2,2,2,2,3,1,3,2,2,2,2,2,3],
+    [3,3,2,2,2,2,2,0,0,1,1,1,1,1,1,1,1,3,2,2,2,2,2,3],
+    [3,3,1,2,2,2,2,0,0,1,1,1,1,1,1,2,1,1,1,1,1,1,1,3],
+    [3,3,1,1,1,1,0,0,0,0,0,1,1,1,2,2,2,1,1,1,1,1,3,3],
+    [3,3,1,1,1,1,0,0,3,3,0,1,1,1,1,2,1,1,1,1,1,1,1,3],
+    [3,3,3,3,1,3,23,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,3],
+    [3,2,2,2,2,1,1,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,3],
+    [3,2,2,2,1,1,1,0,0,1,1,1,1,1,1,1,3,3,3,3,1,3,3,3],
+    [3,2,2,2,2,1,1,0,0,2,2,1,1,2,2,1,3,3,3,3,1,3,3,3],
+    [3,3,2,2,2,2,1,0,0,2,2,2,2,2,2,2,2,1,1,3,3,3,1,3],
+    [3,3,2,2,2,2,2,0,0,2,2,2,1,3,3,3,3,3,3,3,3,3,1,3],
+    [3,3,2,2,2,2,2,0,0,1,1,1,1,3,3,3,3,1,1,1,1,1,1,3],
+    [3,3,2,2,2,2,2,0,0,2,2,2,1,1,1,1,1,1,1,1,1,1,3,3],
+    [3,2,2,2,2,2,2,0,0,2,2,2,2,1,1,1,1,1,1,1,1,1,3,3],
+    [3,3,3,3,3,3,3,10,10,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]
+  ],
+  "actors": [
+    {
+      "name": "벌",
+      "file": "static/bee.png",
+      "sourcePx": [159,158],
+      "visibleRectPx": [14,26,116,118],
+      "type": "air",
+      "anchor": [0.717,0.35],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.2
+    },
+    {
+      "name": "배추흰나비",
+      "file": "static/butterfly.png",
+      "sourcePx": [178,123],
+      "visibleRectPx": [22,10,139,105],
+      "type": "air",
+      "anchor": [0.717,0.35],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.2
+    },
+    {
+      "name": "메뚜기",
+      "file": "static/grasshopper.png",
+      "sourcePx": [328,201],
+      "visibleRectPx": [4,4,324,195],
+      "type": "ground",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.216
+    },
+    {
+      "name": "장수하늘소",
+      "file": "static/jangsu.png",
+      "sourcePx": [735,534],
+      "visibleRectPx": [18,18,700,500],
+      "type": "ground",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.29,
+      "maxVisibleHeight": 0.245
+    },
+    {
+      "name": "무당벌레",
+      "file": "static/ladybug.png",
+      "sourcePx": [328,201],
+      "visibleRectPx": [70,21,221,165],
+      "type": "ground",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.216
+    },
+    {
+      "name": "사마귀",
+      "file": "static/mantis.png",
+      "sourcePx": [258,253],
+      "visibleRectPx": [11,10,243,238],
+      "type": "ground",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.216
+    },
+    {
+      "name": "민수",
+      "file": "static/remaster/rival-a.png",
+      "sourcePx": [64,80],
+      "visibleRectPx": [10,10,44,68],
+      "type": "rival",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.19,
+      "maxVisibleHeight": 0.265
+    },
+    {
+      "name": "수진",
+      "file": "static/remaster/rival-b.png",
+      "sourcePx": [64,80],
+      "visibleRectPx": [10,10,44,68],
+      "type": "rival",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.19,
+      "maxVisibleHeight": 0.265
+    },
+    {
+      "name": "달팽이",
+      "file": "static/snail.png",
+      "sourcePx": [150,138],
+      "visibleRectPx": [6,22,139,102],
+      "type": "ground",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.216
+    },
+    {
+      "name": "참새",
+      "file": "static/sparrow.png",
+      "sourcePx": [482,518],
+      "visibleRectPx": [0,1,481,508],
+      "type": "ground",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.216
+    },
+    {
+      "name": "거미",
+      "file": "static/spider.png",
+      "sourcePx": [489,510],
+      "visibleRectPx": [0,0,489,510],
+      "type": "ground",
+      "anchor": [0.717,0.405],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.216
+    },
+    {
+      "name": "제비",
+      "file": "static/swallow.png",
+      "sourcePx": [482,518],
+      "visibleRectPx": [0,3,478,510],
+      "type": "air",
+      "anchor": [0.717,0.35],
+      "shadowY": 0.405,
+      "maxVisibleWidth": 0.24,
+      "maxVisibleHeight": 0.2
+    }
+  ]
+}

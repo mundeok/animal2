@@ -595,6 +595,8 @@
     <link rel="stylesheet" href="static/pond-v1/pond.css">
     <script src="static/world-art.js?v=habitats-v2-bridge"></script>
     <script src="static/pond-v1/pond.js"></script>
+    <link rel="stylesheet" href="static/garden-v3/garden.css">
+    <script src="static/garden-v3/garden.js"></script>
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
@@ -2090,7 +2092,8 @@
         ];
 
         function prepareGardenLandscape() {
-            if (garden.landscaped) return;
+            // 새 그림과 새 이동 경계는 함께 쓴다. 그림이 준비되지 않았으면 기존 화단을 그대로 쓴다.
+            if (GardenView.prepare(garden) || garden.landscaped) return;
             for (let y=1; y<garden.length-1; y++) {
                 for (let x=1; x<garden[y].length-1; x++) {
                     if (garden[y][x] === 3) garden[y][x] = 1;
@@ -2170,7 +2173,7 @@
             const x = Math.round(visualX * tile) - cx, y = Math.round(visualY * tile) - cy;
             p.style.left = x + 'px';
             p.style.top  = y + 'px';
-            if (mapName === 'pond') PondView.footing(p, curMap, visualX, visualY);
+            if (mapName === 'pond' || mapName === 'garden' && garden.painted) PondView.footing(p, curMap, visualX, visualY);
             else if (p.dataset.pondFoot) delete p.dataset.pondFoot;
             const screen = document.getElementById('map-bg');
             screen.style.setProperty('--px', x + tile / 2 + 'px');
@@ -2182,6 +2185,10 @@
             _fgNodes.forEach(n => {
                 const show = n.foot > visualY + .9;
                 if (n.show !== show) { n.show = show; n.el.style.display = show ? '' : 'none'; }
+                if (n.fade && show) {   // 큰 나뭇잎 뒤에서도 탐험가가 보이게 한다
+                    const f = n.fade, behind = visualX + .8 > f.left && visualX + .2 < f.left + f.w && visualY + .7 > f.top;
+                    n.el.style.opacity = behind ? .25 : 1;
+                }
             });
         }
 
@@ -2193,7 +2200,8 @@
                 const el = sceneryElement(prop, mapWidth, mapHeight);
                 el.style.display = 'none';
                 fg.firstChild.appendChild(el);
-                return { el, foot: prop.foot, show: false };
+                if (mapName === 'garden' && garden.painted) el.classList.add('garden-front');
+                return { el, foot: prop.foot, show: false, fade: prop.fade && prop };
             });
         }
 
@@ -2375,7 +2383,10 @@
         function draw() {
             const grid = document.getElementById('map-grid');
             if (!grid) return;
-            if (mapName === 'garden') prepareGardenLandscape();
+            if (mapName === 'garden') {
+                prepareGardenLandscape();
+                [px, py] = GardenView.safePosition(garden, px, py);
+            }
             const worldTheme = WorldArt.themes[mapName];
             if(worldTheme) [px,py]=WorldArt.safePosition(curMap,px,py,animalDB['개구리'].isCaught,mapName);
             grid.innerHTML = '';
@@ -2390,7 +2401,8 @@
             const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree', 'tile-cabinet', 'tile-sea-rock-1', 'tile-sea-rock-2', 'tile-sea-rock-3', 'tile-sea-foam-rock', 'tile-sea-pier-end', 'tile-sea-boat', 'tile-sea-shell', 'tile-sea-starfish', 'tile-sea-seaweed', 'tile-sea-crab-hole'];
             _mapScenery = [];
             const paintedPond = mapName === 'pond' && PondView.paint(grid, curMap);
-            if (!paintedPond) for (let y = 0; y < MAP_H; y++) {
+            const paintedGarden = mapName === 'garden' && GardenView.paint(grid, garden);
+            if (!paintedPond && !paintedGarden) for (let y = 0; y < MAP_H; y++) {
                 for (let x = 0; x < MAP_W; x++) {
                     const t = curMap[y][x];
                     // t===5는 lab 이외 맵에서 "이전 맵으로" 포탈 → 포탈 이미지로 표시
@@ -2448,7 +2460,8 @@
                     grid.appendChild(d);
                 }
             }
-            if (mapName === 'garden') appendGardenScenery(grid, MAP_W, MAP_H);
+            if (paintedGarden) _mapScenery = GardenView.props;
+            else if (mapName === 'garden') appendGardenScenery(grid, MAP_W, MAP_H);
             if (mapName === 'lab') appendLabScenery(grid, MAP_W, MAP_H);
             if (worldTheme && !paintedPond) WorldArt.appendGround(grid,mapName,curMap);
             if (worldTheme && !paintedPond) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);

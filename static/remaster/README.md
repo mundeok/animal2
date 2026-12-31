@@ -18,3 +18,11 @@
 ### 연못 화면 확인
 
 서버에서 `/tools/pond-check.html`을 열면 저장이나 랭킹 등록 없이 연못의 개구리, 두 라이벌, 다리 위 탐험가를 볼 수 있다. 연못에서만 걷기와 뒷모습을 작은 픽셀 격자에 한 번씩 그려 재사용한다. 원본 선택창과 물속 관찰창은 그대로 둔다.
+
+## 화단
+
+- `static/garden-v3/garden.js`와 `garden.css`가 학교 화단 2안의 지도와 조우 장면을 표시한다. `map.webp`(24×20칸, 칸당 56px)와 이동 경계 `layout`은 항상 함께 쓴다. 그림이 준비되지 않으면 기존 타일과 기존 장애물을 함께 쓴다.
+- `layout`을 고치면 `tools/garden-v3/layout-proposal.json`도 같이 고치고 `node tools/check-garden.cjs`로 확인한다.
+- `front/`는 탐험가 앞에 오는 아치, 나무, 텃밭 조각이다. `map.webp`가 바뀌면 `python3 tools/build-garden-front.py`로 다시 만든다.
+- 새 배치에서 막힌 칸에 있던 저장은 가장 가까운 일반 칸에서 시작한다. 출현 규칙, 랭킹, 저장 형식은 기존 로직을 그대로 쓴다.
+- 서버에서 `/tools/garden-check.html`을 열면 저장 없이 지도와 12개 장면을 볼 수 있다.
