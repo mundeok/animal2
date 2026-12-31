@@ -1,0 +1,38 @@
+{
+  "id": "forest-v1",
+  "title": "가을 숲 탐험",
+  "baseBranch": "remaster",
+  "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
+  "files": [
+    {
+      "path": "static/forest-v1/map.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/forest-v1/map.webp"
+    },
+    {
+      "path": "static/forest-v1/day.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/forest-v1/day.webp"
+    },
+    {
+      "path": "static/forest-v1/night.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/forest-v1/night.webp"
+    },
+    {
+      "path": "tools/forest-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/forest-v1/README.md"
+    },
+    {
+      "path": "tools/forest-v1/layout-proposal.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/forest-v1/layout-proposal.json"
+    },
+    {
+      "path": "tools/forest-check.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/forest-check.html"
+    }
+  ],
+  "previous": [
+    {
+      "id": "underground-v1",
+      "manifest": "tools/underground-v1/manifest.json"
+    }
+  ]
+}
