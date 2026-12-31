@@ -1376,10 +1376,11 @@
             if (!grid || !stats) return;
             grid.innerHTML = '';
 
-            const allAnimals = Object.keys(animalDB);
+            // 보스는 색다른 표본으로 등장하지 않으므로 전시 칸과 수집 목표에서 제외한다.
+            const shinyAnimals = Object.keys(animalDB).filter(k => !animalDB[k].isBoss);
             let shinyCount = 0;
             
-            allAnimals.forEach(k => {
+            shinyAnimals.forEach(k => {
                 const d = animalDB[k];
                 const isObtained = !!shinyDB[k];
                 if (isObtained) shinyCount++;
@@ -1412,7 +1413,7 @@
                 grid.appendChild(item);
             });
 
-            stats.innerText = `전체 수집: ${shinyCount} / ${allAnimals.length}마리 (수집 진행률: ${Math.round(shinyCount/allAnimals.length*100)}%)`;
+            stats.innerText = `색다른 표본 ${shinyCount} / ${shinyAnimals.length}종 (${Math.round(shinyCount / shinyAnimals.length * 100)}%)`;
         }
 
         function zoomPokedexImage() {
