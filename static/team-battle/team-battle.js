@@ -1,0 +1,442 @@
+/* 라이벌 3대3 팀 배틀: 팀 고르기, 배틀 화면, 지도 위 라이벌.
+   규칙은 team-rules.js, 동물 자료는 team-data.js에 있다. 포획, 도감, 기존 저장(beastGame_*)은 건드리지 않는다. */
+const TeamBattle = (() => {
+    const { HABITATS, KINDS, RING, ANIMALS } = TeamData, R = TeamRules;
+    const KEY = 'teamBattle_v1';
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const RIVALS = {
+        minsu: { name: '민수', sprite: 'static/remaster/rival-a.png', style: { swap: .25, big: .85 },
+            hello: '기다렸어! 네가 모은 동물들, 얼마나 센지 보자!', win: '으악, 졌다! 다음엔 더 센 팀으로 올게!', lose: '좋았어! 내 팀 멋지지? 언제든 다시 덤벼!' },
+        sujin: { name: '수진', sprite: 'static/remaster/rival-b.png', style: { swap: .6, big: .6 },
+            hello: '서식지 상성은 공부해 왔어? 실력을 보여 줘.', win: '제법인데? 동물을 정말 잘 아는구나.', lose: '상성을 잘 살펴봐. 다시 하면 달라질 거야.' }
+    };
+    // 지도마다 기다리는 라이벌과 자리. 둘레 여덟 칸이 비어 있어 길을 막지 않는 자리만 쓴다 (tools/check-team-battle.cjs).
+    const SPOTS = {
+        garden: ['minsu', 10, 3], underground: ['sujin', 10, 8], pond: ['sujin', 10, 2], desert: ['minsu', 10, 6], polar: ['sujin', 10, 6],
+        sea: ['minsu', 12, 5], deepsea: ['sujin', 9, 5], jungle: ['minsu', 8, 6], forest: ['sujin', 8, 6]
+    };
+    const FACES_RIGHT = new Set(['카멜레온', '흰수염고래', '낙타', '고릴라', '황쏘가리', '일각고래', '앵무새', '돌고래', '설표범', '수마트라 호랑이']);
+    const FLOATS = new Set(['배추흰나비', '벌', '잠자리', '앵무새', '해파리']);
+
+    /* ---------- 화면 뼈대 ---------- */
+    const view = document.createElement('div');
+    view.id = 'team-view';
+    view.innerHTML = `
+        <section id="tb-pick">
+            <header><div><h2 id="tb-pick-title"></h2><p id="tb-pick-sub"></p></div><button type="button" class="tb-ring-open">🧭 상성표</button></header>
+            <div id="tb-foe-preview"></div>
+            <div id="tb-slots"></div>
+            <div id="tb-info"></div>
+            <div id="tb-tabs"></div>
+            <div id="tb-list"></div>
+            <footer><button type="button" id="tb-cancel"></button><button type="button" id="tb-go"></button></footer>
+        </section>
+        <section id="tb-fight">
+            <div id="tb-top"><div class="tb-side" data-side="0"></div><div id="tb-turn"></div><div class="tb-side" data-side="1"></div></div>
+            <div id="tb-stage">
+                <div class="tb-spot" data-side="0"><i class="tb-shadow"></i><div class="tb-body"><img alt=""></div></div>
+                <div class="tb-spot" data-side="1"><i class="tb-shadow"></i><div class="tb-body"><img alt=""></div></div>
+                <img id="tb-rival" alt="">
+                <div id="tb-call"></div>
+            </div>
+            <div id="tb-panel"><div id="tb-say" aria-live="polite"></div><div id="tb-choices"></div></div>
+        </section>
+        <div id="tb-ring" hidden></div>
+        <div id="tb-result" hidden></div>`;
+    document.body.appendChild(view);
+    const $ = s => view.querySelector(s), $$ = s => [...view.querySelectorAll(s)];
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const sfx = name => GameAudio.sfx(name);
+    const img = name => `static/${fullFileMap[name]}`, thumb = name => `static/remaster/thumbs/${fullFileMap[name]}`;
+    const josa = (word, a, b) => { const c = word.charCodeAt(word.length - 1) - 44032; return word + (c >= 0 && c % 28 ? a : b); };
+    const tag = h => `<span class="tb-tag" data-h="${h}">${HABITATS[h].icon} ${HABITATS[h].name}</span>`;
+
+    /* ---------- 기록: 마지막 팀과 라이벌전 승리 ---------- */
+    function record() {
+        let r; try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+        return { team: Array.isArray(r?.team) ? r.team : [], wins: r?.wins || 0, regions: r?.regions || {} };
+    }
+    const keep = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+    const caught = () => Object.keys(animalDB).filter(k => animalDB[k].isCaught && ANIMALS[k]);
+
+    /* ---------- 라이벌 팀: 두 마리는 그 지역에서, 한 마리는 다른 곳에서 ---------- */
+    function rivalTeam(area, size, strong) {
+        const mix = a => [...a].sort(() => Math.random() - .5), label = MAP_LABELS[area];
+        const pool = mix(Object.keys(ANIMALS).filter(k => strong || !animalDB[k].isBoss));
+        const home = pool.filter(k => animalDB[k].habitat === label).slice(0, 2);
+        const away = pool.filter(k => animalDB[k].habitat !== label && !home.some(h => ANIMALS[h][0] === ANIMALS[k][0]));
+        return mix([...home, ...away.slice(0, 3 - home.length)]).slice(0, size);
+    }
+
+    /* ---------- 팀 고르기 ---------- */
+    let job = null, picked = [], tab = 'all', shown = null;
+    function openPick(next) {
+        job = next;
+        const saved = job.demo ? job.roster.slice(0, 3) : record().team.filter(k => job.roster.includes(k));
+        picked = saved.slice(0, job.size);
+        for (const k of job.roster) if (picked.length < job.size && !picked.includes(k)) picked.push(k);
+        tab = 'all'; shown = picked[0] || null;
+        $('#tb-pick-title').textContent = job.rival ? `라이벌 ${job.rival.name}` : '내 동물 팀';
+        $('#tb-pick-sub').textContent = job.rival
+            ? `“${job.rival.hello}”` + (job.size < 3 ? ` (동물을 3마리 잡으면 3대3으로 겨뤄요)` : '')
+            : '라이벌과 겨룰 동물 3마리를 골라 두세요.';
+        $('#tb-foe-preview').innerHTML = job.foes ? `<b>${job.rival.name}의 팀</b>` + job.foes.map(k => `<span><img src="${thumb(k)}" alt="">${k}${tag(ANIMALS[k][0])}</span>`).join('') : '';
+        $('#tb-foe-preview').hidden = !job.foes;
+        $('#tb-cancel').textContent = job.rival ? (job.ambush ? '도망치기' : '나중에') : '닫기';
+        show('pick'); drawPick();
+    }
+    function drawPick() {
+        const slots = $('#tb-slots'), list = $('#tb-list'), tabs = $('#tb-tabs');
+        slots.replaceChildren(...Array.from({ length: job.size }, (_, i) => {
+            const k = picked[i], b = el('button', 'tb-slot' + (k ? '' : ' empty')); b.type = 'button';
+            b.innerHTML = k ? `<img src="${thumb(k)}" alt=""><b>${k}</b>${tag(ANIMALS[k][0])}` : '<b>비어 있어요</b>';
+            b.onclick = () => { if (k) { picked.splice(i, 1); shown = k; drawPick(); } };
+            return b;
+        }));
+        tabs.replaceChildren(...['all', ...RING].map(h => {
+            const n = job.roster.filter(k => h === 'all' || ANIMALS[k][0] === h).length;
+            const b = el('button', h === tab ? 'on' : '', h === 'all' ? `전체 ${n}` : `${HABITATS[h].icon} ${HABITATS[h].name} ${n}`);
+            b.type = 'button'; b.onclick = () => { tab = h; drawPick(); };
+            return b;
+        }));
+        const top = list.scrollTop;
+        list.replaceChildren(...job.roster.filter(k => tab === 'all' || ANIMALS[k][0] === tab).map(k => {
+            const b = el('button', 'tb-card' + (picked.includes(k) ? ' on' : '')); b.type = 'button'; b.dataset.name = k;
+            b.innerHTML = `<img src="${thumb(k)}" alt="" loading="lazy"><b>${k}</b>${tag(ANIMALS[k][0])}`;
+            b.onclick = () => {
+                shown = k;
+                if (picked.includes(k)) picked = picked.filter(x => x !== k);
+                else if (picked.length < job.size) picked.push(k);
+                else picked[job.size - 1] = k;      // 자리가 차 있으면 마지막 자리를 바꾼다
+                drawPick();
+            };
+            return b;
+        }));
+        list.scrollTop = top;
+        const info = $('#tb-info');
+        if (shown) {
+            const [h, hp, power, speed, small, big] = ANIMALS[shown], bar = (n, v) => `<span>${n}<i><u style="width:${Math.round(v * 100)}%"></u></i></span>`;
+            info.innerHTML = `<div class="tb-stats"><b>${shown}</b>${tag(h)}${bar('체력', (hp - 70) / 70)}${bar('힘', (power - .85) / .3)}${bar('빠르기', speed / 10)}</div>`
+                + [small, big].map(([label, kind, why], i) => `<p><b>${i ? '★ ' : ''}${label}</b> <em>${KINDS[kind].name}: ${KINDS[kind].note}</em><br><small>${why}.</small></p>`).join('');
+        } else info.innerHTML = '<p>동물을 누르면 기술을 볼 수 있어요.</p>';
+        const go = $('#tb-go');
+        go.disabled = picked.length < job.size;
+        go.textContent = picked.length < job.size ? `${job.size - picked.length}마리 더 골라요` : job.rival ? '⚔️ 승부 시작!' : '이 팀으로 정하기';
+    }
+    $('#tb-cancel').onclick = () => { const j = job; if (j?.ambush) sfx('flee'); close(); };
+    $('#tb-go').onclick = () => {
+        if (picked.length < job.size) return;
+        if (!job.demo) { const r = record(); r.team = picked.slice(); keep(r); }
+        if (!job.rival) return close();
+        fight(picked.slice());
+    };
+
+    /* ---------- 상성표 ---------- */
+    function openRing() {
+        const box = $('#tb-ring'), pos = RING.map((h, i) => { const a = -Math.PI / 2 + i / 5 * Math.PI * 2; return [50 + Math.cos(a) * 37, 50 + Math.sin(a) * 37]; });
+        const arrows = pos.map((p, i) => { const q = pos[(i + 1) % 5], at = t => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; return `<line x1="${at(.31)[0]}" y1="${at(.31)[1]}" x2="${at(.66)[0]}" y2="${at(.66)[1]}" marker-end="url(#tb-arrow)"/>`; }).join('');
+        box.innerHTML = `<div><h3>서식지 상성</h3><div class="tb-wheel"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="tb-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>${arrows}</svg>`
+            + RING.map((h, i) => `<span class="tb-tag" data-h="${h}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${HABITATS[h].icon} ${HABITATS[h].name}</span>`).join('') + '</div>'
+            + `<ul>${RING.map((h, i) => `<li>${tag(h)} ▶ ${tag(RING[(i + 1) % 5])}<small>${HABITATS[h].why}</small></li>`).join('')}</ul>`
+            + '<p>화살표 쪽으로 공격하면 피해가 1.5배, 거꾸로 공격하면 0.7배예요.</p><button type="button">닫기</button></div>';
+        box.hidden = false;
+        box.onclick = e => { if (e.target === box || e.target.closest('button')) box.hidden = true; };
+    }
+    $('.tb-ring-open').onclick = openRing;
+
+    /* ---------- 배틀 진행 ---------- */
+    let sides, names, skip = null, run = 0, deck, quiz = null, turnNo;
+    // 화면을 누르면 다음 장면으로 바로 넘어간다
+    const wait = ms => new Promise(done => { const t = setTimeout(end, ms); function end() { clearTimeout(t); skip = null; done(); } skip = end; });
+    $('#tb-fight').addEventListener('click', e => { if (skip && !e.target.closest('button')) skip(); });
+    const say = html => { $('#tb-say').innerHTML = html; };
+    const spot = i => $(`.tb-spot[data-side="${i}"]`);
+
+    // 그림마다 여백이 달라서, 실제로 그려진 부분을 재어 발끝을 땅에 맞춘다.
+    const boxes = {};
+    function measure(name) {
+        return boxes[name] ||= new Promise(done => {
+            const m = new Image();
+            m.onerror = () => done(null);
+            m.onload = () => {
+                try {
+                    const s = 96 / Math.max(m.naturalWidth, m.naturalHeight), c = document.createElement('canvas');
+                    const w = c.width = Math.max(1, Math.round(m.naturalWidth * s)), h = c.height = Math.max(1, Math.round(m.naturalHeight * s)), g = c.getContext('2d');
+                    g.drawImage(m, 0, 0, w, h);
+                    const d = g.getImageData(0, 0, w, h).data; let l = w, r = 0, t = h, b = 0;
+                    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 60) { l = Math.min(l, x); r = Math.max(r, x + 1); t = Math.min(t, y); b = Math.max(b, y + 1); }
+                    done(r > l ? { l, t, w: r - l, h: b - t, fw: w, fh: h } : null);
+                } catch (e) { done(null); }
+            };
+            m.src = img(name);
+        });
+    }
+    async function enter(i) {
+        const f = R.active(sides[i]), s = spot(i), body = s.querySelector('.tb-body'), pic = body.querySelector('img');
+        s.classList.remove('in', 'down'); s.style.visibility = 'hidden';
+        const b = await measure(f.name) || { l: 0, t: 0, w: 1, h: 1, fw: 1, fh: 1 }, k = 100 / Math.max(b.w, b.h * 1.06);
+        pic.src = img(f.name); pic.alt = f.name;
+        pic.style.cssText = `width:${b.fw * k}%;left:${50 - (b.l + b.w / 2) * k}%;bottom:${-(b.fh - b.t - b.h) * k}%`;
+        s.dataset.h = f.habitat; s.classList.toggle('float', FLOATS.has(f.name));
+        s.classList.toggle('flip', FACES_RIGHT.has(f.name) === (i === 1));
+        s.style.visibility = ''; void s.offsetWidth; s.classList.add('in');
+    }
+    function drawTop() {
+        $$('.tb-side').forEach((box, i) => {
+            const f = R.active(sides[i]), pct = f.hp / f.max * 100;
+            box.innerHTML = `<div class="tb-name"><small>${names[i]}</small><b>${f.name}</b>${tag(f.habitat)}</div>
+                <div class="tb-hp" data-low="${pct <= 25 ? 2 : pct <= 55 ? 1 : 0}"><u style="width:${box.dataset.pct || pct}%"></u><span>${f.hp} / ${f.max}</span></div>
+                <div class="tb-row"><div class="tb-chips">${sides[i].team.map((m, n) => `<span class="${n === sides[i].at ? 'on' : ''}${m.hp <= 0 ? ' out' : ''}"><img src="${thumb(m.name)}" alt="${m.name}"><u style="width:${m.hp / m.max * 100}%"></u></span>`).join('')}</div>
+                <div class="tb-energy" title="기운">${Array.from({ length: R.MAX_ENERGY }, (_, n) => `<i class="${n < f.energy ? 'on' : ''}"></i>`).join('')}</div>
+                <div class="tb-state">${f.guard ? '🛡️' : ''}${f.daze ? '💫' : ''}</div></div>`;
+            const u = box.querySelector('.tb-hp u'); void u.offsetWidth; u.style.width = pct + '%'; box.dataset.pct = pct;
+        });
+        $('#tb-turn').textContent = turnNo ? `${turnNo}턴` : 'VS';
+    }
+    function float(i, text, cls) { const d = el('div', 'tb-pop ' + cls, text); spot(i).appendChild(d); setTimeout(() => d.remove(), 1100); }
+    function effect(i, kind) {
+        const box = el('div', 'tb-fx ' + kind);
+        for (let n = 0; n < (calm ? 0 : 10); n++) { const s = el('i'), a = n / 10 * Math.PI * 2; s.style.cssText = `--dx:${Math.cos(a) * 90}%;--dy:${Math.sin(a) * 90}%;animation-delay:${n % 3 * 40}ms`; box.appendChild(s); }
+        spot(i).appendChild(box); setTimeout(() => box.remove(), 900);
+    }
+    const pulse = (node, cls, ms) => { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); setTimeout(() => node.classList.remove(cls), ms); };
+
+    function choices(items) {
+        const box = $('#tb-choices');
+        box.className = items.length > 3 ? 'four' : '';
+        return new Promise(done => box.replaceChildren(...items.map((it, n) => {
+            const b = el('button', it.cls || ''); b.type = 'button'; b.disabled = !!it.off; b.innerHTML = it.html;
+            b.onclick = () => { if (it.keep) return it.keep(); box.replaceChildren(); done(it.value); };
+            return b;
+        })));
+    }
+    const edgeNote = e => e > 1 ? '<em class="good">▲ 유리</em>' : e < 1 ? '<em class="bad">▼ 불리</em>' : '';
+    async function command() {
+        const me = R.active(sides[0]), foe = R.active(sides[1]), edge = R.matchup(me.habitat, foe.habitat);
+        const bench = sides[0].team.some((f, i) => i !== sides[0].at && f.hp > 0);
+        for (;;) {
+            say(`<b>${josa(me.name, '은', '는')}</b> 무엇을 할까요?` + (me.daze ? '<br><small>💫 방해를 받아 이번 기술이 약해져요.</small>' : `<br><small>작은 기술로 기운을 모아 ★ 큰 기술을 쓰세요.</small>`));
+            const skills = me.skills.map((s, i) => ({ value: { skill: i }, cls: s.big ? 'big' : 'small', off: !R.canUse(me, i),
+                html: `<b>${s.big ? '★ ' : ''}${s.label}</b><small>${KINDS[s.kind].name} ${edgeNote(edge)}<span>${s.big ? (R.canUse(me, i) ? '문제 맞히면 결정타!' : '기운 ●● 필요') : '기운 +1'}</span></small>` }));
+            const act = await choices([...skills,
+                { value: 'swap', cls: 'swap', off: !bench, html: '<b>교체하기</b><small>이번 턴을 써요</small>' },
+                { keep: openRing, cls: 'ring', html: '<b>상성표</b><small>누가 유리할까?</small>' }]);
+            if (act !== 'swap') return act;
+            const to = await chooseBench(true);
+            if (to !== null) return { swap: to };
+        }
+    }
+    function chooseBench(canCancel) {
+        const foe = R.active(sides[1]);
+        say(canCancel ? '누구와 바꿀까요?' : '다음은 누가 나갈까요?');
+        const list = sides[0].team.map((f, i) => ({ f, i })).filter(({ f, i }) => i !== sides[0].at && f.hp > 0).map(({ f, i }) => ({ value: i, cls: 'mate',
+            html: `<img src="${thumb(f.name)}" alt=""><span><b>${f.name}</b><small>${HABITATS[f.habitat].icon} ${HABITATS[f.habitat].name} · 체력 ${f.hp} ${edgeNote(R.matchup(f.habitat, foe.habitat))}</small></span>` }));
+        return choices(canCancel ? [...list, { value: null, cls: 'ring', html: '<b>돌아가기</b>' }] : list);
+    }
+
+    // 큰 기술을 쓸 때만 문제가 나온다. 틀려도 기술은 그대로 나간다.
+    async function ask(name, skill) {
+        const pile = deck[name] ||= [];
+        if (!pile.length) pile.push(...[...animalDB[name].q].sort(() => Math.random() - .5));
+        const q = pile.pop(), right = q.o[q.a];
+        let options = [...q.o];
+        if (hardMode) {
+            const extra = Object.values(animalDB).flatMap(a => a.q.flatMap(x => x.o.filter((_, i) => i !== x.a))).filter(o => !options.includes(o));
+            options.push(extra[Math.floor(Math.random() * extra.length)]);
+        }
+        options.sort(() => Math.random() - .5);
+        const id = quiz = {}, timer = hardMode && setTimeout(() => { if (quiz === id) $('#tb-choices [data-late]')?.click(); }, 15000);
+        say(`<small class="tb-quiz">결정타 찬스! <b>${name}</b> 문제${hardMode ? ' · 15초' : ''}</small><br>${q.q}`);
+        const wait4 = choices(options.map(o => ({ value: o, cls: 'answer', html: `<b></b>` })));
+        const buttons = $$('#tb-choices button');
+        buttons.forEach((b, i) => { b.firstChild.textContent = options[i]; });
+        const late = el('button'); late.type = 'button'; late.dataset.late = ''; late.hidden = true;
+        const answer = await Promise.race([wait4, new Promise(done => { late.onclick = () => { $('#tb-choices').replaceChildren(); done(null); }; $('#tb-choices').appendChild(late); })]);
+        clearTimeout(timer); quiz = null;
+        const ok = answer === right;
+        try {
+            if (ok) localStorage.setItem('quizCorrect', String(parseInt(localStorage.getItem('quizCorrect') || '0') + 1));
+            else localStorage.setItem('wrongQ_' + name + '_' + animalDB[name].q.indexOf(q), '1');
+        } catch (e) {}
+        sfx(ok ? 'correct' : 'wrong');
+        const note = el('span'); note.textContent = right;
+        say(ok ? `<b class="good">정답! 결정타!</b><br>${skill.label}의 힘이 세져요!` : `<b class="bad">${answer === null ? '시간이 다 됐어요.' : '아쉬워요.'}</b><br>정답은 <b>${note.innerHTML}</b>. 기술은 그대로 나가요!`);
+        await wait(ok ? 900 : 2200);
+        return ok;
+    }
+
+    async function perform(who, index) {
+        const me = R.active(sides[who]), foeSide = 1 - who, skill = me.skills[index];
+        let crit = false;
+        if (skill.big) crit = who === 0 ? await ask(me.name, skill) : Math.random() < .35;
+        const foeName = R.active(sides[foeSide]).name;
+        const call = $('#tb-call'); call.textContent = (skill.big ? '★ ' : '') + skill.label; call.dataset.side = who; pulse(call, 'show', 1300);
+        say(`<b>${me.name}</b>의 <b>${skill.label}</b>!<br><small>${skill.why}.</small>`);
+        sfx(skill.kind === 'swift' ? 'portal' : 'toss');
+        await wait(620);
+        pulse(spot(who), skill.kind === 'swift' ? 'dash' : 'lunge', 460);
+        await wait(190);
+        const r = R.use(sides, who, index, crit);
+        sfx('hit'); pulse(spot(foeSide), 'hurt', 450); effect(foeSide, crit ? 'crit' : 'hit');
+        if (crit) pulse($('#tb-stage'), 'shake', 420);
+        float(foeSide, '-' + r.dmg, crit ? 'crit' : '');
+        if (r.healed) { float(who, '+' + r.healed, 'heal'); effect(who, 'heal'); setTimeout(() => sfx('item'), 200); }
+        if (skill.kind === 'guard') effect(who, 'guard');
+        if (skill.kind === 'daze' && !r.down) effect(foeSide, 'daze');
+        drawTop();
+        const notes = [];
+        if (crit) notes.push('<b class="good">결정타!</b>');
+        if (r.edge > 1) notes.push('<b class="good">서식지 상성이 유리해요!</b>');
+        if (r.edge < 1) notes.push('<b class="bad">상성이 불리해서 피해가 적어요.</b>');
+        if (r.guarded) notes.push(`${josa(foeName, '이', '가')} 막아 냈어요!`);
+        if (r.healed) notes.push(`${josa(me.name, '이', '가')} 체력을 채웠어요.`);
+        if (skill.kind === 'guard') notes.push(`${josa(me.name, '은', '는')} 다음 공격에 대비해요.`);
+        if (skill.kind === 'daze' && !r.down) notes.push(`${foeName}의 다음 기술이 약해져요.`);
+        if (notes.length) say(`<b>${me.name}</b>의 <b>${skill.label}</b>!<br>${notes.slice(0, 3).join(' ')}`);
+        await wait(notes.length ? 1350 : 750);
+        return r.down;
+    }
+    async function change(i, to, first) {
+        R.swap(sides[i], to); delete $$('.tb-side')[i].dataset.pct;
+        drawTop(); sfx('open'); await enter(i);
+        const f = R.active(sides[i]);
+        say(i ? `${josa(names[1], '이', '가')} <b>${josa(f.name, '을', '를')}</b> 내보냈어요!` : `가자, <b>${f.name}</b>!`);
+        await wait(first ? 700 : 950);
+    }
+
+    async function fight(mine) {
+        const id = ++run, boost = job.demo || pLevel >= 6 ? 1 : pLevel < 3 ? .88 : .95;
+        sides = [R.side(mine, 1), R.side(job.foes, boost)]; names = [job.demo ? '나' : playerName, job.rival.name];
+        deck = {}; turnNo = 0;
+        $$('.tb-side').forEach(b => delete b.dataset.pct);
+        $('#tb-stage').dataset.area = job.area;
+        $('#tb-choices').replaceChildren(); $$('.tb-spot').forEach(s => { s.classList.remove('in', 'down'); s.style.visibility = 'hidden'; });
+        const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in';
+        show('fight'); drawTop(); GameAudio.play('boss');
+        say(`라이벌 <b>${job.rival.name}</b>: “${job.rival.hello}”`);
+        await wait(1900); if (id !== run) return;
+        rival.className = '';
+        await change(1, 0, true); await change(0, 0, true);
+        const style = { ...job.rival.style };
+        for (;;) {
+            turnNo++; drawTop();
+            const mineAct = await command(), foeAct = R.choose(sides, 1, style), acts = [mineAct, foeAct];
+            style.justSwapped = foeAct.swap !== undefined;
+            for (const who of R.order(sides, acts)) {
+                if (acts[who].down) continue;   // 쓰러진 자리에 새로 나온 동물은 다음 턴부터 움직인다
+                if (acts[who].swap !== undefined) { await change(who, acts[who].swap); continue; }
+                if (!await perform(who, acts[who].skill)) continue;
+                const lost = 1 - who;
+                acts[lost].down = true;
+                spot(lost).classList.add('down'); sfx('flee');
+                say(`<b>${josa(R.active(sides[lost]).name, '이', '가')}</b> 지쳐서 쉬러 갔어요.`);
+                await wait(1100);
+                if (R.beaten(sides[lost])) return finish(who === 0);
+                await change(lost, lost ? R.bestNext(sides, 1) : await chooseBench(false));
+            }
+        }
+    }
+
+    /* ---------- 결과와 보상 ---------- */
+    async function finish(won) {
+        const j = job, rival = $('#tb-rival');
+        rival.className = 'in'; spot(1).style.visibility = 'hidden';
+        say(`라이벌 <b>${j.rival.name}</b>: “${won ? j.rival.win : j.rival.lose}”`);
+        sfx(won ? 'caught' : 'wrong');
+        await wait(1900);
+        const lines = [];
+        if (j.demo) lines.push('체험판이라 보상과 기록은 남지 않아요.');
+        else if (won) {
+            // 지도에서 다시 겨루는 라이벌로 보상을 계속 받지 않도록, 큰 보상은 지역마다 처음 한 번만 준다. 우연히 만난 승부는 예전 보상 그대로다.
+            const r = record(), full = j.ambush || !r.regions[j.area], exp = full ? 150 : 30, before = pLevel;
+            r.wins++; if (!j.ambush) r.regions[j.area] = 1; keep(r);
+            if (full) { inventory['마스터 포충망'] += 1; lines.push('🎁 마스터 포충망 1개'); }
+            gainExp(exp);
+            lines.push(`✨ 경험치 +${exp}`);
+            if (pLevel > before) lines.push(`🎉 레벨 업! Lv.${pLevel}`);
+            lines.push(`라이벌전 ${r.wins}번째 승리`);
+        } else {
+            const f = R.active(sides[1]).habitat, best = RING[(RING.indexOf(f) + RING.length - 1) % RING.length];
+            lines.push('잃은 것은 없어요. 다시 도전할 수 있어요!', `💡 마지막 상대는 ${HABITATS[f].name} 동물이었어요. ${HABITATS[best].name} 동물이 유리해요.`);
+        }
+        const box = $('#tb-result'), card = el('div');
+        card.innerHTML = `<h3>${won ? '승리!' : '다음에 또 겨뤄요'}</h3><div class="tb-podium">${sides[0].team.map(f => `<img class="${f.hp > 0 ? '' : 'out'}" src="${img(f.name)}" alt="${f.name}">`).join('')}</div>`;
+        lines.forEach(t => card.appendChild(el('p', '', t)));
+        const row = el('footer'), again = el('button', '', '다시 겨루기'), done = el('button', 'main', j.demo ? '처음 화면으로' : '탐험 계속하기');
+        again.type = done.type = 'button';
+        again.onclick = () => { box.hidden = true; if (j.demo) demo(); else { const rival = j.rival; openPick({ ...j, ambush: false, foes: rivalTeam(j.area, j.size, caught().length >= 20), rival }); } };
+        done.onclick = () => { box.hidden = true; close(); };
+        if (won && !j.demo) row.append(done); else row.append(again, done);
+        card.appendChild(row); box.replaceChildren(card); box.hidden = false;
+    }
+
+    /* ---------- 열고 닫기 ---------- */
+    const curtain = () => document.getElementById('battle-curtain');
+    function behind(fn) {
+        const c = curtain(); if (!c) return fn();
+        c.className = 'close';
+        setTimeout(() => { fn(); c.className = 'open'; setTimeout(() => { c.className = ''; }, 420); }, 430);
+    }
+    function show(name) { view.style.display = 'block'; view.dataset.show = name; $('#tb-result').hidden = $('#tb-ring').hidden = true; }
+    function close() {
+        const j = job; run++; job = null; quiz = null;
+        behind(() => {
+            view.style.display = 'none';
+            if (j?.demo) { GameAudio.play('title'); return; }
+            document.getElementById('map-view').style.display = 'grid';
+            stopAllMovement(); locked = false; draw(); GameAudio.play(mapName);
+        });
+    }
+    function open(next) {
+        locked = true; stopAllMovement();
+        if (next.rival) { GameAudio.play('boss'); sfx('encounter'); } else sfx('open');
+        behind(() => { document.getElementById('map-view').style.display = 'none'; openPick(next); });
+    }
+    function challenge(who, ambush) {
+        const roster = caught(), size = Math.min(3, roster.length);
+        open({ rival: RIVALS[who], area: mapName, ambush, roster, size, foes: rivalTeam(mapName, size, roster.length >= 20) });
+    }
+    const canBattle = () => caught().length > 0;
+    const ambush = () => challenge(Math.random() < .5 ? 'minsu' : 'sujin', true);
+    function openTeam() {
+        if (locked || isMoving) return;
+        const roster = caught();
+        if (!roster.length) return msg('🐾 아직 팀을 만들 동물이 없어요. 풀밭에서 동물을 먼저 잡아 보세요!');
+        open({ roster, size: Math.min(3, roster.length) });
+    }
+    function demo() {
+        const roster = ['개구리', '벌', '두더지', '북극여우', '고슴도치', '독수리', '상어', '반달가슴곰', '전갈', '게', '문어', '카멜레온'];
+        const area = ['garden', 'pond', 'desert', 'forest', 'sea'][Math.floor(Math.random() * 5)];
+        const start = () => openPick({ demo: true, rival: RIVALS[Math.random() < .5 ? 'minsu' : 'sujin'], area, roster, size: 3, foes: rivalTeam(area, 3, false) });
+        if (view.style.display === 'block') start(); else { GameAudio.play('boss'); behind(start); }
+    }
+
+    /* ---------- 지도 위 라이벌 ---------- */
+    const here = () => isTutorialDone && SPOTS[mapName];
+    function placeRival(grid, w, h) {
+        const s = here(); if (!s) return;
+        const [who, x, y] = s, prop = { left: x + .04, top: y - .28, w: .92, h: 1.15, foot: y + .87, image: RIVALS[who].sprite };
+        _mapScenery = [..._mapScenery, prop];
+        const e = sceneryElement(prop, w, h); e.classList.add('tb-npc');
+        if (canBattle() && !record().regions[mapName]) e.appendChild(el('b', '', '!'));
+        grid.appendChild(e);
+    }
+    // 라이벌이 선 칸으로 걸어가면 말을 건다. 걸음을 막았으면 true.
+    function meet(x, y) {
+        const s = here(); if (!s || s[1] !== x || s[2] !== y) return false;
+        stopAllMovement();
+        if (canBattle()) challenge(s[0], false);
+        else msg(`라이벌 <b>${RIVALS[s[0]].name}</b>: 아직 동물이 없네? 한 마리라도 잡아 오면 상대해 줄게!`);
+        return true;
+    }
+
+    window.addEventListener('keydown', e => {
+        if (view.style.display !== 'block') return;
+        if (/^Arrow|^Key[WASD]$/.test(e.code)) { e.stopImmediatePropagation(); return; }
+        if (view.dataset.show !== 'fight' || !$('#tb-ring').hidden || !$('#tb-result').hidden) return;
+        if (/^[1-5]$/.test(e.key)) $$('#tb-choices button:not([hidden])')[e.key - 1]?.click();
+        else if ((e.key === ' ' || e.key === 'Enter') && skip) { e.preventDefault(); skip(); }
+    }, true);
+
+    return { SPOTS, ambush, canBattle, demo, meet, openTeam, placeRival };
+})();

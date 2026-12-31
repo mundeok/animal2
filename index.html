@@ -597,6 +597,7 @@
     <script src="static/pond-v1/pond.js"></script>
     <link rel="stylesheet" href="static/garden-v3/garden.css">
     <script src="static/garden-v3/garden.js"></script>
+    <link rel="stylesheet" href="static/team-battle/team-battle.css">
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
@@ -748,6 +749,7 @@
                 <div class="ui-buttons-container">
                     <div class="btn-ui" id="cabinet-btn" style="background:#fbbf24 !important; display:none;" onclick="openShinyTrophyCabinet()">🔍 조사하기</div>
                     <div class="btn-ui pokedex-btn" onclick="openPokedex()">📖 도감</div>
+                    <div class="btn-ui" id="team-btn" onclick="TeamBattle.openTeam()">🐾 팀</div>
                     <div class="btn-ui" id="hard-mode-btn" onclick="toggleHardMode()">🔬 박사</div>
                     <div class="btn-ui" id="reenc-btn" onclick="toggleReEncounter()">🔁 재조우</div>
                     <div class="btn-ui" style="background:#92400e !important;" onclick="openRanking()">🏆 랭킹</div>
@@ -1362,7 +1364,6 @@
         let observeUsedInBattle = false;
         let isObserveBuffActive = false;
         let finalQuizQuestions = [], finalQuizIndex = 0, finalQuizScore = 0, finalQuizBestScore = 0;
-        let isRivalBattle = false;
 
         /* ========== 레벨 기반 확률 및 전시관/라이벌 배틀 함수 ========== */
         function getDynamicEncounterRate() {
@@ -1478,99 +1479,8 @@
             }
         }
 
-        function rivalBattle() {
-            clearBattleRuntimeState();
-            isRivalBattle = true;
-            locked = true;
-            stg = 0;
-            hp = 100;
-            battleCorrectCount = 0;
-
-            const rivals = [
-                { name: '👦 라이벌 민수', sprite: 'static/remaster/rival-a.png' },
-                { name: '👧 과학부 수진', sprite: 'static/remaster/rival-b.png' }
-            ];
-            const curRival = rivals[Math.floor(Math.random() * rivals.length)];
-            curA = curRival.name; 
-
-            const fl = document.getElementById('encounter-flash');
-            if (fl) {
-                fl.style.background = '#dc2626';
-                fl.style.transition = 'none'; fl.style.opacity = '1'; fl.style.display = 'block';
-                setTimeout(() => { fl.style.transition = 'opacity 0.6s'; fl.style.opacity = '0'; setTimeout(() => { fl.style.display = 'none'; fl.style.background = '#fff'; }, 600); }, 300);
-            }
-            const gc = document.querySelector('.game-container');
-            gc.classList.remove('boss-shake'); void gc.offsetWidth; gc.classList.add('boss-shake');
-            setTimeout(() => gc.classList.remove('boss-shake'), 600);
-
-            // 복습 퀴즈 선정: 전체 동물 데이터베이스에서 무작위 5개 가져옴
-            const allQs = [];
-            Object.values(animalDB).forEach(animal => {
-                if (animal.q) {
-                    animal.q.forEach(q => allQs.push(q));
-                }
-            });
-            allQs.sort(() => Math.random() - 0.5);
-            currentBattleQuizzes = allQs.slice(0, 5);
-
-            document.getElementById('map-view').style.display = 'none';
-            document.getElementById('battle-view').style.display = 'flex';
-
-            const field = document.querySelector('.battle-field');
-            field.className = 'battle-field ' + mapName;
-            
-            const container = document.querySelector('.battle-container');
-            container.classList.add('is-boss');
-
-            const enemySprite = document.getElementById('enemy-sprite');
-            enemySprite.innerText = "";
-            enemySprite.style.backgroundImage = `url('${curRival.sprite}')`;
-            enemySprite.style.opacity = '1';
-            enemySprite.classList.remove('enemy-entrance', 'enemy-floating', 'monster-hit', 'monster-caught');
-            void enemySprite.offsetWidth;
-            enemySprite.classList.add('enemy-entrance');
-            setTimeout(() => { enemySprite.classList.remove('enemy-entrance'); enemySprite.classList.add('enemy-floating'); }, 820);
-
-            document.getElementById('enemy-name').innerText = curRival.name;
-
-            const enemyHp = document.getElementById('enemy-hp');
-            if (enemyHp) {
-                enemyHp.style.width = '100%';
-                enemyHp.style.background = '#22c55e';
-            }
-            document.getElementById('enemy-hp-panel').style.display = 'none';
-            document.getElementById('player-hp-panel').style.display = 'none';
-            document.getElementById('action-menu').style.display = 'none';
-            document.getElementById('quiz-box').style.display = 'none';
-            _unlockQuiz();
-            document.getElementById('msg-box-battle').classList.remove('split');
-
-            const introMsg = `📢 ${curRival.name}이(가)\n승부를 걸어왔다!\n(5문제 복습 배틀!)`;
-            type(introMsg, () => {
-                document.getElementById('battle-text').innerHTML += '<br><span class="blink-cursor">▼</span><span style="display:block;text-align:center;font-size:14px;color:#888;margin-top:6px;">화면을 탭하세요</span>';
-                wait = true;
-                document.getElementById('ui-panel').classList.add('waiting');
-            });
-        }
-
-        function rivalVictory() {
-            const o = document.getElementById('result-overlay');
-            const m = document.getElementById('result-msg');
-            o.style.display = 'flex';
-            inventory["마스터 포충망"] += 1;
-            m.innerHTML = `⚔️ 라이벌 배틀 승리!<br><span style="color:#fbbf24;">[마스터 포충망 ×1]</span> 획득!<br><span style="color:#4ade80;font-size:18px;">+150 EXP</span>`;
-            saveGame();
-            gainExp(150);
-            setTimeout(() => { o.style.display = 'none'; exitB(); }, 2500);
-        }
-
-        function rivalDefeat() {
-            const o = document.getElementById('result-overlay');
-            const m = document.getElementById('result-msg');
-            o.style.display = 'flex';
-            m.innerHTML = `패배...<br>라이벌이 비웃으며 지나갔다.<br><span style="color:#9ca3af;font-size:14px;">(패널티는 없습니다)</span>`;
-            setTimeout(() => { o.style.display = 'none'; exitB(); }, 2500);
-        }
+        // 라이벌전은 3대3 팀 배틀이다. 화면과 규칙은 static/team-battle/에 있다.
+        function rivalBattle() { TeamBattle.ambush(); }
 
         /* ========== 파이널 퀴즈 & 엔딩 시스템 ========== */
         function startFinalQuiz() {
@@ -2465,6 +2375,7 @@
             if (mapName === 'lab') appendLabScenery(grid, MAP_W, MAP_H);
             if (worldTheme && !paintedPond) WorldArt.appendGround(grid,mapName,curMap);
             if (worldTheme && !paintedPond) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
+            TeamBattle.placeRival(grid, MAP_W, MAP_H);
             visualX = px; visualY = py;   // ★ 맵 전환 시 시각 위치 스냅
             buildForeground(MAP_W, MAP_H);
             measureView();
@@ -2481,6 +2392,7 @@
             if (locked || isMoving) return;
             const nx = px + dx, ny = py + dy;
             if (nx < 0 || nx >= curMap[0].length || ny < 0 || ny >= curMap.length) return;
+            if (TeamBattle.meet(nx, ny)) return;
             const t = curMap[ny][nx];
 
             if (mapName === 'lab' && t === 10 && !isTutorialDone) {
@@ -2678,7 +2590,7 @@
             if (isSafeExplorationTile(t)) return;
 
             // ★ 깜짝 라이벌 배틀 조우 판정: 걸음당 1.0% 확률 (튜토리얼 완료 후, 과학실 이외 맵)
-            if (mapName !== 'lab' && isTutorialDone && Math.random() < 0.01) {
+            if (mapName !== 'lab' && isTutorialDone && Math.random() < 0.01 && TeamBattle.canBattle()) {
                 rivalBattle();
                 return;
             }
@@ -2902,12 +2814,7 @@
 
         function updateActionMenuMode() {
             const items = document.querySelectorAll('#action-menu .menu-item');
-            if (isRivalBattle) {
-                if (items[0]) items[0].innerText = '1. ⚔️ 퀴즈 승부! (5문제)';
-                if (items[1]) { items[1].innerText = '—'; items[1].style.opacity = '0.25'; items[1].style.pointerEvents = 'none'; }
-                if (items[2]) items[2].innerText = '3. 관찰하기';
-                if (items[3]) items[3].innerText = '4. 도망치다';
-            } else if (isReviewBattle) {
+            if (isReviewBattle) {
                 if (items[0]) items[0].innerText = '1. ⚔️ 도전! (4문제)';
                 if (items[1]) { items[1].innerText = '—'; items[1].style.opacity = '0.25'; items[1].style.pointerEvents = 'none'; }
                 if (items[2]) items[2].innerText = '3. 관찰하기';
@@ -3007,7 +2914,6 @@
             battleSessionId++;
             isShinyBattle  = false;
             isReviewBattle = false;
-            isRivalBattle  = false;
             // ★ shiny-enemy CSS 클래스 제거 (다음 배틀에 황금빛 잔류 방지)
             const _es = document.getElementById('enemy-sprite');
             if (_es) _es.classList.remove('shiny-enemy');
@@ -3060,7 +2966,7 @@
         if (enemySpriteEscape) {
             ['touchstart', 'pointerdown', 'click'].forEach(evType => {
                 enemySpriteEscape.addEventListener(evType, (e) => {
-                    if (!inQuizMode || isRivalBattle) return;
+                    if (!inQuizMode) return;
                     e.preventDefault();
                     e.stopPropagation();
                     inQuizMode = false;
@@ -3215,7 +3121,7 @@
                 }
 
                 const totalQuizzes = currentBattleQuizzes.length;
-                const dmg = isRivalBattle ? 20 : Math.floor(70 / totalQuizzes);
+                const dmg = Math.floor(70 / totalQuizzes);
                 hp -= dmg;
 
                 const enemyHpBar = document.getElementById('enemy-hp');
@@ -3224,17 +3130,6 @@
                 stg++;
                 setTimeout(() => {
                     if (stg >= currentBattleQuizzes.length) {
-                        if (isRivalBattle) {
-                            if (battleCorrectCount >= 4) {
-                                hp = 0; updateHpBar(enemyHpBar, hp);
-                                document.getElementById('battle-text').innerText = "승리했다! 라이벌을 상대로 이겼다!";
-                                setTimeout(() => rivalVictory(), 1000);
-                            } else {
-                                document.getElementById('battle-text').innerText = "아쉽다! 4문제 이상 맞히지 못해 패배했다...";
-                                setTimeout(() => rivalDefeat(), 1000);
-                            }
-                            return;
-                        }
                         if (isReviewBattle) {
                             hp = 0; updateHpBar(enemyHpBar, hp);
                             document.getElementById('battle-text').innerText = "완벽하다! 4문제 전부 맞혔다!";
@@ -3262,24 +3157,6 @@
                 const _ce = document.getElementById('combo-display'); if (_ce) _ce.classList.add('combo-hidden');
                 document.getElementById('battle-text').innerText = i === -1 ? "⏱️ 시간 초과!" : "틀렸어!";
                 setTimeout(() => {
-                    if (isRivalBattle) {
-                        const enemyHpBar = document.getElementById('enemy-hp');
-                        stg++;
-                        if (stg >= 5) {
-                            if (battleCorrectCount >= 4) {
-                                hp = 0; updateHpBar(enemyHpBar, hp);
-                                document.getElementById('battle-text').innerText = "승리했다! 라이벌을 상대로 이겼다!";
-                                setTimeout(() => rivalVictory(), 1000);
-                            } else {
-                                document.getElementById('battle-text').innerText = "아쉽다! 4문제 이상 맞히지 못해 패배했다...";
-                                setTimeout(() => rivalDefeat(), 1000);
-                            }
-                        } else {
-                            loadQ();
-                            _unlockQuiz();
-                        }
-                        return;
-                    }
                     if (isReviewBattle) {
                         document.getElementById('battle-text').innerText = "아쉽다! 도망쳐 버렸다...";
                         setTimeout(() => exitB(), 1000);
@@ -4079,6 +3956,9 @@
     </script>
 
     <script src="static/remaster/audio.js"></script>
+    <script src="static/team-battle/team-data.js"></script>
+    <script src="static/team-battle/team-rules.js"></script>
+    <script src="static/team-battle/team-battle.js"></script>
     <script src="static/remaster/remaster.js"></script>
 
     <!-- 퀘스트 완료 토스트 -->

@@ -164,14 +164,13 @@
         curtain.className = 'close';
         setTimeout(() => {
             f(...args);
-            if (mapName === 'pond') PondView.stage(field, args[0], isRivalBattle);
+            if (mapName === 'pond') PondView.stage(field, args[0]);
             if (mapName === 'garden') GardenView.stage(field, curA);
             curtain.className = 'open';
             setTimeout(() => { curtain.className = ''; }, 420);
         }, 430);
     };
     wrap('battle', behindCurtain(([name]) => animalDB[name]?.isBoss ? 'boss' : 'battle'));
-    wrap('rivalBattle', behindCurtain(() => 'boss'));
     wrap('startWrongReview', f => function () {
         f();
         if ($('battle-view').style.display === 'flex') {
