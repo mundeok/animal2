@@ -4,6 +4,9 @@ const WorldArt = (() => {
     const root = 'static/world-gpt-v1/';
     const habitatRoot='static/habitat-gpt-v2/';
     const refreshed=new Set(['pond','deepsea','desert','jungle']);
+    // These two keep their first-generation tiles but share the blended ground,
+    // so trails and ice no longer end in square cells.
+    const blendedTerrain={forest:'dry-3',polar:'dry-1'};
     // Tile IDs 33–42 follow the atlas order; underlying terrain stays separate.
     const seaTileNames=['rock-1','rock-2','rock-3','foam-rock','pier-end','boat','shell','starfish','seaweed','crab-hole'];
     const isSeaProp=t=>Number.isInteger(t)&&t>=33&&t<=42;
@@ -218,6 +221,8 @@ const WorldArt = (() => {
         }
         if(name==='deepsea')return t===6?2:t===28?1:0;
         if([0,5,10].includes(t))return name==='desert'?3:2;
+        if(name==='forest')return t===2?1:0;
+        if(name==='polar')return t===17?1:0;
         if(name==='desert')return Math.sin(x*.32)+Math.cos(y*.39)>.7?1:0;
         if(name==='jungle') {
             if(x<3||x>w-4||y<2||y>h-3)return 3;
@@ -238,7 +243,7 @@ const WorldArt = (() => {
         const size=32,w=map[0].length,h=map.length;
         const urls=name==='sea'
             ?Array.from({length:8},(_,i)=>`static/coast-gpt-v2/terrain-${i%4}-${Math.floor(i/4)}.png`)
-            :Array.from({length:4},(_,i)=>`${habitatRoot}${name}-ground-${i}.png`);
+            :Array.from({length:4},(_,i)=>blendedTerrain[name]?`${root}${blendedTerrain[name]}-${i}.png`:`${habitatRoot}${name}-ground-${i}.png`);
         const images=await Promise.all(urls.map(loadCoastTexture));
         const textures=images.map(img=>{
             const tile=document.createElement('canvas');tile.width=tile.height=size;
@@ -274,7 +279,7 @@ const WorldArt = (() => {
         return canvas;
     }
     function appendGround(grid,name,map) {
-        if(name!=='sea'&&!refreshed.has(name)) return;
+        if(name!=='sea'&&!refreshed.has(name)&&!blendedTerrain[name]) return;
         const canvas=document.createElement('canvas');
         canvas.className='world-composite';canvas.setAttribute('aria-hidden','true');
         grid.appendChild(canvas);
