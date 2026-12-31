@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>동물의 세계</title>
+    <link rel="preload" as="image" href="static/eco-v1/portraits.webp">
+    <link rel="preload" as="image" href="static/eco-v1/walk.webp">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/style.css">
     <style>
         #fade-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #000; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease-in-out; }
@@ -207,7 +209,7 @@
 
         #player { position: absolute; width: calc(100% / 9 * 1.0); height: calc(100% / 9 * 1.4); margin-top: calc(-100% / 9 * 0.4); margin-left: 0; z-index: 20; }
         #map-foreground { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; overflow: hidden; }
-        #player-inner { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: contain; background-repeat: no-repeat; background-position: bottom center; image-rendering: pixelated; }
+        #player-inner { position: absolute; inset: -8% -1% 0; image-rendering: auto; background: url('static/eco-v1/walk.webp') 0 0 / 500% 800% no-repeat; }
 
         /* 🚀 하단 터치 UI 영역 완벽 고정 */
         .map-ui-bottom { position: fixed; bottom: calc(3vmin + env(safe-area-inset-bottom, 20px)); left: 50%; transform: translateX(-50%); width: 90vw; max-width: 800px; display: flex; align-items: flex-end; gap: 2vmin; z-index: 100; pointer-events: auto; }
@@ -312,7 +314,9 @@
 
         .sprite-enemy { position: absolute; top: max(20px, 3vmin); right: max(30px, 4vmin); width: min(200px, 28vmin); height: min(200px, 28vmin); background-size: contain; background-repeat: no-repeat; background-position: bottom center; image-rendering: pixelated; z-index: 5; }
         .enemy-status { position: absolute; top: max(15px, 2vmin); left: max(15px, 2vmin); width: min(320px, 48%); background: #fff; border: 6px solid #1a1a1a; border-radius: 8px; border-bottom-right-radius: 20px; padding: clamp(6px, 1.2vmin, 10px) clamp(8px, 1.5vmin, 15px); z-index: 15; display: none; }
-        .sprite-player { position: absolute; bottom: max(20px, 3vmin); left: max(30px, 4vmin); width: min(240px, 32vmin); height: min(240px, 32vmin); background-image: url('static/player_back.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; image-rendering: pixelated; z-index: 10; transform: none; }
+        .sprite-player { position: absolute; bottom: max(20px, 3vmin); left: max(30px, 7vmin); width: min(180px, 24vmin); height: min(240px, 32vmin); z-index: 10; }
+        .sprite-player, .explorer-card::before { background: url('static/eco-v1/portraits.webp') 0 100% / 200% 200% no-repeat; }
+        .sprite-player[data-explorer="girl"] { background-position: 100% 100%; }
         .player-status { position: absolute; bottom: max(10px, 2vmin); right: max(15px, 2vmin); width: min(340px, 48%); background: #fff; border: 6px solid #1a1a1a; border-radius: 8px; border-top-left-radius: 20px; padding: clamp(6px, 1.2vmin, 10px) clamp(8px, 1.5vmin, 15px); z-index: 15; display: none; }
 
         .hp-container, .exp-container { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -466,8 +470,35 @@
             100% { transform: translateY(105vh) scale(0.4); opacity: 0; }
         }
 
-        #title-content { display: flex; flex-direction: column; align-items: center;
-            gap: clamp(18px, 4.5vmin, 36px); z-index: 2; padding: 24px; }
+        #title-content { display: flex; flex-direction: column; align-items: center; z-index: 2;
+            width: min(92vw, clamp(264px, 58vmin, 350px)); gap: clamp(16px, 3vh, 28px); }
+        #explorer-picker { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: 12px; }
+        #explorer-heading { grid-column: 1 / -1; color: #fffbe6; text-align: center; font-size: clamp(18px, 3.4vmin, 25px);
+            text-shadow: 0 2px 2px #112d26, 0 0 8px #112d26; }
+        #explorer-picker label { position: relative; cursor: pointer; }
+        #explorer-picker input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+        .explorer-card { display: grid; place-items: center; border: 3px solid #c7e3d6; border-radius: 14px;
+            background: #e7f4e9ed; box-shadow: 0 5px 0 #143b36; padding: 6px; }
+        .explorer-card::before { content: ''; height: clamp(94px, 20vmin, 148px); aspect-ratio: 3 / 4; background-position: 0 0; }
+        #explorer-girl + .explorer-card::before { background-position: 100% 0; }
+        #explorer-picker input:checked + .explorer-card { border-color: #ffc64d; background: #fff7d7; box-shadow: 0 5px 0 #885325; }
+        #explorer-picker input:checked + .explorer-card::after { content: '✓'; position: absolute; top: 6px; right: 6px;
+            background: #17634c; color: white; border-radius: 50%; font: bold 16px/23px sans-serif; width: 23px; text-align: center; }
+        #explorer-picker input:focus-visible + .explorer-card { outline: 3px solid white; outline-offset: 3px; }
+        #title-buttons { width: 100%; }
+        #title-buttons .t-btn { width: 100%; min-width: 0; padding-inline: 6px; }
+        @media (max-height: 500px) {
+            #title-content { gap: 12px; }
+            #title-buttons .t-btn { padding-block: 8px; }
+            #explorer-picker { gap: 8px; }
+            .explorer-card::before { height: min(24vh, 100px); }
+            #title-footer { display: none; }
+        }
+        @media (max-height: 500px) and (min-width: 480px) {
+            #title-content { width: min(94vw, 610px); flex-direction: row; gap: 20px; }
+            #explorer-picker, #title-buttons { flex: 1; }
+            .explorer-card::before { height: min(32vh, 126px, 23vw); }
+        }
 
         #title-logo { text-align: center; animation: titleSlideIn 0.7s cubic-bezier(0.2,0.9,0.3,1.05) both; }
         #title-main { font-size: clamp(34px, 9vmin, 66px); color: #ffe346; letter-spacing: 2px;
@@ -587,7 +618,6 @@
         .blended-ground > .world-structure { z-index:2; }
         #player { width: calc(100% / 9); height: calc(100% / 9 * 1.25); margin-top: calc(-100% / 9 * .25); }
         #player::before { content: ''; position: absolute; bottom: -2%; left: 23%; width: 54%; height: 14%; background: #273e3445; border-radius: 50%; }
-        #player-inner { background-size: 100% 100%; }
 
     </style>
     <script src="static/world-art.js?v=habitats-v2-bridge"></script>
@@ -695,15 +725,26 @@
                 <span class="t-animal">🦊</span>
                 <span class="t-animal">🦈</span>
             </div>
+            <div id="explorer-picker" role="radiogroup" aria-labelledby="explorer-heading">
+                <div id="explorer-heading">탐험가를 골라요</div>
+                <label>
+                    <input type="radio" name="explorer" id="explorer-boy" value="boy" aria-label="겨자색 조끼를 입은 남자아이" checked>
+                    <span class="explorer-card" aria-hidden="true"></span>
+                </label>
+                <label>
+                    <input type="radio" name="explorer" id="explorer-girl" value="girl" aria-label="산호색 조끼를 입은 여자아이">
+                    <span class="explorer-card" aria-hidden="true"></span>
+                </label>
+            </div>
             <div id="title-buttons">
                 <!-- 저장 있을 때: 계속하기 + 새 게임 -->
-                <div id="t-continue" class="t-btn t-btn-primary" style="display:none">
+                <button type="button" id="t-continue" class="t-btn t-btn-primary" style="display:none">
                     <span>▶ 계속하기</span>
                     <span id="t-save-info"></span>
-                </div>
+                </button>
                 <!-- 저장 없을 때: 시작하기만 -->
-                <div id="t-start" class="t-btn t-btn-primary">▶ 시작하기</div>
-                <div id="t-newgame" class="t-btn t-btn-secondary" style="display:none">✦ 새 게임</div>
+                <button type="button" id="t-start" class="t-btn t-btn-primary">▶ 시작하기</button>
+                <button type="button" id="t-newgame" class="t-btn t-btn-secondary" style="display:none">✦ 새 게임</button>
                 <div id="t-ranking" class="t-btn t-btn-secondary" onclick="openRanking()" style="display:none; border-color:#fbbf24; color:#fbbf24;">🏆 명예의 전당</div>
             </div>
             <div id="title-footer">2026 과학탐구 · 동물의 세계 탐험 프로젝트</div>
@@ -864,7 +905,7 @@
     </div>
 
     <!-- 리셋 확인 모달 -->
-    <div id="modal-confirm" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center;">
+    <div id="modal-confirm" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:12000; justify-content:center; align-items:center;">
         <div style="background:#fff; border:8px solid #1a1a1a; border-radius:16px; padding:30px 25px; width:90%; max-width:420px; text-align:center; font-family:'NeoDunggeunmo',monospace;">
             <p id="modal-confirm-msg" style="font-size:clamp(15px,4vmin,20px); margin-bottom:25px; line-height:1.8;"></p>
             <div style="display:flex; gap:15px; justify-content:center;">
@@ -1333,12 +1374,13 @@
             if (enemyHp) updateHpBar(enemyHp, hp);
             setTimeout(() => { loadQ(); _unlockQuiz(); }, 500);
         }
-        let charFrame = 0, charDir = 0;
+        let explorerId = 'boy', charFrame = 0, charDir = 0;
         let visualX = 7, visualY = 12;   // ★ 시각적 위치 (소수점 허용, 부드러운 이동용)
         let isMoving = false;            // 이동 애니메이션 진행 중 여부
         let heldDir = null;              // 현재 누르고 있는 방향
         const TILE_MOVE_MS = 180;
-        let walkStartedAt = null;        // 타일 1칸 이동 시간 (ms)
+        let nextFoot = 0;
+        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
         let playerName = "탐험가"; 
         let isTutorialDone = false;  
         let currentBattleQuizzes = []; 
@@ -1888,7 +1930,7 @@
         function saveGame() {
             const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught);
             const data = { pLevel, pExp, maxExp, inventory, earnedBadges, playerName, isTutorialDone, hardMode, reEncounterMode, finalQuizBestScore, shinyDB,
-                           mapName, px, py, charDir }; // ★ 맵 위치 저장
+                           mapName, px, py, charDir, explorerId };
             localStorage.setItem('beastGame_animals', JSON.stringify(caught));
             localStorage.setItem('beastGame_player', JSON.stringify(data));
             updateRanking();
@@ -1911,6 +1953,7 @@
                     };
                     earnedBadges = sData.earnedBadges || [];
                     playerName = sData.playerName || "탐험가";
+                    explorerId = sData.explorerId === 'girl' ? 'girl' : 'boy';
                     isTutorialDone    = sData.isTutorialDone    || false;
                     hardMode          = sData.hardMode          || false;
                     reEncounterMode   = sData.reEncounterMode   !== undefined ? sData.reEncounterMode : true;
@@ -1924,7 +1967,7 @@
                             curMap  = mapLookup[sData.mapName];
                             px = sData.px ?? 7;
                             py = sData.py ?? 12;
-                            charDir = sData.charDir ?? 0;
+                            charDir = [0, 1, 2, 3].includes(sData.charDir) ? sData.charDir : 0;
                         }
                     }
                 }
@@ -2014,10 +2057,15 @@
         }
 
         function setPlayerFrame(frame, dir) {
-            const inner = document.getElementById('player-inner');
-            if (!inner) return;
-            // 개별 PNG → CSS contain으로 표시 (방향별 크기 달라도 항상 풀 캐릭터 표시)
-            inner.style.backgroundImage = `url('static/garden-gpt-v1/explorer-${dir}-${frame}.png')`;
+            // 5열(정지, 두 발의 중간·최대 보폭) × 8행(아래·왼쪽·오른쪽·위 × 두 탐험가).
+            const row = (explorerId === 'girl' ? 4 : 0) + dir;
+            charFrame = frame;
+            document.getElementById('player-inner').style.backgroundPosition = `${frame * 25}% ${row * 100 / 7}%`;
+        }
+
+        function applyExplorer() {
+            document.getElementById('player-sprite').dataset.explorer = explorerId;
+            setPlayerFrame(0, charDir);
         }
 
         // 나무/장애물 레이어 데이터 (draw()에서 채워짐)
@@ -2131,24 +2179,26 @@
             });
         }
 
+        const directions = { down: [0,1,0], left: [-1,0,1], right: [1,0,2], up: [0,-1,3] };
         function dpadMove(dir) {
+            if (!directions[dir] || document.getElementById('title-view').style.display !== 'none' ||
+                document.getElementById('modal-name').style.display === 'flex' ||
+                document.getElementById('modal-confirm').style.display === 'flex') return;
             if (document.getElementById('battle-view') && document.getElementById('battle-view').style.display === 'flex') return;
             if (document.getElementById('pokedex-view') && document.getElementById('pokedex-view').style.display === 'flex') return;
-            const p = document.getElementById('player');
-            let dx = 0, dy = 0;
-            if (dir === 'down')  { dy =  1; charDir = 0; p.style.transform = "scaleX(1)"; }
-            if (dir === 'left')  { dx = -1; charDir = 1; p.style.transform = "scaleX(1)"; }
-            if (dir === 'right') { dx =  1; charDir = 2; p.style.transform = "scaleX(1)"; }
-            if (dir === 'up')    { dy = -1; charDir = 3; p.style.transform = "scaleX(1)"; }
             heldDir = dir;
-            if (!isMoving && !locked) doMove(dx, dy);
+            if (isMoving || locked) return;
+            const [dx, dy, facing] = directions[dir];
+            charDir = facing;
+            setPlayerFrame(0, charDir);
+            doMove(dx, dy);
         }
 
 /* 🚀 하이브리드 이동 엔진 */
         // 방향 해제 → 현재 애니메이션이 끝난 후 자동으로 멈춤
         function stopAllMovement() {
             heldDir = null;
-            if (!isMoving) { walkStartedAt = null; charFrame = 0; setPlayerFrame(0, charDir); }
+            if (!isMoving) setPlayerFrame(0, charDir);
         }
 
         let _hybridInited = false;
@@ -2444,14 +2494,14 @@
             isMoving = true;
             const startX = visualX, startY = visualY;
             let startTime = null;
+            const stride = nextFoot ? [0, 3, 4, 3, 0] : [0, 1, 2, 1, 0];
+            nextFoot = 1 - nextFoot;
 
             function animStep(now) {
-                if (!startTime) startTime = now;
+                if (startTime === null) startTime = now;
                 const ratio = Math.min((now - startTime) / TILE_MOVE_MS, 1);
-                // 걷기 프레임 자동 순환
-                if (walkStartedAt === null) walkStartedAt = now;
-                const f = [0, 1, 0, 3][Math.floor((now - walkStartedAt) / 105) % 4];
-                if (f !== charFrame) { charFrame = f; setPlayerFrame(charFrame, charDir); }
+                const f = reducedMotion?.matches ? 0 : stride[Math.round(ratio * 4)];
+                if (f !== charFrame) setPlayerFrame(f, charDir);
                 // 보간 이동
                 visualX = startX + dx * ratio;
                 visualY = startY + dy * ratio;
@@ -2463,11 +2513,10 @@
                     px = nx; py = ny;
                     visualX = nx; visualY = ny;
                     isMoving = false;
-                    if (!heldDir) { walkStartedAt = null; charFrame = 0; setPlayerFrame(0, charDir); }
                     updateVisualPos();
                     check(WorldArt.encounterTile(mapName,curMap,nx,ny));
                     // 방향 유지 중이면 즉시 다음 칸 이동
-                    if (heldDir && !locked) requestAnimationFrame(() => dpadMove(heldDir));
+                    if (heldDir && !locked) requestAnimationFrame(() => { if (heldDir) dpadMove(heldDir); });
                 }
             }
             requestAnimationFrame(animStep);
@@ -3710,7 +3759,9 @@
             const newBtn    = document.getElementById('t-newgame');
             const saveInfo  = document.getElementById('t-save-info');
 
-            const hasSave = !!(localStorage.getItem('beastGame_player') && isTutorialDone);
+            document.getElementById('explorer-' + explorerId).checked = true;
+            // 이름을 저장한 뒤 박사님을 만나기 전에 나가도 같은 탐험가로 이어서 시작한다.
+            const hasSave = !!localStorage.getItem('beastGame_player');
             if (hasSave) {
                 const caught = Object.values(animalDB).filter(d => d.isCaught).length;
                 const normalTotal = Object.values(animalDB).filter(d => !d.isBoss).length;
@@ -3743,6 +3794,8 @@
 
         function _startFromTitle(isNew) {
             const titleEl = document.getElementById('title-view');
+            if (titleEl.style.opacity === '0' || document.getElementById('modal-confirm').style.display === 'flex') return;
+            explorerId = document.getElementById('explorer-girl').checked ? 'girl' : 'boy';
             if (isNew) {
                 const _rankBak2 = localStorage.getItem('beastGame_rankings');
                 localStorage.clear();
@@ -3760,7 +3813,17 @@
                 if (_hBtn) { _hBtn.classList.remove('active'); _hBtn.innerText = '🔬 박사'; }
                 const _rBtn = document.getElementById('reenc-btn');
                 if (_rBtn) { _rBtn.classList.remove('safe'); _rBtn.innerText = '🔁 재조우'; }
+            } else {
+                // 계속하기에서는 캐릭터만 반영한다. 도감·위치·랭킹은 다시 쓰지 않는다.
+                try {
+                    const saved = JSON.parse(localStorage.getItem('beastGame_player'));
+                    if (saved && saved.explorerId !== explorerId) {
+                        saved.explorerId = explorerId;
+                        localStorage.setItem('beastGame_player', JSON.stringify(saved));
+                    }
+                } catch (e) { console.warn('탐험가 선택을 저장하지 못했습니다.', e); }
             }
+            applyExplorer();
             // 맵 먼저 그려두고 타이틀 페이드아웃
             draw(); updatePlayerUI(); initHybridControls();
             try { localStorage.setItem('visited_lab', '1'); localStorage.setItem('visited_garden', '1'); } catch(e) {}
@@ -3774,14 +3837,19 @@
                         saveGame();
                         msg(`⚡ <b>오프닝 튜토리얼</b><br>화면 아무 곳이나 가고 싶은 방향으로 터치(클릭)해서 <b>[👨‍🔬 박사님]</b>께 말을 거세요!`);
                     });
+                } else if (!isTutorialDone) {
+                    msg('🌿 과학실 위쪽에 있는 <b>박사님</b>께 가서 탐험 장비를 받아요!');
                 } else {
                     const _areas = MAP_LABELS;
-                    msg(`👦 <b>${playerName}</b> 탐험가님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);
+                    msg(`🌿 <b>${playerName}</b> 탐험가님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);
                 }
             }, 550);
         }
 
         window.onkeydown = (e) => {
+            // 타이틀에서 화살표는 탐험가 선택, 이름 입력 중에는 커서 이동에 사용한다.
+            if (document.getElementById('title-view').style.display !== 'none' ||
+                document.getElementById('modal-name').style.display === 'flex') return;
             // 파이널 퀴즈 중 숫자키로 답 선택
             const fqOverlay = document.getElementById('final-quiz-overlay');
             if (fqOverlay && fqOverlay.style.display === 'flex') {
@@ -3798,8 +3866,7 @@
         };
         window.onkeyup = (e) => {
             if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
-                heldDir = null;
-                if (!isMoving) { walkStartedAt = null; charFrame = 0; setPlayerFrame(0, charDir); }
+                stopAllMovement();
             }
         };
 
@@ -3953,12 +4020,8 @@
         }
 
         window.onload = () => {
-            // 스프라이트 사전 로드
-            [0, 1, 2, 3].forEach(dir => {
-                for (let f = 0; f < 4; f++) new Image().src = `static/garden-gpt-v1/explorer-${dir}-${f}.png`;
-            });
-            setPlayerFrame(charFrame, charDir);
             loadGame();
+            applyExplorer();
             loadQuestState();
             renderQuestPanel();
             // 저장된 모드 설정 → 버튼 UI 반영
