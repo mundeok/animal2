@@ -19,12 +19,13 @@ label{font-size:14px}select{font:inherit;border:2px solid #35554b;border-radius:
 article{width:min(100%,var(--width))}iframe{width:100%;height:var(--height,680px);display:block;border:0}
 p{margin:8px 0;text-align:center;font:14px/1.5 system-ui,sans-serif;color:#b5d9cc}
 @media(max-width:650px){header{justify-content:center}body{padding:12px 0}}
+button{font:inherit;border:0;padding:8px 12px;border-radius:6px;background:#ffda7b;color:#173730;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
 <header><h1>포획 체험 · 세 화면 비교</h1>
-<label>화면 너비 <select id="width"><option>320</option><option selected>360</option><option>390</option></select> px</label></header>
+<button id="toggle">흔적 탐험 보기</button><label>화면 너비 <select id="width"><option>320</option><option selected>360</option><option>390</option></select> px</label></header>
 <section>
 <article><h2><a href="../animal-catch.html#a=garden&i=1&gold=1">배추흰나비 ↗</a></h2><iframe title="배추흰나비" src="../animal-catch.html#a=garden&i=1&gold=1"></iframe></article>
 <article><h2><a href="../animal-catch.html#a=pond&i=3">붕어 ↗</a></h2><iframe title="붕어" src="../animal-catch.html#a=pond&i=3"></iframe></article>
@@ -39,6 +40,18 @@ function resize(){
  document.documentElement.style.setProperty('--height',({320:568,360:640,390:730})[width.value]+'px');
 }
 width.onchange=resize;resize();
+const toggle=document.getElementById('toggle'),frames=[...document.querySelectorAll('article')];
+const original=frames.map(node=>[node.querySelector('a').textContent,node.querySelector('iframe').getAttribute('src')]);
+let walk=false;
+toggle.onclick=()=>{
+ walk=!walk;toggle.textContent=walk?'포획 체험 보기':'흔적 탐험 보기';
+ frames.forEach((node,i)=>{
+  const [name,src]=walk?[['연못 ↗','../animal-catch.html#walk=1&a=pond'],['화단 ↗','../animal-catch.html#walk=1&a=garden'],['바닷속 ↗','../animal-catch.html#walk=1&a=deepsea&night=1&girl=1']][i]:original[i];
+  const a=node.querySelector('a'),frame=node.querySelector('iframe');
+  a.textContent=name;a.href=src;frame.title=name.slice(0,-2);frame.src=src;
+ });
+};
+
 </script>
 </body>
 </html>

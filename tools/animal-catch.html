@@ -18,6 +18,9 @@
 <script defer src="static/atlas-v1/engine.js"></script>
 <script defer src="static/atlas-v1/art.js"></script>
 <script defer src="static/catch-v1/effects.js"></script>
+<link rel="stylesheet" href="static/catch-v1/trail.css">
+<script defer src="static/catch-v1/tracks.js"></script>
+<script defer src="static/catch-v1/trail.js"></script>
 <script defer src="static/catch-v1/play.js"></script>
 </head>
 <body>
@@ -29,7 +32,33 @@
       <button id="girl" aria-label="탐험가 변경"><i data-art="hat"></i>변경</button>
     </nav>
   </header>
-  <div class="console">
+  <section class="console" id="trail" aria-label="흔적 탐험" hidden>
+    <div class="picker trail-head">
+      <select aria-label="탐험 지역" id="region"></select>
+      <div id="localCount"></div>
+      <button id="album"><i data-art="book"></i><span id="count"></span></button>
+    </div>
+    <div id="landscape">
+      <canvas id="terrain" width="1152" height="960" role="img" aria-label="탐험 지도"></canvas>
+      <div id="signals"></div>
+      <div id="mapBusy" role="status">지도를 펼치는 중…</div>
+    </div>
+    <div class="trail-panel">
+      <div class="paper" role="status"><div>
+        <h2 id="hint"></h2><p id="stepTip"></p>
+      </div></div>
+      <div class="trail-actions">
+        <button class="act primary" id="follow"></button>
+        <button class="act" id="doors" aria-label="이어지는 길 보기"><i data-art="boot"></i>길 찾기</button>
+      </div>
+      <div id="exits" hidden></div>
+    </div>
+  </section>
+  <dialog id="ledger" aria-labelledby="ledgerTitle">
+    <div class="ledger-head"><h2 id="ledgerTitle">내 관찰 수첩</h2><button id="closeBook">닫기</button></div>
+    <div id="prints"></div>
+  </dialog>
+  <div class="console" id="encounter">
     <div class="picker">
       <select aria-label="지역" id="area"></select>
       <button aria-label="이전 동물" id="prior">◀</button>
@@ -79,7 +108,7 @@
       <button id="sound" aria-pressed="false" aria-label="효과음">소리 끔</button>
       <button id="motion" aria-pressed="true">움직임 켬</button>
     </div>
-    <p><a id="atlas" href="tools/atlas-check.html">지도 보기</a> · 시연용으로 저장되지 않아요.</p>
+    <p><a id="switchView" href="tools/animal-catch.html#walk=1">흔적 탐험</a> · <a id="atlas" href="tools/atlas-check.html">지도 보기</a> · 시연용 · 저장 안 됨</p>
   </footer>
 </main>
 </body>

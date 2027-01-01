@@ -1,0 +1,49 @@
+/* The map uses its own tile proportions (including the square underground map). */
+#game.trip{max-width:620px}
+#game.trip.on-map{max-width:min(610px,max(440px,calc(113svh - 306px)))}
+#game.trip:not(.on-map) .picker,#game.trip:not(.on-map) nav,#game.trip #gold,#game.trip #master{display:none}
+#game.trip #actions .map-link{grid-column:1/-1}
+#game.trip #actions .act{min-height:49px}
+#game .trail-head{grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding:6px}
+#game .trail-head select{font-size:clamp(15px,3.8cqw,18px);padding-left:10px}
+#localCount,#album{display:flex;align-items:center;justify-content:center;gap:6px;font-size:clamp(13px,3.5cqw,17px)}
+#localCount{color:#ffe9b9}
+#album i{width:1.42em}
+#landscape{position:relative;isolation:isolate;overflow:hidden;border-block:2px solid #c4a056}
+#terrain{height:auto;image-rendering:auto;cursor:crosshair;touch-action:manipulation}
+#mapBusy{display:grid;place-content:center;position:absolute;inset:0;background:#163a34;text-align:center}
+.signal{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(40px,11cqw,58px);aspect-ratio:1;isolation:isolate}
+.signal i{width:70%;aspect-ratio:1;background:#ffde79;border-radius:48% 48% 48% 13%;transform:rotate(-45deg);border:2px solid #342b18;
+ box-shadow:inset -2px 2px #fff6bd,-2px 2px #2435224d,0 0 0 2px #fff5bc;animation:floatPin 1.7s ease-in-out infinite}
+.signal svg{width:75%;transform:rotate(45deg)}
+.signal.rare i{background:#f3c8ff;box-shadow:inset -2px 2px white,0 0 0 2px #ffe7ff,0 0 12px 4px #feccff}
+.signal:disabled{pointer-events:none}
+.signal.target{opacity:.18}
+@keyframes floatPin{0%,100%{translate:0 -4%}50%{translate:0 -17%}}
+#game.still .signal i{animation:none}
+.trail-panel,.trail-actions,#exits{display:grid;gap:8px}
+.trail-panel{padding:9px}
+.trail-actions{grid-template-columns:1.48fr 1fr}
+.trail-actions .act{min-height:49px;font-size:clamp(14px,4.2cqw,18px);gap:6px}
+.trail-panel .paper{min-height:78px;padding:12px 17px}
+#stepTip{font:550 clamp(13px,3.55cqw,16px)/1.4 system-ui,sans-serif;margin-top:4px;color:#495747}
+#exits{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:5px;padding-top:3px}
+#exits button,#closeBook{background:#325e4f;font:14px/1.4 var(--dot);color:#faf6e5;border-radius:6px;min-height:42px;padding:5px 10px}
+#ledger{position:fixed;width:min(94vw,610px);max-height:80svh;overflow:auto;overscroll-behavior:contain;padding:0;background:#f5eace;color:var(--ink);border:4px solid #113731;border-radius:13px;box-shadow:0 4px #091e21}
+#ledger::backdrop{background:#071e21c9}
+.ledger-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fff6de;padding:9px 14px;border-bottom:2px solid #cdb990}
+#prints{padding:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:12px}
+#prints figure{margin:0;max-width:235px;justify-self:center;background:#fffef4;padding:7px;box-shadow:0 2px 3px #5940224a;border-radius:3px;font-size:15px}
+#prints canvas{height:auto;image-rendering:auto}
+#prints figcaption{padding:7px 2px 2px}
+#prints small{display:block;font:13px/1.42 system-ui,sans-serif;color:#45534a;margin-top:4px}
+#prints p{grid-column:1/-1;padding:8px;font:16px/1.5 system-ui,sans-serif}
+#game.trip footer{flex-wrap:wrap;justify-content:space-around}
+#game.trip footer p{text-align:center}
+@media(max-width:360px){
+ #game .trail-head{gap:5px}
+ #game .trail-head button{padding:3px 6px}
+ .trail-panel{padding:7px}
+ .trail-panel .paper{min-height:73px;padding:10px 13px}
+ #game.trip footer p{font-size:11px}
+}

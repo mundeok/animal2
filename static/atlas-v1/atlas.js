@@ -118,6 +118,11 @@
     const r=p.r,ports=$('ports'),seen=new Set();ports.replaceChildren();
     $('swim').hidden=!['sea','pond'].includes(r.id);
     $('swim').textContent='개구리 수집 '+(swim?'후':'전');press($('swim'),swim);press($('mask'),mask);
+    $('beginTrail').onclick=()=>{
+      const url=new URL('tools/animal-catch.html',document.baseURI);
+      url.hash=new URLSearchParams({walk:1,a:r.id,...(girl?{girl:1}:{}),...(night?{night:1}:{})});
+      location.href=url.href;
+    };
     hint(tip());
     const reach=Atlas.paths(r,p.pos,swim);
     r.tiles.forEach((row,y)=>[...row].forEach((_,x)=>{
@@ -159,7 +164,7 @@
     document.querySelector('main').className=mode;
     $('book').hidden=false;panels[1].el.hidden=!duo;$('trail').hidden=!map;$('duo').hidden=!duo;
     $('areas').hidden=duo;$('subjects').hidden=mode!=='meet';
-    $('note').textContent=map?'이동만 확인할 수 있어요. 동물을 보려면 위의 ‘동물 만나기’를 눌러 주세요.':
+    $('note').textContent=map?'‘흔적 따라 동물 만나기’를 누르면 이 지역 출발점에서 탐험을 시작해요.':
       duo?'각 그림 위에서 지역과 동물을 바꿀 수 있어요. 휴대폰에서는 위아래로 보여요.':'지역을 바꿔도 선택한 친구는 함께 이동해요.';
     for(const [id,on] of Object.entries({meet:mode==='meet',walk:map,pair:duo,boy:!girl,girl,day:!night,night}))press($(id),on);
     for(const [id,name] of [['minsu','민수'],['sujin','수진'],['wild','']])press($(id),panels.every(v=>name?v.r.actors[v.n].name===name:!friend(v.r.actors[v.n])));

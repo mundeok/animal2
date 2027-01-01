@@ -13,11 +13,24 @@
   }
   async function json(src){const r=await fetch(src);if(!r.ok)throw Error(src);return r.json()}
   const [areas,catalog]=await Promise.all([json('static/atlas-v1/layout.json'),json('static/catch-v1/catalog.json')]);
-  const fx=catchArt(make,atlasArt(Atlas,make,load),pondNet),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const art=atlasArt(Atlas,make,load),fx=catchArt(make,art,pondNet),reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const all=areas.flatMap(r=>r.actors.map((a,i)=>({r,a,i,data:catalog[a.name]}))).filter(t=>t.data);
   const active=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
   let current,scene,version=0,playing=null,mode='',girl=false,night=false,gold=false,motion=!reduced.matches;
   let hp=100,index=0,master=false,buttons=[],missed=new Set();
+  let trip=false;
+  function showMap(region){
+    version++;stop();scene=null;buttons=[];mode='walk';
+    for(const [id,state] of Object.entries({girl,night}))active(id,state);
+    trail.show(region);
+  }
+  const trail=fieldTrip({areas,all,art,settings:()=>({girl,night,motion}),
+    day:()=>{night=false;showMap()},
+    meet:item=>{
+      gold=!item.data.boss&&Math.random()<.02;
+      choose(item);
+    }
+  });
   const tool=()=>master?4:current.data.tool;
   const label=()=>gold?'황금 '+current.a.name:current.a.name;
   const roll=()=>Math.random()<fx.rate(current.data,hp,master);
@@ -25,11 +38,14 @@
     playing?.cancel();playing=null;fieldSound.hush();
   }
   function url(){
+    if(trip)return;
     const p=new URLSearchParams({a:current.r.id,i:current.i});
     if(girl)p.set('girl',1);if(night)p.set('night',1);
     $('atlas').href=new URL('tools/atlas-check.html#mode=meet&'+p,document.baseURI).href;
     if(gold)p.set('gold',1);if(master)p.set('master',1);
-    history.replaceState(null,'','#'+p);
+    const here=new URL(location.href);here.hash=String(p);history.replaceState(null,'',here);
+    p.delete('gold');p.delete('master');p.set('walk',1);
+    here.hash=String(p);$('switchView').href=here.href;
   }
   function view(kind,kicker,line,detail='',list=false){
     const focus=actions.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
@@ -61,6 +77,10 @@
     add(done?'다시 풀기':index?'이어 풀기':'퀴즈 풀기','bag','book',()=>{
       if(done){index=0;hp=100;missed.clear()}quiz()
     });
+    if(trip){
+      add('지도로 돌아가기','map-link leave','boot',()=>showMap());
+      return;
+    }
     add('성공 예시','try-scene','star',()=>toss(true,true));
     add('탈출 예시','try-scene','replay',()=>toss(false,true));
   }
@@ -90,17 +110,23 @@
     if(success){
       fx.render(field,scene,k,true);
       fx.photo($('photo'),field,scene);
+      if(trip)trail.record(current,label(),$('photo'));
       $('photo').setAttribute('aria-label','관찰한 '+label());
       $('species').textContent=label();$('site').textContent=current.r.name;
       $('trait').textContent=current.data.look;
       const subject=current.a.name,last=subject.charCodeAt(subject.length-1);
       view('record','발견 완료',label()+((last-44032)%28?'을':'를')+' 기록했어!',
-        gold?'금빛은 게임 속 특별한 모습이야.':current.r.name+' · '+fx.names[k],true);
+        trip&&subject==='개구리'?'이제 연못과 바다에서 헤엄칠 수 있어!':gold?'금빛은 게임 속 특별한 모습이야.':current.r.name+' · '+fx.names[k],true);
       void journal.offsetWidth;journal.classList.add('open');fieldSound.cue('stamp',motion ? .48 : 0);
     }else{
       fx.render(field,scene,k,false,end);
       view('escaped',fx.names[k],scene.water?'물속으로 사라졌어!':scene.air?'멀리 날아갔어!':scene.burrow?'땅속으로 숨었어!':'아쉽게 놓쳤어!',
         hp>=40?'퀴즈로 체력을 낮추고 다시 해 보자.':'다시 한 번 도전해 볼까?',true);
+    }
+    if(trip){
+      if(!success)add('다시 도전','primary','replay',menu);
+      add('탐험 계속하기',success?'primary':'leave','boot',()=>showMap());
+      return;
     }
     add('다시 만나기','primary','hat',menu);
     add('포획 다시 보기','leave','replay',()=>toss(success,true));
@@ -152,11 +178,20 @@
       if(id!==version)return;
       console.error(error);$('loading').textContent='그림을 불러오지 못했어.';
       add('다시 시도','primary','replay',()=>choose(item,example));
+      if(trip)add('지도로 돌아가기','leave','boot',()=>showMap());
     }
   }
   function read(){
     const p=new URLSearchParams(location.hash.slice(1));
     girl=p.has('girl');night=p.has('night');gold=p.has('gold');master=p.has('master');
+    trip=p.get('walk')==='1';
+    $('game').classList.toggle('trip',trip);
+    $('switchView').textContent=trip?'동물별 체험':'흔적 탐험';
+    if(trip){
+      master=gold=false;
+      showMap(areas.find(r=>r.id===p.get('a'))||areas[0]);return;
+    }
+    trail.leave();
     const region=all.filter(t=>t.r.id===p.get('a'));
     choose(region.find(t=>t.i===Number(p.get('i')))||region[0]||all[0],p.get('show'));
   }
@@ -170,15 +205,20 @@
   $('animal').onchange=()=>choose(all.find(t=>t.r===current.r&&t.i===Number($('animal').value)));
   for(const [id,d] of [['prior',-1],['following',1]])$(id).onclick=()=>choose(all[(all.indexOf(current)+all.length+d)%all.length]);
   $('master').onclick=()=>{master=!master;url();active('master',master);if(scene&&mode!=='quiz'&&mode!=='right')menu()};
-  $('girl').onclick=()=>{girl=!girl;choose(current,'',false)};
-  $('night').onclick=()=>{night=!night;choose(current,'',false)};
+  $('girl').onclick=()=>{girl=!girl;if(trail.open)showMap();else choose(current,'',false)};
+  $('night').onclick=()=>{night=!night;if(trail.open)showMap();else choose(current,'',false)};
   $('gold').onclick=()=>{gold=!gold;choose(current,'',false)};
   $('motion').onclick=()=>setMotion(!motion);
   reduced.addEventListener?.('change',e=>setMotion(!e.matches));
   addEventListener('hashchange',read);
   addEventListener('keydown',e=>{
     if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
-    if(e.key==='Escape'&&scene){if(playing)playing.finish();else menu()}
+    if(trail.open){trail.keys(e);return}
+    if(e.key==='Escape'&&scene){
+      if(playing)playing.finish();
+      else if(trip&&['record','escaped','menu'].includes(mode))showMap();
+      else menu();
+    }
     if(/^[1-4]$/.test(e.key))buttons[+e.key-1]?.click();
   });
   setMotion(motion);read();
