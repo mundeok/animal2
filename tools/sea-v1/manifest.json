@@ -1,0 +1,54 @@
+{
+  "id": "sea-v1",
+  "title": "바다 탐험",
+  "baseBranch": "remaster",
+  "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
+  "files": [
+    {
+      "path": "static/sea-v1/map.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/sea-v1/map.webp"
+    },
+    {
+      "path": "static/sea-v1/beach.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/sea-v1/beach.webp"
+    },
+    {
+      "path": "static/sea-v1/mudflat.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/sea-v1/mudflat.webp"
+    },
+    {
+      "path": "static/sea-v1/channel.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/sea-v1/channel.webp"
+    },
+    {
+      "path": "tools/sea-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/sea-v1/README.md"
+    },
+    {
+      "path": "tools/sea-v1/layout-proposal.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/sea-v1/layout-proposal.json"
+    },
+    {
+      "path": "tools/sea-check.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/sea-check.html"
+    }
+  ],
+  "previous": [
+    {
+      "id": "polar-v1",
+      "manifest": "tools/polar-v1/manifest.json"
+    },
+    {
+      "id": "desert-v1",
+      "manifest": "tools/desert-v1/manifest.json"
+    },
+    {
+      "id": "forest-v1",
+      "manifest": "tools/forest-v1/manifest.json"
+    },
+    {
+      "id": "underground-v1",
+      "manifest": "tools/underground-v1/manifest.json"
+    }
+  ]
+}
