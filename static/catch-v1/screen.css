@@ -42,3 +42,8 @@ footer a{color:#f8eac6}
   #game nav button{padding-inline:7px}
   #trait{font-size:12px}
 }
+
+#stage[data-encounter="rare"] #wild{background:#24244e;color:#edffff;border-color:#83f4ec;box-shadow:inset 0 -.15em #7257b6,0 .2em #10292050}
+#stage[data-encounter="rare"] :is(#title,.meter){color:#defffa}
+#stage[data-encounter="gold"] #wild{background:#fff2b4;border-color:#9d571a;box-shadow:inset 0 -.15em #ffc44d,0 .2em #10292050}
+#stage[data-encounter="gold"] #title{color:#633409}

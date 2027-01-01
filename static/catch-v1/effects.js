@@ -76,7 +76,62 @@ function catchArt(make,art,net){
     return {base,bg,sprite,wet,level,dive,key,water,air,ground,burrow,sy:sy*.4,gold,night,
       frog:actor.name==='개구리',type:actor.type,x:(b.x+b.w/2)*.4,y:(b.y+b.h)*.4,w:b.w*.4,h:b.h*.4};
   }
-  function render(canvas,p,tool,success,at=-1){
+  // Draw behind the animal so its markings and the waterline stay readable.
+  function arrival(g,{x,y,w,h,gold},t){
+    const cy=y-h/2,r=Math.max(w,h)*.52+9;
+    const strength=ease(unit(t*7))*ease(unit((1-t)*3));
+    g.save();
+    g.translate(x,cy);
+    g.globalAlpha=strength;
+    const light=g.createRadialGradient(0,0,0,0,0,r*2.3);
+    light.addColorStop(0,gold?'#fffcac':'#afffff');
+    light.addColorStop(.45,gold?'#ffbd4566':'#3673d15e');
+    light.addColorStop(1,gold?'#53211245':'#100f42a8');
+    g.fillStyle=light;g.fillRect(-x,-cy,384,256);
+    if(gold){
+      g.save();
+      g.rotate(.4*t);
+      for(let i=0;i<18;i++){
+        g.rotate(pi/9);
+        const len=r*(i%2?1.65:2.5),width=len*.085;
+        const ray=g.createLinearGradient(0,0,len,0);
+        ray.addColorStop(0,'#fffaccaa');ray.addColorStop(1,'#ffe07600');g.fillStyle=ray;
+        g.beginPath();g.moveTo(0,0);g.lineTo(len,-width);g.lineTo(len,width);g.fill();
+      }
+      g.restore();
+    }else{
+      for(const delay of [0,.22]){
+        const f=unit((t-delay)/.64);
+        g.globalAlpha=strength*Math.sin(pi*f);
+        const size=r*(.65+.94*(1-(1-f)**2));
+        for(let k=0;k<4;k++){
+          const a=k*pi/2+f*.55;
+          g.beginPath();g.arc(0,0,size,a,a+1.32);
+          g.strokeStyle='#544bb6';g.lineWidth=4;g.stroke();
+          g.strokeStyle='#adfffc';g.lineWidth=1.8;g.stroke();
+        }
+      }
+    }
+    for(let i=0;i<18;i++){
+      const f=unit((t-(i*7%11)*.036)/.59);
+      if(f===0||f===1)continue;
+      const a=i*pi/9+(gold?0:.32*f),pulse=Math.sin(pi*f);
+      const dist=r*(.72+(gold ? .68 : .90)*Math.sqrt(f));
+      const px=Math.round(Math.cos(a)*dist),py=Math.round(Math.sin(a)*dist-(gold?f*17:0));
+      g.globalAlpha=strength*pulse;
+      const s=Math.ceil((i%3?4:7)*pulse);
+      if(gold)glow(g,px,py,s);
+      else{
+        for(let j=-s;j<=s;j++){
+          const half=Math.floor((s-Math.abs(j))*.66);
+          g.fillStyle='#553990';g.fillRect(px-half-1,py+j,half*2+3,1);
+          g.fillStyle=j<0?'#f5f8ff':'#b88bff';g.fillRect(px-half,py+j,half*2+1,1);
+        }
+      }
+    }
+    g.restore();
+  }
+  function render(canvas,p,tool,success,at=-1,intro=null){
     const {base,bg,sprite,wet,level,dive,water,air,ground,burrow,sy,gold,night,x,y,w,h}=p;
     const g=canvas.getContext('2d'),{beats,reveal}=net.timing(gold),live=at>=0;
     const time=at-reveal,lose=live&&!success&&time>=0,escaped=lose?unit((time-70)/760):0;
@@ -89,6 +144,7 @@ function catchArt(make,art,net){
     g.save();g.setTransform(canvas.width/384,0,0,canvas.height/256,0,0);
     g.translate(mx,my);g.scale(zoom,zoom);g.lineCap=g.lineJoin='round';
     g.drawImage(base,0,0,384,256);
+    if(intro!==null)arrival(g,p,intro);
     let swing=0,count=0;
     for(let i=0;i<3;i++){
       const f=unit((at-beats[i])/328);

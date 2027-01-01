@@ -41,7 +41,25 @@
   const tool=()=>master?4:current.data.tool;
   const label=()=>gold?'황금 '+current.a.name:current.a.name;
   const roll=()=>Math.random()<fx.rate(current.data,hp,master);
+  let entrance=0;
+  function clearEntrance(){
+    if(!entrance)return;
+    cancelAnimationFrame(entrance);entrance=0;
+    if(scene)fx.render(field,scene,tool(),false);
+  }
+  function introduce(){
+    if(!motion||(!current.data.boss&&!gold))return;
+    const start=performance.now();
+    function frame(now){
+      const t=Math.max(0,(now-start)/1450);
+      if(t>=1){clearEntrance();return}
+      fx.render(field,scene,tool(),false,-1,t);
+      entrance=requestAnimationFrame(frame);
+    }
+    entrance=requestAnimationFrame(frame);
+  }
   function stop(){
+    clearEntrance();
     playing?.cancel();playing=null;fieldSound.hush();
   }
   function url(){
@@ -55,6 +73,7 @@
     here.hash=String(p);$('switchView').href=here.href;
   }
   function view(kind,kicker,line,detail='',list=false){
+    clearEntrance();
     const focus=actions.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
     mode=kind;buttons=[];actions.replaceChildren();actions.classList.toggle('list',list);
     $('kicker').textContent=kicker;$('line').textContent=line;$('detail').textContent=detail;
@@ -162,12 +181,13 @@
     playing=pondNet.sequence({gold,success,update,cue:fieldSound.cue,tail:scene.water?'water':null,
       paint:at=>fx.render(field,scene,k,success,at),done:()=>result(success)});
   }
-  async function choose(item,example='',reset=true){
+  async function choose(item,example='',reset=true,showIntro=reset){
     const id=++version;stop();scene=null;current=item;
     if(reset){hp=100;index=0;missed.clear()}
     const {r,a,data}=item;
     if(data.boss)gold=false;
     $('game').classList.toggle('gold',gold);
+    $('stage').dataset.encounter=data.boss?'rare':gold?'gold':'normal';
     $('area').value=r.id;
     $('animal').replaceChildren(...all.filter(t=>t.r===r).map(t=>new Option(t.a.name,t.i)));
     $('animal').value=item.i;
@@ -181,7 +201,7 @@
       scene=next;$('loading').hidden=true;
       if(example==='catch'||example==='escape'){
         url();toss(example==='catch',true);
-      }else menu();
+      }else{menu();if(showIntro)introduce()}
     }catch(error){
       if(id!==version)return;
       console.error(error);$('loading').textContent='그림을 불러오지 못했어.';
@@ -209,7 +229,7 @@
   function setMotion(on){
     motion=on;active('motion',motion);$('motion').textContent='움직임 '+(motion?'켬':'끔');
     $('game').classList.toggle('still',!motion);
-    if(!motion)playing?.finish();
+    if(!motion){clearEntrance();playing?.finish()}
   }
   $('area').replaceChildren(...areas.map(r=>new Option(r.name,r.id)));
   $('area').onchange=()=>choose(all.find(t=>t.r.id===$('area').value));
@@ -218,7 +238,7 @@
   $('master').onclick=()=>{master=!master;url();active('master',master);if(scene&&mode!=='quiz'&&mode!=='right')menu()};
   $('girl').onclick=()=>{girl=!girl;if(trail.open)showMap();else choose(current,'',false)};
   $('night').onclick=()=>{night=!night;if(trail.open)showMap();else choose(current,'',false)};
-  $('gold').onclick=()=>{gold=!gold;choose(current,'',false)};
+  $('gold').onclick=()=>{gold=!gold;choose(current,'',false,gold)};
   $('motion').onclick=()=>setMotion(!motion);
   reduced.addEventListener?.('change',e=>setMotion(!e.matches));
   addEventListener('hashchange',read);
