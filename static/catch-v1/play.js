@@ -24,7 +24,7 @@
     for(const [id,state] of Object.entries({girl,night}))active(id,state);
     trail.show(region);
   }
-  const trail=fieldTrip({areas,all,art,settings:()=>({girl,night,motion}),
+  const trail=fieldTrip({areas,all,art,visit:showMap,settings:()=>({girl,night,motion}),
     day:()=>{night=false;showMap()},
     async makeSample(item){
       const pic=make(248,190),frame=make(960,640);
@@ -218,7 +218,8 @@
     if(trip){
       master=gold=false;
       showMap(areas.find(r=>r.id===p.get('a'))||areas[0]);
-      if(p.get('album')==='fox')trail.demo();
+      if(p.get('album')==='guide')trail.guide();
+      else if(p.get('album')==='fox')trail.demo();
       else if(p.get('album')==='badge')trail.preview(areas.find(r=>r.id===p.get('a'))||areas[0]);
       return;
     }

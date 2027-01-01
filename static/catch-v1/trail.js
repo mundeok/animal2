@@ -3,7 +3,7 @@ function fieldTrip(options){
   'use strict';
   const {areas,all,art,settings,meet,day}=options;
   const $=id=>document.getElementById(id),cv=$('terrain'),T=animalTracks(Atlas),book=new Map();
-  const photos=fieldAlbum({areas,all,book,makeSample:options.makeSample}),album=photos.open;
+  const photos=fieldAlbum({areas,all,book,visit:options.visit,makeSample:options.makeSample}),album=photos.open;
   const zone=id=>areas.find(r=>r.id===id),canSwim=()=>book.has('개구리');
   const routeFrom=()=>Atlas.paths(r,pos,canSwim());
   let r,pos,dir,land,plan,version=0,stepId=0,open=false;
@@ -36,7 +36,7 @@ function fieldTrip(options){
     holder.replaceChildren();follow.replaceChildren();
     $('localCount').textContent='이곳 '+(entries.length-remaining)+'/'+entries.length;
     $('count').textContent=book.size+'/'+all.length;
-    $('album').setAttribute('aria-label','내 수첩 '+book.size+'종');
+    $('album').setAttribute('aria-label','동물 도감 '+book.size+'종');
     marks.forEach(({xy},i)=>{
       const b=document.createElement('button'),pin=document.createElement('i');
       b.className='signal'+(special?' rare':'');
@@ -130,7 +130,7 @@ function fieldTrip(options){
     }
     requestAnimationFrame(step);
   }
-  $('album').onclick=album;
+  $('album').onclick=photos.guide;
   $('region').replaceChildren(...areas.map(o=>new Option(o.name,o.id)));
   $('region').onchange=()=>show(zone($('region').value));
   $('doors').onclick=()=>{const list=$('exits');list.hidden=!list.hidden;$('doors').setAttribute('aria-expanded',String(!list.hidden))};
@@ -143,5 +143,5 @@ function fieldTrip(options){
     const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
     if(d){e.preventDefault();walk([pos[0]+d[0],pos[1]+d[1]])}
   }
-  return {show,leave,record:photos.record,album,preview:photos.preview,demo:photos.demo,keys,get open(){return open}};
+  return {show,leave,record:photos.record,album,guide:photos.guide,preview:photos.preview,demo:photos.demo,keys,get open(){return open}};
 }

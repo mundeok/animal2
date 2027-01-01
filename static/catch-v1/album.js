@@ -100,6 +100,63 @@ function fieldAlbum(options){
     dialog.scrollTop=0;
     $('ledgerTitle').focus({preventScroll:true});
   }
+  const numbers=new Map(all.map(({a},i)=>[a.name,'No.'+String(i+1).padStart(2,'0')]));
+  function panorama(r){
+    const image=el('span','guide-view');
+    // regions.webp stacks nine equal-height crops in layout order.
+    image.style.backgroundPosition='center '+areas.indexOf(r)*100/(areas.length-1)+'%';
+    return image;
+  }
+  function tabs(active){
+    const nav=el('div','guide-tabs');
+    for(const [name,fn,icon] of [['지역 도감',guide,'book'],['내 사진',open,'lens'],['배지',shelf,'star']]){
+      const tab=button(name,fn);
+      tab.prepend(pondIcon(icon));
+      if(active===fn)tab.setAttribute('aria-current','page');
+      nav.append(tab);
+    }
+    content.append(nav);
+  }
+  function guide(){
+    turn++;page=book;area='';
+    begin('동물 도감 · '+book.size+'/'+all.length,'guide-grid');
+    tabs(guide);
+    for(const r of areas){
+      const {n,total,earned}=progress(r);
+      const tile=button('',()=>habitat(r),'guide-place');
+      const bar=el('span','guide-meter');
+      bar.style.setProperty('--done',100*n/total+'%');
+      tile.append(panorama(r),el('strong','',r.name),el('span','',n+' / '+total),bar);
+      if(earned)tile.append(fieldPin(r.id));
+      content.append(tile);
+    }
+    content.append(el('p','book-tip','지역을 눌러 어떤 동물이 숨어 있는지 살펴봐.'));
+    if(book.size<2)content.append(button('두 여우 비교 예시',demo,'book-wide'));
+  }
+  function habitat(r){
+    area=r.id;
+    const {n,total}=progress(r);
+    begin(r.name+' 도감 · '+n+'/'+total,'book-grid habitat-grid');
+    const row=el('div','book-row');
+    row.append(button('‹ 지역 도감',guide),button('여기서 탐험',()=>{
+      dialog.close();options.visit(r);
+    }));
+    content.append(row);
+    for(const item of all.filter(t=>t.r===r)){
+      const a=item.a,entry=book.get(a.name);
+      if(entry){
+        content.append(card(entry,()=>single(entry,r),'크게 보기'));
+        continue;
+      }
+      const tile=el('div','instant unknown'),scene=el('span','guide-shadow');
+      const img=el('img','shadow-animal');
+      img.alt='';img.src=a.file;
+      if(a.flipX)img.style.transform='scaleX(-1)';
+      scene.append(panorama(r),img,el('span','serial',numbers.get(a.name)));
+      tile.append(scene,el('strong','','???'),el('span','book-meta',item.data.boss?'희귀 동물':'아직 못 만났어'));
+      content.append(tile);
+    }
+  }
   function facts(e){
     const p=el('p','book-fact',e.look);
     if(e.gold)p.append(el('small','','금빛은 게임 속 모습이야.'));
@@ -110,7 +167,10 @@ function fieldAlbum(options){
     if(action)frame.setAttribute('aria-label',e.label+' '+caption);
     const meta=el('span','book-meta',e.place+' · '+(e.night?'밤':'낮'));
     if(e.rare||e.gold)meta.append(el('span',e.rare?'rare-mark':'gold-mark',e.rare?'희귀':'황금'));
-    frame.append(e.photo,el('strong','',e.label),meta);
+    const scene=el('span','guide-shot');
+    scene.append(e.photo,el('span','serial',numbers.get(e.name)));
+    if(e.gold||e.rare)frame.classList.add(e.gold?'gilded':'special');
+    frame.append(scene,el('strong','',e.label),meta);
     return frame;
   }
   function progress(r){
@@ -120,6 +180,7 @@ function fieldAlbum(options){
   function shelf(){
     const completed=areas.filter(r=>progress(r).earned).length;
     begin('탐험 배지 · '+completed+'/'+areas.length,'pin-grid');
+    tabs(shelf);
     for(const r of areas){
       const {n,total,earned}=progress(r);
       const tile=button('',()=>{area=r.id;list()},'pin-tile'+(earned?' earned':''));
@@ -160,9 +221,7 @@ function fieldAlbum(options){
       }
       region.value=area;
       region.onchange=()=>{area=region.value;list();$('prints').querySelector('select').focus()};
-      const pins=button('탐험 배지 '+areas.filter(r=>progress(r).earned).length+'/'+areas.length,shelf,'pin-link');
-      pins.prepend(fieldPin(areas.find(r=>r.id===area)?.id||areas[0].id));
-      content.append(pins,region);
+      tabs(open);content.append(region);
     }
     if(!entries.length){
       const p=el('div','empty-note');p.append(pondIcon('lens'),
@@ -178,18 +237,22 @@ function fieldAlbum(options){
     }
     if(!example&&!first&&book.size<2)content.append(button('두 여우 비교 예시',demo,'book-wide'));
   }
-  function single(e){
+  function single(e,origin=null){
     if(area&&e.area!==area)area='';
     begin(page===samples?'사진 예시':'관찰 사진','book-detail');
     const entries=M.filter(page,area),index=entries.indexOf(e);
     const bar=el('div','book-row');
-    bar.append(button('‹ 목록',()=>list()),el('span','',index+1+' / '+entries.length));
-    content.append(bar,card(e),facts(e));
+    bar.append(button(origin?'‹ 지역 목록':'‹ 목록',()=>origin?habitat(origin):list()),el('span','',index+1+' / '+entries.length));
+    const note=facts(e);
+    const heading=el('strong','fact-heading','관찰할 특징');
+    heading.prepend(pondIcon('lens'));
+    note.prepend(heading);
+    content.append(bar,card(e),note);
     if(page.size>1)content.append(button('다른 동물과 비교',()=>list(e),'book-wide'));
     if(entries.length>1){
       const nav=el('div','book-row');
-      nav.append(button('◀ 이전',()=>single(entries[(index-1+entries.length)%entries.length])),
-        button('다음 ▶',()=>single(entries[(index+1)%entries.length])));
+      nav.append(button('◀ 이전',()=>single(entries[(index-1+entries.length)%entries.length],origin)),
+        button('다음 ▶',()=>single(entries[(index+1)%entries.length],origin)));
       content.append(nav);
     }
   }
@@ -243,5 +306,5 @@ function fieldAlbum(options){
   }
   $('closeBook').onclick=()=>dialog.close();
   dialog.onclose=()=>{turn++;page=book;area='';content.replaceChildren()};
-  return {record,open,demo,preview:r=>award(r,true)};
+  return {record,open,guide,demo,preview:r=>award(r,true)};
 }
