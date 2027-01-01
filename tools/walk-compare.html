@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>탐험가 움직임 비교 · 동물의 세계</title>
+<style>
+@font-face{font-family:Dot;src:url(static/remaster/font/Galmuri11-Bold.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#0d2d2b;color:#fff5d5;font:16px/1.5 Dot,sans-serif;word-break:keep-all}
+main{max-width:1040px;padding:18px;margin:auto}
+header,nav,.controls,.time,footer{display:flex;align-items:center;justify-content:space-between;gap:7px}
+h1{font-size:clamp(18px,4vw,27px);margin:0}
+a{color:#b7ebc6;font-size:14px}
+button,select{background:#234f46;color:#fffbe6;min-height:42px;border:1px solid #528271;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer;box-shadow:0 3px #061f1c}
+button[aria-pressed=true],#pause{background:#ffdb83;color:#423117;border-color:#f4bf57;box-shadow:0 3px #a76a37}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff}
+nav{margin:16px 0}
+nav button{flex:1}
+#panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0;position:relative;overflow:hidden;border:3px solid #87a696;border-radius:9px;background:#173e36}
+figure+figure{border-color:#ffdb83}
+figcaption{position:absolute;top:0;left:0;background:#15352fee;color:white;padding:3px 9px;border-radius:0 0 7px;font-size:14px}
+figure+figure figcaption{color:#422e16;background:#ffdb83}
+canvas{display:block;width:100%;image-rendering:pixelated}
+.time{margin:10px 0;font-size:13px;color:#d5f6dc}
+input{accent-color:#ffdb83;flex:1;min-width:0;height:28px;cursor:pointer}
+.controls>*{flex:1;min-width:0}
+#hint{padding:11px 14px;background:#fff4d5;color:#253d31;border-radius:6px;font:600 15px/1.5 system-ui,sans-serif;margin:16px 0 0}
+#moment{margin-top:10px;width:100%;color:#ffe094}
+footer{margin-top:10px;font:13px/1.4 system-ui,sans-serif;color:#aed4c4}
+@media(max-width:720px){
+ main{padding:10px;max-width:470px}
+ #panels{grid-template-columns:1fr;gap:7px}
+ button,select{font-size:14px;padding:3px}
+ nav{margin:10px 0}
+ #hint{font-size:14px;margin-top:11px}
+ .time{margin:4px 0}
+}
+@media(max-width:355px){button,select,a{font-size:12px}}
+</style>
+<script src="static/atlas-v1/engine.js"></script>
+<script src="static/atlas-v1/art.js"></script>
+</head>
+<body>
+<main>
+<header><h1>탐험가 움직임 비교</h1><a href="tools/animal-catch#walk=1">탐험하기 ↗</a></header>
+<nav aria-label="장면">
+<button data-id="walk">걷기</button><button data-id="turn">방향 전환</button>
+<button data-id="swim">수영</button><button data-id="sub">잠수정</button>
+</nav>
+<div id="panels">
+<figure><canvas width="360" height="184" aria-label="수정 전 움직임"></canvas><figcaption>수정 전</figcaption></figure>
+<figure><canvas width="360" height="184" aria-label="수정 후 움직임"></canvas><figcaption>수정 후</figcaption></figure>
+</div>
+<div class="time"><input id="seek" type="range" min="0" step="1" value="0" aria-label="재생 위치"><output id="clock">0.00초</output></div>
+<div class="controls">
+<button id="pause">일시정지</button>
+<select id="rate" aria-label="재생 속도"><option value=".25">0.25배</option><option value=".5" selected>0.5배</option><option value="1">1배</option></select>
+<button id="zoom" aria-pressed="false">확대</button>
+<button id="girl" aria-pressed="false">탐험가 교체</button>
+</div>
+<button hidden id="moment">방향을 바꾸는 순간 보기 · 0.45초</button>
+<p id="hint" role="status">지도를 불러오는 중…</p>
+<footer>시간 막대를 움직이면 원하는 순간에 멈춰 볼 수 있어요.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')];
+const panels=[...document.querySelectorAll('canvas')].map(c=>c.getContext('2d'));
+const make=(width,height)=>Object.assign(document.createElement('canvas'),{width,height});
+const art=atlasArt(Atlas,make,src=>new Promise((resolve,reject)=>{
+  const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;
+}));
+const regions=fetch('static/atlas-v1/layout.json').then(r=>r.json());
+const scenes={
+  walk:['garden',10,11,'한 칸을 걷는 시간이 0.116초에서 0.158초로 늘었어요. 발을 번갈아 내딛을 때 모자와 어깨가 살짝 오르내리고, 발뒤에 먼지가 일어요.'],
+  turn:['garden',10,11,'출발 후 0.45초에 방향을 바꿔요. 수정 전에는 직전 칸으로 튀고, 수정 후에는 그 자리에서 돌아서요.'],
+  swim:['pond',12,5,'수면 위로 몸이 오르내리고, 뒤쪽에 물결이 번져요.'],
+  sub:['deepsea',10,9,'잠수정이 살짝 출렁이며 이동하고 뒤로 기포가 올라와요.']
+};
+const buffer=make(1,1),g=buffer.getContext('2d');
+let scene,land,r,id,version=0,time=0,last=0,duration=0,zoom=false,girl=false;
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(on){
+  running=on;last=0;$('pause').textContent=on?'일시정지':'재생';
+}
+// Replay the short-route step clocks from 33c95a2 and 1983978 on the same map.
+function sample(ms,after){
+  const stride=after?158:116,turn=id==='turn',reverse=ms>= (turn?448:5*stride+320);
+  const edge=turn?448/stride:5,from=after?edge:Math.floor(edge);
+  const elapsed=reverse?(ms-(turn?448:5*stride+320))/stride:ms/stride;
+  const distance=reverse?from:5,step=Math.min(distance,elapsed),moving=elapsed<distance;
+  const x=reverse?from-step:step;
+  const phase=reverse?edge+step:step,k=Math.floor(step),f=step-k;
+  const oldFrame=f<.25?0:(k%2)*2+(f<.75?1:2);
+  return {pos:[scene[1]+x,scene[2]],dir:reverse?1:2,frame:!moving?0:after?1+Math.floor(phase*2)%4:oldFrame,
+    phase:after&&moving?phase:null,route:[],guided:true,girl,swim:true};
+}
+function draw(){
+  if(!land)return;
+  $('seek').value=time;$('clock').textContent=(time/1000).toFixed(2)+'초';
+  panels.forEach((out,i)=>{
+    const state=sample(time,i===1);
+    art.walkFrame(g,r,land,state);
+    const cx=((zoom?state.pos[0]:scene[1]+2.5)+.5)*48;
+    const cy=(scene[2]+.84)*48-(id==='sub'?24:id==='swim'?31:48);
+    const w=zoom?284:360,h=w*184/360;
+    out.imageSmoothingEnabled=false;
+    out.drawImage(buffer,cx-w/2,cy-h/2,w,h,0,0,360,184);
+  });
+}
+async function select(key){
+  const n=++version;land=null;time=0;last=0;
+  id=Object.hasOwn(scenes,key)?key:'walk';scene=scenes[id];
+  tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  $('hint').textContent='지도를 불러오는 중…';
+  $('girl').hidden=id==='sub';$('moment').hidden=id!=='turn';
+  duration=id==='turn'?1450:2300;$('seek').max=duration;
+  try{
+    const area=(await regions).find(a=>a.id===scene[0]);
+    if(n!==version)return;
+    const map=await art.terrain(area,false);
+    if(n!==version)return;
+    r=area;land=map;buffer.width=map.scene.width;buffer.height=map.scene.height;
+    $('hint').textContent=scene[3];draw();
+  }catch(e){if(n===version)$('hint').textContent='장면을 불러오지 못했어요. 다시 눌러 주세요.'}
+}
+tabs.forEach(b=>b.onclick=()=>{history.replaceState(null,'',location.pathname+'#'+b.dataset.id);select(b.dataset.id)});
+window.onhashchange=()=>select(location.hash.slice(1));
+$('moment').onclick=()=>{play(false);time=448;zoom=false;$('zoom').setAttribute('aria-pressed','false');draw()};
+$('pause').onclick=()=>play(!running);
+$('seek').oninput=()=>{play(false);time=Number($('seek').value);draw()};
+$('zoom').onclick=()=>{zoom=!zoom;$('zoom').setAttribute('aria-pressed',zoom);draw()};
+$('girl').onclick=()=>{girl=!girl;$('girl').setAttribute('aria-pressed',girl);draw()};
+function tick(now){
+  if(running&&land){
+    if(last)time=(time+Math.min(80,now-last)*Number($('rate').value))%duration;
+    last=now;draw();
+  }
+  requestAnimationFrame(tick);
+}
+play(running);select(location.hash.slice(1));requestAnimationFrame(tick);
+</script>
+</body>
+</html>
