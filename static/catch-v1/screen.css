@@ -47,3 +47,10 @@ footer a{color:#f8eac6}
 #stage[data-encounter="rare"] :is(#title,.meter){color:#defffa}
 #stage[data-encounter="gold"] #wild{background:#fff2b4;border-color:#9d571a;box-shadow:inset 0 -.15em #ffc44d,0 .2em #10292050}
 #stage[data-encounter="gold"] #title{color:#633409}
+
+/* Reserve the full answer targets on short phones. Keep the scene proportional. */
+@media(max-width:420px) and (max-height:715px){
+  #encounter:has(.answer) #stage{max-height:max(116px,calc(100svh - 504px));background:#153f36}
+  #encounter:has(.answer) #habitat{object-fit:contain;object-position:right center}
+  #encounter:has(.answer) .paper{min-height:0}
+}
