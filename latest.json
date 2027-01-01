@@ -1,12 +1,13 @@
 {
-  "id": "2027-01-01-atlas-v1-18958e0",
-  "title": "atlas-v1 재검수 결과",
+  "id": "2027-01-02-catch-v1-9e5d164",
+  "title": "3차 검수 결과: 지도 수정과 포획·흔적 탐험 체험판",
   "reviewedBranch": "gpt-art",
-  "reviewedCommit": "18958e0cdeb8bf7ea50c9c6fe99a3bbffa960ead",
+  "reviewedCommit": "9e5d164187dea4df32ff719a9bbe64f51bee290d",
   "integration": "hold",
-  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-01-atlas-v1-18958e0/README.md",
+  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-catch-v1-9e5d164/README.md",
   "files": [
-    { "path": "reviews/2027-01-01-atlas-v1-18958e0/README.md", "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-01-atlas-v1-18958e0/README.md" },
-    { "path": "reviews/2027-01-01-atlas-v1-18958e0/spots-2.png", "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-01-atlas-v1-18958e0/spots-2.png" }
-  ]
+    { "path": "reviews/2027-01-02-catch-v1-9e5d164/README.md", "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-catch-v1-9e5d164/README.md" },
+    { "path": "reviews/2027-01-02-catch-v1-9e5d164/cut-legs.png", "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-catch-v1-9e5d164/cut-legs.png" }
+  ],
+  "previous": ["reviews/2027-01-01-atlas-v1-18958e0/README.md"]
 }
