@@ -39,6 +39,12 @@
 - `static/atlas-v1/layout.json`을 고치면 `node tools/check-field.cjs --write`를 실행하고, 라이벌과 대장 자리는 `node tools/check-team-battle.cjs`로 확인한다.
 - 지피티 체험판의 도감, 동물 비교, 배지, 돋보기 흔적은 넣지 않았다.
 
+## 대결 배경 (gpt-art 38bfaed)
+
+- 사막, 극지, 바다, 바닷속, 열대우림, 숲의 대결 배경 12종은 `static/arena-v1/`에 있고, 팀 배틀 그림과 대장전 그림이 따로 있다. 화단, 연못, 땅속과 챔피언전(화단)은 예전 배경 그대로다.
+- `team-battle.js`가 대결을 시작할 때마다 `#tb-stage`의 `data-arena`를 `leader`나 `team`으로 정한다. 대결장과 실시간 대결은 `team`이다.
+- `arena.css`는 `team-battle.css` 다음에 불러온다. 맨 끝의 가로 휴대폰 규칙만 시험판에서 더한 것이다.
+
 ## 라이벌 팀 배틀
 
 - 라이벌전은 `static/team-battle/`에 있다. `team-data.js`(동물 62종의 서식지, 능력치, 기술), `team-rules.js`(피해, 순서, 라이벌의 선택), `team-battle.js`와 `team-battle.css`(팀 고르기, 배틀 화면, 지도 위 라이벌).

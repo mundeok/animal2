@@ -336,7 +336,7 @@ const TeamBattle = (() => {
         sides = [R.side(mine, 1), R.side(job.foes, boost)]; names = [job.demo ? '나' : playerName, job.rival.name];
         deck = {}; turnNo = 0; live = job.live || null; stars = live ? [TeamLive.BIG_LIMIT, TeamLive.BIG_LIMIT] : null; dice = live ? live.rng() : Math.random;
         $$('.tb-side').forEach(b => delete b.dataset.pct);
-        $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
+        $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.arena = job.leader ? 'leader' : 'team'; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
         $('#tb-choices').replaceChildren(); $$('.tb-spot').forEach(s => { s.classList.remove('in', 'down'); s.style.visibility = 'hidden'; });
         const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in'; rival.dataset.flip = job.rival.flip ? 1 : 0;
         show('fight'); drawTop(); GameAudio.play('boss');

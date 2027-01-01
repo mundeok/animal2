@@ -1,0 +1,22 @@
+/* Load after team-battle.css. Set data-arena on each battle start. */
+:is(#tb-stage,.arena-preview)[data-area=desert][data-arena=team]{background-image:url(desert-team.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=desert][data-arena=leader]{background-image:url(desert-leader.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=polar][data-arena=team]{background-image:url(polar-team.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=polar][data-arena=leader]{background-image:url(polar-leader.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=sea][data-arena=team]{background-image:url(sea-team.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=sea][data-arena=leader]{background-image:url(sea-leader.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=deepsea][data-arena=team]{background-image:url(deepsea-team.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=deepsea][data-arena=leader]{background-image:url(deepsea-leader.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=jungle][data-arena=team]{background-image:url(jungle-team.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=jungle][data-arena=leader]{background-image:url(jungle-leader.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=forest][data-arena=team]{background-image:url(forest-team.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+:is(#tb-stage,.arena-preview)[data-area=forest][data-arena=leader]{background-image:url(forest-leader.webp);background-size:cover;background-position:center 62%;image-rendering:auto}
+/* Show a patch of open water under marine animals on the shore or ice. */
+:is(#tb-stage,.arena-preview)[data-arena]:is([data-area=sea],[data-area=polar]) .tb-spot:has(img:is([alt="일각고래"],[alt="흰수염고래"],[alt="상어"])) .tb-shadow{
+ left:-9%;right:-9%;bottom:-7%;height:20%;opacity:1;
+ background:radial-gradient(ellipse,#12618b 0 32%,#369fbe 33% 43%,#80e8f9 44% 50%,#ecffff 51% 54%,#2287b6 55% 62%,#d0ffff 63% 66%,transparent 67%);
+}
+/* 시험판에서 더한 줄: 가로로 눕힌 휴대폰은 아주 납작해서, 그림을 조금 내려 지평선이 보이게 한다. */
+@media (max-height:480px) and (orientation:landscape){
+ #tb-stage[data-arena]:is([data-area=desert],[data-area=polar],[data-area=sea],[data-area=deepsea],[data-area=jungle],[data-area=forest]){background-position:center 44%}
+}
