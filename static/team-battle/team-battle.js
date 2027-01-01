@@ -1,7 +1,7 @@
 /* 3대3 팀 배틀: 팀 고르기, 배틀 화면, 지도 위 라이벌과 서식지 대장, 친구 대결장.
    규칙은 team-rules.js, 동물 자료는 team-data.js에 있다. 포획, 도감, 기존 저장(beastGame_*)은 건드리지 않는다. */
 const TeamBattle = (() => {
-    const { HABITATS, KINDS, RING, ANIMALS, CHEERS, LEADERS, CROWN, CHAMPION } = TeamData, R = TeamRules;
+    const { HABITATS, KINDS, RING, ANIMALS, CHEERS, LEADERS, GUARDIAN, CHAMPION } = TeamData, R = TeamRules;
     const KEY = 'teamBattle_v1';
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const RIVALS = {
@@ -198,40 +198,41 @@ const TeamBattle = (() => {
     }
     const isBoss = i => i === 1 && !!job?.leader && sides[1].at === 2;
     function crownMark() {
-        const c = el('b', 'tb-crown', CROWN ? '' : '👑'); c.setAttribute('aria-hidden', 'true');
-        if (CROWN) c.style.backgroundImage = `url('${CROWN}')`;
+        const c = el('b', 'tb-crown'); c.setAttribute('aria-hidden', 'true');
+        c.style.backgroundImage = `url('${GUARDIAN.crown}')`;
         return c;
     }
-    /* 대장이 화면 가득 나오는 장면. gift가 없으면 등장, 있으면 배지를 건네는 장면이다. 누르면 바로 넘어간다. */
-    async function leaderShow(area, gift) {
-        const l = LEADERS[area], [src, head] = l.art, b = await measure(src), box = $('#tb-show'), id = run;
+    /* 대장이 화면 가득 나오는 장면. come 등장, gift 배지를 건넴, again 다시 이김, lose 짐. 누르면 바로 넘어간다. */
+    async function leaderShow(area, mode) {
+        const l = LEADERS[area], src = GUARDIAN.animal(area), box = $('#tb-show'), id = run, gift = mode === 'gift';
+        const b = await measure(src) || { l: 0, t: 0, w: 1, h: 1, fw: 1, fh: 1 }, [cx, cy, size] = l.crown;
         if (id !== run) return;
-        box.dataset.area = area; box.className = 'arena-preview ' + (gift ? 'gift' : 'come');
-        box.innerHTML = `<div class="tb-hero" style="--ar:${b ? b.fw / b.fh : 1}"><img src="${src}" alt="${ace(area)}"></div>${gift ? medal(area, true) : ''}
+        box.dataset.area = area; box.className = 'arena-preview ' + mode;
+        box.innerHTML = `<div class="tb-hero" style="--ar:${b.w / b.h}"><img src="${src}" alt="${ace(area)}" style="width:${b.fw / b.w * 100}%;left:${-b.l / b.w * 100}%;top:${-b.t / b.h * 100}%"></div>${gift ? medal(area, true) : ''}
             <div class="tb-title"><small>${gift ? l.badge : MAP_LABELS[area] + '의 대장'}</small><strong>${ace(area)}</strong></div>
-            <p>“${gift ? l.win : l.hello}”${gift ? `<br><b>“${l.protect}”</b>` : ''}</p><em>누르면 넘어가요 ▶</em>`;
-        const c = crownMark(); c.style.left = head[0] * 100 + '%'; c.style.bottom = (1 - head[1]) * 100 + '%'; box.firstChild.append(c);
+            <p>“${mode === 'come' ? l.hello : mode === 'lose' ? l.lose : mode === 'again' ? '또 겨뤄 줘서 고마워! 역시 강하구나.' : l.win}”${gift ? `<br><b>“${l.protect}”</b>` : ''}</p><em>누르면 넘어가요 ▶</em>`;
+        const c = crownMark(); c.style.cssText += `;left:${cx * 100}%;bottom:${(1 - cy) * 100}%;width:${size * 100}%`; box.firstChild.append(c);
         box.hidden = false;
-        if (gift) sfx('caught'); else setTimeout(() => { if (id === run && !box.hidden) sfx('encounter'); }, 850);
+        if (mode === 'come') setTimeout(() => { if (id === run && !box.hidden) sfx('encounter'); }, 850); else sfx(mode === 'lose' ? 'wrong' : 'caught');
         await wait(gift ? 9000 : 3600);
         box.hidden = true;
     }
     async function enter(i) {
         const f = R.active(sides[i]), s = spot(i), body = s.querySelector('.tb-body'), pic = body.querySelector('img');
         s.classList.remove('in', 'down'); s.style.visibility = 'hidden';
-        const boss = isBoss(i), [src, head] = boss ? LEADERS[job.leader].art : [img(f.name)];
+        const boss = isBoss(i), src = boss ? GUARDIAN.animal(job.leader) : img(f.name);
         const b = await measure(src) || { l: 0, t: 0, w: 1, h: 1, fw: 1, fh: 1 }, k = 100 / Math.max(b.w, b.h * 1.06);
         // 대장은 부하보다 크게 나온다. 키가 큰 그림은 무대 위로 넘치지 않게 덜 키운다.
         s.classList.toggle('boss', boss); s.classList.toggle('tall', boss && b.h / b.w >= .8); s.style.setProperty('--big', boss ? (b.h / b.w < .8 ? 1.4 : 1.18) : 1);
         body.querySelector('.tb-crown')?.remove();
         if (boss) {
-            const c = crownMark(); body.append(c);
-            c.style.left = `${50 - (b.l + b.w / 2) * k + head[0] * b.fw * k}%`; c.style.bottom = `${-(b.fh - b.t - b.h) * k + (1 - head[1]) * b.fh * k}%`;
+            const c = crownMark(), [cx, cy, size] = LEADERS[job.leader].crown; body.append(c);
+            c.style.cssText += `;left:${50 + (cx - .5) * b.w * k}%;bottom:${(1 - cy) * b.h * k}%;width:${size * b.w * k}%`;
         }
         pic.src = src; pic.alt = f.name;
         pic.style.cssText = `width:${b.fw * k}%;left:${50 - (b.l + b.w / 2) * k}%;bottom:${-(b.fh - b.t - b.h) * k}%`;
         s.dataset.h = f.habitat; s.classList.toggle('float', FLOATS.has(f.name));
-        s.classList.toggle('flip', FACES_RIGHT.has(f.name) === (i === 1));
+        s.classList.toggle('flip', !boss && FACES_RIGHT.has(f.name) === (i === 1));     // 대장 그림은 이미 왼쪽을 본다
         s.style.visibility = ''; void s.offsetWidth; s.classList.add('in');
     }
     function drawTop() {
@@ -365,12 +366,12 @@ const TeamBattle = (() => {
         sides = [R.side(mine, 1), R.side(job.foes, boost)]; names = [job.demo ? '나' : playerName, job.rival.name];
         deck = {}; turnNo = 0; live = job.live || null; stars = live ? [TeamLive.BIG_LIMIT, TeamLive.BIG_LIMIT] : null; dice = live ? live.rng() : Math.random;
         $$('.tb-side').forEach(b => delete b.dataset.pct); window.LeaderEntrance?.stop($('#tb-stage')); $('#tb-show').hidden = true;
-        $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.arena = job.leader ? 'leader' : 'team'; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
+        $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.arena = job.leader ? 'leader' : job.champion ? 'champion' : 'team'; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
         $('#tb-choices').replaceChildren(); $$('.tb-spot').forEach(s => { s.classList.remove('in', 'down'); s.style.visibility = 'hidden'; });
-        const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in'; rival.dataset.flip = job.rival.flip ? 1 : 0;
+        const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in';
         show('fight'); drawTop(); GameAudio.play('boss');
         say(`${title(job, true)}: “${job.rival.hello}”`);
-        if (job.leader) { rival.className = ''; await leaderShow(job.leader); } else await wait(1900);
+        if (job.leader) { rival.className = ''; await leaderShow(job.leader, 'come'); } else await wait(1900);
         if (id !== run) return;
         rival.className = '';
         await change(1, 0, true); await change(0, 0, true);
@@ -399,9 +400,9 @@ const TeamBattle = (() => {
         const j = job, rival = $('#tb-rival');
         const gift = won && j.leader && !record().badges[j.leader];     // 처음 이겼을 때만 배지를 건넨다
         window.LeaderEntrance?.stop($('#tb-stage'));
-        rival.className = gift ? '' : 'in'; spot(1).style.visibility = 'hidden';
+        rival.className = j.leader ? '' : 'in'; spot(1).style.visibility = 'hidden';
         say(`${title(j, true)}: “${won ? j.rival.win : j.rival.lose}”`);
-        if (gift) await leaderShow(j.leader, true);
+        if (j.leader) await leaderShow(j.leader, gift ? 'gift' : won ? 'again' : 'lose');
         else { sfx(won ? 'caught' : 'wrong'); await wait(1900); }
         const lines = [];
         if (j.demo) lines.push('체험판이라 보상과 기록은 남지 않아요.');
@@ -492,14 +493,14 @@ const TeamBattle = (() => {
        대장은 지도에서 만나 겨룬다. 배지는 teamBattle_v1에만 남고, 경험치와 랭킹은 바뀌지 않는다. 배지가 없어도 모든 지역에 갈 수 있다. */
     const AREAS = Object.keys(LEADERS), ace = area => LEADERS[area].team[2];
     const badgeCount = () => { const got = record().badges; return AREAS.filter(a => got[a]).length; };
-    const medal = (area, got) => `<span class="tb-badge${got ? ' got' : ''}" data-h="${ANIMALS[ace(area)][0]}"><i><img src="${thumb(ace(area))}" alt=""></i></span>`;
+    const medal = (area, got) => `<img class="tb-badge${got ? ' got' : ''}" src="${GUARDIAN.badge(area)}" alt="">`;
     const canMeet = area => area === mapName;          // 대장은 그 지역에서만 도전을 받는다
     const champReady = () => badgeCount() === AREAS.length;
     let chosen = null;
     function leaderJob(area) {
         const l = LEADERS[area];
         return { leader: area, area, boost: l.boost, roster: caught(), size: 3, foes: l.team,
-            rival: { name: ace(area), sprite: l.art[0], flip: true, style: { swap: 0, big: .7 }, hello: l.hello, win: l.win, lose: l.lose } };
+            rival: { name: ace(area), sprite: GUARDIAN.animal(area), style: { swap: 0, big: .7 }, hello: l.hello, win: l.win, lose: l.lose } };
     }
     const champJob = () => ({ champion: true, area: 'garden', boost: CHAMPION.boost, roster: caught(), size: 3, foes: R.championTeam(),
         rival: { name: '박사님', sprite: 'static/lab-gpt-v1/professor.png', style: { swap: .45, big: .8 }, hello: CHAMPION.hello, win: CHAMPION.win, lose: CHAMPION.lose } });
@@ -821,10 +822,12 @@ const TeamBattle = (() => {
             pool.style.cssText = `left:${(left - .1) / w * 100}%;top:${(bottom - .42) / h * 100}%;width:${(pw + .2) / w * 100}%;height:${.62 / h * 100}%`;
             grid.appendChild(pool);
         }
-        const prop = { left, top: bottom - ph, w: pw, h: ph, foot: y + .87, image: img(ace(mapName)) };
+        // shape는 몸이 그려진 크기다. 그림은 그보다 조금 큰 정사각형이라 가운데를 맞춰 놓는다.
+        const side = Math.max(pw, ph) * GUARDIAN.scale, prop = { left: left + (pw - side) / 2, top: bottom - (ph + side) / 2, w: side, h: side, foot: y + .87, image: GUARDIAN.animal(mapName) };
         _mapScenery = [..._mapScenery, prop];
         const e = sceneryElement(prop, w, h); e.classList.add('tb-npc', 'tb-boss');
-        e.appendChild(el('b', record().badges[mapName] ? 'done' : '', '👑'));
+        const c = el('b', record().badges[mapName] ? 'done' : '');
+        c.style.cssText = `background-image:url('${GUARDIAN.crown}');bottom:${(side + ph) / 2 / side * 100}%`; e.appendChild(c);
         grid.appendChild(e);
     }
     // 라이벌이나 대장이 선 칸으로 걸어가면 말을 건다. 걸음을 막았으면 true.

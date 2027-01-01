@@ -54,7 +54,7 @@ assert.deepEqual(Object.keys(D.LEADERS), Object.keys(spots));
 for (const [area, l] of Object.entries(D.LEADERS)) {
     assert(l.team.length === 3 && new Set(l.team).size === 3 && l.team.every(k => db[k].habitat === LABEL[area]), area);
     assert(db[l.team[2]].isBoss && l.badge && l.hello && l.win && l.lose && l.protect, area);
-    assert(fs.existsSync(path.join(root, l.art[0])) && l.art[1].every(v => v >= 0 && v <= 1), `${area}: leader art`);
+    assert([D.GUARDIAN.animal(area), D.GUARDIAN.badge(area), D.GUARDIAN.crown].every(f => fs.existsSync(path.join(root, f))) && l.crown.length === 3, `${area}: leader art`);
     const [x, y] = l.at;
     clear(area, x, y, 'leader', ['pond', 'sea'].includes(area));
     assert(Math.hypot(x - near[area][0], y - near[area][1]) > 2.5, `${area}: leader stands too close to the rival`);
