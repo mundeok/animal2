@@ -72,6 +72,7 @@ const pondDiscovery=(()=>{
 
   function drawLens(){
     const g=ctx($('closeup'));
+    lens.classList.toggle("front",front);
     g.fillStyle='#ffedaf';g.fillRect(0,0,76,76);
     g.fillStyle='#efd68e';for(let y=5;y<76;y+=7)g.fillRect(0,y,76,1);
     // Source pixels on the 149 x 102 game sprite. Center the folded knee or forefoot.

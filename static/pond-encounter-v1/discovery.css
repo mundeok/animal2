@@ -127,7 +127,8 @@
   .notes{padding-left:3cqw;padding-right:.5cqw}
 }
 @media(max-width:710px) and (max-height:715px){
-  #magnifier{top:46%;width:23%}
+  #magnifier{top:52%;left:45%;width:21%}
+  #magnifier:before{right:-12%;bottom:6%}
 }
 @media(max-height:530px) and (min-width:711px){
   .spread{height:86%;width:78%;max-width:78%}
@@ -137,3 +138,13 @@
 /* The buttons work even during the brief reveal. */
 #game:has(.stage.entering) #prompt{animation:clue .17s .39s both}
 @keyframes clue{from{opacity:0;translate:0 .6em}to{opacity:1}}
+/* Show which part of the frog the glass is magnifying. */
+.stage:has(#magnifier:not([hidden])) #frog:after{
+  content:'';position:absolute;left:62%;top:38%;width:31%;height:60%;
+  --edge:linear-gradient(#fff8ad,#fff8ad);
+  background:var(--edge) left top,var(--edge) right top,var(--edge) left bottom,var(--edge) right bottom,
+    var(--edge) left top,var(--edge) right top,var(--edge) left bottom,var(--edge) right bottom;
+  background-size:31% 9%,31% 9%,31% 9%,31% 9%,11% 23%,11% 23%,11% 23%,11% 23%;
+  background-repeat:no-repeat;filter:drop-shadow(0 1px #403018) drop-shadow(0 -1px #403018);
+}
+.stage:has(#magnifier.front:not([hidden])) #frog:after{left:38%;top:45%;height:54%}

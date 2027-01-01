@@ -113,7 +113,7 @@
   }
   function observe(){
     if(!seen){seen=true;cut=index<quiz.length}
-    view('observe','돋보기를 눌러 비교해 봐.','앞다리보다 뒷다리가 길어.',cut?'관찰 보너스! 다음 문제에서 오답 하나를 지워 줄게.':'뒷다리를 접고 앉아 있어.',true);
+    view('observe','돋보기를 눌러 비교해 봐.','앞다리보다 뒷다리가 길어.',cut?'다음 문제에서 오답 하나를 지워 줄게.':'뒷다리를 접고 앉아 있어.',true);
     if(index<quiz.length)button('퀴즈 풀기','primary','book',question);
     else button('가방 열기','primary','bag',bag);
     button('메뉴로','leave','boot',menu);jump();
