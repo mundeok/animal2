@@ -54,13 +54,17 @@
     spark.style.cssText='--x:'+x+'%;--y:'+y+'%;--size:'+s+'%;--delay:'+t+'s';$('sparkles').append(spark);
   }
   function jump(hit=false){
+    $('stage').classList.remove('entering');
     place.classList.remove('arrive','hit-on');
     if(!moving)return;
     void place.offsetWidth;
     place.classList.add('arrive');if(hit)place.classList.add('hit-on');
   }
   function motion(){
+    $('stage').classList.remove('entering');
+    place.classList.remove('arrive','hit-on');
     game.classList.toggle('still',!moving);
+    if(!moving)pondDiscovery.hush();
     $('motion').textContent=moving?'움직임 켬':'움직임 끔';
     $('motion').setAttribute('aria-pressed',String(moving));
     $('frog').disabled=!moving;
@@ -73,7 +77,9 @@
   function view(next,kicker,line,detail='',list=false){
     const focusBack=actions.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
     page=next;inputs=[];actions.replaceChildren();actions.classList.toggle('list',list);
-    $('stamp').hidden=page!=='record';
+    pondDiscovery.present(page,gold);
+    $('switch').hidden=page==='record';
+    $('replay').lastChild.textContent=page==='record'?'도장 다시 찍기':'다시 보기';
     $('kicker').textContent=kicker;$('line').textContent=line;$('detail').textContent=detail;
     if(page==='quiz'){
       for(let i=0;i<quiz.length;i++){
@@ -81,7 +87,7 @@
         d.className=i===index?'current':i<index?'done':'';$('kicker').append(d);
       }
     }
-    const active=page==='quiz'||page==='right'?'quiz':gold?'gold':'normal';
+    const active=page==='record'?'record':page==='quiz'||page==='right'?'quiz':gold?'gold':'normal';
     choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===active)));
     if(focusBack)queueMicrotask(()=>inputs.find(b=>!b.disabled)?.focus({preventScroll:true}));
   }
@@ -97,7 +103,7 @@
     const done=index===quiz.length;
     const title=done?'세 문제를 모두 맞혔어!':index?'개구리를 좀 더 살펴볼까?':gold?'황금 개구리가 나타났다!':'야생의 개구리가 나타났다!';
     const sub=done?'가방에서 포충망을 꺼내 보자.':cut?'관찰한 덕분에 다음 문제에서 보기 하나가 줄어들어.':gold?'반짝이는 금빛 무늬가 보여.':'무엇을 할까?';
-    view('menu',done?'퀴즈 완료':gold?'색다른 표본':'연못가에서',title,sub);
+    view('menu',done?'퀴즈 완료':gold?'특별한 만남':'연못가에서',title,sub);
     button(done?'다시 풀기':index?'이어 풀기':'퀴즈 풀기',done?'':'primary','book',()=>{
       if(done){index=0;status(100,0);removed.clear()}question();
     });
@@ -107,7 +113,7 @@
   }
   function observe(){
     if(!seen){seen=true;cut=index<quiz.length}
-    view('observe','관찰 수첩 · 개구리','앞다리보다 뒷다리가 길어.',cut?'관찰 보너스! 다음 문제에서 오답 하나를 지워 줄게.':'피부는 촉촉하고, 뒷다리를 접고 앉아 있어.',true);
+    view('observe','돋보기를 눌러 비교해 봐.','앞다리보다 뒷다리가 길어.',cut?'관찰 보너스! 다음 문제에서 오답 하나를 지워 줄게.':'뒷다리를 접고 앉아 있어.',true);
     if(index<quiz.length)button('퀴즈 풀기','primary','book',question);
     else button('가방 열기','primary','bag',bag);
     button('메뉴로','leave','boot',menu);jump();
@@ -119,7 +125,8 @@
     button('메뉴로','leave','boot',menu);
   }
   function record(){
-    view('record','관찰 수첩 · 양서류',(gold?'황금 개구리':'개구리')+'를 기록했어!',gold?'금빛은 게임 속 특별한 모습이야.':'길고 튼튼한 뒷다리로 폴짝 뛰어.',true);
+    view('record','연못 · 양서류',(gold?'황금 개구리':'개구리')+'를 기록했어!',gold?'금빛은 게임 속 특별한 모습이야.':'개구리는 촉촉한 피부로도 숨을 쉬어.',true);
+    share(gold?'gold-record':'record');
     status(0,75);
     button(gold?'일반 개구리 만나기':'황금 개구리 만나기','primary',gold?'lotus':'star',()=>select(gold?'normal':'gold'));
     button('다시 만나기','leave','replay',()=>select(gold?'gold':'normal'));
@@ -159,20 +166,29 @@
     actions.replaceChildren(selected,next);inputs=[selected,next];
     if(document.activeElement===document.body)next.focus({preventScroll:true});
   }
-  function select(next){
-    mode=next;gold=next==='gold';index=0;removed.clear();seen=false;cut=false;
-    game.classList.toggle('gold',gold);
-    $('name').textContent=gold?'황금 개구리':'야생의 개구리';
-    status(100,0);paint();jump();if(next==='quiz')question();else menu();
-    const url=new URL(location.href);url.hash=mode;
+  function share(hash){
+    const url=new URL(location.href);url.hash=hash;
     if(location.href!==url.href)history.replaceState(null,'',url.href);
   }
-  const fromHash=()=>select(['gold','quiz'].includes(location.hash.slice(1))?location.hash.slice(1):'normal');
-  choices.forEach(b=>b.onclick=()=>select(b.dataset.case));
-  $('replay').onclick=()=>select(mode);
+  function select(next){
+    const logged=next==='record'||next==='gold-record';
+    gold=next==='gold'||next==='gold-record';mode=logged?(gold?'gold':'normal'):next;index=0;removed.clear();seen=false;cut=false;
+    game.classList.toggle('gold',gold);
+    $('name').textContent=gold?'황금 개구리':'야생의 개구리';
+    place.classList.remove('arrive','hit-on');
+    status(100,0);paint();
+    if(logged){record();return}
+    if(next==='quiz')question();
+    else{menu();pondDiscovery.enter(gold)}
+    share(mode);
+  }
+  const fromHash=()=>select(['gold','quiz','record','gold-record'].includes(location.hash.slice(1))?location.hash.slice(1):'normal');
+  choices.forEach(b=>b.onclick=()=>select(b.dataset.case==='record'&&gold?'gold-record':b.dataset.case));
+  $('replay').onclick=()=>page==='record'?record():select(mode);
   $('motion').onclick=()=>{moving=!moving;motion()};
   $('switch').onclick=()=>{girl=!girl;paint()};
-  $('frog').onclick=()=>jump();
+  $('frog').onclick=()=>{jump();pondDiscovery.cue('hop')};
+  reduced.addEventListener?.('change',e=>{moving=!e.matches;motion()});
   addEventListener('hashchange',fromHash);
   addEventListener('keydown',e=>{
     if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
@@ -181,7 +197,7 @@
 
       if(['bag','observe','quiz','leave','right'].includes(page))menu();
       else if(page==='menu')leave();
-      else fromHash();
+      else select(gold?'gold':'normal');
     }
   });
   motion();fromHash();
@@ -189,7 +205,11 @@
   const error=()=>{$('error').hidden=false};
   shore.addEventListener('error',error);
   if(shore.complete&&!shore.naturalWidth)error();
-  Promise.all([image('static/frog.png'),image('static/eco-v1/portraits.webp')]).then(([frog,hero])=>{
-    prepareFrog(frog);portraits=hero;imageReady=true;paint();jump();
+  const background=new Promise((ok,no)=>{
+    if(shore.complete)return shore.naturalWidth?ok():no();
+    shore.addEventListener('load',ok,{once:true});shore.addEventListener('error',no,{once:true});
+  });
+  Promise.all([image('static/frog.png'),image('static/eco-v1/portraits.webp'),background]).then(([frog,hero])=>{
+    prepareFrog(frog);portraits=hero;imageReady=true;paint();pondDiscovery.loaded(page,gold);
   }).catch(error);
 })();

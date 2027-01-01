@@ -1,0 +1,139 @@
+/* The cue lives in landscape coordinates so it stays on the water when cropped. */
+.loading .frog-place,.loading #hero,.loading .hero-place .shade,.loading .wild,.loading #journal{visibility:hidden}
+.wake,.drops{position:absolute;left:74.5%;top:47.5%;width:1px;height:1px}
+.wake i,.drops i,.rays i{position:absolute;opacity:0}
+.wake i{width:16cqw;height:3.6cqw;translate:-50% -50%;border:clamp(1px,.32cqw,3px) solid #caffed;
+  box-shadow:0 .35cqw #55d9ba96,inset 0 .35cqw #bbffe878;border-radius:50%;border-left-color:#92eee6aa}
+.entering .wake i{animation:ring .84s ease-out}
+.entering .wake i:nth-child(2){animation-delay:.11s}
+.entering .wake i:nth-child(3){animation-delay:.22s}
+@keyframes ring{from{scale:.15;opacity:0}16%{opacity:1}to{scale:1.42;opacity:0}}
+.drops i{width:.78cqw;height:.83cqw;background:#eafffa;box-shadow:0 .56cqw #5ac7ba}
+.entering .drops i{animation:drop .46s var(--wait) both}
+@keyframes drop{
+  0%{opacity:0;animation-timing-function:cubic-bezier(.26,.69,.58,1)}
+  10%{opacity:1}
+  46%{translate:calc(var(--dx)*.46) var(--dy);animation-timing-function:cubic-bezier(.48,0,.72,.28)}
+  88%{opacity:1}
+  100%{translate:var(--dx) .24cqw;opacity:0}
+}
+.entering #frog{animation:bank .47s .2s both}
+.entering .frog-place .shade{animation:landing .34s .34s both}
+.entering .wild{animation:wild-in .2s .46s both}
+.entering .aura,.entering #sparkles{animation:shine-in .21s .41s both}
+@keyframes bank{
+  0%{translate:16% 69%;clip-path:inset(0 0 96%);opacity:0;animation-timing-function:ease-out}
+  13%{clip-path:inset(0 0 24%);opacity:1}
+  27%{clip-path:inset(0);animation-timing-function:cubic-bezier(.26,.62,.65,1)}
+  59%{translate:6% -14%;animation-timing-function:cubic-bezier(.43,.03,.71,.34)}
+  88%{translate:0 2.5%}
+  100%{translate:0 0}
+}
+@keyframes landing{from{scale:.4;opacity:0}88%{scale:1.04;opacity:1}to{opacity:1}}
+@keyframes wild-in{from{translate:-7% 0;opacity:0}to{opacity:1}}
+@keyframes shine-in{from{opacity:0}to{opacity:1}}
+.sun,.rays{position:absolute;inset:0}
+.sun{background:radial-gradient(ellipse 33% 32% at 71% 24%,#fff7bb83,#ffe4a111 65%,#09272470);opacity:0}
+.gold .entering .sun{animation:sunbreak 1.21s ease-out both}
+@keyframes sunbreak{0%,100%{opacity:0}36%,48%{opacity:1}}
+.rays i{left:var(--x);top:var(--y);width:8.2%;aspect-ratio:1;
+  background:linear-gradient(to right,transparent 38%,#ffffdb 38% 62%,transparent 62%),
+             linear-gradient(transparent 38%,#fff8b1 38% 62%,transparent 62%);
+  filter:drop-shadow(0 .28cqw #d47e0b) drop-shadow(0 0 .3cqw #ffe466)}
+.rays i:nth-child(even){width:5.4%;background:#fffeda}
+.gold .entering .rays i{animation:starfall .62s var(--wait) both}
+@keyframes starfall{
+  0%{left:50%;top:54%;opacity:0;scale:.24}
+  12%{opacity:1}
+  49%{left:var(--x);top:var(--y);scale:1.15}
+  69%{opacity:1}
+  to{translate:0 120%;opacity:0;scale:.14}
+}
+.ripples i:nth-child(n+4){border:0;aspect-ratio:auto;height:clamp(1px,.23cqw,3px);background:#c1ffee;opacity:0;
+  box-shadow:1cqw .86cqw #9bfce06e;animation:gleam 6s steps(12) infinite;border-radius:0}
+@keyframes gleam{from,to{scale:.1 1;opacity:0}28%{opacity:.45;scale:1 1}57%{translate:1.8cqw;scale:.1 1;opacity:0}}
+
+/* The lens alternates between two crops of the current frog, including its gold palette. */
+#magnifier{position:absolute;left:45.6%;top:46%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:#fff5c7;border:clamp(2px,.51cqw,5px) solid #263c34;border-radius:50%;
+  box-shadow:0 .76cqw #183b36aa;animation:focus-in .3s both}
+#magnifier:before{content:'';position:absolute;right:-20%;bottom:1%;width:37%;height:11%;background:#cf7943;
+  border:.5cqw solid #263c34;box-shadow:inset 0 .74cqw #ffc373;transform:rotate(48deg);border-radius:1cqw;z-index:-1}
+#magnifier canvas{border-radius:50%;border:.65cqw solid #f1c474;outline:.27cqw solid #704926}
+#part{position:absolute;left:50%;translate:-50%;bottom:-16%;background:#133c33;color:#fffcd5;border:1px solid #d7eeb0;
+  padding:.13em .55em .2em;border-radius:.4em;font-size:clamp(12px,2.1cqw,19px);white-space:nowrap}
+#part:after{content:' ⇆';color:#ffe299;font-family:system-ui}
+@keyframes focus-in{from{opacity:0;transform:translate(-50%,-50%) scale(.65)}to{opacity:1}}
+
+/* The opened field journal replaces only the landscape, never the menu or quiz. */
+.logged .land:after{content:'';position:absolute;inset:0;background:#061f21a8}
+.logged .hero-place,.logged .frog-place,.logged .ripples{display:none}
+#journal{--line:#b5c6a955;--green:#22624a;--cover:#2e7755;--cloth:#6aaa72;--inkstamp:#ae412e;
+  position:absolute;inset:0;display:grid;place-items:center;color:#21392d;perspective:160cqw}
+.gold #journal{--cover:#a86228;--cloth:#e3a43d;--inkstamp:#a65311;--green:#805225}
+.spread{position:relative;display:flex;width:90%;max-width:90%;height:81%;border:.45cqw solid #18362a;
+  border-radius:1.8cqw;padding:1.15cqw 1.36cqw 2.08cqw;background:var(--cover);
+  box-shadow:inset 0 0 0 .31cqw var(--cloth),0 .82cqw 0 #152c28,0 1.6cqw 0 #0a252599}
+.spread:after{content:'';position:absolute;top:0;bottom:.2cqw;left:50%;width:6%;translate:-50%;
+  background:linear-gradient(90deg,transparent,#85562819 29%,#6347233d 44%,#51381766 49%,#fff5d3a6 52%,#6746251c 70%,transparent);
+  pointer-events:none}
+.leaf{position:relative;width:50%;border-radius:1cqw;background:#fff5d7;
+  box-shadow:0 .35cqw #d5c294,0 .63cqw #f5ebc7,0 .92cqw #b59767,0 1.15cqw #614f3461}
+.photo{display:grid;place-items:center;border-top-right-radius:1.8cqw;border-bottom-right-radius:0;
+  background:repeating-linear-gradient(0deg,transparent 0 2.36cqw,#dcd4af77 2.36cqw 2.53cqw),
+             repeating-linear-gradient(90deg,transparent 0 2.36cqw,#dcd4af77 2.36cqw 2.53cqw),#fbf2d3}
+.print{position:relative;width:81%;transform:rotate(-5deg);background:#fffdf0;border:.25cqw solid #c5aa73;
+  box-shadow:.53cqw .85cqw #a5855752;padding:1.16cqw 1.16cqw .4cqw}
+.print:before{content:'';position:absolute;left:27%;top:-5.6%;width:44%;height:11%;rotate:-4deg;
+  background:repeating-linear-gradient(115deg,#fff0aa88 0 1cqw,#edbf7199 1cqw 1.65cqw),#ffda89b0;border:1px dashed #d8a46088}
+.print canvas{width:100%;height:auto}
+.print div,.entry,#stamp{display:flex;align-items:center;gap:.5em}
+.print div{font-size:clamp(12px,2.34cqw,22px);height:5.7cqw;justify-content:center}
+.print i{width:1.48em}
+.notes{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-evenly;
+  border-radius:1.8cqw 1cqw 1cqw 0;padding:.94cqw 1.1cqw 1.16cqw 4cqw;
+  background:repeating-linear-gradient(transparent 0 3.96cqw,var(--line) 3.96cqw 4.15cqw),#fff9df}
+.entry{font-size:clamp(12px,2.18cqw,20px);color:var(--green)}
+.entry i{width:1.36em}
+.tab{position:absolute;right:9%;top:-1.2cqw;width:10%;height:22%;background:linear-gradient(90deg,#a7422c 11%,#e37447 11% 89%,#ab402a 89%);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+.gold .tab{background:linear-gradient(90deg,#ba781b 11%,#ffbc26 11% 89%,#ba781b 89%)}
+.notes strong{font-size:clamp(16px,4.17cqw,40px);line-height:1.16}
+.notes p{font:bold clamp(12px,2.61cqw,25px)/1.52 system-ui,sans-serif;letter-spacing:-.05em}
+#stamp{font-size:clamp(13px,2.8cqw,27px);padding:.2em .5em .25em;gap:.35em;align-self:center;
+  border:.17em solid currentColor;border-radius:.35em;outline:.08em solid currentColor;outline-offset:.1em;line-height:1.27;
+  color:var(--inkstamp);transform:rotate(-8deg);margin:.8cqw 1.8cqw .8cqw 0;white-space:nowrap}
+#stamp i{width:1.09em}
+.open .spread{animation:unfold .35s ease-out both}
+.open .notes{transform-origin:left;animation:leaf .36s cubic-bezier(.24,.68,.32,1) both}
+.open .print{animation:paste .28s .12s both}
+.open #stamp{animation:ink .32s .36s both}
+@keyframes unfold{from{opacity:0;translate:0 14%;scale:.8}to{opacity:1}}
+@keyframes leaf{from{transform:perspective(90cqw) rotateY(-78deg);opacity:0}to{opacity:1}}
+@keyframes paste{from{translate:0 -10%;opacity:0}to{opacity:1}}
+@keyframes ink{0%{opacity:0;scale:1.85}37%{opacity:1;scale:.94}64%{scale:1.04}to{scale:1}}
+@media(max-width:710px){
+  nav button{padding-inline:clamp(6px,2.25cqw,12px)}
+  .options{gap:clamp(8px,3cqw,18px)}
+  .options button{gap:4px}
+  #magnifier{width:27%;top:45%;left:44%}
+  .spread{width:93%;max-width:93%;height:min(79%,55cqw)}
+}
+@media(max-width:395px){
+  .options{width:100%;justify-content:space-evenly;gap:3px}
+  .options button{gap:3px}
+  .options button:first-child i,.options button:nth-child(2) i{display:none}
+  nav button{font-size:13px;padding-inline:6px}
+  .notes{padding-left:3cqw;padding-right:.5cqw}
+}
+@media(max-width:710px) and (max-height:715px){
+  #magnifier{top:46%;width:23%}
+}
+@media(max-height:530px) and (min-width:711px){
+  .spread{height:86%;width:78%;max-width:78%}
+  .notes p{font-size:2.2cqw}.notes strong{font-size:3.4cqw}
+  .print div{height:4.8cqw}
+}
+/* The buttons work even during the brief reveal. */
+#game:has(.stage.entering) #prompt{animation:clue .17s .39s both}
+@keyframes clue{from{opacity:0;translate:0 .6em}to{opacity:1}}

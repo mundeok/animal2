@@ -74,10 +74,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .exp{color:#246a89}.exp .track{height:.69em}
 #exp{background:#43bbde;width:0}
 #hp.low{background:#eb9a37}
-#stamp,#error{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(-6deg);font-size:clamp(18px,3.2cqw,32px);display:flex;align-items:center;gap:10px;white-space:nowrap;color:#1e6148;background:#fff8df;padding:.38em .7em;border:4px double currentColor;outline:4px solid #fff8df;box-shadow:0 5px 0 4px #11342d88;border-radius:6px}
-#stamp{animation:stamp .45s both}
-#stamp i{width:1.4em}
-@keyframes stamp{from{scale:1.25;opacity:0}65%{scale:.92}to{scale:1;opacity:1}}
+#error{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(-6deg);font-size:clamp(18px,3.2cqw,32px);display:flex;align-items:center;gap:10px;white-space:nowrap;color:#1e6148;background:#fff8df;padding:.38em .7em;border:4px double currentColor;outline:4px solid #fff8df;box-shadow:0 5px 0 4px #11342d88;border-radius:6px}
 #error{white-space:normal;font-size:16px;transform:translate(-50%,-50%)}
 #board{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
 .paper{position:relative;display:flex;align-items:center;padding:19px 22px;background:var(--paper);color:var(--ink);border-radius:7px;box-shadow:inset 0 0 0 3px #d5be90,inset 0 0 0 6px #fff7d7,0 3px #0c2824}
@@ -112,7 +109,7 @@ footer{padding:14px 3px 0;color:#c0d1c8;font:13px/1.35 system-ui,sans-serif}
 .options{gap:15px;color:#e8ecd9;font:13px var(--dot)}
 .options button{min-height:36px;gap:6px}
 .options i{width:18px}
-.options button:last-child:before{content:'';width:9px;height:9px;background:#8ee2a5;border-radius:2px}
+.options button[aria-pressed]:before{content:'';width:9px;height:9px;background:#8ee2a5;border-radius:2px}
 .options button[aria-pressed=false]:before{background:#91aaa1}
 .still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
 .still .ripples,.still .hit,.still #sparkles i:nth-child(n+4){display:none!important}

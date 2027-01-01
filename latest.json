@@ -1,24 +1,16 @@
 {
-  "id": "atlas-v1-r3",
-  "title": "검수 반영 · 숲과 열대우림 가림, 사막·극지 장애물, 연못 복귀, 바다 종별 조우",
+  "id": "pond-discovery-v1",
+  "title": "연못 탐사 · 물결과 황금빛 등장, 다리 비교 돋보기, 관찰 수첩 도장",
   "baseBranch": "remaster",
   "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
   "integration": "hold",
   "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
-  "addressesReview": "2027-01-01-atlas-v1-18958e0",
-  "report": "tools/atlas-v1/README.md",
+  "report": "tools/pond-encounter-v1/README.md",
+  "preview": "https://gpt-art.animal2.pages.dev/tools/pond-encounter",
   "files": [
     {
-      "path": "tools/pond-compare.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-compare.html"
-    },
-    {
-      "path": "static/atlas-v1/art.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/art.js"
-    },
-    {
-      "path": "static/atlas-v1/layout.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/layout.json"
+      "path": "tools/pond-encounter.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-encounter.html"
     },
     {
       "path": "static/pond-encounter-v1/pond.js",
@@ -29,51 +21,23 @@
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/ui.css"
     },
     {
-      "path": "tools/atlas-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/README.md"
+      "path": "static/pond-encounter-v1/discovery.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/discovery.js"
     },
     {
-      "path": "tools/atlas-v1/check.cjs",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/check.cjs"
-    },
-    {
-      "path": "tools/atlas-v1/rates.cjs",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/rates.cjs"
-    },
-    {
-      "path": "tools/atlas-v1/rival-spots.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/rival-spots.json"
-    },
-    {
-      "path": "tools/desert-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-v1/README.md"
-    },
-    {
-      "path": "tools/desert-v1/layout-proposal.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-v1/layout-proposal.json"
-    },
-    {
-      "path": "tools/polar-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/polar-v1/README.md"
-    },
-    {
-      "path": "tools/polar-v1/layout-proposal.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/polar-v1/layout-proposal.json"
+      "path": "static/pond-encounter-v1/discovery.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/discovery.css"
     },
     {
       "path": "tools/pond-encounter-v1/README.md",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-encounter-v1/README.md"
-    },
-    {
-      "path": "tools/sea-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/sea-v1/README.md"
-    },
-    {
-      "path": "tools/sea-v1/layout-proposal.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/sea-v1/layout-proposal.json"
     }
   ],
   "previous": [
+    {
+      "id": "atlas-v1-r3",
+      "manifest": "tools/atlas-v1/manifest-r3.json"
+    },
     {
       "id": "pond-encounter-v1",
       "manifest": "tools/pond-encounter-v1/manifest.json"

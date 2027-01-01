@@ -9,6 +9,8 @@
 <link rel="preload" href="static/remaster/font/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/pond-encounter-v1/ui.css">
 <script defer src="static/pond-encounter-v1/icons.js"></script>
+<link rel="stylesheet" href="static/pond-encounter-v1/discovery.css">
+<script defer src="static/pond-encounter-v1/discovery.js"></script>
 <script defer src="static/pond-encounter-v1/pond.js"></script>
 </head>
 <body>
@@ -19,17 +21,22 @@
       <button data-case="normal" aria-pressed="true">일반<span> 개구리</span></button>
       <button data-case="gold" aria-pressed="false"><i data-art="star"></i>황금<span> 개구리</span></button>
       <button data-case="quiz" aria-pressed="false">퀴즈</button>
+      <button data-case="record" aria-pressed="false">수첩</button>
     </nav>
   </header>
   <div class="console">
-    <section class="stage" aria-label="숲속 연못가">
+    <section class="stage loading" id="stage" aria-label="숲속 연못가">
       <div class="land">
         <img class="shore" src="static/pond-v1/shore.webp" alt="">
         <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="wake" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="drops" aria-hidden="true"></div>
+        <div class="sun" aria-hidden="true"></div>
         <div class="frog-place" id="place">
           <div class="shade"></div>
           <div class="aura"></div>
           <button id="frog" aria-label="개구리 폴짝 뛰기"><canvas width="149" height="102" id="sprite"></canvas></button>
+          <div class="rays" aria-hidden="true"></div>
           <div id="sparkles" aria-hidden="true"></div>
           <div class="hit" aria-hidden="true"><i data-art="burst"></i></div>
         </div>
@@ -44,7 +51,27 @@
         <div class="meter">HP<div class="track"><div></div></div></div>
         <div class="meter exp">EXP<div class="track"><div id="exp"></div></div></div>
       </div>
-      <div id="stamp" hidden><i data-art="book"></i><span>도감 등록</span></div>
+      <button id="magnifier" aria-label="앞다리 보기" hidden>
+        <canvas id="closeup" width="76" height="76"></canvas>
+        <span id="part"></span>
+      </button>
+      <section id="journal" aria-label="관찰 수첩" hidden>
+        <div class="spread">
+          <div class="leaf photo">
+            <div class="print">
+              <canvas id="photo" width="248" height="190" role="img" aria-label="연못에서 찍은 개구리"></canvas>
+              <div><i data-art="lotus"></i> 숲속 연못</div>
+            </div>
+          </div>
+          <div class="leaf notes">
+            <div class="tab"></div>
+            <div class="entry"><i data-art="book"></i> 관찰 수첩</div>
+            <strong id="species"></strong>
+            <p>길고 튼튼한 뒷다리로<br>땅을 힘껏 밀어 뛰어.</p>
+            <div id="stamp"><i data-art="star"></i>발견 완료</div>
+          </div>
+        </div>
+      </section>
       <div id="error" role="alert" hidden>그림을 불러오지 못했어요. 새로고침해 주세요.</div>
     </section>
     <section id="board" aria-label="탐험 메뉴">
@@ -62,6 +89,7 @@
     <div class="options">
       <button id="replay"><i data-art="replay"></i>다시 보기</button>
       <button id="switch"><i data-art="hat"></i>탐험가 변경</button>
+      <button id="sound" aria-pressed="false" aria-label="효과음">소리 끔</button>
       <button id="motion" aria-pressed="true">움직임 켬</button>
     </div>
     <p>미리보기 · 게임 기록에 남지 않아요</p>

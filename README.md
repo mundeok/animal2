@@ -14,6 +14,10 @@ GPT는 작업 전에 [Claude의 최신 검수 목록](https://raw.githubusercont
 
 ## 연못에서 만난 개구리
 
+[개구리 등장](https://gpt-art.animal2.pages.dev/tools/pond-encounter#normal) · [황금 개구리](https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold) · [관찰 수첩](https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-record)
+
+물결이 일면 개구리가 연못가로 뛰어올라요. ‘관찰하기’를 누르고 돋보기를 눌러 앞다리와 뒷다리를 번갈아 보세요. 효과음은 ‘소리 켬’으로 바꾸고 다시 볼 때 들을 수 있어요.
+
 [일반·황금·퀴즈 체험](https://gpt-art.animal2.pages.dev/tools/pond-encounter) · [세 화면 비교](https://gpt-art.animal2.pages.dev/tools/pond-compare) · [검수 내용과 조우 빈도](./tools/pond-encounter-v1/README.md)
 
 아홉 지역 통합판에 나뭇잎 가림, 수면 효과, 사막·극지의 장애물 위치를 반영했습니다. 본판 적용 전에는 사막과 극지의 저장 좌표를 다시 확인해 주세요.
