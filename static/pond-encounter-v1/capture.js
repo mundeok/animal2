@@ -50,12 +50,12 @@ const pondNet=(()=>{
     // The rim rolls onto one side. The cloth apex lags the rigid handle.
     const lift=free?Math.sin(pi*clamp(result/540)):0;
     const nx=x-161*(1-fall)+swing*5+lift*39;
-    const ny=y+106*(1-fall)-39*4*fall*(1-fall)-Math.sin(pi*land)*2-rock*3-lift*24;
-    const angle=.18*swing-.58*(1-fall)-.57*lift;
-    const radius=w*.55, crown=-h-5+Math.sin(pi*land)*8+rock*3+(free?25*ease(clamp((result-220)/370)):0);
+    const ny=y+106*(1-fall)-39*4*fall*(1-fall)-Math.sin(pi*land)*2-rock*3-lift*12;
+    const angle=.18*swing-.58*(1-fall)+.29*lift;
+    const radius=w*.55, crown=-h-5+Math.sin(pi*land)*8+rock*3+(free?25*ease(clamp((result-85)/390)):0);
     const lean=3*swing+lift*6;
     g.lineCap='round';g.lineJoin='round';
-    const fx=x+(waterX-x)*flight+4*swing,fy=y+(waterY-y)*flight*flight-4*flight*(1-flight)*38-rock*3;
+    const fx=x+(waterX-x)*flight+4*swing,fy=y+(waterY-y)*flight*flight-4*flight*(1-flight)*17-rock*3;
     if(flight<1)ellipse(fx,y+(waterY-y)*flight,w*.38*(1-flight*.55),3.7,'#1c3c2585');
     if(fall>.8)ellipse(x+lift*31,y+1,radius,6,'#1e331934');
     function net(front){
@@ -125,10 +125,10 @@ const pondNet=(()=>{
     if(celebrate>0){
       const r=1-(1-celebrate)**3;
       g.globalAlpha=1-celebrate**3;
-      ellipse(x,y-h/2,59*r,45*r,null,'#fffed2',2.3*(1-celebrate));
+      ellipse(x,y-h/2,59*r,31*r,null,'#fffed2',2.3*(1-celebrate));
       for(let i=0;i<14;i++){
         const a=i*pi/7+.08,dist=(i%2?57:71)*r;
-        star(Math.round(x+Math.cos(a)*dist),Math.round(y-h/2+Math.sin(a)*dist*.67+celebrate**3*10),i%2?3:5);
+        star(Math.round(x+Math.cos(a)*dist),Math.round(y-h/2+Math.sin(a)*dist*.44+celebrate**3*10),i%2?3:5);
       }
       g.globalAlpha=1;
     }
