@@ -25,6 +25,7 @@ for (const a of D.RING) {
 const raw = { id: 'a', name: '<b>개굴</b>', team: ['개구리', '벌', '게'], cheer: 99, explorer: 'x', level: 'x' };
 assert.deepEqual(R.friendCard(raw), { id: 'a', name: 'b개굴/b', team: raw.team, explorer: 'boy', cheer: 0, level: 1 });
 for (const bad of [null, {}, { ...raw, name: ' ' }, { ...raw, team: ['개구리', '벌'] }, { ...raw, team: ['벌', '벌', '게'] }, { ...raw, team: ['개구리', '벌', 'constructor'] }]) assert.equal(R.friendCard(bad), null);
+assert.deepEqual(['햇살 3-2', ' ABC1 ', '가', '<b>', null].map(R.roomCode), ['햇살3-2', 'abc1', '', '', '']);
 
 // 지도 위 라이벌은 둘레 여덟 칸이 모두 걸을 수 있는 땅이어야 길을 막지 않는다.
 const vm = require('vm'), box = { Image: function () { return {}; }, PondView: { prepareExplorers() {} }, document: { createElement: () => ({ style: {} }) } }; vm.createContext(box);

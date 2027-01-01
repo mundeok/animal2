@@ -76,6 +76,11 @@ const TeamRules = (data => {
         return { id: String(raw.id), name, team: [...team], explorer: raw.explorer === 'girl' ? 'girl' : 'boy',
             cheer: data.CHEERS[raw.cheer] ? raw.cheer : 0, level: Number.isInteger(raw.level) && raw.level > 0 ? Math.min(raw.level, 999) : 1 };
     }
-    return { friendCard, matchup, side, active, beaten, canUse, order, swap, use, bestNext, choose, BIG_COST, MAX_ENERGY };
+    // 반 코드: 띄어쓰기나 대소문자가 달라도 같은 반으로 본다. 두 글자가 안 되면 빈 글자를 돌려준다.
+    function roomCode(text) {
+        const code = String(text ?? '').normalize('NFC').toLowerCase().replace(/[^가-힣a-z0-9-]/g, '').slice(0, 12);
+        return code.length < 2 ? '' : code;
+    }
+    return { friendCard, roomCode, matchup, side, active, beaten, canUse, order, swap, use, bestNext, choose, BIG_COST, MAX_ENERGY };
 })(typeof TeamData !== 'undefined' ? TeamData : require('./team-data.js'));
 if (typeof module !== 'undefined') module.exports = TeamRules;

@@ -24,6 +24,7 @@ const TeamBattle = (() => {
     view.innerHTML = `
         <section id="tb-arena">
             <header><div><h2>⚔️ 대결장</h2><p>친구가 등록한 팀에 도전해요. 친구 팀은 컴퓨터가 움직여요.</p></div><button type="button" class="tb-ring-open">🧭 상성표</button></header>
+            <form id="tb-room"></form>
             <div id="tb-mine"></div>
             <div id="tb-friends"></div>
             <footer><button type="button" id="tb-leave">탐험으로 돌아가기</button><button type="button" id="tb-reload">🔄 새로고침</button></footer>
@@ -61,7 +62,7 @@ const TeamBattle = (() => {
     function record() {
         let r; try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
         return { team: Array.isArray(r?.team) ? r.team : [], wins: r?.wins || 0, regions: r?.regions || {},
-            mine: r?.mine || null, beaten: r?.beaten || {} };   // mine: 대결장에 등록한 내 팀, beaten: 이긴 친구와 그때 친구의 팀
+            room: r?.room || '', mine: r?.mine || null, beaten: r?.beaten || {} };   // room: 반 코드, mine: 대결장에 등록한 내 팀, beaten: 이긴 친구와 그때 친구의 팀
     }
     const keep = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
     const caught = () => Object.keys(animalDB).filter(k => animalDB[k].isCaught && ANIMALS[k]);
@@ -429,25 +430,50 @@ const TeamBattle = (() => {
 
     /* ---------- 친구 대결장 ----------
        친구 팀을 읽고 쓰는 일은 index.html의 _fbLoadTeams, _fbSaveTeam이 맡는다. 결과는 내 기기에만 남고 경험치와 랭킹에는 영향이 없다. */
-    let friends = null, loadedAt = 0, trouble = false, notice = '';
+    let friends = null, loadedAt = 0, trouble = false, notice = '', editRoom = false;
     const title = (j, bold) => { const n = bold ? `<b>${j.rival.name}</b>` : j.rival.name; return j.friend ? n + ' 탐험가' : '라이벌 ' + n; };
     const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
     const inLobby = () => view.style.display === 'block' && view.dataset.show === 'arena';
     const trio = team => `<span class="tb-trio">${team.map(k => `<span><img src="${thumb(k)}" alt=""><b>${k}</b>${tag(ANIMALS[k][0])}</span>`).join('')}</span>`;
 
     async function loadFriends(force) {
-        if (!force && friends && Date.now() - loadedAt < 30000) return;
+        const room = record().room;
+        if (!room || !force && friends && Date.now() - loadedAt < 30000) return;
         try {
-            const raw = await inTime(window._fbLoadTeams(), 12000);
+            const raw = await inTime(window._fbLoadTeams(room, playerName), 12000);
+            if (room !== record().room) return;     // 기다리는 사이에 반을 바꿨다
             friends = raw.map(R.friendCard).filter(c => c && !hasBadWord(c.name)); loadedAt = Date.now(); trouble = false;
-        } catch (e) { console.warn('대결장 불러오기 실패:', e); trouble = true; }
+        } catch (e) { console.warn('대결장 불러오기 실패:', e); if (room !== record().room) return; trouble = true; }
         if (inLobby()) drawFriends();
     }
-    function lobby() { job = null; show('arena'); drawMine(); drawFriends(); loadFriends(); }
+    function drawRoom() {
+        const box = $('#tb-room'), room = record().room;
+        if (room && !editRoom) {
+            const b = el('button', '', '반 바꾸기'); b.type = 'button';
+            b.onclick = () => { editRoom = true; drawRoom(); $('#tb-room input').focus(); };
+            box.replaceChildren(el('span', '', '🏫 우리 반'), el('b', '', room), b);
+            return;
+        }
+        const input = el('input'), ok = el('button', '', room ? '바꾸기' : '들어가기'); ok.type = 'submit';
+        input.id = 'tb-room-code'; input.maxLength = 12; input.autocomplete = 'off'; input.placeholder = '예: 햇살3-2'; input.value = room;
+        const label = el('label', '', '🏫 선생님이 알려 준 반 코드'); label.htmlFor = input.id;
+        box.replaceChildren(label, input, ok);
+        box.onsubmit = e => {
+            e.preventDefault();
+            const code = R.roomCode(input.value);
+            if (!code) { notice = '반 코드는 한글, 영어, 숫자로 두 글자 이상 적어 주세요.'; return drawMine(); }
+            input.blur(); editRoom = false; notice = '';
+            const r = record(), moved = code !== r.room; r.room = code; keep(r);
+            if (moved) { friends = null; trouble = false; }
+            drawRoom(); drawMine(); drawFriends(); loadFriends();
+            if (moved && r.mine) send(r.mine.team, r.mine.cheer);    // 등록한 팀도 새 반으로 함께 옮긴다
+        };
+    }
+    function lobby() { job = null; editRoom = false; show('arena'); drawRoom(); drawMine(); drawFriends(); loadFriends(); }
     function drawMine() {
-        const r = record(), box = $('#tb-mine'), n = caught().length, mine = r.mine?.team;
+        const r = record(), box = $('#tb-mine'), n = caught().length, mine = r.mine && r.mine.room === r.room ? r.mine.team : null;
         box.innerHTML = `<div class="tb-mine-top"><b>내 등록 팀</b><span>🏅 이긴 친구 ${Object.keys(r.beaten).length}명</span></div>`
-            + (mine ? trio(mine) : `<p>${n < 3 ? `동물을 ${3 - n}마리 더 잡으면 내 팀을 등록할 수 있어요.` : '아직 등록한 팀이 없어요. 팀을 등록하면 친구들이 도전할 수 있어요!'}</p>`);
+            + (mine ? trio(mine) : `<p>${n < 3 ? `동물을 ${3 - n}마리 더 잡으면 내 팀을 등록할 수 있어요.` : !r.room ? '반 코드를 적으면 내 팀을 등록할 수 있어요.' : '아직 등록한 팀이 없어요. 팀을 등록하면 친구들이 도전할 수 있어요!'}</p>`);
         const row = el('div', 'tb-mine-row');
         if (mine) {
             const pick = el('select'); pick.setAttribute('aria-label', '친구에게 보일 한마디');
@@ -455,18 +481,19 @@ const TeamBattle = (() => {
             pick.onchange = () => send(mine, +pick.value);
             row.append(pick);
         }
-        const go = el('button', '', mine ? '팀 바꾸기' : '내 팀 등록하기'); go.type = 'button'; go.disabled = n < 3;
+        const go = el('button', '', mine ? '팀 바꾸기' : '내 팀 등록하기'); go.type = 'button'; go.disabled = n < 3 || !r.room;
         go.onclick = () => { notice = ''; openPick({ arena: true, register: true, roster: caught(), size: 3 }); };
         row.append(go); box.append(row);
         const note = el('p', 'tb-notice', notice); note.setAttribute('aria-live', 'polite'); note.hidden = !notice; box.append(note);
     }
     async function send(team, cheer) {
         const tell = t => { notice = t; if (inLobby()) drawMine(); };
+        const room = record().room;
         if (hasBadWord(playerName)) return tell('이 이름으로는 팀을 등록할 수 없어요.');
         tell('⏳ 등록하고 있어요...');
         try {
-            await inTime(window._fbSaveTeam({ name: playerName, explorer: playerChar, team, cheer, level: pLevel }), 12000);
-            const r = record(); r.mine = { team, cheer }; keep(r); sfx('item');
+            await inTime(window._fbSaveTeam({ name: playerName, explorer: playerChar, team, cheer, level: pLevel, room }), 12000);
+            const r = record(); r.mine = { team, cheer, room }; keep(r); sfx('item');
             tell('✅ 등록했어요! 이제 친구들이 이 팀에 도전할 수 있어요.');
         } catch (e) { console.warn('대결장 등록 실패:', e); tell('지금은 등록하지 못했어요. 인터넷을 확인하고 다시 해 보세요.'); }
     }
@@ -484,9 +511,10 @@ const TeamBattle = (() => {
             const was = r.beaten[c.id], state = !was ? 'fresh' : was === c.team.join() ? 'won' : 'again';
             return row(rival, c.team, state, () => duel(rival, c.team, c));
         }));
-        if (trouble) rows.unshift(el('p', 'tb-empty', '친구 팀을 불러오지 못했어요. 인터넷을 확인하고 새로고침을 눌러 주세요.'));
+        if (!r.room) rows.push(el('p', 'tb-empty', '위에 반 코드를 적으면 우리 반 친구들의 팀이 나와요.'));
+        else if (trouble) rows.unshift(el('p', 'tb-empty', '친구 팀을 불러오지 못했어요. 인터넷을 확인하고 새로고침을 눌러 주세요.'));
         else if (!friends) rows.push(el('p', 'tb-empty', '⏳ 친구 팀을 불러오고 있어요...'));
-        else if (!friends.length) rows.push(el('p', 'tb-empty', '아직 등록한 친구가 없어요. 첫 번째로 팀을 등록해 보세요!'));
+        else if (!friends.length) rows.push(el('p', 'tb-empty', '이 반에는 아직 등록한 친구가 없어요. 반 코드가 맞는지 보고, 첫 번째로 팀을 등록해 보세요!'));
         rows.push(el('h3', '', '연습 상대'), ...Object.values(RIVALS).map(v => row(v, null, 'fresh', () => duel(v, null))));
         box.replaceChildren(...rows); box.scrollTop = top;
     }

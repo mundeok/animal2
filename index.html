@@ -604,7 +604,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, getDocs, getDocsFromServer, serverTimestamp, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, getDocs, getDocsFromServer, serverTimestamp, collection, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCgPdzy4U3ForAWlc_zYrKn3PLXkFXwF9Q",
@@ -630,7 +630,7 @@
             try {
                 await _authReady.catch(() => {});
                 const user = auth.currentUser;
-                const { getDocs: _gd, query: _q, where } = await import("https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js");
+                const { getDocs: _gd, query: _q } = await import("https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js");
                 const snap = await _gd(_q(collection(db, "rankings"), where("name", "==", name)));
                 // uid 있는 신규 doc만 중복 판단 (uid 없는 구기록은 무시)
                 return snap.docs.some(d => {
@@ -669,18 +669,20 @@
             }
         };
 
-        // 대결장: 기기마다 팀 하나를 arenaTeams에 둔다. 랭킹 자료(rankings)와는 따로다. 필요한 보안 규칙은 tools/arena.rules에 있다.
+        // 대결장: 팀을 arenaTeams에 둔다. 문서 이름이 "기기 uid_학생 이름"이라서 태블릿을 같이 써도 학생마다 따로 남는다. 랭킹 자료(rankings)와는 따로다. 필요한 보안 규칙은 tools/arena.rules에 있다.
         // 실패하면 그대로 던지고, 안내는 team-battle.js가 한다.
+        const _teamId = (user, name) => user.uid + "_" + encodeURIComponent(name);
         window._fbSaveTeam = async function(entry) {
             await _authReady;
             const user = auth.currentUser || (await signInAnonymously(auth)).user;
-            await setDoc(doc(db, "arenaTeams", user.uid), { ...entry, updatedAt: serverTimestamp() });
+            await setDoc(doc(db, "arenaTeams", _teamId(user, entry.name)), { ...entry, updatedAt: serverTimestamp() });
         };
-        window._fbLoadTeams = async function() {
+        window._fbLoadTeams = async function(room, name) {
             await _authReady;
-            const snap = await getDocsFromServer(query(collection(db, "arenaTeams"), orderBy("updatedAt", "desc"), limit(60)));
-            const me = auth.currentUser && auth.currentUser.uid;
-            return snap.docs.filter(d => d.id !== me).map(d => ({ ...d.data(), id: d.id }));
+            const snap = await getDocsFromServer(query(collection(db, "arenaTeams"), where("room", "==", room), limit(100)));
+            const me = auth.currentUser && _teamId(auth.currentUser, name), when = d => d.data().updatedAt?.toMillis?.() || 0;
+            // 서버에서 정렬하면 색인을 따로 만들어야 해서, 최근 순서는 여기서 맞춘다.
+            return snap.docs.filter(d => d.id !== me).sort((a, b) => when(b) - when(a)).map(d => ({ ...d.data(), id: d.id }));
         };
     </script>
 </head>

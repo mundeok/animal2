@@ -51,6 +51,10 @@
 #tb-arena > * { width: min(1000px, 100%); margin: 0 auto; }
 #tb-arena header { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--paper); }
 #tb-arena h2 { font-size: clamp(20px, 4vmin, 30px); } #tb-arena header p { font-size: 15px; line-height: 1.5; margin-top: 3px; }
+#tb-room { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--paper); font-size: 15px; }
+#tb-room b { font-size: 18px; color: var(--sun); overflow-wrap: anywhere; }
+#tb-room input { flex: 1 1 150px; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; font-size: 17px; }
+#team-view #tb-room button { min-height: 44px; padding: 0 16px; font-size: 15px; background: #d5dfe0; } #team-view #tb-room button[type="submit"] { background: var(--sun); }
 #tb-mine { background: #24444f; color: var(--paper); border-radius: 4px; padding: 11px 14px; display: grid; gap: 9px; font-size: 15px; line-height: 1.5; }
 .tb-mine-top { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; } .tb-mine-top span { color: var(--sun); }
 .tb-mine-row { display: flex; gap: 10px; }
@@ -178,7 +182,7 @@
     #tb-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, .72fr) minmax(0, 1fr); height: 43dvh; gap: 9px; padding-inline: 10px; }
     #tb-say { padding: 10px 14px; }
     .map-ui-bottom .ui-buttons-container { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-    #tb-arena { padding-inline: 10px; gap: 9px; } #tb-arena header p { font-size: 14px; } #tb-mine { padding: 9px 10px; }
+    #tb-arena { padding-inline: 10px; gap: 9px; } #tb-room label { flex-basis: 100%; } #tb-arena header p { font-size: 14px; } #tb-mine { padding: 9px 10px; }
     #team-view .tb-friend { grid-template-columns: 40px minmax(0, 1fr) 80px; gap: 6px 9px; padding: 8px; } .tb-face { width: 40px; height: 50px; } .tb-friend .tb-trio { grid-column: 1 / 4; grid-row: 2; }
     .tb-trio { gap: 4px 8px; } .tb-trio > span { font-size: 13px; gap: 3px; } .tb-trio img { width: 26px; height: 26px; } .tb-trio .tb-tag { font-size: 0; padding: 2px 4px; } .tb-trio .tb-tag::first-letter { font-size: 12px; }
     #tb-pick { padding-inline: 10px; gap: 8px; }
@@ -193,9 +197,10 @@
     #tb-say { font-size: 15px; padding: 8px 13px; line-height: 1.4; } #team-view #tb-choices button { font-size: 14px; } #tb-choices { gap: 6px; }
     #tb-pick { display: none; } #team-view[data-show="pick"] #tb-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 6px 12px; padding-block: 8px; }
     .map-ui-bottom .ui-buttons-container { grid-template-columns: repeat(5, 66px); }
-    #team-view[data-show="arena"] #tb-arena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px 12px; padding-block: 8px; }
-    #tb-arena > * { width: 100%; } #tb-arena h2 { font-size: 17px; } #tb-arena header p { font-size: 13px; } #tb-mine { align-content: start; overflow-y: auto; touch-action: pan-y; padding: 8px 10px; font-size: 14px; } .tb-mine-row { flex-wrap: wrap; } .tb-mine-row > * { flex-basis: 100% !important; }
-    #tb-friends { grid-column: 2; grid-row: 1 / 4; } #team-view #tb-arena footer button { min-height: 40px; font-size: 14px; }
+    #team-view[data-show="arena"] #tb-arena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px 12px; padding-block: 8px; }
+    #tb-arena > * { width: 100%; } #tb-arena h2 { font-size: 17px; } #tb-arena header p { font-size: 13px; } #tb-mine { align-content: start; overflow-y: auto; touch-action: pan-y; padding: 8px 10px; font-size: 14px; } .tb-mine-row { gap: 6px; } .tb-mine-row select { padding: 0 4px; font-size: 13px; } #team-view .tb-mine-row button { font-size: 14px; padding: 0 6px; }
+    #tb-arena header p { display: none; }
+    #tb-friends { grid-column: 2; grid-row: 1 / 5; } #tb-room { gap: 5px 8px; font-size: 13px; } #team-view #tb-room button, #tb-room input { min-height: 38px; } #team-view #tb-arena footer button { min-height: 40px; font-size: 14px; }
     #team-view .tb-friend { grid-template-columns: 36px minmax(0, 1fr) 80px; gap: 4px 9px; padding: 6px 8px; } .tb-face { width: 36px; height: 44px; } .tb-friend .tb-trio { grid-column: 1 / 4; } .tb-friend em { grid-column: 3; grid-row: 1; }
     #tb-pick > * { width: 100%; } #tb-pick header { grid-column: 1; } #tb-pick h2 { font-size: 17px; } #tb-pick header p { font-size: 13px; }
     #tb-foe-preview { grid-column: 1; padding: 3px 8px; gap: 2px 8px; font-size: 13px; } #tb-foe-preview img { width: 24px; height: 24px; }
