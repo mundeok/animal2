@@ -1,43 +1,47 @@
 {
-  "id": "jungle-v1",
-  "title": "열대우림 탐험",
+  "id": "atlas-v1",
+  "title": "아홉 지역 탐험 수첩 · 그래픽 비교와 검수",
   "baseBranch": "remaster",
   "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
   "files": [
     {
-      "path": "static/jungle-v1/map.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jungle-v1/map.webp"
+      "path": "static/atlas-v1/art.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/art.js"
     },
     {
-      "path": "static/jungle-v1/floor.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jungle-v1/floor.webp"
+      "path": "static/atlas-v1/atlas.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/atlas.css"
     },
     {
-      "path": "static/jungle-v1/canopy.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jungle-v1/canopy.webp"
+      "path": "static/atlas-v1/atlas.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/atlas.js"
     },
     {
-      "path": "static/jungle-v1/river.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jungle-v1/river.webp"
+      "path": "static/atlas-v1/engine.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/engine.js"
     },
     {
-      "path": "static/jungle-v1/dusk.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jungle-v1/dusk.webp"
+      "path": "static/atlas-v1/layout.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/layout.json"
     },
     {
-      "path": "tools/jungle-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/jungle-v1/README.md"
+      "path": "tools/atlas-check.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-check.html"
     },
     {
-      "path": "tools/jungle-v1/layout-proposal.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/jungle-v1/layout-proposal.json"
+      "path": "tools/atlas-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/README.md"
     },
     {
-      "path": "tools/jungle-check.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/jungle-check.html"
+      "path": "tools/atlas-v1/check.cjs",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/check.cjs"
     }
   ],
   "previous": [
+    {
+      "id": "jungle-v1",
+      "manifest": "tools/jungle-v1/manifest.json"
+    },
     {
       "id": "deepsea-v1",
       "manifest": "tools/deepsea-v1/manifest.json"

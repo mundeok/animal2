@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123e37">
+<title>아홉 곳의 탐험 수첩 · 동물의 세계</title>
+<base href="../">
+<link rel="stylesheet" href="static/atlas-v1/atlas.css">
+<script defer src="static/atlas-v1/engine.js"></script>
+<script defer src="static/atlas-v1/art.js"></script>
+<script defer src="static/atlas-v1/atlas.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="title"><img src="static/frog.png" alt=""><div><h1>동물의 세계</h1><p>탐험 수첩 · 9곳 62종</p></div></div>
+  <button id="copy">장면 주소 복사</button>
+</header>
+<input type="text" id="share" aria-label="복사할 장면 주소" readonly hidden>
+<div id="message" role="status"></div>
+<nav aria-label="보기 방식"><button id="meet">동물 만나기</button><button id="walk">지도 탐험</button><button id="pair">나란히 비교</button></nav>
+<section id="book" hidden>
+  <div class="settings">
+    <div><button id="boy">남자아이</button><button id="girl">여자아이</button></div>
+    <div><button id="day">낮</button><button id="night">밤</button></div>
+  </div>
+  <div id="duo" hidden><span>두 곳에서 만나기</span><button id="minsu">민수</button><button id="sujin">수진</button><button id="wild">동물</button></div>
+  <div id="pages"></div>
+  <div id="trail" hidden>
+    <div class="row"><button id="swim">개구리 수집 전</button><button id="mask">길 확인</button><button id="back">출발점</button></div>
+    <p id="hint" role="status"></p><div id="ports" class="row"></div>
+  </div>
+  <div id="subjects"></div>
+  <div id="areas" aria-label="탐험 지역"></div>
+  <p id="note"></p>
+</section>
+<footer>그래픽 검수용 · 게임 기록과 랭킹에는 남지 않아요.</footer>
+</main>
+<template id="panel">
+ <article>
+  <div class="bar"><select class="zone" aria-label="지역"></select><div class="switch"><button class="prev" aria-label="이전 동물">◀</button><select class="who" aria-label="동물 또는 친구"></select><button class="next" aria-label="다음 동물">▶</button></div></div>
+  <div class="picture"><canvas width="960" height="640"></canvas><span class="busy">그림을 펼치는 중…</span></div>
+  <p class="caption"></p>
+ </article>
+</template>
+</body>
+</html>
