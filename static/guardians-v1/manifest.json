@@ -1,0 +1,90 @@
+{
+  "sourceBranch": "new-art",
+  "sourceCommit": "edd80dc6e55e8b3c5602701e03bb74a552475cf6",
+  "source": "static/team-battle/team-data.js",
+  "direction": "left",
+  "portraitSize": [
+    768,
+    768
+  ],
+  "badgeSize": [
+    256,
+    256
+  ],
+  "crown": "static/guardians-v1/crown.png",
+  "champion": "static/guardians-v1/backgrounds/champion.webp",
+  "leaders": {
+    "garden": {
+      "region": "화단",
+      "name": "장수하늘소",
+      "badge": "꽃잎 배지",
+      "portrait": "static/guardians-v1/animals/garden.png",
+      "badgeImage": "static/guardians-v1/badges/garden.png",
+      "background": "static/guardians-v1/backgrounds/garden.webp"
+    },
+    "underground": {
+      "region": "땅속",
+      "name": "맹꽁이",
+      "badge": "흙덩이 배지",
+      "portrait": "static/guardians-v1/animals/underground.png",
+      "badgeImage": "static/guardians-v1/badges/underground.png",
+      "background": "static/guardians-v1/backgrounds/underground.webp"
+    },
+    "pond": {
+      "region": "연못",
+      "name": "황쏘가리",
+      "badge": "물방울 배지",
+      "portrait": "static/guardians-v1/animals/pond.png",
+      "badgeImage": "static/guardians-v1/badges/pond.png",
+      "background": "static/guardians-v1/backgrounds/pond.webp"
+    },
+    "desert": {
+      "region": "사막",
+      "name": "설표범",
+      "badge": "모래바람 배지",
+      "portrait": "static/guardians-v1/animals/desert.png",
+      "badgeImage": "static/guardians-v1/badges/desert.png",
+      "background": "static/arena-v1/desert-leader.webp"
+    },
+    "polar": {
+      "region": "극지",
+      "name": "일각고래",
+      "badge": "얼음꽃 배지",
+      "portrait": "static/guardians-v1/animals/polar.png",
+      "badgeImage": "static/guardians-v1/badges/polar.png",
+      "background": "static/arena-v1/polar-leader.webp"
+    },
+    "sea": {
+      "region": "바다",
+      "name": "흰수염고래",
+      "badge": "파도 배지",
+      "portrait": "static/guardians-v1/animals/sea.png",
+      "badgeImage": "static/guardians-v1/badges/sea.png",
+      "background": "static/arena-v1/sea-leader.webp"
+    },
+    "deepsea": {
+      "region": "바닷속",
+      "name": "돌고래",
+      "badge": "산호 배지",
+      "portrait": "static/guardians-v1/animals/deepsea.png",
+      "badgeImage": "static/guardians-v1/badges/deepsea.png",
+      "background": "static/arena-v1/deepsea-leader.webp"
+    },
+    "jungle": {
+      "region": "열대우림",
+      "name": "수마트라 호랑이",
+      "badge": "줄무늬 배지",
+      "portrait": "static/guardians-v1/animals/jungle.png",
+      "badgeImage": "static/guardians-v1/badges/jungle.png",
+      "background": "static/arena-v1/jungle-leader.webp"
+    },
+    "forest": {
+      "region": "숲",
+      "name": "반달가슴곰",
+      "badge": "도토리 배지",
+      "portrait": "static/guardians-v1/animals/forest.png",
+      "badgeImage": "static/guardians-v1/badges/forest.png",
+      "background": "static/arena-v1/forest-leader.webp"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>아홉 지역의 대장 · 동물의 세계</title>
+<style>
+@font-face{font-family:Dot;src:url(static/remaster/font/Galmuri11-Bold.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#102c2b;color:#faf4d7;font:16px/1.4 Dot,sans-serif}
+main{max-width:950px;margin:auto;padding:clamp(10px,2vw,24px)}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:7px}
+h1{font-size:clamp(18px,3vw,27px);margin:0}
+a{color:#fde093;text-decoration:none}
+header img{width:38px;vertical-align:middle;margin-right:9px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}
+button,nav a{cursor:pointer;color:inherit;background:#20483e;border:1px solid #54766a;border-radius:6px;font:inherit;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;gap:7px;padding:4px}
+nav img{width:33px;image-rendering:pixelated}
+[aria-current=page],[aria-pressed=true]{background:#ffdb83;color:#422f14;border-color:#fff0b0}
+figure{margin:0;overflow:hidden;background:#1b403a;border:3px solid #d3aa62;border-radius:10px}
+#field{position:relative;aspect-ratio:1.65;background-size:cover;background-position:center;display:grid;place-items:center;isolation:isolate}
+#field:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0e1b2c50,transparent,#0e1b2c2b);z-index:-1}
+#animal{width:91%;height:100%;position:absolute;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 2px #0b163550)}
+#animal.wide{height:140%}
+figure{isolation:isolate}
+#field{overflow:hidden}
+#field.only:before{display:none}
+#field.only #animal{display:none}
+#field.clear{background-image:repeating-conic-gradient(#cdd7d4 0 25%,#eef2ec 0 50%)!important;background-size:24px 24px}
+#field.clear:before{display:none}
+#field.clear #animal{filter:none}
+footer{padding:9px 13px}
+#name{font-size:clamp(15px,2.4vw,22px)}
+#badge{display:flex;align-items:center;gap:7px}
+#badge img{width:52px;image-rendering:pixelated}
+.row{margin-top:15px;flex-wrap:wrap}
+.row>*{flex:1}
+.row a{text-align:center}
+[hidden]{display:none!important}
+@media(max-width:560px){
+ nav a{flex-direction:column;font-size:13px;gap:3px}
+ nav{gap:5px}
+ #field{aspect-ratio:1.35}
+ #field:has(#animal.wide){aspect-ratio:1.6}
+ footer{padding:8px}
+ #badge img{width:36px}
+ #badge{font-size:12px;gap:3px}
+ .row>*{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1><a href="static/guardians-v1/crown.png" aria-label="왕관 원본"><img src="static/guardians-v1/crown.png" alt=""></a>아홉 지역의 대장</h1><a href="static/guardians-v1/crown.png">왕관 PNG ↗</a></header>
+<nav aria-label="지역 선택"></nav>
+<figure>
+<div id="field"><img id="animal" alt=""></div>
+<footer><strong id="name"></strong><a id="badge"><img alt=""><span></span></a></footer>
+</figure>
+<div class="row"><button id="clear" aria-pressed="false">투명 확인</button><button id="only" aria-pressed="false">배경만 보기</button><a id="original">동물 PNG ↗</a><a id="bg">배경 원본 ↗</a></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+async function start(){
+ const data=await (await fetch('static/guardians-v1/manifest.json')).json();
+ const items={...data.leaders,champion:{region:'챔피언전',badgeImage:data.crown,background:data.champion}};
+ const buttons=Object.entries(items).map(([key,item])=>{
+  const a=document.createElement('a'),im=new Image();
+  a.href='tools/guardians#'+key;im.src=item.badgeImage;im.alt='';a.append(im,item.region);
+  a.onclick=e=>{e.preventDefault();location.hash=key};
+  $('nav').append(a);return a;
+ });
+ const field=$('#field'),img=$('#animal');
+ function mode(m){
+  for(const k of ['clear','only']){
+   field.classList.toggle(k,m===k);
+   $('#'+k).setAttribute('aria-pressed',String(m===k));
+  }
+ }
+ for(const k of ['clear','only'])$('#'+k).onclick=()=>mode(field.classList.contains(k)?'':k);
+ function render(){
+  const key=Object.hasOwn(items,location.hash.slice(1))?location.hash.slice(1):'garden',item=items[key];
+  buttons.forEach(b=>b.setAttribute('aria-current',b.hash==='#'+key?'page':'false'));
+  field.style.backgroundImage='url('+item.background+')';$('#bg').href=item.background;
+  for(const k of ['clear','only','original','badge'])$('#'+k).hidden=!item.name;
+  if(!item.name){img.hidden=true;mode('only');img.className='';$('#name').textContent='챔피언전 · 아홉 지역의 정상';return}
+  if(img.hidden){mode('');img.hidden=false}
+  img.src=item.portrait;img.alt=item.name;
+  img.classList.toggle('wide',key!=='forest');
+  $('#name').textContent=item.region+' · '+item.name;
+  $('#badge img').src=item.badgeImage;$('#badge span').textContent=item.badge;
+  $('#badge').href=item.badgeImage;$('#original').href=item.portrait;
+ }
+ window.onhashchange=render;render();
+}
+start().catch(()=>$('#name').textContent='새로고침해 주세요.');
+</script>
+</body></html>
