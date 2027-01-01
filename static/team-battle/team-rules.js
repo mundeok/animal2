@@ -54,6 +54,13 @@ const TeamRules = (data => {
         const foe = active(sides[1 - who]);
         return sides[who].team.map((f, i) => [f.hp > 0 && i !== sides[who].at ? score(f, foe) : -1, i]).sort((a, b) => b[0] - a[0])[0][1];
     }
+    // 대장 팀은 적힌 순서대로 나오고 대장이 맨 끝에 나온다.
+    const nextInLine = s => s.team.findIndex((f, i) => i !== s.at && f.hp > 0);
+    // 챔피언의 팀: 서식지가 서로 다른 대장 셋
+    function championTeam(rnd = Math.random) {
+        const mix = Object.values(data.LEADERS).map(l => [rnd(), l.team[2]]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+        return mix.filter((k, i) => mix.findIndex(m => data.ANIMALS[m][0] === data.ANIMALS[k][0]) === i).slice(0, 3);
+    }
     // style.swap: 불리할 때 교체할 확률, style.big: 큰 기술을 아끼지 않을 확률
     function choose(sides, who, style, rnd = Math.random) {
         const me = active(sides[who]), foe = active(sides[1 - who]);
@@ -81,6 +88,6 @@ const TeamRules = (data => {
         const code = String(text ?? '').normalize('NFC').toLowerCase().replace(/[^가-힣a-z0-9-]/g, '').slice(0, 12);
         return code.length < 2 ? '' : code;
     }
-    return { friendCard, roomCode, matchup, side, active, beaten, canUse, order, swap, use, bestNext, choose, BIG_COST, MAX_ENERGY };
+    return { friendCard, roomCode, matchup, side, active, beaten, canUse, order, swap, use, bestNext, nextInLine, championTeam, choose, BIG_COST, MAX_ENERGY };
 })(typeof TeamData !== 'undefined' ? TeamData : require('./team-data.js'));
 if (typeof module !== 'undefined') module.exports = TeamRules;

@@ -791,6 +791,7 @@
                     <div class="btn-ui pokedex-btn" onclick="openPokedex()">📖 도감</div>
                     <div class="btn-ui" id="team-btn" onclick="TeamBattle.openTeam()">🐾 팀</div>
                     <div class="btn-ui" id="arena-btn" onclick="TeamBattle.openArena()">⚔️ 대결장</div>
+                    <div class="btn-ui" id="leader-btn" onclick="TeamBattle.openLeaders()">🎖️ 대장전</div>
                     <div class="btn-ui" id="hard-mode-btn" onclick="toggleHardMode()">🔬 박사</div>
                     <div class="btn-ui" id="reenc-btn" onclick="toggleReEncounter()">🔁 재조우</div>
                     <div class="btn-ui" style="background:#92400e !important;" onclick="openRanking()">🏆 랭킹</div>
@@ -1352,6 +1353,7 @@
                 <div class="stat-row"><span>⭐ 완벽한 배틀</span><span class="stat-val">${perfect}회</span></div>
                 <div class="stat-row"><span>🔬 박사모드 포획</span><span class="stat-val">${hardCatch}마리</span></div>
                 <div class="stat-row"><span>🏆 희귀동물 포획</span><span class="stat-val">${bossCatch}마리</span></div>
+                <div class="stat-row"><span>🎖️ 대장 배지</span><span class="stat-val">${TeamBattle.badgeCount()} / 9개</span></div>
                 <div class="stat-row"><span>📋 퀘스트 완료</span><span class="stat-val">${questDone} / ${questTotal}</span></div>
                 <div class="stat-row"><span>❌ 틀린 문제 기록</span><span class="stat-val">${wrongCount}개</span></div>
             `;

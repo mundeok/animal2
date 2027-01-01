@@ -8,7 +8,7 @@
 #team-view button:disabled { cursor: default; }
 #team-view img { image-rendering: pixelated; }
 #team-view section { display: none; position: absolute; inset: 0; }
-#team-view[data-show="arena"] #tb-arena, #team-view[data-show="live"] #tb-live, #team-view[data-show="pick"] #tb-pick, #team-view[data-show="fight"] #tb-fight { display: flex; flex-direction: column; }
+#team-view[data-show="arena"] #tb-arena, #team-view[data-show="live"] #tb-live, #team-view[data-show="leaders"] #tb-leaders, #team-view[data-show="pick"] #tb-pick, #team-view[data-show="fight"] #tb-fight { display: flex; flex-direction: column; }
 #team-view .good { color: #2a7a3d; } #team-view .bad { color: #b0342b; }
 .tb-tag { display: inline-block; padding: 2px 7px; border-radius: 3px; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .tb-tag[data-h="sky"] { background: #35719f; } .tb-tag[data-h="grass"] { background: #3c7a2d; } .tb-tag[data-h="earth"] { background: #7f5230; }
@@ -70,6 +70,30 @@
 .tb-friend em { justify-self: stretch; padding: 11px 4px; border-radius: 4px; background: var(--berry); color: #fff; font-style: normal; font-size: 14px; text-align: center; white-space: nowrap; }
 .tb-friend.won em { background: #d9ecc6; color: #235c2f; }
 #tb-arena footer, #tb-live footer { display: flex; gap: 10px; } #team-view #tb-arena footer button, #team-view #tb-live footer button { flex: 1; min-height: 50px; font-size: 16px; background: #d5dfe0; }
+
+/* 서식지 대장전 */
+#tb-leaders { padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); gap: 12px; overflow-y: auto; touch-action: pan-y; }
+#tb-leaders > * { width: min(860px, 100%); margin: 0 auto; flex: none; }
+#tb-leaders header { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--paper); }
+#tb-leaders h2 { font-size: clamp(20px, 4vmin, 30px); } #tb-leaders header p { font-size: 15px; line-height: 1.5; margin-top: 3px; }
+#tb-champ { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #24444f; color: var(--paper); border-radius: 4px; }
+#tb-champ img { height: 62px; } #tb-champ span { flex: 1; min-width: 0; display: grid; gap: 2px; } #tb-champ b { font-size: 18px; color: var(--sun); } #tb-champ u { text-decoration: none; } #tb-champ small { font-size: 14px; line-height: 1.5; }
+#team-view #tb-champ button, #team-view .tb-go-row button { min-height: 46px; padding: 0 20px; font-size: 16px; background: var(--berry); color: #fff; white-space: nowrap; } #team-view #tb-champ button:disabled, #team-view .tb-go-row button:disabled { background: #54686f; color: #dce6e8; }
+#tb-badges { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+#team-view #tb-badges button { position: relative; display: grid; justify-items: center; align-content: start; gap: 5px; padding: 10px 2px 8px; background: #2b4a55; color: var(--paper); font-size: 15px; }
+#team-view #tb-badges button.on { background: var(--paper); color: var(--ink); }
+#tb-badges em { position: absolute; top: 4px; left: 4px; font-style: normal; font-size: 12px; padding: 1px 6px; border-radius: 3px; background: var(--sun); color: var(--ink); }
+.tb-badge { --m: #6c7f86; display: block; width: 72px; height: 72px; padding: 5px; background: #9aa9ae; clip-path: polygon(30% 0, 70% 0, 70% 8%, 85% 8%, 85% 15%, 92% 15%, 92% 30%, 100% 30%, 100% 70%, 92% 70%, 92% 85%, 85% 85%, 85% 92%, 70% 92%, 70% 100%, 30% 100%, 30% 92%, 15% 92%, 15% 85%, 8% 85%, 8% 70%, 0 70%, 0 30%, 8% 30%, 8% 15%, 15% 15%, 15% 8%, 30% 8%); }
+.tb-badge i { display: grid; place-items: center; width: 100%; height: 100%; background: var(--m); clip-path: inherit; }
+.tb-badge img { width: 88%; height: 88%; object-fit: contain; filter: brightness(0); opacity: .38; }
+.tb-badge.got { background: linear-gradient(135deg, #fff3b8 0 30%, var(--sun) 30% 65%, var(--sun-d) 65%); } .tb-badge.got img { filter: none; opacity: 1; }
+.tb-badge.got[data-h="grass"] { --m: #bfe3a0; } .tb-badge.got[data-h="earth"] { --m: #e2c39a; } .tb-badge.got[data-h="water"] { --m: #a8dcec; } .tb-badge.got[data-h="harsh"] { --m: #f3c8a8; } .tb-badge.got[data-h="sky"] { --m: #cfe6fa; }
+#tb-leader-info { display: grid; gap: 10px; padding: 12px 14px; background: #24444f; color: var(--paper); border-radius: 4px; font-size: 15px; line-height: 1.5; }
+#tb-leader-info p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 17px; } #tb-leader-info p span { color: var(--sun); font-size: 15px; }
+.tb-go-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } .tb-go-row small { font-size: 14px; }
+#tb-leaders footer { display: flex; } #team-view #tb-leaders footer button { flex: 1; min-height: 50px; font-size: 16px; background: #d5dfe0; }
+.tb-award { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 4px; } .tb-award .tb-badge { width: 120px; height: 120px; padding: 8px; animation: tbAward .7s steps(10) both; } .tb-award.all { max-width: 330px; margin-inline: auto; } .tb-award.all .tb-badge { width: 54px; height: 54px; padding: 4px; }
+@keyframes tbAward { 0% { transform: scale(2.4); opacity: 0; } 60% { transform: scale(.9); opacity: 1; } 80% { transform: scale(1.08); } }
 
 /* 실시간 대결 */
 #team-view .tb-quick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; width: 100%; padding: 13px 14px; background: var(--sun); text-align: left; font-size: 18px; } .tb-quick small { font-size: 14px; font-weight: 400; }
@@ -141,6 +165,7 @@
 @keyframes tbGuard { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.08); opacity: 0; } }
 #tb-rival { position: absolute; right: 9%; bottom: 4%; height: min(62%, 300px); opacity: 0; transform: translateX(160%); transition: transform .4s steps(10), opacity .2s; }
 #tb-rival.in { opacity: 1; transform: none; }
+#tb-rival[data-flip="1"] { scale: -1 1; right: 5%; width: 42%; max-height: 300px; object-fit: contain; object-position: bottom; }
 #tb-call { position: absolute; top: 9%; padding: 9px 20px; background: var(--paper); font-size: clamp(16px, 3.2vmin, 25px); font-weight: 700; opacity: 0; box-shadow: 0 5px 0 var(--sun-d); z-index: 6; }
 #tb-call[data-side="0"] { left: 0; } #tb-call[data-side="1"] { right: 0; background: #ffe1da; box-shadow: 0 5px 0 var(--berry-d); }
 #tb-call.show { animation: tbCall 1.3s steps(20) both; }
@@ -181,8 +206,9 @@
 .tb-npc { image-rendering: pixelated; overflow: visible; }
 .tb-npc b { position: absolute; left: 50%; top: -24%; width: 24px; margin-left: -12px; background: var(--berry); color: #fff; text-align: center; font-size: 17px; line-height: 24px; border-radius: 4px; animation: tbHop .8s infinite steps(5) alternate; }
 @keyframes tbHop { to { transform: translateY(-6px); } }
+#map-grid .tb-boss b { background: none; font-size: 20px; } .tb-boss b { top: auto; bottom: 100%; } .tb-boss b.done { animation: none; opacity: .55; }
+.tb-pool { position: absolute; z-index: 15; border-radius: 50%; background: radial-gradient(closest-side, #ffffff00 62%, #e8fbffb0 66% 76%, #ffffff00 80%); } .tb-pool.ice { background: radial-gradient(closest-side, #1f6f96 0 74%, #8fd0e6 76% 86%, #ffffff 88% 97%, #ffffff00 99%); }
 #cabinet-btn[style*="block"] ~ #team-btn { display: none; }
-#arena-btn { grid-column: span 2; }
 .map-ui-bottom .ui-buttons-container { grid-template-columns: repeat(5, minmax(80px, auto)); }
 
 @media (max-width: 760px) and (orientation: portrait) {
@@ -194,6 +220,7 @@
     #tb-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, .72fr) minmax(0, 1fr); height: 43dvh; gap: 9px; padding-inline: 10px; }
     #tb-say { padding: 10px 14px; }
     .map-ui-bottom .ui-buttons-container { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    #tb-leaders { padding-inline: 10px; gap: 10px; } #tb-leaders header p { font-size: 14px; } #tb-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); } #tb-badges .tb-badge { width: 60px; height: 60px; } #tb-champ { padding: 8px 10px; gap: 10px; } #tb-champ img { height: 48px; } #team-view #tb-champ button { padding: 0 12px; }
     #tb-live { padding-inline: 10px; } .tb-stars { font-size: 15px; letter-spacing: 0; }
     #tb-arena { padding-inline: 10px; gap: 9px; } #tb-room label { flex-basis: 100%; } #tb-arena header p { font-size: 14px; } #tb-mine { padding: 9px 10px; }
     #team-view .tb-friend { grid-template-columns: 40px minmax(0, 1fr) 80px; gap: 6px 9px; padding: 8px; } .tb-face { width: 40px; height: 50px; } .tb-friend .tb-trio { grid-column: 1 / 4; grid-row: 2; }
@@ -208,6 +235,7 @@
     .tb-side { padding: 5px 12px; } .tb-hp { height: 17px; margin: 3px 0; } .tb-chips span { width: 26px; height: 26px; }
     #tb-stage { --w: min(26vw, 36vh); } #tb-panel { height: 134px; padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
     #tb-say { font-size: 15px; padding: 8px 13px; line-height: 1.4; } #team-view #tb-choices button { font-size: 14px; } #tb-choices { gap: 6px; }
+    #tb-leaders { padding-block: 6px; gap: 6px; } #team-view #tb-leaders .tb-ring-open { padding: 7px 12px; } #team-view #tb-champ button { min-height: 38px; } #tb-leader-info { padding: 7px 12px; gap: 5px; } #team-view .tb-go-row button, #team-view #tb-leaders footer button { min-height: 38px; } #tb-leaders header p { display: none; } #tb-leaders h2 { font-size: 17px; } #tb-badges .tb-badge { width: 48px; height: 48px; padding: 4px; } #team-view #tb-badges button { padding: 5px 1px; font-size: 13px; } #tb-champ { padding: 4px 10px; } #tb-champ img { height: 40px; } .tb-award { margin: 4px 0; } .tb-award .tb-badge { width: 64px; height: 64px; } .tb-award.all .tb-badge { width: 36px; height: 36px; }
     #tb-pick { display: none; } #team-view[data-show="pick"] #tb-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 6px 12px; padding-block: 8px; }
     .map-ui-bottom .ui-buttons-container { grid-template-columns: repeat(5, 66px); }
     #team-view[data-show="arena"] #tb-arena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px 12px; padding-block: 8px; }
@@ -222,4 +250,4 @@
     #tb-pick footer { grid-column: 1 / 3; } #team-view #tb-pick footer button { min-height: 40px; }
     #tb-result > div, #tb-ring > div { padding: 12px; } .tb-podium { margin: 6px 0; } .tb-podium img { height: 64px; }
 }
-@media (prefers-reduced-motion: reduce) { .tb-spot.in .tb-body img, .tb-npc b, #tb-stage.shake { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tb-spot.in .tb-body img, .tb-npc b, #tb-stage.shake, .tb-award .tb-badge { animation: none; } }

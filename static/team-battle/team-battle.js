@@ -1,7 +1,7 @@
-/* 3대3 팀 배틀: 팀 고르기, 배틀 화면, 지도 위 라이벌, 친구 대결장.
+/* 3대3 팀 배틀: 팀 고르기, 배틀 화면, 지도 위 라이벌과 서식지 대장, 친구 대결장.
    규칙은 team-rules.js, 동물 자료는 team-data.js에 있다. 포획, 도감, 기존 저장(beastGame_*)은 건드리지 않는다. */
 const TeamBattle = (() => {
-    const { HABITATS, KINDS, RING, ANIMALS, CHEERS } = TeamData, R = TeamRules;
+    const { HABITATS, KINDS, RING, ANIMALS, CHEERS, LEADERS, CHAMPION } = TeamData, R = TeamRules;
     const KEY = 'teamBattle_v1';
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const RIVALS = {
@@ -15,7 +15,7 @@ const TeamBattle = (() => {
         garden: ['minsu', 10, 3], underground: ['sujin', 10, 8], pond: ['sujin', 10, 2], desert: ['minsu', 10, 6], polar: ['sujin', 10, 6],
         sea: ['minsu', 12, 5], deepsea: ['sujin', 9, 5], jungle: ['minsu', 8, 6], forest: ['sujin', 8, 6]
     };
-    const FACES_RIGHT = new Set(['카멜레온', '흰수염고래', '낙타', '고릴라', '황쏘가리', '일각고래', '앵무새', '돌고래', '설표범', '수마트라 호랑이']);
+    const FACES_RIGHT = new Set(['카멜레온', '흰수염고래', '낙타', '고릴라', '황쏘가리', '일각고래', '앵무새', '돌고래', '설표범', '수마트라 호랑이', '장수하늘소', '맹꽁이']);
     const FLOATS = new Set(['배추흰나비', '벌', '잠자리', '앵무새', '해파리']);
 
     /* ---------- 화면 뼈대 ---------- */
@@ -33,6 +33,13 @@ const TeamBattle = (() => {
             <header><div><h2>⚡ 실시간 대결</h2><p>친구와 동시에 기술을 골라 바로 겨뤄요. 퀴즈는 나오지 않아요.</p></div><button type="button" class="tb-ring-open">🧭 상성표</button></header>
             <div id="tb-live-body"></div>
             <footer><button type="button" id="tb-live-back">대결장으로</button></footer>
+        </section>
+        <section id="tb-leaders">
+            <header><div><h2>🎖️ 서식지 대장전</h2><p>지역마다 기다리는 대장을 이기고 배지를 모아요.</p></div><button type="button" class="tb-ring-open">🧭 상성표</button></header>
+            <div id="tb-champ"></div>
+            <div id="tb-badges"></div>
+            <div id="tb-leader-info" aria-live="polite"></div>
+            <footer><button type="button" id="tb-leaders-leave">탐험으로 돌아가기</button></footer>
         </section>
         <section id="tb-pick">
             <header><div><h2 id="tb-pick-title"></h2><p id="tb-pick-sub"></p></div><button type="button" class="tb-ring-open">🧭 상성표</button></header>
@@ -67,7 +74,8 @@ const TeamBattle = (() => {
     function record() {
         let r; try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
         return { team: Array.isArray(r?.team) ? r.team : [], wins: r?.wins || 0, regions: r?.regions || {},
-            room: r?.room || '', mine: r?.mine || null, beaten: r?.beaten || {}, liveWins: r?.liveWins || 0 };   // room: 반 코드, mine: 대결장에 등록한 내 팀, beaten: 이긴 친구와 그때 친구의 팀
+            room: r?.room || '', mine: r?.mine || null, beaten: r?.beaten || {}, liveWins: r?.liveWins || 0,
+            badges: r?.badges || {}, champion: r?.champion || 0 };   // badges: 이긴 지역 대장, champion: 챔피언전 승리 횟수, room: 반 코드, mine: 대결장에 등록한 내 팀, beaten: 이긴 친구와 그때 친구의 팀
     }
     const keep = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
     const caught = () => Object.keys(animalDB).filter(k => animalDB[k].isCaught && ANIMALS[k]);
@@ -317,18 +325,20 @@ const TeamBattle = (() => {
         R.swap(sides[i], to); delete $$('.tb-side')[i].dataset.pct;
         drawTop(); sfx('open'); await enter(i);
         const f = R.active(sides[i]);
-        say(i ? `${josa(names[1], '이', '가')} <b>${josa(f.name, '을', '를')}</b> 내보냈어요!` : `가자, <b>${f.name}</b>!`);
+        const boss = i && job.leader && sides[1].at === 2;
+        if (boss) { sfx('encounter'); pulse($('#tb-stage'), 'shake', 420); }
+        say(boss ? `드디어 대장 <b>${josa(f.name, '이', '가')}</b> 직접 나섰어요!` : i ? `${josa(names[1], '이', '가')} <b>${josa(f.name, '을', '를')}</b> 내보냈어요!` : `가자, <b>${f.name}</b>!`);
         await wait(first ? 700 : 950);
     }
 
     async function fight(mine) {
-        const id = ++run, boost = job.demo || job.arena || pLevel >= 6 ? 1 : pLevel < 3 ? .88 : .95;
+        const id = ++run, boost = job.boost ? job.boost : job.demo || job.arena || pLevel >= 6 ? 1 : pLevel < 3 ? .88 : .95;
         sides = [R.side(mine, 1), R.side(job.foes, boost)]; names = [job.demo ? '나' : playerName, job.rival.name];
         deck = {}; turnNo = 0; live = job.live || null; stars = live ? [TeamLive.BIG_LIMIT, TeamLive.BIG_LIMIT] : null; dice = live ? live.rng() : Math.random;
         $$('.tb-side').forEach(b => delete b.dataset.pct);
         $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
         $('#tb-choices').replaceChildren(); $$('.tb-spot').forEach(s => { s.classList.remove('in', 'down'); s.style.visibility = 'hidden'; });
-        const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in';
+        const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in'; rival.dataset.flip = job.rival.flip ? 1 : 0;
         show('fight'); drawTop(); GameAudio.play('boss');
         say(`${title(job, true)}: “${job.rival.hello}”`);
         await wait(1900); if (id !== run) return;
@@ -349,7 +359,7 @@ const TeamBattle = (() => {
                 say(`<b>${josa(R.active(sides[lost]).name, '이', '가')}</b> 지쳐서 쉬러 갔어요.`);
                 await wait(1100);
                 if (R.beaten(sides[lost])) return finish(who === 0);
-                await change(lost, live ? await liveBench(lost) : lost ? R.bestNext(sides, 1) : await chooseBench(false));
+                await change(lost, live ? await liveBench(lost) : lost ? (job.leader ? R.nextInLine(sides[1]) : R.bestNext(sides, 1)) : await chooseBench(false));
             }
         }
     }
@@ -372,6 +382,8 @@ const TeamBattle = (() => {
             if (won && j.friend) { const r = record(); r.beaten[j.friend.id] = j.friend.team.join(); keep(r); lines.push(`🏅 이긴 친구 ${Object.keys(r.beaten).length}명`); }
             else if (won) lines.push('연습 끝! 이제 친구 팀에 도전해 보세요.');
             else lines.push(...hint());
+        } else if (j.leader || j.champion) {
+            if (won) lines.push(...(j.leader ? earnBadge(j) : crown())); else lines.push(...hint());
         } else if (won) {
             // 지도에서 다시 겨루는 라이벌로 보상을 계속 받지 않도록, 큰 보상은 지역마다 처음 한 번만 준다. 우연히 만난 승부는 예전 보상 그대로다.
             const r = record(), full = j.ambush || !r.regions[j.area], exp = full ? 150 : 30, before = pLevel;
@@ -389,12 +401,13 @@ const TeamBattle = (() => {
             return ['잃은 것은 없어요. 다시 도전할 수 있어요!', `💡 마지막 상대는 ${HABITATS[f].name} 동물이었어요. ${HABITATS[best].name} 동물이 유리해요.`];
         }
         const box = $('#tb-result'), card = el('div');
-        card.innerHTML = `<h3>${won ? '승리!' : '다음에 또 겨뤄요'}</h3><div class="tb-podium">${sides[0].team.map(f => `<img class="${f.hp > 0 ? '' : 'out'}" src="${img(f.name)}" alt="${f.name}">`).join('')}</div>`;
+        card.innerHTML = `<h3>${won ? (j.champion ? '👑 챔피언 탄생!' : j.fresh ? `${LEADERS[j.leader].badge}를 얻었어요!` : '승리!') : '다음에 또 겨뤄요'}</h3>${won && j.leader ? `<div class="tb-award">${medal(j.leader, true)}</div>` : won && j.champion ? `<div class="tb-award all">${Object.keys(LEADERS).map(a => medal(a, true)).join('')}</div>` : ''}<div class="tb-podium">${sides[0].team.map(f => `<img class="${f.hp > 0 ? '' : 'out'}" src="${img(f.name)}" alt="${f.name}">`).join('')}</div>`;
         lines.forEach(t => card.appendChild(el('p', '', t)));
-        const row = el('footer'), again = el('button', '', '다시 겨루기'), done = el('button', 'main', j.demo ? '처음 화면으로' : j.arena ? '대결장으로' : '탐험 계속하기');
+        const row = el('footer'), again = el('button', '', '다시 겨루기'), done = el('button', 'main', j.demo ? '처음 화면으로' : j.arena ? '대결장으로' : j.champion ? '배지 보기' : '탐험 계속하기');
         again.type = done.type = 'button';
-        again.onclick = () => { if (j.live) return rematch(j, again); box.hidden = true; if (j.demo) demo(); else if (j.arena) openPick(j); else { const rival = j.rival; openPick({ ...j, ambush: false, foes: rivalTeam(j.area, j.size, caught().length >= 20), rival }); } };
+        again.onclick = () => { if (j.live) return rematch(j, again); box.hidden = true; if (j.demo) demo(); else if (j.arena || j.leader) openPick(j); else if (j.champion) challengeChampion(); else { const rival = j.rival; openPick({ ...j, ambush: false, foes: rivalTeam(j.area, j.size, caught().length >= 20), rival }); } };
         done.onclick = () => { box.hidden = true; close(); };
+        if (won && j.leader) { const see = el('button', '', '배지 보기'); see.type = 'button'; see.onclick = () => { box.hidden = true; toLeaders = true; close(); }; row.append(see); }
         if (j.live?.lost || won && !j.demo && !j.live) row.append(done); else row.append(again, done);
         card.appendChild(row); box.replaceChildren(card); box.hidden = false;
     }
@@ -407,10 +420,12 @@ const TeamBattle = (() => {
         setTimeout(() => { fn(); c.className = 'open'; setTimeout(() => { c.className = ''; }, 420); }, 430);
     }
     function show(name) { view.style.display = 'block'; view.dataset.show = name; $('#tb-result').hidden = $('#tb-ring').hidden = true; }
+    let toLeaders = false;      // 닫은 뒤 배지 화면으로 돌아갈지
     function close() {
-        const j = job; run++; job = null; quiz = null; j?.live?.leave();
+        const j = job, badges = toLeaders || j?.champion; toLeaders = false; run++; job = null; quiz = null; j?.live?.leave();
         behind(() => {
             if (j?.arena) { GameAudio.play(mapName); return lobby(); }
+            if (badges) { GameAudio.play(mapName); return leaders(); }
             view.style.display = 'none';
             if (j?.demo) { GameAudio.play('title'); return; }
             document.getElementById('map-view').style.display = 'grid';
@@ -441,10 +456,79 @@ const TeamBattle = (() => {
         if (view.style.display === 'block') start(); else { GameAudio.play('boss'); behind(start); }
     }
 
+    /* ---------- 서식지 대장전 ----------
+       대장은 지도에서 만나 겨룬다. 배지는 teamBattle_v1에만 남고, 경험치와 랭킹은 바뀌지 않는다. 배지가 없어도 모든 지역에 갈 수 있다. */
+    const AREAS = Object.keys(LEADERS), ace = area => LEADERS[area].team[2];
+    const badgeCount = () => { const got = record().badges; return AREAS.filter(a => got[a]).length; };
+    const medal = (area, got) => `<span class="tb-badge${got ? ' got' : ''}" data-h="${ANIMALS[ace(area)][0]}"><i><img src="${thumb(ace(area))}" alt=""></i></span>`;
+    const canMeet = area => area === mapName;          // 대장은 그 지역에서만 도전을 받는다
+    const champReady = () => badgeCount() === AREAS.length;
+    let chosen = null;
+    function leaderJob(area) {
+        const l = LEADERS[area];
+        return { leader: area, area, boost: l.boost, roster: caught(), size: 3, foes: l.team,
+            rival: { name: ace(area), sprite: img(ace(area)), flip: true, style: { swap: 0, big: .7 }, hello: l.hello, win: l.win, lose: l.lose } };
+    }
+    const champJob = () => ({ champion: true, area: 'garden', boost: CHAMPION.boost, roster: caught(), size: 3, foes: R.championTeam(),
+        rival: { name: '박사님', sprite: 'static/lab-gpt-v1/professor.png', style: { swap: .45, big: .8 }, hello: CHAMPION.hello, win: CHAMPION.win, lose: CHAMPION.lose } });
+    const challengeChampion = () => { GameAudio.play('boss'); sfx('encounter'); openPick(champJob()); };
+    function meetLeader(area) {
+        const n = caught().length;
+        if (n < 3) return msg(`👑 ${MAP_LABELS[area]} 대장 <b>${ace(area)}</b>: 동물 친구를 3마리 데려오면 도전을 받아 주지! (지금 ${n}마리)`);
+        open(leaderJob(area));
+    }
+    function earnBadge(j) {
+        const r = record(); j.fresh = !r.badges[j.leader];
+        if (!j.fresh) return ['이미 받은 배지예요. 대장이 또 겨뤄 줘서 고맙대요!'];
+        r.badges[j.leader] = 1; keep(r);
+        inventory['특제 영양식'] += 3; inventory['물고기 떡밥'] += 3; saveGame();
+        const n = badgeCount();
+        return ['🎁 특제 영양식 3개, 물고기 떡밥 3개', n === AREAS.length ? '👑 배지를 모두 모았어요! 챔피언전이 열렸어요!' : `🎖️ 모은 배지 ${n} / ${AREAS.length}`];
+    }
+    function crown() {
+        const r = record(); r.champion++; keep(r);
+        if (r.champion > 1) return [`챔피언전 ${r.champion}번째 승리`];
+        inventory['마스터 포충망'] += 3; saveGame();
+        return [`${playerName} 탐험가가 아홉 서식지의 챔피언이 됐어요!`, '🎁 마스터 포충망 3개'];
+    }
+    function leaders() {
+        const got = record().badges;
+        job = null; chosen = LEADERS[mapName] && !got[mapName] ? mapName : AREAS.find(a => !got[a]) || (LEADERS[mapName] ? mapName : AREAS[0]);
+        show('leaders'); drawLeaders();
+    }
+    function drawLeaders() {
+        const r = record(), n = badgeCount(), box = $('#tb-champ'), info = $('#tb-leader-info'), team = caught().length >= 3;
+        box.innerHTML = `<img src="static/lab-gpt-v1/professor.png" alt=""><span><b>${r.champion ? `👑 챔피언 ${'<u></u>'}` : '챔피언전'}</b><small>${champReady() ? '대장 셋을 이끄는 박사님과 겨뤄요. 상대 팀은 매번 바뀌어요.' : `배지 9개를 모으면 박사님과 겨룰 수 있어요. 지금 ${n}개예요.`}</small></span>`;
+        if (r.champion) box.querySelector('u').textContent = playerName;
+        const go = el('button', '', r.champion ? '다시 도전' : '도전하기'); go.type = 'button'; go.disabled = !champReady() || !team; go.onclick = challengeChampion; box.append(go);
+        $('#tb-badges').replaceChildren(...AREAS.map(a => {
+            const b = el('button', a === chosen ? 'on' : ''); b.type = 'button'; b.dataset.area = a;
+            b.innerHTML = `${medal(a, r.badges[a])}<b>${MAP_LABELS[a]}</b>${a === mapName ? '<em>지금 여기</em>' : ''}`;
+            b.setAttribute('aria-label', `${MAP_LABELS[a]} ${LEADERS[a].badge}, ${r.badges[a] ? '받음' : '아직 없음'}`); b.setAttribute('aria-pressed', a === chosen);
+            b.onclick = () => { chosen = a; drawLeaders(); };
+            return b;
+        }));
+        const l = LEADERS[chosen], near = canMeet(chosen);
+        info.innerHTML = `<p><b>${MAP_LABELS[chosen]} 대장 ${ace(chosen)}</b> <span>${r.badges[chosen] ? `✔ ${l.badge} 받음` : l.badge}</span></p>${trio(l.team)}`;
+        const row = el('div', 'tb-go-row');
+        if (near) {
+            const b = el('button', '', r.badges[chosen] ? '다시 겨루기' : '⚔️ 도전하기'); b.type = 'button'; b.disabled = !team;
+            b.onclick = () => { GameAudio.play('boss'); sfx('encounter'); openPick(leaderJob(chosen)); };
+            row.append(b);
+        }
+        row.append(el('small', '', !team ? '동물을 3마리 이상 잡으면 도전할 수 있어요.' : near ? '지도에서 👑 표시를 찾아가도 만날 수 있어요.' : `${MAP_LABELS[chosen]}에 가서 👑 표시를 찾아보세요.`));
+        info.append(row);
+    }
+    function openLeaders() {
+        if (locked || isMoving) return;
+        locked = true; stopAllMovement(); sfx('open');
+        behind(() => { document.getElementById('map-view').style.display = 'none'; leaders(); });
+    }
+
     /* ---------- 친구 대결장 ----------
        친구 팀을 읽고 쓰는 일은 index.html의 _fbLoadTeams, _fbSaveTeam이 맡는다. 결과는 내 기기에만 남고 경험치와 랭킹에는 영향이 없다. */
     let friends = null, loadedAt = 0, trouble = false, notice = '', editRoom = false;
-    const title = (j, bold) => { const n = bold ? `<b>${j.rival.name}</b>` : j.rival.name; return j.friend || j.live && !j.live.practice ? n + ' 탐험가' : '라이벌 ' + n; };
+    const title = (j, bold) => { if (j.leader || j.champion) return (j.champion ? '챔피언 ' : `${MAP_LABELS[j.leader]} 대장 `) + (bold ? `<b>${j.rival.name}</b>` : j.rival.name); const n = bold ? `<b>${j.rival.name}</b>` : j.rival.name; return j.friend || j.live && !j.live.practice ? n + ' 탐험가' : '라이벌 ' + n; };
     const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
     const inLobby = () => view.style.display === 'block' && view.dataset.show === 'arena';
     const trio = team => `<span class="tb-trio">${team.map(k => `<span><img src="${thumb(k)}" alt=""><b>${k}</b>${tag(ANIMALS[k][0])}</span>`).join('')}</span>`;
@@ -683,12 +767,13 @@ const TeamBattle = (() => {
         j.live.leave(); button.textContent = '친구가 나갔어요';
     }
 
-    $('#tb-leave').onclick = close;
+    $('#tb-leave').onclick = $('#tb-leaders-leave').onclick = close;
     $('#tb-reload').onclick = () => { friends = null; trouble = false; drawFriends(); loadFriends(true); };
 
     /* ---------- 지도 위 라이벌 ---------- */
     const here = () => isTutorialDone && SPOTS[mapName];
     function placeRival(grid, w, h) {
+        placeLeader(grid, w, h);
         const s = here(); if (!s) return;
         const [who, x, y] = s, prop = { left: x + .04, top: y - .28, w: .92, h: 1.15, foot: y + .87, image: RIVALS[who].sprite };
         _mapScenery = [..._mapScenery, prop];
@@ -696,8 +781,24 @@ const TeamBattle = (() => {
         if (canBattle() && !record().regions[mapName]) e.appendChild(el('b', '', '!'));
         grid.appendChild(e);
     }
-    // 라이벌이 선 칸으로 걸어가면 말을 건다. 걸음을 막았으면 true.
+    function placeLeader(grid, w, h) {
+        const l = isTutorialDone && LEADERS[mapName]; if (!l) return;
+        const [x, y] = l.at, [pw, ph, shift = 0] = l.shape, left = x + .5 - pw / 2 + shift, bottom = y + .92;
+        if (l.swim && mapName !== 'deepsea') {
+            const pool = el('i', 'tb-pool' + (mapName === 'polar' ? ' ice' : ''));
+            pool.style.cssText = `left:${(left - .1) / w * 100}%;top:${(bottom - .42) / h * 100}%;width:${(pw + .2) / w * 100}%;height:${.62 / h * 100}%`;
+            grid.appendChild(pool);
+        }
+        const prop = { left, top: bottom - ph, w: pw, h: ph, foot: y + .87, image: img(ace(mapName)) };
+        _mapScenery = [..._mapScenery, prop];
+        const e = sceneryElement(prop, w, h); e.classList.add('tb-npc', 'tb-boss');
+        e.appendChild(el('b', record().badges[mapName] ? 'done' : '', '👑'));
+        grid.appendChild(e);
+    }
+    // 라이벌이나 대장이 선 칸으로 걸어가면 말을 건다. 걸음을 막았으면 true.
     function meet(x, y) {
+        const l = isTutorialDone && LEADERS[mapName];
+        if (l && l.at[0] === x && l.at[1] === y) { stopAllMovement(); meetLeader(mapName); return true; }
         const s = here(); if (!s || s[1] !== x || s[2] !== y) return false;
         stopAllMovement();
         if (canBattle()) challenge(s[0], false);
@@ -713,5 +814,5 @@ const TeamBattle = (() => {
         else if ((e.key === ' ' || e.key === 'Enter') && skip) { e.preventDefault(); skip(); }
     }, true);
 
-    return { SPOTS, ambush, canBattle, demo, meet, openArena, openTeam, placeRival };
+    return { SPOTS, ambush, canBattle, badgeCount, demo, meet, openArena, openLeaders, openTeam, placeRival };
 })();
