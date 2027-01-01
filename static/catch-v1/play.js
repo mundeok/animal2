@@ -26,6 +26,13 @@
   }
   const trail=fieldTrip({areas,all,art,settings:()=>({girl,night,motion}),
     day:()=>{night=false;showMap()},
+    async makeSample(item){
+      const pic=make(248,190),frame=make(960,640);
+      const still=await fx.prepare(item.r,item.a,false,false,false);
+      fx.render(frame,still,item.data.tool,true);fx.photo(pic,frame,still);
+      pic.setAttribute('aria-label',item.a.name);pic.setAttribute('role','img');
+      return pic;
+    },
     meet:item=>{
       gold=!item.data.boss&&Math.random()<.02;
       choose(item);
@@ -110,7 +117,7 @@
     if(success){
       fx.render(field,scene,k,true);
       fx.photo($('photo'),field,scene);
-      if(trip)trail.record(current,label(),$('photo'));
+      if(trip)trail.record(current,label(),$('photo'),night);
       $('photo').setAttribute('aria-label','관찰한 '+label());
       $('species').textContent=label();$('site').textContent=current.r.name;
       $('trait').textContent=current.data.look;
@@ -126,6 +133,7 @@
     if(trip){
       if(!success)add('다시 도전','primary','replay',menu);
       add('탐험 계속하기',success?'primary':'leave','boot',()=>showMap());
+      if(success)add('내 수첩 보기','bag','book',trail.album);
       return;
     }
     add('다시 만나기','primary','hat',menu);
@@ -189,7 +197,9 @@
     $('switchView').textContent=trip?'동물별 체험':'흔적 탐험';
     if(trip){
       master=gold=false;
-      showMap(areas.find(r=>r.id===p.get('a'))||areas[0]);return;
+      showMap(areas.find(r=>r.id===p.get('a'))||areas[0]);
+      if(p.get('album')==='fox')trail.demo();
+      return;
     }
     trail.leave();
     const region=all.filter(t=>t.r.id===p.get('a'));
@@ -212,7 +222,7 @@
   reduced.addEventListener?.('change',e=>setMotion(!e.matches));
   addEventListener('hashchange',read);
   addEventListener('keydown',e=>{
-    if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
+    if($('ledger').open||e.repeat||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
     if(trail.open){trail.keys(e);return}
     if(e.key==='Escape'&&scene){
       if(playing)playing.finish();

@@ -20,6 +20,8 @@
 <script defer src="static/catch-v1/effects.js"></script>
 <link rel="stylesheet" href="static/catch-v1/trail.css">
 <script defer src="static/catch-v1/tracks.js"></script>
+<link rel="stylesheet" href="static/catch-v1/album.css">
+<script defer src="static/catch-v1/album.js"></script>
 <script defer src="static/catch-v1/trail.js"></script>
 <script defer src="static/catch-v1/play.js"></script>
 </head>
@@ -36,7 +38,7 @@
     <div class="picker trail-head">
       <select aria-label="탐험 지역" id="region"></select>
       <div id="localCount"></div>
-      <button id="album"><i data-art="book"></i><span id="count"></span></button>
+      <button id="album" aria-haspopup="dialog"><i data-art="book"></i><span id="count"></span></button>
     </div>
     <div id="landscape">
       <canvas id="terrain" width="1152" height="960" role="img" aria-label="탐험 지도"></canvas>
@@ -55,7 +57,7 @@
     </div>
   </section>
   <dialog id="ledger" aria-labelledby="ledgerTitle">
-    <div class="ledger-head"><h2 id="ledgerTitle">내 관찰 수첩</h2><button id="closeBook">닫기</button></div>
+    <div class="ledger-head"><h2 id="ledgerTitle" tabindex="-1">내 관찰 수첩</h2><button id="closeBook">닫기</button></div>
     <div id="prints"></div>
   </dialog>
   <div class="console" id="encounter">

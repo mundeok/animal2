@@ -32,12 +32,6 @@
 #ledger{position:fixed;width:min(94vw,610px);max-height:80svh;overflow:auto;overscroll-behavior:contain;padding:0;background:#f5eace;color:var(--ink);border:4px solid #113731;border-radius:13px;box-shadow:0 4px #091e21}
 #ledger::backdrop{background:#071e21c9}
 .ledger-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fff6de;padding:9px 14px;border-bottom:2px solid #cdb990}
-#prints{padding:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:12px}
-#prints figure{margin:0;max-width:235px;justify-self:center;background:#fffef4;padding:7px;box-shadow:0 2px 3px #5940224a;border-radius:3px;font-size:15px}
-#prints canvas{height:auto;image-rendering:auto}
-#prints figcaption{padding:7px 2px 2px}
-#prints small{display:block;font:13px/1.42 system-ui,sans-serif;color:#45534a;margin-top:4px}
-#prints p{grid-column:1/-1;padding:8px;font:16px/1.5 system-ui,sans-serif}
 #game.trip footer{flex-wrap:wrap;justify-content:space-around}
 #game.trip footer p{text-align:center}
 @media(max-width:360px){

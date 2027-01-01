@@ -1,0 +1,45 @@
+body:has(#ledger[open]){overflow:hidden}
+#ledger{background-color:#fcf3da;background-image:repeating-linear-gradient(transparent 0 25px,#bcad842b 25px 26px);scrollbar-gutter:stable}
+#ledger .ledger-head{padding:9px 13px;background:#234c42;color:#fff8e0;border-bottom:3px solid #d6aa58}
+#ledgerTitle{font:clamp(16px,4.2vw,21px)/1.35 var(--dot);outline:none}
+#ledger #closeBook{background:#17392f;border:1px solid #648674;min-height:38px}
+#prints{display:grid;gap:13px;padding:16px}
+#prints button,#prints select{font:15px/1.4 var(--dot);min-width:0}
+.book-grid{grid-template-columns:repeat(auto-fill,minmax(min(138px,100%),1fr))}
+.book-pair,.two-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.book-question,.book-wide,.book-row,.book-tip,.book-region,.two-facts,.empty-note{grid-column:1/-1}
+.book-row,.book-question{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.book-row strong{font-size:14px;font-weight:400}
+.book-region,.book-row button{min-height:42px;background:#fffbec;border:2px solid #b8a378;border-radius:6px;color:#254737;padding:6px 12px}
+.book-row span{color:#71634b;font-size:14px}
+.book-tip,.empty-note,.book-question h3,.book-fact{font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.book-tip{font-size:14px;color:#5e573e;text-align:center;line-height:1.45}
+.empty-note{text-align:center;padding:18px 0;font-weight:700}
+.empty-note svg{width:42px;margin-bottom:13px}
+.empty-note small,.book-fact small{display:block;color:#4b6253;font-weight:500;margin-top:5px}
+#prints .instant{align-self:stretch;display:flex;flex-direction:column;position:relative;padding:7px 7px 10px;color:#23392e;
+ text-align:left;min-width:0;gap:6px;background:#fffefa;border:1px solid #decba7;box-shadow:0 3px 0 #d7c5a3,0 4px 8px #5e481b1c;border-radius:4px}
+.instant:before{content:'';position:absolute;height:11px;top:-5px;width:32%;left:34%;rotate:-3deg;background:#dfc579b5;pointer-events:none}
+#prints .instant canvas{width:100%;height:auto;display:block;aspect-ratio:248/190;image-rendering:auto;border-radius:2px}
+.instant strong{font:clamp(15px,4.2vw,19px)/1.32 var(--dot);overflow-wrap:anywhere}
+.book-meta{font:600 13px/1.45 system-ui,sans-serif;display:flex;align-items:center;gap:4px;color:#485949;flex-wrap:wrap}
+.rare-mark,.gold-mark{border:1px solid currentColor;padding:0 4px;border-radius:4px;font:12px/1.45 var(--dot);margin-left:auto}
+.rare-mark{color:#694580;background:#f6e9fc}
+.gold-mark{color:#835415;background:#ffecae}
+.book-detail .instant{width:min(100%,352px);justify-self:center}
+#prints .book-wide{background:#28664e;box-shadow:inset 0 -4px #144631,0 2px #b59b6d;color:#fffdee;min-height:46px;padding:8px 10px;border-radius:7px}
+#prints .book-wide[aria-expanded=true]{background:#e3eee4;color:#18483a;box-shadow:inset 0 0 0 2px #749887}
+.book-question{justify-content:flex-start;gap:12px;padding:2px 1px 6px}
+.book-question svg{width:29px;flex-shrink:0}
+.book-question h3{font-size:clamp(16px,4.8vw,21px);line-height:1.4;margin:0}
+.two-facts{display:grid;gap:inherit}
+.book-fact{border-left:4px solid #cb9b52;padding:9px 11px;color:#274036;font-weight:650;background:#fffaf0;font-size:16px;line-height:1.43}
+@media(max-width:420px){
+ #ledger{width:96vw;max-height:89svh;scrollbar-gutter:auto}
+ #prints{gap:12px 8px;padding:12px 9px}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #prints .instant{padding:5px 5px 8px;gap:4px}
+ .book-row button{padding:5px 8px}
+ .book-fact{padding:7px;font-size:15px}
+ #prints button,#prints select{font-size:14px}
+}

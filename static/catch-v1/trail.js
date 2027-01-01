@@ -3,6 +3,7 @@ function fieldTrip(options){
   'use strict';
   const {areas,all,art,settings,meet,day}=options;
   const $=id=>document.getElementById(id),cv=$('terrain'),T=animalTracks(Atlas),book=new Map();
+  const photos=fieldAlbum({areas,all,book,makeSample:options.makeSample}),album=photos.open;
   const zone=id=>areas.find(r=>r.id===id),canSwim=()=>book.has('개구리');
   const routeFrom=()=>Atlas.paths(r,pos,canSwim());
   let r,pos,dir,land,plan,version=0,stepId=0,open=false;
@@ -129,24 +130,7 @@ function fieldTrip(options){
     }
     requestAnimationFrame(step);
   }
-  function record(item,label,photo){
-    if(book.has(item.a.name))return;
-    const print=document.createElement('canvas');
-    print.width=photo.width;print.height=photo.height;print.getContext('2d').drawImage(photo,0,0);
-    print.setAttribute('aria-label',label);print.setAttribute('role','img');
-    const fig=document.createElement('figure'),caption=document.createElement('figcaption'),trait=document.createElement('small');
-    trait.textContent=item.r.name+' · '+item.data.look;
-    caption.append(label,trait);fig.append(print,caption);book.set(item.a.name,fig);
-  }
-  function album(){
-    const prints=$('prints');prints.replaceChildren(...Array.from(book.values()).reverse());
-    if(!book.size){
-      const p=document.createElement('p');p.textContent='아직 빈 수첩이야. 지도에서 돋보기를 눌러 첫 동물을 만나 봐.';prints.append(p);
-    }
-    $('ledgerTitle').textContent='내 수첩 · '+book.size+'종';
-    $('ledger').showModal();$('ledger').scrollTop=0;
-  }
-  $('album').onclick=album;$('closeBook').onclick=()=>$('ledger').close();
+  $('album').onclick=album;
   $('region').replaceChildren(...areas.map(o=>new Option(o.name,o.id)));
   $('region').onchange=()=>show(zone($('region').value));
   $('doors').onclick=()=>{const list=$('exits');list.hidden=!list.hidden;$('doors').setAttribute('aria-expanded',String(!list.hidden))};
@@ -159,5 +143,5 @@ function fieldTrip(options){
     const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
     if(d){e.preventDefault();walk([pos[0]+d[0],pos[1]+d[1]])}
   }
-  return {show,leave,record,keys,get open(){return open}};
+  return {show,leave,record:photos.record,album,demo:photos.demo,keys,get open(){return open}};
 }
