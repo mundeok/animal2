@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#113832">
+<title>연못에서 만난 개구리 · 동물의 세계</title>
+<base href="../">
+<link rel="preload" href="static/remaster/font/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/pond-encounter-v1/ui.css">
+<script defer src="static/pond-encounter-v1/icons.js"></script>
+<script defer src="static/pond-encounter-v1/pond.js"></script>
+</head>
+<body>
+<main id="game">
+  <header>
+    <h1><i data-art="lotus"></i>연못 탐사</h1>
+    <nav aria-label="시안 선택">
+      <button data-case="normal" aria-pressed="true">일반<span> 개구리</span></button>
+      <button data-case="gold" aria-pressed="false"><i data-art="star"></i>황금<span> 개구리</span></button>
+      <button data-case="quiz" aria-pressed="false">퀴즈</button>
+    </nav>
+  </header>
+  <div class="console">
+    <section class="stage" aria-label="숲속 연못가">
+      <div class="land">
+        <img class="shore" src="static/pond-v1/shore.webp" alt="">
+        <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="frog-place" id="place">
+          <div class="shade"></div>
+          <div class="aura"></div>
+          <button id="frog" aria-label="개구리 폴짝 뛰기"><canvas width="149" height="102" id="sprite"></canvas></button>
+          <div id="sparkles" aria-hidden="true"></div>
+          <div class="hit" aria-hidden="true"><i data-art="burst"></i></div>
+        </div>
+        <div class="hero-place"><div class="shade"></div><canvas id="hero" width="51" height="68" role="img" aria-label="탐험가"></canvas></div>
+      </div>
+      <div class="hud wild">
+        <div class="name"><i data-art="star"></i><span id="name">야생의 개구리</span></div>
+        <div class="meter">HP<div class="track"><div id="hp"></div></div></div>
+      </div>
+      <div class="hud player">
+        <div class="name">탐험가 <small>Lv.1</small></div>
+        <div class="meter">HP<div class="track"><div></div></div></div>
+        <div class="meter exp">EXP<div class="track"><div id="exp"></div></div></div>
+      </div>
+      <div id="stamp" hidden><i data-art="book"></i><span>도감 등록</span></div>
+      <div id="error" role="alert" hidden>그림을 불러오지 못했어요. 새로고침해 주세요.</div>
+    </section>
+    <section id="board" aria-label="탐험 메뉴">
+      <div class="paper">
+        <div id="prompt" aria-live="polite" aria-atomic="true">
+          <div class="kicker" id="kicker"></div>
+          <h2 id="line"></h2>
+          <p id="detail"></p>
+        </div>
+      </div>
+      <div id="actions"></div>
+    </section>
+  </div>
+  <footer>
+    <div class="options">
+      <button id="replay"><i data-art="replay"></i>다시 보기</button>
+      <button id="switch"><i data-art="hat"></i>탐험가 변경</button>
+      <button id="motion" aria-pressed="true">움직임 켬</button>
+    </div>
+    <p>미리보기 · 게임 기록에 남지 않아요</p>
+  </footer>
+  <noscript>이 화면은 자바스크립트를 켜야 볼 수 있어요.</noscript>
+</main>
+</body>
+</html>

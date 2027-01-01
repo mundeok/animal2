@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연못 탐사 · 세 화면 비교</title>
+<style>
+@font-face{font-family:Dot;src:url(../static/remaster/font/Galmuri11-Bold.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+html{background:#0d322e;color:#f5efda;font:15px/1.4 Dot,system-ui,sans-serif;--width:360px}
+body{margin:0;padding:20px 8px}
+main{max-width:calc(3 * var(--width) + 40px);margin:auto}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:0 8px 16px;border-bottom:2px solid #417165}
+h1,h2{margin:0;font-size:21px;color:#ffdc80}h2{font-size:17px;padding:15px 0 8px;text-align:center}
+section{justify-content:center}
+a{color:#fffcdd;text-decoration:none}a:hover{text-decoration:underline}
+label{font-size:14px}select{font:inherit;border:2px solid #35554b;border-radius:5px;background:#fffae8;color:#153d34;padding:7px}
+article{width:min(100%,var(--width))}iframe{width:100%;height:var(--height,680px);display:block;border:0}
+p{margin:8px 0;text-align:center;font:14px/1.5 system-ui,sans-serif;color:#b5d9cc}
+@media(max-width:650px){header{justify-content:center}body{padding:12px 0}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>연못 탐사 · 세 화면 비교</h1>
+<label>화면 너비 <select id="width"><option>320</option><option selected>360</option><option>390</option></select> px</label></header>
+<section>
+<article><h2><a href="pond-encounter.html#normal">일반 개구리 ↗</a></h2><iframe title="일반 개구리" src="pond-encounter.html#normal"></iframe></article>
+<article><h2><a href="pond-encounter.html#gold">황금 개구리 ↗</a></h2><iframe title="황금 개구리" src="pond-encounter.html#gold"></iframe></article>
+<article><h2><a href="pond-encounter.html#quiz">퀴즈 ↗</a></h2><iframe title="퀴즈" src="pond-encounter.html#quiz"></iframe></article>
+</section>
+<p>각 화면에서 직접 눌러 보세요. 제목을 누르면 크게 열려요.</p>
+</main>
+<script>
+const width=document.getElementById('width');
+function resize(){
+ document.documentElement.style.setProperty('--width',width.value+'px');
+ document.documentElement.style.setProperty('--height',({320:620,360:680,390:730})[width.value]+'px');
+}
+width.onchange=resize;resize();
+</script>
+</body>
+</html>

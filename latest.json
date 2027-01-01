@@ -1,6 +1,6 @@
 {
-  "id": "atlas-v1",
-  "title": "아홉 지역 탐험 수첩 · 그래픽 비교와 검수",
+  "id": "pond-encounter-v1",
+  "title": "연못 조우·퀴즈 세 화면과 아홉 지역 그래픽 수정",
   "baseBranch": "remaster",
   "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
   "files": [
@@ -9,35 +9,55 @@
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/art.js"
     },
     {
-      "path": "static/atlas-v1/atlas.css",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/atlas.css"
-    },
-    {
-      "path": "static/atlas-v1/atlas.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/atlas.js"
-    },
-    {
-      "path": "static/atlas-v1/engine.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/engine.js"
-    },
-    {
       "path": "static/atlas-v1/layout.json",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/layout.json"
     },
     {
-      "path": "tools/atlas-check.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-check.html"
+      "path": "static/pond-encounter-v1/icons.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/icons.js"
+    },
+    {
+      "path": "static/pond-encounter-v1/pond.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/pond.js"
+    },
+    {
+      "path": "static/pond-encounter-v1/ui.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/ui.css"
     },
     {
       "path": "tools/atlas-v1/README.md",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/README.md"
     },
     {
-      "path": "tools/atlas-v1/check.cjs",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/check.cjs"
+      "path": "tools/atlas-v1/rates.cjs",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-v1/rates.cjs"
+    },
+    {
+      "path": "tools/desert-v1/layout-proposal.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/desert-v1/layout-proposal.json"
+    },
+    {
+      "path": "tools/polar-v1/layout-proposal.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/polar-v1/layout-proposal.json"
+    },
+    {
+      "path": "tools/pond-compare.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-compare.html"
+    },
+    {
+      "path": "tools/pond-encounter-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-encounter-v1/README.md"
+    },
+    {
+      "path": "tools/pond-encounter.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-encounter.html"
     }
   ],
   "previous": [
+    {
+      "id": "atlas-v1",
+      "manifest": "tools/atlas-v1/manifest.json"
+    },
     {
       "id": "jungle-v1",
       "manifest": "tools/jungle-v1/manifest.json"

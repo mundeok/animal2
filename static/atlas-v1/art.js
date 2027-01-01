@@ -34,6 +34,69 @@ function atlasArt(A,canvas,load){
     else g.drawImage(img,girl?51:0,0,51,68,-d*.45,-d*.48,d*.91,d*.91*4/3);
     g.restore();
   }
+  // Front edges traced on a 768 x 640 view of the original paintings.
+  // Each row starts with the y of the trunk base. Objects disappear behind us
+  // as soon as our feet cross that depth. Paths only repaint the local overlap.
+  const foreground={
+    forest:[
+      [185,32,131,49,110,29,103,55,84,40,75,85,44,125,36,153,59,177,53,208,88,184,95,205,123,176,120,197,145,155,133,137,154,117,142,120,175,136,183,97,176,83,184,105,159,109,130,80,147,73,132,50,148],
+      [149,479,96,501,72,514,72,542,35,567,39,582,22,615,42,637,34,662,62,617,64,600,82,577,95,577,132,586,147,560,141,544,152,557,125,560,102,533,87,525,106,514,89],
+      [322,572,247,607,216,636,215,674,169,703,201,722,187,753,219,736,224,762,252,731,255,740,274,702,264,683,278,685,301,701,322,676,312,651,323,667,293,663,276,637,267,612,286,619,260,591,271,601,249],
+      [390,374,331,407,311,397,302,434,280,428,271,468,253,502,274,509,269,542,299,515,306,548,333,504,324,468,352,483,388,463,384,440,393,458,368,448,347,420,337,411,350,406,334],
+      [550,329,490,354,466,342,457,399,422,431,439,420,447,467,471,450,478,477,513,429,500,410,496,393,516,393,536,420,550,380,543,355,551,380,527,384,500,365,490,345,506],
+      [545,533,484,554,458,575,449,602,426,580,432,621,402,660,427,631,427,627,441,684,454,667,464,690,488,645,479,620,482,615,510,624,538,599,537,604,513,606,487,578,506,565,493,606,475,571,469],
+      [180,338,170,350,135,370,116,400,109,433,127,446,176],
+      [315,71,286,90,266,156,289,167,311,152,324]
+    ],
+    jungle:[
+      [214,18,95,39,66,65,65,71,41,135,29,181,53,192,47,220,83,204,97,171,94,142,108,129,134,143,173,183,206,128,188,116,210,92,187,48,213,92,154,95,121,62,95],
+      [152,482,90,513,64,550,56,582,28,644,22,680,57,648,69,611,69,675,96,694,143,657,151,661,119,624,94,591,89,561,79,556,104,542,128,527,108,507,96],
+      [286,377,209,399,190,424,188,446,159,492,169,511,195,458,207,433,241,469,228,492,231,508,206,539,201,569,223,533,251,503,233,474,240,441,249,430,272,445,287,397,282,422,255,412,218,388,229],
+      [541,509,515,515,461,553,431,587,440,612,407,646,390,680,403,666,447,710,450,686,486,633,508,628,537,599,540,591,506,556,486],
+      [160,335,156,362,114,403,108,430,142,424,157],
+      [504,35,472,65,445,135,463,161,487,132,513]
+    ]
+  };
+  function depth(g,id,X,Y,scene){
+    const list=foreground[id];if(!list)return;
+    const x=X/1.5,y=Y/1.5;let hidden=false;
+    g.save();g.scale(1.5,1.5);
+    g.beginPath();g.rect(x-20,y-48,40,54);g.clip();
+    for(const p of list){
+      if(y>p[0]||p[0]-y>202)continue;
+      g.save();g.beginPath();g.moveTo(p[1],p[2]);
+      for(let i=3;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
+      g.closePath();
+      if(g.isPointInPath(X,Y-20)||g.isPointInPath(X,Y-42))hidden=true;
+      g.clip();g.drawImage(scene,0,0,768,640);g.restore();
+    }
+    g.restore();
+    if(hidden){
+      // A small tracker stays visible even when the entire sprite is behind leaves.
+      const cy=Math.max(12,Y-80);
+      for(const [size,color] of [[11,'#173835'],[7,'#ffe381']]){
+        g.fillStyle=color;g.beginPath();g.moveTo(X-size,cy-size);g.lineTo(X+size,cy-size);g.lineTo(X,cy+size*.5);g.fill();
+      }
+    }
+  }
+  // Cover the lower body with the actual water from this scene and two broken
+  // crests. No dark ground shadow or dry oval under a swimming animal.
+  function surface(g,b,water,level){
+    const x=b.x,w=b.w,y=b.y+b.h*level,dy=Math.max(3,b.h*.036);
+    const profile=[[-.04,0],[.05,-.4],[.16,.55],[.28,-.5],[.39,.45],[.46,.4],[.59,-.55],[.72,.06],[.85,-.36],[.94,.45],[1.06,0]];
+    const path=()=>{g.beginPath();profile.forEach(([u,v],i)=>g[i?'lineTo':'moveTo'](x+u*w,y+v*dy))};
+    g.save();path();g.lineTo(x+w*1.08,y+b.h);g.lineTo(x-.08*w,y+b.h);g.closePath();g.clip();
+    for(const [from,to,alpha] of [[-1,.045,.58],[.045,.13,.76],[.13,.23,.91],[.23,1,1]]){
+      g.save();g.beginPath();g.rect(x-.08*w,y+from*b.h,1.16*w,(to-from)*b.h+.5);g.clip();
+      g.globalAlpha=alpha;g.drawImage(water,0,0,960,640);g.restore();
+    }
+    g.restore();
+    g.save();path();g.strokeStyle='#ceffffbf';g.lineWidth=2.8;g.stroke();
+    for(const [u,v,length] of [[.05,1,.13],[.17,-.13,.065],[.32,1.7,.13],[.55,.45,.1],[.65,2,.08],[.78,.97,.1],[.94,-.36,.1]]){
+      g.fillStyle='#deffffbc';g.fillRect(x+u*w,y+v*dy,w*length,2.6);
+    }
+    g.restore();
+  }
   function shade(g,W,H,night){
     if(night){g.fillStyle='rgba(19,35,91,.42)';g.fillRect(0,0,W,H)}
   }
@@ -53,7 +116,9 @@ function atlasArt(A,canvas,load){
     if(a.type==='pilot')pod(g,hull,img,u*W,v*H,a.maxVisibleWidth*W,false,true);
     else {
       const b=A.box(a,W,H),[iw,ih]=a.sourcePx;
-      const wet=!dive&&['surface','swim'].includes(a.type);
+      const wet=!dive&&a.type==='surface';
+      const level=({narwhal:.56,shark:.62,bluewhale:.60,piranha:.60})[a.file.split('/').pop().split('.')[0]];
+      if(level)b.y=sy-b.h*level;
       if(wet||!['swim','branch'].includes(a.type)){
         oval(g,W*u,sy,b.w*(a.type==='rival'?.85:.91),Math.min(b.w*.15,H*.043),a.type==='air'?'#20311b35':'#1b2a245c');
       }
@@ -63,6 +128,7 @@ function atlasArt(A,canvas,load){
       g.translate(b.x+(a.flipX?b.w:0),b.y);if(a.flipX)g.scale(-1,1);
       if(a.type==='rival')g.filter='saturate(78%) contrast(91%)';
       g.drawImage(img,-b.l*b.k,-b.t*b.k,iw*b.k,ih*b.k);g.restore();
+      if(level)surface(g,b,bg,level);
     }
     if(night&&key==='night'){g.fillStyle='#283e771e';g.fillRect(0,0,W,H)}
     shade(g,W,H,night&&key!=='night');
@@ -92,6 +158,7 @@ function atlasArt(A,canvas,load){
     if(water){ripple(g,X,Y,w);g.beginPath();g.rect(0,0,scene.width,Y);g.clip()}
     else oval(g,X,Y,w*.74,c*.23,'#11211c61');
     g.drawImage(hero,frame*36,(dir+(girl?4:0))*48,36,48,X-w/2,Y-h*(water?.675:.94),w,h);g.restore();
+    depth(g,r.id,X,Y,scene);
   }
   return {terrain,walkFrame,encounter,scene};
 }

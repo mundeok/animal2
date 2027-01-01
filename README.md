@@ -6,6 +6,12 @@
 
 이 브랜치는 독립 미리보기입니다. 본판의 퀴즈나 저장 기록은 바뀌지 않습니다.
 
+## 연못에서 만난 개구리
+
+[일반·황금·퀴즈 체험](https://gpt-art.animal2.pages.dev/tools/pond-encounter) · [세 화면 비교](https://gpt-art.animal2.pages.dev/tools/pond-compare) · [검수 내용과 조우 빈도](./tools/pond-encounter-v1/README.md)
+
+아홉 지역 통합판에 나뭇잎 가림, 수면 효과, 사막·극지의 장애물 위치를 반영했습니다. 본판 적용 전에는 사막과 극지의 저장 좌표를 다시 확인해 주세요.
+
 ## 이전 자료
 
 - [열대우림 1차](./tools/jungle-v1/README.md) · [파일 목록](./tools/jungle-v1/manifest.json) · [열대우림 미리보기](https://gpt-art.animal2.pages.dev/tools/jungle-check)

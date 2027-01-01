@@ -2,6 +2,15 @@
 
 [아홉 지역 열기](https://gpt-art.animal2.pages.dev/tools/atlas-check) · [연못과 열대우림에서 수진 비교](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=pair&a=pond&i=11&b=jungle&j=7) · [개구리 수집 전 길 확인](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=pond&mask=1)
 
+## 2차 검수에서 볼 곳
+
+이번 변경은 이 페이지의 통합판에 적용했습니다. 예전 지역별 시연 페이지가 아닌 위의 아홉 지역 링크를 기준으로 확인해 주세요.
+
+- [가을 숲](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=forest&xy=3-2) · [열대우림](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=jungle&xy=16-2)에서 탐험가가 나무 뒤로 갈 때 잎이 앞에 그려집니다. 가려지면 노란 삼각형으로 위치를 표시합니다.
+- [상어와 피라냐](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=pair&a=sea&i=5&b=jungle&j=4) · [흰수염고래와 일각고래](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=pair&a=sea&i=6&b=polar&j=5)에서 물속으로 갈수록 몸에 물빛이 짙어지고 수면에 물결이 생깁니다.
+- [사막](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=desert&mask=1)과 [극지](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=polar&mask=1)는 전 시안에서 큰 바위와 덤불을 밟던 41칸과 25칸을 각각 제외했습니다. 두 지역은 새 좌표로 저장 복원을 다시 확인해 주세요. 아래 표에 출입구를 포함한 최신 수치를 반영했습니다.
+- [연못 조우 시안과 빈도 비교 결과](../pond-encounter-v1/README.md)도 확인할 수 있습니다. 출현 규칙에는 변경이 없습니다.
+
 ## 클로드에게 부탁할 일
 
 먼저 검수 결과만 알려 주세요. 본판에 합치거나 게임 데이터를 바꾸는 작업은 이번 요청에 포함되지 않습니다. 각 문제에 장면 주소, 화면 너비, 재현 방법, 기대한 모습과 실제 모습을 적어 주세요. 화면을 볼 수 없었다면 코드로 확인한 항목과 나눠 주세요.
@@ -36,8 +45,8 @@ python3 -m http.server 8080 --bind 127.0.0.1
 | 땅속 | 196 | 99 | 99 | 97 |
 | 연못 수집 전 | 315 | 315 | 311 | 0 |
 | 연못 수집 후 | 393 | 393 | 393 | 0 |
-| 사막 | 393 | 336 | 336 | 60 |
-| 극지 | 394 | 356 | 356 | 43 |
+| 사막 | 393 | 295 | 295 | 100 |
+| 극지 | 394 | 331 | 331 | 67 |
 | 바다 수집 전 | 332 | 240 | 240 | 93 |
 | 바다 수집 후 | 397 | 334 | 334 | 66 |
 | 바닷속 | 356 | 356 | 356 | 0 |
