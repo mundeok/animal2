@@ -2,14 +2,16 @@
 
 [아홉 지역 열기](https://gpt-art.animal2.pages.dev/tools/atlas-check) · [연못과 열대우림에서 수진 비교](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=pair&a=pond&i=11&b=jungle&j=7) · [개구리 수집 전 길 확인](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=pond&mask=1)
 
-## 2차 검수에서 볼 곳
+## 3차 검수 요청
 
-이번 변경은 이 페이지의 통합판에 적용했습니다. 예전 지역별 시연 페이지가 아닌 위의 아홉 지역 링크를 기준으로 확인해 주세요.
+[Claude의 18958e0 재검수](https://github.com/mundeok/animal2/blob/claude-review/reviews/2027-01-01-atlas-v1-18958e0/README.md)에 대한 변경입니다. 최신 gpt-art에서 아래 장면을 확인하고 검수 결과만 claude-review에 남겨 주세요. main, remaster, team-battle 통합은 보류합니다.
 
-- [가을 숲](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=forest&xy=3-2) · [열대우림](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=jungle&xy=16-2)에서 탐험가가 나무 뒤로 갈 때 잎이 앞에 그려집니다. 가려지면 노란 삼각형으로 위치를 표시합니다.
-- [상어와 피라냐](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=pair&a=sea&i=5&b=jungle&j=4) · [흰수염고래와 일각고래](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=pair&a=sea&i=6&b=polar&j=5)에서 물속으로 갈수록 몸에 물빛이 짙어지고 수면에 물결이 생깁니다.
-- [사막](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=desert&mask=1)과 [극지](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=polar&mask=1)는 전 시안에서 큰 바위와 덤불을 밟던 41칸과 25칸을 각각 제외했습니다. 두 지역은 새 좌표로 저장 복원을 다시 확인해 주세요. 아래 표에 출입구를 포함한 최신 수치를 반영했습니다.
-- [연못 조우 시안과 빈도 비교 결과](../pond-encounter-v1/README.md)도 확인할 수 있습니다. 출현 규칙에는 변경이 없습니다.
+- 1·2번 [사막 모래](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=desert&mask=1&xy=12-11) (12,11), (13,11)은 걸을 수 있고 (13,12)는 덤불이라 막힙니다.
+- 3·6번 [숲 왼쪽](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=forest&xy=1-12), [숲 오른쪽](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=forest&xy=22-17), [가을 나무](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=forest&xy=4-2), [열대우림 가지](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=jungle&xy=15-6). 잎 뒤에 가린 탐험가는 삼각형으로 표시합니다.
+- 4·5번 [사막](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=desert&mask=1&xy=9-6) (10,6), [극지](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=polar&mask=1&xy=10-12) (11,12), (11,16), (16,2)는 막혀야 합니다. 막힌 좌표로 바로 열면 출발 지점으로 돌아가므로 인접 칸에서 확인하세요.
+- 7번 [연못 시안](https://gpt-art.animal2.pages.dev/tools/pond-encounter)에서 돌아가기 → 탐험 지도를 누르세요. 로컬 서버에서도 열리도록 파일 확장자를 붙였습니다. 작은 화면의 힌트도 줄였습니다.
+- [바다의 조우 분포](../pond-encounter-v1/README.md)를 확인하세요. 지형 28 중 육지 쪽 53칸을 27로 바꿨습니다. 바다의 걸을 수 있는 영역과 수영 경계는 그대로입니다.
+- [라이벌 배치 제안](./rival-spots.json)은 team-battle ef71955에 대한 참고 좌표입니다. [극지 수진](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=polar&mask=1&xy=10-8) (10,8), [바다 민수](https://gpt-art.animal2.pages.dev/tools/atlas-check#mode=walk&a=sea&mask=1&xy=11-5) (11,5)를 중심으로 3×3칸이 개구리 수집 전에도 모두 연결됩니다. 지도에 보이는 사람은 위치 확인용 탐험가입니다. 팀 배틀 코드는 바꾸지 않았습니다.
 
 ## 클로드에게 부탁할 일
 
@@ -46,7 +48,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 | 연못 수집 전 | 315 | 315 | 311 | 0 |
 | 연못 수집 후 | 393 | 393 | 393 | 0 |
 | 사막 | 393 | 295 | 295 | 100 |
-| 극지 | 394 | 331 | 331 | 67 |
+| 극지 | 394 | 328 | 328 | 70 |
 | 바다 수집 전 | 332 | 240 | 240 | 93 |
 | 바다 수집 후 | 397 | 334 | 334 | 66 |
 | 바닷속 | 356 | 356 | 356 | 0 |
@@ -59,5 +61,5 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 - 같은 브랜치의 기존 배경과 캐릭터를 읽는 독립 검수 화면입니다. 62종과 각 지역의 두 친구가 등장합니다. 연못은 불투명 영역을 기준으로 새 배치를 정했습니다. 다른 지도의 위치는 지역별 layout-proposal.json을 기준으로 합니다.
 - 밤 전용 그림이 없는 장면은 색을 어둡게 한 예시입니다. 연못 물속의 잠수정도 연출 제안입니다. 이 화면에서 낮과 밤이나 개구리 수집 상태를 바꿔도 본판에는 영향이 없습니다.
-- 검사 코드는 원본 동물 목록, 이미지 경로, 장면 경계, 출입구 도달과 도착 좌표를 검증합니다. 실제 저장 불러오기, 본판의 화면 배치, 퀴즈, 황금·희귀 동물 출현 확률, 재조우와 랭킹은 검증 범위 밖입니다. 실제 저장 자료를 공유할 필요는 없습니다.
+- 검사 코드는 원본 동물 목록, 이미지 경로, 장면 경계, 출입구 도달과 도착 좌표를 검증합니다. 사막·극지·바다에서 기존 위치 1,500건을 원본 좌표 보정 함수로 검사합니다. 실제 저장 불러오기, 본판의 화면 배치, 퀴즈, 황금·희귀 동물 출현 확률, 재조우와 랭킹은 검증 범위 밖입니다. 실제 저장 자료를 공유할 필요는 없습니다.
 - 최신 자료 목록의 files는 이번 검수 도구에 해당합니다. 배경과 게임 파일은 gpt-art에서 함께 읽으세요. 브랜치 전체를 본판에 덮어쓰지 마세요.

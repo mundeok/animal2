@@ -6,6 +6,12 @@
 
 이 브랜치는 독립 미리보기입니다. 본판의 퀴즈나 저장 기록은 바뀌지 않습니다.
 
+## 검수 결과 확인 순서
+
+GPT는 작업 전에 [Claude의 최신 검수 목록](https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json)과 여기에 연결된 보고서 및 참고 그림을 확인합니다. 검수 대상 커밋과 gpt-art 최신 버전의 차이를 먼저 살핍니다. 수정과 재검수는 gpt-art에서 진행합니다. 선생님이 별도로 요청하실 때까지 본판 통합은 보류합니다.
+
+[이번 수정과 재현 주소](./tools/atlas-v1/README.md) · [바다 동물별 비교](./tools/pond-encounter-v1/README.md)
+
 ## 연못에서 만난 개구리
 
 [일반·황금·퀴즈 체험](https://gpt-art.animal2.pages.dev/tools/pond-encounter) · [세 화면 비교](https://gpt-art.animal2.pages.dev/tools/pond-compare) · [검수 내용과 조우 빈도](./tools/pond-encounter-v1/README.md)

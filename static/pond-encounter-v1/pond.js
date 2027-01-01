@@ -3,12 +3,12 @@
   const $=id=>document.getElementById(id), game=$('game'),place=$('place'),actions=$('actions');
   // Three regular-mode questions based on the frog entry in the game.
   const quiz=[
-    {line:'개구리가 높이 뛸 수 있는 까닭은 뭘까?',options:['앞다리가 길어서','뒷다리가 길고 튼튼해서','날개가 있어서'],answer:1,
-      tip:'개구리가 땅을 힘껏 밀어 낼 때 쓰는 다리를 살펴봐.',why:'개구리는 길고 튼튼한 뒷다리로 땅을 힘껏 밀어 내.'},
-    {line:'어린 올챙이는 주로 어디로 숨을 쉴까?',options:['아가미','허파','꼬리'],answer:0,
-      tip:'물속에 사는 물고기가 숨을 쉴 때 쓰는 기관이야.',why:'어린 올챙이는 아가미로 물속에 녹아 있는 산소를 받아들여.'},
-    {line:'올챙이가 개구리로 자라면서 꼬리는 어떻게 될까?',options:['더 길어져.','그대로 남아.','점점 짧아지다가 사라져.'],answer:2,
-      tip:'풀밭에 앉아 있는 개구리의 뒷모습을 떠올려 봐.',why:'올챙이의 꼬리는 자라면서 점점 짧아져. 다 자란 개구리에게는 꼬리가 없어.'}
+    {line:'개구리는 왜 높이 뛸 수 있을까?',options:['앞다리가 길어서','뒷다리가 길고 튼튼해서','날개가 있어서'],answer:1,
+      tip:'땅을 미는 다리를 살펴봐.',why:'개구리는 길고 튼튼한 뒷다리로 땅을 힘껏 밀어 내.'},
+    {line:'어린 올챙이는 뭘로 숨을 쉴까?',options:['아가미','허파','꼬리'],answer:0,
+      tip:'물고기도 이걸로 숨을 쉬어.',why:'어린 올챙이는 아가미로 물속에 녹아 있는 산소를 받아들여.'},
+    {line:'올챙이가 자라면 꼬리는 어떻게 될까?',options:['더 길어져.','그대로 남아.','점점 짧아지다가 사라져.'],answer:2,
+      tip:'개구리의 뒷모습을 떠올려 봐.',why:'올챙이의 꼬리는 자라면서 점점 짧아져. 다 자란 개구리에게는 꼬리가 없어.'}
   ];
   const choices=document.querySelectorAll('[data-case]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -127,7 +127,7 @@
   function leave(){
     view('leave','탐사 마치기','연못을 떠날까?','탐험 지도로 돌아갈 수 있어.',true);
     button('계속하기','primary','hat',menu);
-    button('탐험 지도로','leave','boot',()=>{location.href=new URL('tools/atlas-check#mode=walk&a=pond',document.baseURI).href});
+    button('탐험 지도로','leave','boot',()=>{location.href=new URL('tools/atlas-check.html#mode=walk&a=pond',document.baseURI).href});
   }
   function question(){
     const q=quiz[index];

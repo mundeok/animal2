@@ -36,7 +36,7 @@ p{margin:8px 0;text-align:center;font:14px/1.5 system-ui,sans-serif;color:#b5d9c
 const width=document.getElementById('width');
 function resize(){
  document.documentElement.style.setProperty('--width',width.value+'px');
- document.documentElement.style.setProperty('--height',({320:620,360:680,390:730})[width.value]+'px');
+ document.documentElement.style.setProperty('--height',({320:568,360:640,390:730})[width.value]+'px');
 }
 width.onchange=resize;resize();
 </script>

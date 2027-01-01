@@ -153,5 +153,15 @@ footer{padding:14px 3px 0;color:#c0d1c8;font:13px/1.35 system-ui,sans-serif}
   .stage{aspect-ratio:2.1}.frog-place{bottom:65%;width:18%}.hero-place{bottom:19%;width:16%}
   .paper{padding:13px}#board{padding:7px}.act{min-height:44px}
 }
-/* Embedded side-by-side preview keeps the same layout as the actual phone view. */
-@media(max-width:420px) and (min-height:650px){.stage{aspect-ratio:1.24}.land{width:121%}}
+/* Keep the extra line for a retry hint without shrinking the answer targets. */
+@media(max-width:420px) and (max-height:715px){
+  body{padding-top:4px;padding-bottom:env(safe-area-inset-bottom,0px)}
+  header{padding-bottom:5px}
+  .stage{aspect-ratio:1.6}.land{width:100%}
+  .paper{padding:10px 14px}
+  #detail{margin-top:3px;line-height:1.32}
+  #board{padding-top:6px;gap:6px}
+  .kicker{margin-bottom:3px}
+  footer{padding-top:5px}
+  .options button{min-height:35px}
+}

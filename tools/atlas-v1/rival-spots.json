@@ -1,0 +1,9 @@
+{
+  "forReviewOnly": true,
+  "source": "team-battle@ef71955",
+  "coordinates": "x,y from top left, zero-based",
+  "suggestions": [
+    {"area":"polar","rival":"sujin","from":[10,6],"to":[10,8]},
+    {"area":"sea","rival":"minsu","from":[12,5],"to":[11,5]}
+  ]
+}
