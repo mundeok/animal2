@@ -11,12 +11,14 @@ for(let run=0;run<20;run++){
   const book=new Set();
   for(const r of regions){
     const animals=entries(r);
-    let pos=r.spawn,night=run%2===1;
+    let pos=T.entry(r),night=run%2===1;
+    assert.ok(A.paths(r,r.spawn,false).route(...pos));
     for(let i=0;i<animals.length;i++){
       let plan=T.plan(r,pos,night,animals,book,rand);
       if(!plan.signals.length&&night){
         night=false;emptyNight++;plan=T.plan(r,pos,night,animals,book,rand);
       }
+      if(r===pond&&!i)assert.equal(plan.signals[0]?.item.a.name,'개구리');
       assert.equal(plan.remaining,animals.length-i);
       assert.ok(plan.signals.length>0&&plan.signals.length<=3,r.id+' '+i);
       const offered=new Set();

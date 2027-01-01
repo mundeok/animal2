@@ -13,7 +13,7 @@
 #terrain{height:auto;image-rendering:auto;cursor:crosshair;touch-action:manipulation}
 #mapBusy{display:grid;place-content:center;position:absolute;inset:0;background:#163a34;text-align:center}
 .signal{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(40px,11cqw,58px);aspect-ratio:1;isolation:isolate}
-.signal i{width:70%;aspect-ratio:1;background:#ffde79;border-radius:48% 48% 48% 13%;transform:rotate(-45deg);border:2px solid #342b18;
+.signal i{width:63%;aspect-ratio:1;background:#ffde79;border-radius:48% 48% 48% 13%;transform:rotate(-45deg);border:2px solid #342b18;
  box-shadow:inset -2px 2px #fff6bd,-2px 2px #2435224d,0 0 0 2px #fff5bc;animation:floatPin 1.7s ease-in-out infinite}
 .signal svg{width:75%;transform:rotate(45deg)}
 .signal.rare i{background:#f3c8ff;box-shadow:inset -2px 2px white,0 0 0 2px #ffe7ff,0 0 12px 4px #feccff}

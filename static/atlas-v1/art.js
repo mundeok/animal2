@@ -62,26 +62,26 @@ function atlasArt(A,canvas,load){
       [504,35,472,65,445,135,463,161,487,132,513]
     ]
   };
-  function depth(g,id,X,Y,scene){
+  function depth(g,id,X,Y,scene,scale=1){
     const list=foreground[id];if(!list)return;
     const x=X/1.5,y=Y/1.5;let hidden=false,face=false;
     g.save();g.scale(1.5,1.5);
-    g.beginPath();g.rect(x-20,y-48,40,54);g.clip();
+    g.beginPath();g.rect(x-20*scale,y-48*scale,40*scale,54*scale);g.clip();
     for(const p of list){
       if(y>p[0]||p[0]-y>202)continue;
       g.save();g.beginPath();g.moveTo(p[1],p[2]);
       for(let i=3;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
       g.closePath();
       // Hide detached clothing when the face is behind the canopy.
-      face ||= g.isPointInPath(X,Y-42);
-      hidden ||= face||g.isPointInPath(X,Y-20);
+      face ||= g.isPointInPath(X,Y-42*scale);
+      hidden ||= face||g.isPointInPath(X,Y-20*scale);
       g.clip();g.drawImage(scene,0,0,768,640);g.restore();
     }
     if(face)g.drawImage(scene,0,0,768,640);
     g.restore();
     if(hidden){
       // A small tracker stays visible even when the entire sprite is behind leaves.
-      const cy=Math.max(12,Y-80);
+      const cy=Math.max(12,Y-80*scale);
       for(const [size,color] of [[11,'#173835'],[7,'#ffe381']]){
         g.fillStyle=color;g.beginPath();g.moveTo(X-size,cy-size);g.lineTo(X+size,cy-size);g.lineTo(X,cy+size*.5);g.fill();
       }
@@ -161,14 +161,21 @@ function atlasArt(A,canvas,load){
       g.fillRect(i*c,j*c,c-1,c-1);
     }));
     for(const [a,b] of route)oval(g,(a+.5)*c,(b+.5)*c,9,9,'#fff8d9e8');
-    if(hull){g.drawImage(hull,X-c*.86,Y-c*.95,c*1.72,c*1.1467);return}
+    if(hull){const size=s.guided?c*1.25:c;g.drawImage(hull,X-size*.86,Y-size*.95,size*1.72,size*1.1467);return}
     const water=A.tile(r,Math.round(x),Math.round(y))===6;
-    const w=c*1.08,h=w*4/3;
+    // The field trip shows a whole area on phones. Keep the feet anchored on the same tile.
+    const scale=s.guided?Math.min(r.tiles[0].length===16?1.42:1.78,Y/(c*1.28)):1;
+    const w=c*1.08*scale,h=w*4/3;
+    if(s.guided&&!water){
+      g.save();g.beginPath();g.ellipse(X,Y-1,c*.67,c*.235,0,0,Math.PI*2);
+      g.lineWidth=8;g.strokeStyle='#12322b99';g.stroke();
+      g.lineWidth=4;g.strokeStyle='#fff8a4';g.stroke();g.restore();
+    }
     g.save();g.imageSmoothingEnabled=false;
     if(water){ripple(g,X,Y,w);g.beginPath();g.rect(0,0,scene.width,Y);g.clip()}
     else oval(g,X,Y,w*.74,c*.23,'#11211c61');
     g.drawImage(hero,frame*36,(dir+(girl?4:0))*48,36,48,X-w/2,Y-h*(water?.675:.94),w,h);g.restore();
-    depth(g,r.id,X,Y,scene);
+    depth(g,r.id,X,Y,scene,scale);
   }
   return {terrain,walkFrame,encounter,scene,surface,ripple};
 }

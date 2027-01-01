@@ -21,6 +21,12 @@ function animalTracks(A){
     return pool?pool.split(' ').map(k=>k.replaceAll('_',' ')):[];
   }
   const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+  // A little room above the hat when entering from the top edge.
+  function entry(r,from=r.spawn){
+    const [x,y]=from;
+    if(y===1&&A.paths(r,from,false).route(x,3)?.length===2&&!A.exits.has(A.tile(r,x,3)))return [x,3];
+    return from.slice();
+  }
   function plan(r,pos,night,entries,book,rand=Math.random){
     const swim=book.has('개구리'),paths=A.paths(r,pos,swim);
     const left=entries.filter(e=>!book.has(e.a.name)),ordinary=left.filter(e=>!e.data.boss);
@@ -38,7 +44,8 @@ function animalTracks(A){
       if(!options.length||same(xy,pos))continue;
       const distance=paths.route(x,y).length;
       const edge=Math.min(x,y,r.tiles[0].length-1-x,r.tiles.length-1-y);
-      const score=Math.abs(distance-6)+Math.max(0,2-edge)*3+rand()*3;
+      const near=Math.hypot(x-pos[0],y-pos[1]);
+      const score=Math.abs(distance-6)+Math.max(0,2-edge)*3+Math.max(0,3.5-near)*6+rand()*3;
       candidates.push({xy,options,score,distance});
     }
     candidates.sort((a,b)=>a.score-b.score);
@@ -52,9 +59,9 @@ function animalTracks(A){
       used.add(item);signals.push({xy:spot.xy,item,distance:spot.distance});
       if(signals.length===3)break;
     }
-    signals.sort((a,b)=>a.distance-b.distance);
+    signals.sort((a,b)=>Number(b.item.a.name==='개구리')-Number(a.item.a.name==='개구리')||a.distance-b.distance);
     return {signals,remaining:left.length,special};
   }
-  return {plan,eligible,same};
+  return {plan,eligible,same,entry};
 }
 if(typeof module!=='undefined')module.exports=animalTracks;

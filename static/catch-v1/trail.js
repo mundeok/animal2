@@ -12,7 +12,7 @@ function fieldTrip(options){
     $('ledger').close();
   }
   function draw(at=pos,frame=0,route=[]){
-    art.walkFrame(cv.getContext('2d'),r,land,{pos:at,dir,frame,route,girl:settings().girl,swim:canSwim()});
+    art.walkFrame(cv.getContext('2d'),r,land,{pos:at,dir,frame,route,guided:true,girl:settings().girl,swim:canSwim()});
   }
   function note(title,tip=''){
     $('hint').textContent=title;$('stepTip').textContent=tip;
@@ -45,7 +45,7 @@ function fieldTrip(options){
       pin.append(pondIcon(special?'star':'lens'));b.append(pin);b.onclick=()=>walk(xy);holder.append(b);
     });
     if(marks.length){
-      const water=r.id==='pond'&&canSwim();
+      const water=r.id==='pond'&&canSwim()&&entries.length-remaining===1;
       note(special?'희귀 동물의 흔적이야!':water?'이제 물에서도 탐험할 수 있어!':'누가 다녀갔을까?',
         special?'보라색 별을 눌러서 만나 봐.':r.id==='pond'&&!canSwim()?'돋보기를 눌러 개구리를 찾아봐.':'돋보기를 누르면 동물의 흔적을 따라가.');
       follow.append(pondIcon('lens'),'흔적 따라가기');follow.onclick=()=>walk(marks[0].xy);
@@ -67,7 +67,7 @@ function fieldTrip(options){
   }
   async function show(region=r,arrival){
     const id=++version;stepId++;
-    if(region!==r||arrival){r=region;pos=arrival||r.spawn.slice();dir=0}
+    if(region!==r||arrival){r=region;pos=T.entry(r,arrival);dir=0}
     open=true;land=null;plan=null;
     $('game').classList.add('on-map');$('game').classList.remove('gold');
     $('encounter').hidden=true;$('trail').hidden=false;$('region').value=r.id;
@@ -103,10 +103,12 @@ function fieldTrip(options){
     for(const [i,b] of Array.from($('signals').children).entries())b.classList.toggle('target',i===goal);
     $('exits').hidden=true;$('doors').setAttribute('aria-expanded','false');
     note(goal>=0?'흔적을 따라가는 중…':gate?'길을 따라가는 중…':'주변을 살펴보는 중…');
-    let k=0,start;
+    // Count elapsed time, not rendered frames. Old devices can skip intermediate steps.
+    const origin=pos,start=performance.now(),ms=Math.min(116,1800/path.length);
     function step(time){
       if(id!==stepId)return;
-      if(k===path.length||!settings().motion){
+      const progress=Math.max(0,(time-start)/ms),k=Math.floor(progress);
+      if(k>=path.length||!settings().motion){
         if(gate&&zone(gate[0]))return show(zone(gate[0]),gate.slice(1));
         if(!gate)pos=xy;else if(path.length>1)pos=path[path.length-2];
         draw();
@@ -119,11 +121,10 @@ function fieldTrip(options){
         else note(r.name+' 탐험 중',marks.length?'돋보기를 누르면 동물을 만날 수 있어.':'다른 지역이나 시간대도 살펴봐.');
         return;
       }
-      if(start===undefined)start=time;
-      const [x,y]=pos,[u,v]=path[k],f=Math.min(1,(time-start)/116);
+      pos=k?path[k-1]:origin;
+      const [x,y]=pos,[u,v]=path[k],f=progress-k;
       dir=u>x?2:u<x?1:v>y?0:3;
-      draw([x+(u-x)*f,y+(v-y)*f],f<.25||f>=1?0:(k%2)*2+(f<.75?1:2),path.slice(k+1));
-      if(f===1){if(!Atlas.exits.has(Atlas.tile(r,u,v)))pos=path[k];k++;start=time}
+      draw([x+(u-x)*f,y+(v-y)*f],f<.25?0:(k%2)*2+(f<.75?1:2),path.slice(k+1));
       requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
