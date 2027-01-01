@@ -604,7 +604,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, getDocs, getDocsFromServer, serverTimestamp, collection, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, getDocs, getDocsFromServer, getDocFromServer, onSnapshot, serverTimestamp, collection, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCgPdzy4U3ForAWlc_zYrKn3PLXkFXwF9Q",
@@ -683,6 +683,21 @@
             const me = auth.currentUser && _teamId(auth.currentUser, name), when = d => d.data().updatedAt?.toMillis?.() || 0;
             // 서버에서 정렬하면 색인을 따로 만들어야 해서, 최근 순서는 여기서 맞춘다.
             return snap.docs.filter(d => d.id !== me).sort((a, b) => when(b) - when(a)).map(d => ({ ...d.data(), id: d.id }));
+        };
+
+        // 실시간 대결: 기기마다 자기 문서 하나만 쓴다. 흐름은 static/team-battle/team-live.js에 있다.
+        const _duel = id => doc(db, "duels", id);
+        const _duelSet = async (id, data) => {
+            await _authReady;
+            const user = auth.currentUser || (await signInAnonymously(auth)).user;
+            await setDoc(_duel(id), { ...data, uid: user.uid, updatedAt: serverTimestamp() });
+        };
+        window._duelNet = {
+            set: _duelSet,
+            // 다른 사람이 쓰고 있는 번호면 보안 규칙이 막는다. 그때는 false를 돌려준다.
+            claim: (id, data) => _duelSet(id, data).then(() => true, e => { if (e.code === "permission-denied") return false; throw e; }),
+            get: async id => { await _authReady; const s = await getDocFromServer(_duel(id)); return s.exists() ? s.data() : null; },
+            watch: (id, next, error) => onSnapshot(_duel(id), s => next(s.exists() ? s.data() : null), error)
         };
     </script>
 </head>
@@ -3978,6 +3993,7 @@
     <script src="static/remaster/audio.js"></script>
     <script src="static/team-battle/team-data.js"></script>
     <script src="static/team-battle/team-rules.js"></script>
+    <script src="static/team-battle/team-live.js"></script>
     <script src="static/team-battle/team-battle.js"></script>
     <script src="static/remaster/remaster.js"></script>
 

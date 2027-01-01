@@ -29,6 +29,11 @@ const TeamBattle = (() => {
             <div id="tb-friends"></div>
             <footer><button type="button" id="tb-leave">탐험으로 돌아가기</button><button type="button" id="tb-reload">🔄 새로고침</button></footer>
         </section>
+        <section id="tb-live">
+            <header><div><h2>⚡ 실시간 대결</h2><p>친구와 동시에 기술을 골라 바로 겨뤄요. 퀴즈는 나오지 않아요.</p></div><button type="button" class="tb-ring-open">🧭 상성표</button></header>
+            <div id="tb-live-body"></div>
+            <footer><button type="button" id="tb-live-back">대결장으로</button></footer>
+        </section>
         <section id="tb-pick">
             <header><div><h2 id="tb-pick-title"></h2><p id="tb-pick-sub"></p></div><button type="button" class="tb-ring-open">🧭 상성표</button></header>
             <div id="tb-foe-preview"></div>
@@ -62,7 +67,7 @@ const TeamBattle = (() => {
     function record() {
         let r; try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
         return { team: Array.isArray(r?.team) ? r.team : [], wins: r?.wins || 0, regions: r?.regions || {},
-            room: r?.room || '', mine: r?.mine || null, beaten: r?.beaten || {} };   // room: 반 코드, mine: 대결장에 등록한 내 팀, beaten: 이긴 친구와 그때 친구의 팀
+            room: r?.room || '', mine: r?.mine || null, beaten: r?.beaten || {}, liveWins: r?.liveWins || 0 };   // room: 반 코드, mine: 대결장에 등록한 내 팀, beaten: 이긴 친구와 그때 친구의 팀
     }
     const keep = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
     const caught = () => Object.keys(animalDB).filter(k => animalDB[k].isCaught && ANIMALS[k]);
@@ -84,10 +89,10 @@ const TeamBattle = (() => {
         picked = saved.slice(0, job.size);
         for (const k of job.roster) if (picked.length < job.size && !picked.includes(k)) picked.push(k);
         tab = 'all'; shown = picked[0] || null;
-        $('#tb-pick-title').textContent = job.rival ? title(job) : job.register ? '대결장에 등록할 팀' : '내 동물 팀';
+        $('#tb-pick-title').textContent = job.rival ? title(job) : job.mode ? '실시간 대결에 나갈 팀' : job.register ? '대결장에 등록할 팀' : '내 동물 팀';
         $('#tb-pick-sub').textContent = job.rival
             ? `“${job.rival.hello}”` + (job.size < 3 ? ` (동물을 3마리 잡으면 3대3으로 겨뤄요)` : '')
-            : job.register ? '친구들이 도전할 3마리를 골라요. 언제든 바꿀 수 있어요.' : '라이벌과 겨룰 동물 3마리를 골라 두세요.';
+            : job.mode ? '친구에게는 대결이 시작될 때 보여요.' : job.register ? '친구들이 도전할 3마리를 골라요. 언제든 바꿀 수 있어요.' : '라이벌과 겨룰 동물 3마리를 골라 두세요.';
         $('#tb-foe-preview').innerHTML = job.foes ? `<b>${job.rival.name}의 팀</b>` + job.foes.map(k => `<span><img src="${thumb(k)}" alt="">${k}${tag(ANIMALS[k][0])}</span>`).join('') : '';
         $('#tb-foe-preview').hidden = !job.foes;
         $('#tb-cancel').textContent = job.arena ? '대결장으로' : job.rival ? (job.ambush ? '도망치기' : '나중에') : '닫기';
@@ -129,13 +134,14 @@ const TeamBattle = (() => {
         } else info.innerHTML = '<p>동물을 누르면 기술을 볼 수 있어요.</p>';
         const go = $('#tb-go');
         go.disabled = picked.length < job.size;
-        go.textContent = picked.length < job.size ? `${job.size - picked.length}마리 더 골라요` : job.rival ? '⚔️ 승부 시작!' : job.register ? '이 팀 등록하기' : '이 팀으로 정하기';
+        go.textContent = picked.length < job.size ? `${job.size - picked.length}마리 더 골라요` : job.rival ? '⚔️ 승부 시작!' : job.mode ? { host: '이 팀으로 방 만들기', join: '이 팀으로 들어가기', solo: '⚡ 연습 시작!' }[job.mode] : job.register ? '이 팀 등록하기' : '이 팀으로 정하기';
     }
     $('#tb-cancel').onclick = () => { const j = job; if (j?.ambush) sfx('flee'); close(); };
     $('#tb-go').onclick = () => {
         if (picked.length < job.size) return;
         if (job.register) return register(picked.slice());
         if (!job.demo) { const r = record(); r.team = picked.slice(); keep(r); }
+        if (job.mode) return enterLive(job, picked.slice());
         if (!job.rival) return close();
         fight(picked.slice());
     };
@@ -155,6 +161,7 @@ const TeamBattle = (() => {
 
     /* ---------- 배틀 진행 ---------- */
     let sides, names, skip = null, run = 0, deck, quiz = null, turnNo;
+    let live = null, stars = null, dice = Math.random;     // 실시간 대결에서만: 연결, 양쪽의 남은 큰 기술 횟수, 친구와 같은 순서로 나오는 난수
     // 화면을 누르면 다음 장면으로 바로 넘어간다
     const wait = ms => new Promise(done => { const t = setTimeout(end, ms); function end() { clearTimeout(t); skip = null; done(); } skip = end; });
     $('#tb-fight').addEventListener('click', e => { if (skip && !e.target.closest('button')) skip(); });
@@ -196,7 +203,7 @@ const TeamBattle = (() => {
             box.innerHTML = `<div class="tb-name"><small>${names[i]}</small><b>${f.name}</b>${tag(f.habitat)}</div>
                 <div class="tb-hp" data-low="${pct <= 25 ? 2 : pct <= 55 ? 1 : 0}"><u style="width:${box.dataset.pct || pct}%"></u><span>${f.hp} / ${f.max}</span></div>
                 <div class="tb-row"><div class="tb-chips">${sides[i].team.map((m, n) => `<span class="${n === sides[i].at ? 'on' : ''}${m.hp <= 0 ? ' out' : ''}"><img src="${thumb(m.name)}" alt="${m.name}"><u style="width:${m.hp / m.max * 100}%"></u></span>`).join('')}</div>
-                <div class="tb-energy" title="기운">${Array.from({ length: R.MAX_ENERGY }, (_, n) => `<i class="${n < f.energy ? 'on' : ''}"></i>`).join('')}</div>
+                ${stars ? `<div class="tb-stars" title="남은 큰 기술">${'★'.repeat(stars[i])}<i>${'★'.repeat(TeamLive.BIG_LIMIT - stars[i])}</i></div>` : ''}<div class="tb-energy" title="기운"${stars ? ' hidden' : ''}>${Array.from({ length: R.MAX_ENERGY }, (_, n) => `<i class="${n < f.energy ? 'on' : ''}"></i>`).join('')}</div>
                 <div class="tb-state">${f.guard ? '🛡️' : ''}${f.daze ? '💫' : ''}</div></div>`;
             const u = box.querySelector('.tb-hp u'); void u.offsetWidth; u.style.width = pct + '%'; box.dataset.pct = pct;
         });
@@ -224,9 +231,9 @@ const TeamBattle = (() => {
         const me = R.active(sides[0]), foe = R.active(sides[1]), edge = R.matchup(me.habitat, foe.habitat);
         const bench = sides[0].team.some((f, i) => i !== sides[0].at && f.hp > 0);
         for (;;) {
-            say(`<b>${josa(me.name, '은', '는')}</b> 무엇을 할까요?` + (me.daze ? '<br><small>💫 방해를 받아 이번 기술이 약해져요.</small>' : `<br><small>작은 기술로 기운을 모아 ★ 큰 기술을 쓰세요.</small>`));
-            const skills = me.skills.map((s, i) => ({ value: { skill: i }, cls: s.big ? 'big' : 'small', off: !R.canUse(me, i),
-                html: `<b>${s.big ? '★ ' : ''}${s.label}</b><small>${KINDS[s.kind].name} ${edgeNote(edge)}<span>${s.big ? (R.canUse(me, i) ? '문제 맞히면 결정타!' : '기운 ●● 필요') : '기운 +1'}</span></small>` }));
+            say(`<b>${josa(me.name, '은', '는')}</b> 무엇을 할까요?` + (me.daze ? '<br><small>💫 방해를 받아 이번 기술이 약해져요.</small>' : `<br><small>${stars ? `★ 큰 기술은 한 판에 ${TeamLive.BIG_LIMIT}번만 쓸 수 있어요.` : '작은 기술로 기운을 모아 ★ 큰 기술을 쓰세요.'}</small>`));
+            const skills = me.skills.map((s, i) => ({ value: { skill: i }, cls: s.big ? 'big' : 'small', off: stars ? s.big && !stars[0] : !R.canUse(me, i),
+                html: `<b>${s.big ? '★ ' : ''}${s.label}</b><small>${KINDS[s.kind].name} ${edgeNote(edge)}<span>${stars ? (s.big ? `${stars[0]}번 남음` : '') : s.big ? (R.canUse(me, i) ? '문제 맞히면 결정타!' : '기운 ●● 필요') : '기운 +1'}</span></small>` }));
             const act = await choices([...skills,
                 { value: 'swap', cls: 'swap', off: !bench, html: '<b>교체하기</b><small>이번 턴을 써요</small>' },
                 { keep: openRing, cls: 'ring', html: '<b>상성표</b><small>누가 유리할까?</small>' }]);
@@ -277,7 +284,7 @@ const TeamBattle = (() => {
     async function perform(who, index) {
         const me = R.active(sides[who]), foeSide = 1 - who, skill = me.skills[index];
         let crit = false;
-        if (skill.big) crit = who === 0 ? await ask(me.name, skill) : Math.random() < .35;
+        if (skill.big && !live) crit = who === 0 ? await ask(me.name, skill) : Math.random() < .35;
         const foeName = R.active(sides[foeSide]).name;
         const call = $('#tb-call'); call.textContent = (skill.big ? '★ ' : '') + skill.label; call.dataset.side = who; pulse(call, 'show', 1300);
         say(`<b>${me.name}</b>의 <b>${skill.label}</b>!<br><small>${skill.why}.</small>`);
@@ -285,7 +292,8 @@ const TeamBattle = (() => {
         await wait(620);
         pulse(spot(who), skill.kind === 'swift' ? 'dash' : 'lunge', 460);
         await wait(190);
-        const r = R.use(sides, who, index, crit);
+        const r = R.use(sides, who, index, crit, dice);
+        if (stars && skill.big) stars[who]--;
         sfx('hit'); pulse(spot(foeSide), 'hurt', 450); effect(foeSide, crit ? 'crit' : 'hit');
         if (crit) pulse($('#tb-stage'), 'shake', 420);
         float(foeSide, '-' + r.dmg, crit ? 'crit' : '');
@@ -316,7 +324,7 @@ const TeamBattle = (() => {
     async function fight(mine) {
         const id = ++run, boost = job.demo || job.arena || pLevel >= 6 ? 1 : pLevel < 3 ? .88 : .95;
         sides = [R.side(mine, 1), R.side(job.foes, boost)]; names = [job.demo ? '나' : playerName, job.rival.name];
-        deck = {}; turnNo = 0;
+        deck = {}; turnNo = 0; live = job.live || null; stars = live ? [TeamLive.BIG_LIMIT, TeamLive.BIG_LIMIT] : null; dice = live ? live.rng() : Math.random;
         $$('.tb-side').forEach(b => delete b.dataset.pct);
         $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
         $('#tb-choices').replaceChildren(); $$('.tb-spot').forEach(s => { s.classList.remove('in', 'down'); s.style.visibility = 'hidden'; });
@@ -329,9 +337,9 @@ const TeamBattle = (() => {
         const style = { ...job.rival.style };
         for (;;) {
             turnNo++; drawTop();
-            const mineAct = await command(), foeAct = R.choose(sides, 1, style), acts = [mineAct, foeAct];
+            const acts = live ? await liveTurn(style) : [await command(), R.choose(sides, 1, style)], foeAct = acts[1];
             style.justSwapped = foeAct.swap !== undefined;
-            for (const who of R.order(sides, acts)) {
+            for (const who of (live ? liveOrder(acts) : R.order(sides, acts))) {
                 if (acts[who].down) continue;   // 쓰러진 자리에 새로 나온 동물은 다음 턴부터 움직인다
                 if (acts[who].swap !== undefined) { await change(who, acts[who].swap); continue; }
                 if (!await perform(who, acts[who].skill)) continue;
@@ -341,7 +349,7 @@ const TeamBattle = (() => {
                 say(`<b>${josa(R.active(sides[lost]).name, '이', '가')}</b> 지쳐서 쉬러 갔어요.`);
                 await wait(1100);
                 if (R.beaten(sides[lost])) return finish(who === 0);
-                await change(lost, lost ? R.bestNext(sides, 1) : await chooseBench(false));
+                await change(lost, live ? await liveBench(lost) : lost ? R.bestNext(sides, 1) : await chooseBench(false));
             }
         }
     }
@@ -355,7 +363,12 @@ const TeamBattle = (() => {
         await wait(1900);
         const lines = [];
         if (j.demo) lines.push('체험판이라 보상과 기록은 남지 않아요.');
-        else if (j.arena) {
+        else if (j.live) {
+            if (j.live.lost) lines.push('친구와 연결이 끊겨 컴퓨터와 마무리했어요.', '이번 판은 기록에 남지 않아요.');
+            else if (j.live.practice) lines.push(won ? '연습 끝! 이제 친구와 방 번호로 겨뤄 보세요.' : hint()[1]);
+            else if (won) { const r = record(); r.liveWins++; keep(r); lines.push(`⚡ 실시간 대결 ${r.liveWins}번째 승리`); }
+            else lines.push(...hint());
+        } else if (j.arena) {
             if (won && j.friend) { const r = record(); r.beaten[j.friend.id] = j.friend.team.join(); keep(r); lines.push(`🏅 이긴 친구 ${Object.keys(r.beaten).length}명`); }
             else if (won) lines.push('연습 끝! 이제 친구 팀에 도전해 보세요.');
             else lines.push(...hint());
@@ -380,9 +393,9 @@ const TeamBattle = (() => {
         lines.forEach(t => card.appendChild(el('p', '', t)));
         const row = el('footer'), again = el('button', '', '다시 겨루기'), done = el('button', 'main', j.demo ? '처음 화면으로' : j.arena ? '대결장으로' : '탐험 계속하기');
         again.type = done.type = 'button';
-        again.onclick = () => { box.hidden = true; if (j.demo) demo(); else if (j.arena) openPick(j); else { const rival = j.rival; openPick({ ...j, ambush: false, foes: rivalTeam(j.area, j.size, caught().length >= 20), rival }); } };
+        again.onclick = () => { if (j.live) return rematch(j, again); box.hidden = true; if (j.demo) demo(); else if (j.arena) openPick(j); else { const rival = j.rival; openPick({ ...j, ambush: false, foes: rivalTeam(j.area, j.size, caught().length >= 20), rival }); } };
         done.onclick = () => { box.hidden = true; close(); };
-        if (won && !j.demo) row.append(done); else row.append(again, done);
+        if (j.live?.lost || won && !j.demo && !j.live) row.append(done); else row.append(again, done);
         card.appendChild(row); box.replaceChildren(card); box.hidden = false;
     }
 
@@ -395,7 +408,7 @@ const TeamBattle = (() => {
     }
     function show(name) { view.style.display = 'block'; view.dataset.show = name; $('#tb-result').hidden = $('#tb-ring').hidden = true; }
     function close() {
-        const j = job; run++; job = null; quiz = null;
+        const j = job; run++; job = null; quiz = null; j?.live?.leave();
         behind(() => {
             if (j?.arena) { GameAudio.play(mapName); return lobby(); }
             view.style.display = 'none';
@@ -431,7 +444,7 @@ const TeamBattle = (() => {
     /* ---------- 친구 대결장 ----------
        친구 팀을 읽고 쓰는 일은 index.html의 _fbLoadTeams, _fbSaveTeam이 맡는다. 결과는 내 기기에만 남고 경험치와 랭킹에는 영향이 없다. */
     let friends = null, loadedAt = 0, trouble = false, notice = '', editRoom = false;
-    const title = (j, bold) => { const n = bold ? `<b>${j.rival.name}</b>` : j.rival.name; return j.friend ? n + ' 탐험가' : '라이벌 ' + n; };
+    const title = (j, bold) => { const n = bold ? `<b>${j.rival.name}</b>` : j.rival.name; return j.friend || j.live && !j.live.practice ? n + ' 탐험가' : '라이벌 ' + n; };
     const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
     const inLobby = () => view.style.display === 'block' && view.dataset.show === 'arena';
     const trio = team => `<span class="tb-trio">${team.map(k => `<span><img src="${thumb(k)}" alt=""><b>${k}</b>${tag(ANIMALS[k][0])}</span>`).join('')}</span>`;
@@ -516,7 +529,10 @@ const TeamBattle = (() => {
         else if (!friends) rows.push(el('p', 'tb-empty', '⏳ 친구 팀을 불러오고 있어요...'));
         else if (!friends.length) rows.push(el('p', 'tb-empty', '이 반에는 아직 등록한 친구가 없어요. 반 코드가 맞는지 보고, 첫 번째로 팀을 등록해 보세요!'));
         rows.push(el('h3', '', '연습 상대'), ...Object.values(RIVALS).map(v => row(v, null, 'fresh', () => duel(v, null))));
-        box.replaceChildren(...rows); box.scrollTop = top;
+        const quick = el('button', 'tb-quick'), wins = r.liveWins; quick.type = 'button';
+        quick.innerHTML = `<b>⚡ 친구와 실시간 대결</b><small>방 번호로 만나 바로 겨뤄요${wins ? ` · ${wins}번 이겼어요` : ''}</small>`;
+        quick.onclick = () => { notice = ''; liveMenu(); };
+        box.replaceChildren(quick, ...rows); box.scrollTop = top;
     }
     function duel(rival, team, friend) {
         const areas = Object.keys(SPOTS), roster = caught(), size = Math.min(3, roster.length);
@@ -531,6 +547,117 @@ const TeamBattle = (() => {
         locked = true; stopAllMovement(); sfx('open'); notice = '';
         behind(() => { document.getElementById('map-view').style.display = 'none'; lobby(); });
     }
+
+    /* ---------- 실시간 대결 ----------
+       연결은 team-live.js가 맡는다. 퀴즈가 없는 대신 큰 기술은 한 판에 정한 횟수만 쓰고, 기운은 쓰지 않는다. */
+    let pending = null;     // 친구를 기다리는 연결
+    const WHY = { none: '그 번호의 방이 없어요. 번호를 다시 확인해 주세요.', full: '이미 다른 친구가 들어간 방이에요.', offline: '지금은 연결할 수 없어요. 인터넷을 확인하고 다시 해 보세요.', name: '이 이름으로는 실시간 대결을 할 수 없어요.' };
+    function liveMenu(note = '') {
+        const body = $('#tb-live-body'), ready = caught().length >= 3;
+        job = null; show('live');
+        const make = el('button', 'tb-make'); make.type = 'button'; make.innerHTML = '<b>방 만들기</b><small>번호를 받아서 친구에게 알려 줘요</small>';
+        const form = el('form'), label = el('label', '', '친구가 알려 준 방 번호'), input = el('input'), go = el('button', '', '들어가기'), solo = el('button', 'tb-solo', '혼자 연습하기');
+        input.id = 'tb-duel-code'; label.htmlFor = input.id; input.inputMode = 'numeric'; input.maxLength = 4; input.autocomplete = 'off'; input.placeholder = '숫자 4개'; go.type = 'submit'; solo.type = 'button';
+        form.append(label, input, go);
+        const pick = (mode, code) => openPick({ arena: true, mode, code, roster: caught(), size: 3 });
+        make.onclick = () => pick('host'); solo.onclick = () => pick('solo');
+        form.onsubmit = e => {
+            e.preventDefault(); const code = input.value.replace(/\D/g, '');
+            if (code.length !== 4) return tell('방 번호는 숫자 4개예요.');
+            input.blur(); pick('join', code);
+        };
+        const say = el('p', 'tb-notice', note); say.setAttribute('aria-live', 'polite'); say.hidden = !note;
+        const tell = t => { say.textContent = t; say.hidden = false; };
+        if (!ready) { tell(`동물을 ${3 - caught().length}마리 더 잡으면 실시간 대결을 할 수 있어요.`); make.disabled = go.disabled = solo.disabled = true; }
+        const rules = el('ul'); rules.innerHTML = `<li>한 턴에 ${TeamLive.TURN}초 안에 골라요. 시간이 지나면 저절로 골라져요.</li><li>★ 큰 기술은 한 판에 ${TeamLive.BIG_LIMIT}번만 쓸 수 있어요.</li><li>친구가 나가면 컴퓨터가 이어서 겨뤄요.</li>`;
+        body.replaceChildren(say, make, form, rules, solo);
+    }
+    function liveWait(text, code) {
+        job = null; show('live');
+        const box = el('div', 'tb-wait'); if (code) box.append(el('p', '', '친구에게 이 번호를 알려 주세요'), el('strong', '', code));
+        box.append(el('p', '', text)); $('#tb-live-body').replaceChildren(box);
+    }
+    async function enterLive({ mode, code }, team) {
+        const stop = why => { pending?.leave(); pending = null; liveMenu(WHY[why] || WHY.offline); };
+        if (mode === 'solo') {
+            const area = Object.keys(SPOTS)[Math.floor(Math.random() * 9)], rival = Math.random() < .5 ? RIVALS.minsu : RIVALS.sujin, seed = Math.floor(Math.random() * 1e9);
+            job = { arena: true, live: { practice: true, seat: 0, rng: () => TeamLive.rng(seed), send() {}, leave() {} }, rival, area, size: 3, team, foes: rivalTeam(area, 3, true) };
+            return fight(team);
+        }
+        if (hasBadWord(playerName)) return stop('name');
+        if (!window._duelNet) return stop('offline');
+        const s = pending = TeamLive.session(window._duelNet, { name: playerName, explorer: playerChar, team, cheer: record().mine?.cheer || 0, level: pLevel });
+        try {
+            liveWait(mode === 'host' ? '방을 만들고 있어요...' : '방에 들어가고 있어요...');
+            let peer;
+            if (mode === 'host') {
+                const number = await s.host(); if (pending !== s) return;
+                liveWait('⏳ 친구를 기다리고 있어요...', number);
+                peer = await s.guest();
+            } else peer = await s.join(code);
+            if (pending !== s) return;
+            const c = peer && R.friendCard({ ...peer, id: peer.cid });
+            if (!c) return stop('offline');
+            pending = null;
+            const areas = Object.keys(SPOTS), name = hasBadWord(c.name) ? '친구' : c.name;
+            const rival = { name, sprite: `static/team-battle/friend-${c.explorer}.webp`, style: { swap: .45, big: .6 }, hello: CHEERS[c.cheer], win: '와, 졌다! 정말 잘하는데?', lose: '내가 이겼다! 한 판 더 할래?' };
+            job = { arena: true, live: s, rival, area: areas[Math.floor(s.rng()() * areas.length)], size: 3, team, foes: c.team };
+            sfx('encounter'); fight(team);
+        } catch (e) { if (pending === s) { if (!e.why) console.warn('실시간 대결 시작 실패:', e); stop(e.why); } }
+    }
+    $('#tb-live-back').onclick = () => { pending?.leave(); pending = null; lobby(); };
+    window.addEventListener('pagehide', () => { pending?.leave(); job?.live?.leave(); });
+
+    // 정해진 시간 안에 고르지 않으면 auto가 대신 고른다.
+    function timed(ask, auto) {
+        return new Promise(done => {
+            const end = Date.now() + TeamLive.TURN * 1000, board = $('#tb-turn');
+            const tick = () => {
+                const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+                board.innerHTML = `${turnNo}턴<small data-hurry="${s <= 5 ? 1 : 0}">${s}초</small>`;
+                if (!s) { $('#tb-choices').replaceChildren(); $('#tb-ring').hidden = true; finish(auto()); }
+            };
+            const t = setInterval(tick, 250), finish = v => { clearInterval(t); board.textContent = `${turnNo}턴`; done(v); };
+            tick(); ask().then(finish);
+        });
+    }
+    const code = a => a.swap !== undefined ? 'w' + a.swap : 's' + a.skill;
+    // 컴퓨터의 선택: 큰 기술 횟수가 남았을 때만 큰 기술을 쓴다. 기운 규칙은 실시간 대결에 없어서 늘 채워 둔다.
+    function pickFor(who, style) {
+        R.active(sides[who]).energy = stars[who] ? R.MAX_ENERGY - 1 : 0;
+        return R.choose(sides, who, style);
+    }
+    const canEnter = i => Number.isInteger(i) && i !== sides[1].at && sides[1].team[i]?.hp > 0;
+    async function hear() {
+        if (live.practice || live.lost) return null;
+        say('<b>친구가 고르고 있어요...</b>');
+        const a = await live.next();
+        if (a === null) { live.lost = true; live.leave(); say('<b>친구와 연결이 끊겼어요.</b><br>여기서부터는 컴퓨터가 이어서 겨뤄요.'); await wait(2000); }
+        return a;
+    }
+    async function liveTurn(style) {
+        const mine = await timed(command, () => pickFor(0, { swap: 0, big: .5 }));
+        live.send(code(mine));
+        const a = await hear(), n = a && +a.slice(1);
+        if (a === null) return [mine, pickFor(1, style)];
+        return [mine, a[0] === 'w' && canEnter(n) ? { swap: n } : { skill: a === 's1' && stars[1] ? 1 : 0 }];
+    }
+    // 두 기기가 같은 순서를 얻도록 늘 방 주인 쪽에서 본다.
+    const liveOrder = acts => live.seat ? R.order([sides[1], sides[0]], [acts[1], acts[0]], dice).map(i => 1 - i) : R.order(sides, acts, dice);
+    async function liveBench(who) {
+        if (!who) { const i = await timed(() => chooseBench(false), () => R.bestNext(sides, 0)); live.send('b' + i); return i; }
+        const a = await hear(), i = a && +a.slice(1);
+        return a && canEnter(i) ? i : R.bestNext(sides, 1);
+    }
+    async function rematch(j, button) {
+        if (j.live.practice) return enterLive({ mode: 'solo' }, j.team);
+        button.disabled = true; button.textContent = '친구를 기다려요...';
+        const ok = await j.live.again();
+        if (job !== j) return;
+        if (ok) return fight(j.team);
+        j.live.leave(); button.textContent = '친구가 나갔어요';
+    }
+
     $('#tb-leave').onclick = close;
     $('#tb-reload').onclick = () => { friends = null; trouble = false; drawFriends(); loadFriends(true); };
 

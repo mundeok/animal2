@@ -8,7 +8,7 @@
 #team-view button:disabled { cursor: default; }
 #team-view img { image-rendering: pixelated; }
 #team-view section { display: none; position: absolute; inset: 0; }
-#team-view[data-show="arena"] #tb-arena, #team-view[data-show="pick"] #tb-pick, #team-view[data-show="fight"] #tb-fight { display: flex; flex-direction: column; }
+#team-view[data-show="arena"] #tb-arena, #team-view[data-show="live"] #tb-live, #team-view[data-show="pick"] #tb-pick, #team-view[data-show="fight"] #tb-fight { display: flex; flex-direction: column; }
 #team-view .good { color: #2a7a3d; } #team-view .bad { color: #b0342b; }
 .tb-tag { display: inline-block; padding: 2px 7px; border-radius: 3px; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .tb-tag[data-h="sky"] { background: #35719f; } .tb-tag[data-h="grass"] { background: #3c7a2d; } .tb-tag[data-h="earth"] { background: #7f5230; }
@@ -47,10 +47,10 @@
 #team-view #tb-go:disabled { background: #54686f !important; color: #dce6e8; }
 
 /* 대결장 */
-#tb-arena { padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); gap: 12px; }
-#tb-arena > * { width: min(1000px, 100%); margin: 0 auto; }
-#tb-arena header { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--paper); }
-#tb-arena h2 { font-size: clamp(20px, 4vmin, 30px); } #tb-arena header p { font-size: 15px; line-height: 1.5; margin-top: 3px; }
+#tb-arena, #tb-live { padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); gap: 12px; }
+#tb-arena > *, #tb-live > * { width: min(1000px, 100%); margin: 0 auto; }
+#tb-arena header, #tb-live header { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--paper); }
+#tb-arena h2, #tb-live h2 { font-size: clamp(20px, 4vmin, 30px); } #tb-arena header p, #tb-live header p { font-size: 15px; line-height: 1.5; margin-top: 3px; }
 #tb-room { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--paper); font-size: 15px; }
 #tb-room b { font-size: 18px; color: var(--sun); overflow-wrap: anywhere; }
 #tb-room input { flex: 1 1 150px; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; font-size: 17px; }
@@ -69,7 +69,19 @@
 .tb-who { display: grid; gap: 2px; } .tb-who b { font-size: 17px; } .tb-who small { font-size: 13px; line-height: 1.45; font-weight: 400; } .tb-trio small { font-weight: 400; }
 .tb-friend em { justify-self: stretch; padding: 11px 4px; border-radius: 4px; background: var(--berry); color: #fff; font-style: normal; font-size: 14px; text-align: center; white-space: nowrap; }
 .tb-friend.won em { background: #d9ecc6; color: #235c2f; }
-#tb-arena footer { display: flex; gap: 10px; } #team-view #tb-arena footer button { flex: 1; min-height: 50px; font-size: 16px; background: #d5dfe0; }
+#tb-arena footer, #tb-live footer { display: flex; gap: 10px; } #team-view #tb-arena footer button, #team-view #tb-live footer button { flex: 1; min-height: 50px; font-size: 16px; background: #d5dfe0; }
+
+/* 실시간 대결 */
+#team-view .tb-quick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; width: 100%; padding: 13px 14px; background: var(--sun); text-align: left; font-size: 18px; } .tb-quick small { font-size: 14px; font-weight: 400; }
+#tb-live-body { flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; max-width: 620px; color: var(--paper); font-size: 15px; line-height: 1.6; padding: 4px; }
+#team-view .tb-make { display: grid; gap: 3px; padding: 18px; background: var(--sun); font-size: 21px; } .tb-make small { font-size: 14px; font-weight: 400; }
+#tb-live-body form { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; background: #24444f; border-radius: 4px; } #tb-live-body label { flex-basis: 100%; }
+#tb-live-body input { flex: 1 1 120px; min-width: 0; min-height: 50px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; font-size: 22px; text-align: center; }
+#team-view #tb-live-body form button { min-height: 50px; padding: 0 20px; font-size: 16px; background: var(--berry); color: #fff; } #team-view #tb-live-body .tb-solo { min-height: 46px; font-size: 15px; background: #d5dfe0; }
+#team-view #tb-live-body button:disabled { background: #54686f; color: #dce6e8; }
+#tb-live-body ul { padding-left: 20px; } .tb-wait { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 8vh 0; font-size: 17px; } .tb-wait strong { font-size: clamp(64px, 20vmin, 120px); line-height: 1.1; letter-spacing: .08em; margin-right: -.08em; color: var(--sun); }
+#tb-turn small { display: block; font-size: 15px; text-align: center; color: var(--paper); } #tb-turn small[data-hurry="1"] { color: #ff9d8f; }
+.tb-stars { font-size: 18px; line-height: 1; color: var(--sun); letter-spacing: 2px; } .tb-stars i { font-style: normal; color: #ffffff3d; }
 
 /* 배틀: 위쪽 팀 현황판, 가운데 무대, 아래 선택 */
 #tb-top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); background: var(--ink); color: var(--paper); padding-top: env(safe-area-inset-top); z-index: 3; box-shadow: 0 4px 0 var(--sun-d); }
@@ -182,6 +194,7 @@
     #tb-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, .72fr) minmax(0, 1fr); height: 43dvh; gap: 9px; padding-inline: 10px; }
     #tb-say { padding: 10px 14px; }
     .map-ui-bottom .ui-buttons-container { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    #tb-live { padding-inline: 10px; } .tb-stars { font-size: 15px; letter-spacing: 0; }
     #tb-arena { padding-inline: 10px; gap: 9px; } #tb-room label { flex-basis: 100%; } #tb-arena header p { font-size: 14px; } #tb-mine { padding: 9px 10px; }
     #team-view .tb-friend { grid-template-columns: 40px minmax(0, 1fr) 80px; gap: 6px 9px; padding: 8px; } .tb-face { width: 40px; height: 50px; } .tb-friend .tb-trio { grid-column: 1 / 4; grid-row: 2; }
     .tb-trio { gap: 4px 8px; } .tb-trio > span { font-size: 13px; gap: 3px; } .tb-trio img { width: 26px; height: 26px; } .tb-trio .tb-tag { font-size: 0; padding: 2px 4px; } .tb-trio .tb-tag::first-letter { font-size: 12px; }
@@ -199,7 +212,7 @@
     .map-ui-bottom .ui-buttons-container { grid-template-columns: repeat(5, 66px); }
     #team-view[data-show="arena"] #tb-arena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px 12px; padding-block: 8px; }
     #tb-arena > * { width: 100%; } #tb-arena h2 { font-size: 17px; } #tb-arena header p { font-size: 13px; } #tb-mine { align-content: start; overflow-y: auto; touch-action: pan-y; padding: 8px 10px; font-size: 14px; } .tb-mine-row { gap: 6px; } .tb-mine-row select { padding: 0 4px; font-size: 13px; } #team-view .tb-mine-row button { font-size: 14px; padding: 0 6px; }
-    #tb-arena header p { display: none; }
+    #tb-arena header p, #tb-live header p { display: none; } #tb-live { padding-block: 8px; gap: 8px; } #tb-live h2 { font-size: 17px; } #team-view #tb-live footer button { min-height: 40px; } .tb-wait { padding: 0; }
     #tb-friends { grid-column: 2; grid-row: 1 / 5; } #tb-room { gap: 5px 8px; font-size: 13px; } #team-view #tb-room button, #tb-room input { min-height: 38px; } #team-view #tb-arena footer button { min-height: 40px; font-size: 14px; }
     #team-view .tb-friend { grid-template-columns: 36px minmax(0, 1fr) 80px; gap: 4px 9px; padding: 6px 8px; } .tb-face { width: 36px; height: 44px; } .tb-friend .tb-trio { grid-column: 1 / 4; } .tb-friend em { grid-column: 3; grid-row: 1; }
     #tb-pick > * { width: 100%; } #tb-pick header { grid-column: 1; } #tb-pick h2 { font-size: 17px; } #tb-pick header p { font-size: 13px; }
