@@ -20,3 +20,10 @@
 @media (max-height:480px) and (orientation:landscape){
  #tb-stage[data-arena]:is([data-area=desert],[data-area=polar],[data-area=sea],[data-area=deepsea],[data-area=jungle],[data-area=forest]){background-position:center 44%}
 }
+
+.leader-ribbon{position:absolute;z-index:2;top:7%;left:0;pointer-events:none;display:grid;gap:2px;padding:.42em 1.7em .5em .85em;
+ background:linear-gradient(110deg,#0d1d32 15%,#253350f5);border-block:3px solid var(--accent);color:#fffbe0;
+ clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%);font:bold clamp(13px,2.6vmin,24px)/1.35 Dot,system-ui,sans-serif}
+.leader-ribbon span{font-size:.8em;color:#fff0a5;display:flex;align-items:center;gap:6px}
+.leader-ribbon span:before{content:"";width:1.32em;height:1em;background:linear-gradient(#fff7af 40%,#ffba43 40% 77%,#b75e16 77% 84%,#ffd768 84%);clip-path:polygon(0 15%,28% 46%,50% 0,72% 46%,100% 15%,87% 100%,13% 100%)}
+.leader-ribbon strong{font-size:1.18em;white-space:nowrap}

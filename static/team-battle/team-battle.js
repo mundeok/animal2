@@ -1,7 +1,7 @@
 /* 3대3 팀 배틀: 팀 고르기, 배틀 화면, 지도 위 라이벌과 서식지 대장, 친구 대결장.
    규칙은 team-rules.js, 동물 자료는 team-data.js에 있다. 포획, 도감, 기존 저장(beastGame_*)은 건드리지 않는다. */
 const TeamBattle = (() => {
-    const { HABITATS, KINDS, RING, ANIMALS, CHEERS, LEADERS, CHAMPION } = TeamData, R = TeamRules;
+    const { HABITATS, KINDS, RING, ANIMALS, CHEERS, LEADERS, CROWN, CHAMPION } = TeamData, R = TeamRules;
     const KEY = 'teamBattle_v1';
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const RIVALS = {
@@ -58,6 +58,7 @@ const TeamBattle = (() => {
                 <img id="tb-rival" alt="">
                 <div id="tb-call"></div>
             </div>
+            <div id="tb-show" class="arena-preview" data-arena="leader" hidden></div>
             <div id="tb-panel"><div id="tb-say" aria-live="polite"></div><div id="tb-choices"></div></div>
         </section>
         <div id="tb-ring" hidden></div>
@@ -178,8 +179,8 @@ const TeamBattle = (() => {
 
     // 그림마다 여백이 달라서, 실제로 그려진 부분을 재어 발끝을 땅에 맞춘다.
     const boxes = {};
-    function measure(name) {
-        return boxes[name] ||= new Promise(done => {
+    function measure(src) {
+        return boxes[src] ||= new Promise(done => {
             const m = new Image();
             m.onerror = () => done(null);
             m.onload = () => {
@@ -192,14 +193,42 @@ const TeamBattle = (() => {
                     done(r > l ? { l, t, w: r - l, h: b - t, fw: w, fh: h } : null);
                 } catch (e) { done(null); }
             };
-            m.src = img(name);
+            m.src = src;
         });
+    }
+    const isBoss = i => i === 1 && !!job?.leader && sides[1].at === 2;
+    function crownMark() {
+        const c = el('b', 'tb-crown', CROWN ? '' : '👑'); c.setAttribute('aria-hidden', 'true');
+        if (CROWN) c.style.backgroundImage = `url('${CROWN}')`;
+        return c;
+    }
+    /* 대장이 화면 가득 나오는 장면. gift가 없으면 등장, 있으면 배지를 건네는 장면이다. 누르면 바로 넘어간다. */
+    async function leaderShow(area, gift) {
+        const l = LEADERS[area], [src, head] = l.art, b = await measure(src), box = $('#tb-show'), id = run;
+        if (id !== run) return;
+        box.dataset.area = area; box.className = 'arena-preview ' + (gift ? 'gift' : 'come');
+        box.innerHTML = `<div class="tb-hero" style="--ar:${b ? b.fw / b.fh : 1}"><img src="${src}" alt="${ace(area)}"></div>${gift ? medal(area, true) : ''}
+            <div class="tb-title"><small>${gift ? l.badge : MAP_LABELS[area] + '의 대장'}</small><strong>${ace(area)}</strong></div>
+            <p>“${gift ? l.win : l.hello}”${gift ? `<br><b>“${l.protect}”</b>` : ''}</p><em>누르면 넘어가요 ▶</em>`;
+        const c = crownMark(); c.style.left = head[0] * 100 + '%'; c.style.bottom = (1 - head[1]) * 100 + '%'; box.firstChild.append(c);
+        box.hidden = false;
+        if (gift) sfx('caught'); else setTimeout(() => { if (id === run && !box.hidden) sfx('encounter'); }, 850);
+        await wait(gift ? 9000 : 3600);
+        box.hidden = true;
     }
     async function enter(i) {
         const f = R.active(sides[i]), s = spot(i), body = s.querySelector('.tb-body'), pic = body.querySelector('img');
         s.classList.remove('in', 'down'); s.style.visibility = 'hidden';
-        const b = await measure(f.name) || { l: 0, t: 0, w: 1, h: 1, fw: 1, fh: 1 }, k = 100 / Math.max(b.w, b.h * 1.06);
-        pic.src = img(f.name); pic.alt = f.name;
+        const boss = isBoss(i), [src, head] = boss ? LEADERS[job.leader].art : [img(f.name)];
+        const b = await measure(src) || { l: 0, t: 0, w: 1, h: 1, fw: 1, fh: 1 }, k = 100 / Math.max(b.w, b.h * 1.06);
+        // 대장은 부하보다 크게 나온다. 키가 큰 그림은 무대 위로 넘치지 않게 덜 키운다.
+        s.classList.toggle('boss', boss); s.classList.toggle('tall', boss && b.h / b.w >= .8); s.style.setProperty('--big', boss ? (b.h / b.w < .8 ? 1.4 : 1.18) : 1);
+        body.querySelector('.tb-crown')?.remove();
+        if (boss) {
+            const c = crownMark(); body.append(c);
+            c.style.left = `${50 - (b.l + b.w / 2) * k + head[0] * b.fw * k}%`; c.style.bottom = `${-(b.fh - b.t - b.h) * k + (1 - head[1]) * b.fh * k}%`;
+        }
+        pic.src = src; pic.alt = f.name;
         pic.style.cssText = `width:${b.fw * k}%;left:${50 - (b.l + b.w / 2) * k}%;bottom:${-(b.fh - b.t - b.h) * k}%`;
         s.dataset.h = f.habitat; s.classList.toggle('float', FLOATS.has(f.name));
         s.classList.toggle('flip', FACES_RIGHT.has(f.name) === (i === 1));
@@ -208,7 +237,7 @@ const TeamBattle = (() => {
     function drawTop() {
         $$('.tb-side').forEach((box, i) => {
             const f = R.active(sides[i]), pct = f.hp / f.max * 100;
-            box.innerHTML = `<div class="tb-name"><small>${names[i]}</small><b>${f.name}</b>${tag(f.habitat)}</div>
+            box.innerHTML = `<div class="tb-name"><small>${names[i]}</small><b>${isBoss(i) ? '👑 ' : ''}${f.name}</b>${tag(f.habitat)}</div>
                 <div class="tb-hp" data-low="${pct <= 25 ? 2 : pct <= 55 ? 1 : 0}"><u style="width:${box.dataset.pct || pct}%"></u><span>${f.hp} / ${f.max}</span></div>
                 <div class="tb-row"><div class="tb-chips">${sides[i].team.map((m, n) => `<span class="${n === sides[i].at ? 'on' : ''}${m.hp <= 0 ? ' out' : ''}"><img src="${thumb(m.name)}" alt="${m.name}"><u style="width:${m.hp / m.max * 100}%"></u></span>`).join('')}</div>
                 ${stars ? `<div class="tb-stars" title="남은 큰 기술">${'★'.repeat(stars[i])}<i>${'★'.repeat(TeamLive.BIG_LIMIT - stars[i])}</i></div>` : ''}<div class="tb-energy" title="기운"${stars ? ' hidden' : ''}>${Array.from({ length: R.MAX_ENERGY }, (_, n) => `<i class="${n < f.energy ? 'on' : ''}"></i>`).join('')}</div>
@@ -325,8 +354,8 @@ const TeamBattle = (() => {
         R.swap(sides[i], to); delete $$('.tb-side')[i].dataset.pct;
         drawTop(); sfx('open'); await enter(i);
         const f = R.active(sides[i]);
-        const boss = i && job.leader && sides[1].at === 2;
-        if (boss) { sfx('encounter'); pulse($('#tb-stage'), 'shake', 420); }
+        const boss = isBoss(i), stage = $('#tb-stage');
+        if (boss) { sfx('encounter'); if (!window.LeaderEntrance?.play(stage, job.area, f.name)) pulse(stage, 'shake', 420); }
         say(boss ? `드디어 대장 <b>${josa(f.name, '이', '가')}</b> 직접 나섰어요!` : i ? `${josa(names[1], '이', '가')} <b>${josa(f.name, '을', '를')}</b> 내보냈어요!` : `가자, <b>${f.name}</b>!`);
         await wait(first ? 700 : 950);
     }
@@ -335,13 +364,14 @@ const TeamBattle = (() => {
         const id = ++run, boost = job.boost ? job.boost : job.demo || job.arena || pLevel >= 6 ? 1 : pLevel < 3 ? .88 : .95;
         sides = [R.side(mine, 1), R.side(job.foes, boost)]; names = [job.demo ? '나' : playerName, job.rival.name];
         deck = {}; turnNo = 0; live = job.live || null; stars = live ? [TeamLive.BIG_LIMIT, TeamLive.BIG_LIMIT] : null; dice = live ? live.rng() : Math.random;
-        $$('.tb-side').forEach(b => delete b.dataset.pct);
+        $$('.tb-side').forEach(b => delete b.dataset.pct); window.LeaderEntrance?.stop($('#tb-stage')); $('#tb-show').hidden = true;
         $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.arena = job.leader ? 'leader' : 'team'; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
         $('#tb-choices').replaceChildren(); $$('.tb-spot').forEach(s => { s.classList.remove('in', 'down'); s.style.visibility = 'hidden'; });
         const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in'; rival.dataset.flip = job.rival.flip ? 1 : 0;
         show('fight'); drawTop(); GameAudio.play('boss');
         say(`${title(job, true)}: “${job.rival.hello}”`);
-        await wait(1900); if (id !== run) return;
+        if (job.leader) { rival.className = ''; await leaderShow(job.leader); } else await wait(1900);
+        if (id !== run) return;
         rival.className = '';
         await change(1, 0, true); await change(0, 0, true);
         const style = { ...job.rival.style };
@@ -367,10 +397,12 @@ const TeamBattle = (() => {
     /* ---------- 결과와 보상 ---------- */
     async function finish(won) {
         const j = job, rival = $('#tb-rival');
-        rival.className = 'in'; spot(1).style.visibility = 'hidden';
+        const gift = won && j.leader && !record().badges[j.leader];     // 처음 이겼을 때만 배지를 건넨다
+        window.LeaderEntrance?.stop($('#tb-stage'));
+        rival.className = gift ? '' : 'in'; spot(1).style.visibility = 'hidden';
         say(`${title(j, true)}: “${won ? j.rival.win : j.rival.lose}”`);
-        sfx(won ? 'caught' : 'wrong');
-        await wait(1900);
+        if (gift) await leaderShow(j.leader, true);
+        else { sfx(won ? 'caught' : 'wrong'); await wait(1900); }
         const lines = [];
         if (j.demo) lines.push('체험판이라 보상과 기록은 남지 않아요.');
         else if (j.live) {
@@ -383,7 +415,7 @@ const TeamBattle = (() => {
             else if (won) lines.push('연습 끝! 이제 친구 팀에 도전해 보세요.');
             else lines.push(...hint());
         } else if (j.leader || j.champion) {
-            if (won) lines.push(...(j.leader ? earnBadge(j) : crown())); else lines.push(...hint());
+            if (won) lines.push(...(j.leader ? [...earnBadge(j), `🌏 “${LEADERS[j.leader].protect}”`] : crown())); else lines.push(...hint());
         } else if (won) {
             // 지도에서 다시 겨루는 라이벌로 보상을 계속 받지 않도록, 큰 보상은 지역마다 처음 한 번만 준다. 우연히 만난 승부는 예전 보상 그대로다.
             const r = record(), full = j.ambush || !r.regions[j.area], exp = full ? 150 : 30, before = pLevel;
@@ -467,7 +499,7 @@ const TeamBattle = (() => {
     function leaderJob(area) {
         const l = LEADERS[area];
         return { leader: area, area, boost: l.boost, roster: caught(), size: 3, foes: l.team,
-            rival: { name: ace(area), sprite: img(ace(area)), flip: true, style: { swap: 0, big: .7 }, hello: l.hello, win: l.win, lose: l.lose } };
+            rival: { name: ace(area), sprite: l.art[0], flip: true, style: { swap: 0, big: .7 }, hello: l.hello, win: l.win, lose: l.lose } };
     }
     const champJob = () => ({ champion: true, area: 'garden', boost: CHAMPION.boost, roster: caught(), size: 3, foes: R.championTeam(),
         rival: { name: '박사님', sprite: 'static/lab-gpt-v1/professor.png', style: { swap: .45, big: .8 }, hello: CHAMPION.hello, win: CHAMPION.win, lose: CHAMPION.lose } });
