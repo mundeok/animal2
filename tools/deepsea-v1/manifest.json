@@ -1,0 +1,62 @@
+{
+  "id": "deepsea-v1",
+  "title": "바닷속 탐험",
+  "baseBranch": "remaster",
+  "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
+  "files": [
+    {
+      "path": "static/deepsea-v1/map.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/deepsea-v1/map.webp"
+    },
+    {
+      "path": "static/deepsea-v1/reef.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/deepsea-v1/reef.webp"
+    },
+    {
+      "path": "static/deepsea-v1/kelp.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/deepsea-v1/kelp.webp"
+    },
+    {
+      "path": "static/deepsea-v1/abyss.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/deepsea-v1/abyss.webp"
+    },
+    {
+      "path": "static/deepsea-v1/sub.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/deepsea-v1/sub.webp"
+    },
+    {
+      "path": "tools/deepsea-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/deepsea-v1/README.md"
+    },
+    {
+      "path": "tools/deepsea-v1/layout-proposal.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/deepsea-v1/layout-proposal.json"
+    },
+    {
+      "path": "tools/deepsea-check.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/deepsea-check.html"
+    }
+  ],
+  "previous": [
+    {
+      "id": "sea-v1",
+      "manifest": "tools/sea-v1/manifest.json"
+    },
+    {
+      "id": "polar-v1",
+      "manifest": "tools/polar-v1/manifest.json"
+    },
+    {
+      "id": "desert-v1",
+      "manifest": "tools/desert-v1/manifest.json"
+    },
+    {
+      "id": "forest-v1",
+      "manifest": "tools/forest-v1/manifest.json"
+    },
+    {
+      "id": "underground-v1",
+      "manifest": "tools/underground-v1/manifest.json"
+    }
+  ]
+}

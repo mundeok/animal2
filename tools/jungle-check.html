@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>열대우림 탐험 미리보기 · 동물의 세계</title>
+<style>
+@font-face{font-family:Garden;src:url(static/remaster/font/Galmuri11-Bold.woff2) format('woff2');font-display:swap;font-weight:700}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#133c36;--paper:#fff8df;--gold:#ffcf56;--sea:#226340;--ease:160ms}
+body{margin:0;min-height:100dvh;background:#133c36;color:var(--ink);display:grid;place-items:center;grid-template-columns:minmax(0,1fr);font:700 16px Garden,system-ui,sans-serif;padding:18px;word-break:keep-all}
+main{width:min(100%,calc(111dvh + 304px),1360px);display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:18px;align-items:center}
+#view{position:relative;overflow:hidden;border-radius:9px;box-shadow:0 0 0 3px #0a201d,0 6px 0 2px #0a201d;aspect-ratio:6/5;touch-action:manipulation;background:#005266;user-select:none}
+#world:focus-visible{outline:3px solid #ffcf56;outline-offset:-3px}
+#view.detail{aspect-ratio:3/2}
+#world,#scene{position:absolute;inset:0}
+#world,#scene{background-size:100% 100%;cursor:pointer}
+#world{transform-origin:0 0;background-image:url(static/jungle-v1/map.webp);cursor:crosshair}
+#scene{background-color:#134567;isolation:isolate}
+#world:after,#scene:before{content:"";position:absolute;inset:0;pointer-events:none;transition:background var(--ease)}
+.night #world:after{background:linear-gradient(135deg,#09348b98,#050b586e 44%,#081e659e);mix-blend-mode:multiply}
+.night #scene:before{background:linear-gradient(145deg,#062768b3,#2a3e85a8);mix-blend-mode:multiply}
+.night #scene[data-place=dusk]:before{background:#0f215952}
+#walker,#hero,#animal,#foot,#shadow,#baseShadow{position:absolute;pointer-events:none;image-rendering:pixelated}
+#walker{background:var(--pond-walk,url(static/eco-v1/walk.webp)) 0 0/500% 800% no-repeat;width:4.76%;height:7.62%;transform:translate(-50%,-94%);z-index:3}
+#hero{background:var(--pond-portraits,url(static/eco-v1/portraits.webp)) 0 100%/200% 200% no-repeat;left:23.1%;top:85.3%;width:20%;height:40%;transform:translate(-50%,-96%)}
+.girl #hero{background-position:100% 100%}
+#foot,#shadow,#baseShadow{border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#1d322081,#2640285e 40%,transparent 73%)}
+#baseShadow{left:23.1%;top:85.3%;width:15%;height:3.5%}#foot{width:3.5%;height:1.4%;z-index:2}
+#animal.swim{animation:float 3.2s ease-in-out infinite;mask-image:linear-gradient(black 55%,#000a 97%);-webkit-mask-image:linear-gradient(black 55%,#000a 97%)}
+#scene[data-place=river] #shadow{border-bottom:2px solid #bef7faad;border-top:1px solid #c2f4f460;background:#1039544d;animation:float 3.2s ease-in-out infinite}
+#scene[data-place=river] #shadow:after{content:'';position:absolute;inset:-30% -12%;border-radius:50%;border-bottom:1px solid #afffff7e}
+#animal.rival{filter:saturate(.73) sepia(.14) contrast(.94)}
+#lens{position:absolute;left:69%;top:58%;width:24%;aspect-ratio:1;border:clamp(2px,.4vw,5px) solid #fff9d8;background:#e5f1c7;box-shadow:0 0 0 3px #15332a,1px 4px 6px #121c1870;border-radius:50%;pointer-events:none;overflow:hidden}
+#lens img{position:absolute;image-rendering:pixelated}
+#lens:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 8px #19433361;border-radius:50%;background:linear-gradient(150deg,#fffff86e,transparent 25%)}
+#tag{max-width:52%;line-height:1.35}
+#tag,#count{position:absolute;left:3%;top:4%;color:var(--paper);padding:7px 10px;box-shadow:0 0 0 2px #fff4c4df;border-radius:5px;font-size:clamp(12px,1.8vw,19px);background:#09293dec;pointer-events:none}
+#count{font-size:clamp(11px,1.45vw,15px);top:3%;left:2.5%;z-index:4}
+#scene[data-place=dusk] #tag{color:#ffebae}
+#pins,#motes{position:absolute;inset:0;pointer-events:none;z-index:2}
+#motes{z-index:0;overflow:hidden}#motes i{position:absolute;width:clamp(2px,.28vw,5px);aspect-ratio:1;border-radius:50%;background:#fff8ac;box-shadow:0 0 5px #ffdc65;animation:air 5s ease-in-out infinite;opacity:0}
+#scene:not([data-place=dusk]) #motes{display:none}
+.pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;width:clamp(20px,4%,40px);aspect-ratio:1;background:var(--gold);box-shadow:0 0 0 2px #123144,0 0 0 4px #fffaeb9e;color:#123144;font-size:clamp(12px,1.5vw,20px)}
+.pin.done{background:#226340;color:white}
+#point{position:absolute;width:3.5%;aspect-ratio:1;box-shadow:0 0 0 2px #0b4e72;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+@keyframes float{50%{translate:0 -4%}}
+@keyframes air{0%{opacity:0;transform:translate(0,0)}25%{opacity:.82}100%{opacity:0;transform:translate(-1.1vw,-6vw)}}
+aside{display:grid;gap:13px;padding:18px;background:var(--paper);border-radius:10px;box-shadow:inset 0 -5px #d3c596,0 0 0 3px #0a201d}
+h1{display:flex;align-items:center;gap:9px;font-size:23px;letter-spacing:-1px;margin:0}
+h1 img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+nav,.row{display:flex;gap:8px;min-width:0}
+button,select{min-width:0;flex:1;min-height:44px;font:inherit;background:#e9e5c8;color:var(--ink);border:0;border-radius:5px;padding:7px 5px;box-shadow:inset 0 -3px #1d324238;cursor:pointer;touch-action:manipulation;word-break:keep-all}
+button:focus-visible,select:focus-visible{outline:3px solid #d3570a;outline-offset:1px}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true],#explain{background:var(--gold)}
+nav button[aria-pressed=true]{background:var(--sea);color:white}
+#prev,#next{flex:0 0 44px}
+select{background:#fffef3;border:2px solid #c6b88b;text-align:center;max-width:100%}
+#hint{font:600 15px/1.55 system-ui,sans-serif;color:#264051;margin:0;min-height:47px}
+.modes button{font-size:14px}
+#swap{background:transparent;box-shadow:none;border:2px solid #b6a77b}
+#time{background:#21456b;color:white}#time[aria-pressed=true]{color:#472613;background:#ffd770}
+@media(max-height:530px) and (min-width:601px){body{padding:9px}main{gap:11px;grid-template-columns:minmax(0,1fr) 254px;width:min(100%,calc(111dvh + 265px))}aside{gap:7px;padding:10px}h1{font-size:18px}h1 img{width:30px;height:30px}#hint{font-size:13px;min-height:40px}button,select{font-size:14px;min-height:38px}}
+@media(max-width:800px) and (orientation:portrait),(max-width:600px){
+ body{padding:12px 10px 18px}main{grid-template-columns:minmax(0,1fr);gap:15px;max-width:615px}aside{gap:10px;padding:13px;grid-template-columns:minmax(0,1fr)}
+ h1{justify-content:center;font-size:20px;gap:7px}h1 img{width:32px;height:32px}.modes{grid-row:2}nav{grid-row:3}#hint{font-size:14px;min-height:42px}
+}
+@media(max-width:370px){button,select{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="view">
+ <div id="world" tabindex="0" aria-label="열대우림 탐험 지도">
+  <div id="pins" hidden></div><div id="point" hidden></div>
+  <div id="foot"></div><div id="walker"></div>
+ </div>
+ <div id="count" role="status">발견 0 / 6</div>
+ <div id="scene" hidden>
+  <div id="motes"></div>
+  <div id="shadow"></div><img id="animal" alt="">
+  <div id="baseShadow"></div><div id="hero"></div>
+  <div id="lens" aria-hidden="true" hidden><img id="closeup" alt=""></div>
+  <div id="tag"></div>
+ </div>
+</div>
+<aside>
+ <h1><img src="static/remaster/thumbs/parrot.png" alt="">열대우림 탐험</h1>
+ <nav><button id="explore" aria-pressed="true">지도 탐험</button><button id="encounter" aria-pressed="false">동물 만나기</button></nav>
+ <div class="row" id="mapTools"><button id="zoom" aria-pressed="false">확대</button><button id="show" aria-pressed="false">단서 보기</button></div>
+ <div class="row" id="picker" hidden><button id="prev" aria-label="이전 장면">◀</button><select id="who" aria-label="만날 동물이나 친구"></select><button id="next" aria-label="다음 장면">▶</button></div>
+ <p id="hint" role="status">숲을 살펴보는 중이야.</p>
+ <button id="explain" aria-expanded="false" hidden>관찰 설명 보기</button>
+ <div class="row modes"><button id="swap">탐험가 바꾸기</button><button id="time" aria-pressed="false">밤으로</button></div>
+</aside>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),world=$('world'),scene=$('scene'),view=$('view'),hint=$('hint'),who=$('who');
+let prepared = false;
+    function prepareExplorers() {
+        if (prepared) return;
+        prepared = true;
+        function sheet(name, cols, rows, size) {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = cols * size * 3;
+                canvas.height = rows * size * 4;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                try {
+                    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const p = pixels.data;
+                    // Crisp silhouettes, four bits per channel and cool forest shadows.
+                    const shade = value => Math.round(value / 17) * 17;
+                    for (let i = 0; i < p.length; i += 4) {
+                        if (p[i+3] < 112) { p[i+3] = 0; continue; }
+                        const edge = p[i+3] < 218;
+                        const light = p[i+1] / 255;
+                        p[i]   = edge ? 51 : shade(p[i] * .94 + light * 14);
+                        p[i+1] = edge ? 34 : shade(p[i+1] * .94 + 15);
+                        p[i+2] = edge ? 34 : shade(p[i+2] * .89 + 18 - light * 12);
+                        p[i+3] = 255;
+                    }
+                    ctx.putImageData(pixels, 0, 0);
+                    document.documentElement.style.setProperty('--pond-' + name, 'url("' + canvas.toDataURL() + '")');
+                } catch (_) { /* Local files may restrict canvas export. The original CSS sheet stays active. */ }
+            };
+            img.src = 'static/eco-v1/' + name + '.webp';
+        }
+        sheet('walk', 5, 8, 12);
+        sheet('portraits', 2, 2, 17);
+    }
+
+    
+
+let facing=0,frame=0,turn=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, found=new Set();
+const arrow=['ArrowDown','ArrowLeft','ArrowRight','ArrowUp'],dirs=[[0,1],[-1,0],[1,0],[0,-1]];
+let grid,actors,scenes,clues,x,y,fx,fy,cols,rows,zoom=1,night=false,girl=false,expanded=false,path=[],busy=false,pending=null;
+const pass=t=>t===0||t===30;
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+function place(el,u,v){el.style.left=100*u+'%';el.style.top=100*v+'%'}
+function press(id,b){$(id).setAttribute('aria-pressed',String(b))}
+function route(a,b){
+ const queue=[[x,y,[]]],seen=new Set([y*cols+x]);
+ for(const [u,v,steps] of queue){
+  if(u===a&&v===b)return steps;
+  for(const [dx,dy] of dirs){
+   const i=u+dx,j=v+dy,k=j*cols+i;
+   if(!pass(grid[j]?.[i])||seen.has(k))continue;
+   seen.add(k);queue.push([i,j,steps.concat([[i,j]])]);
+  }
+ }
+ return null;
+}
+function draw(){
+ const u=(fx+.5)/cols,v=(fy+.69)/rows;
+ place($('foot'),u,v);$('walker').style.backgroundPosition=(frame*25)+'% '+((facing+(girl?4:0))*100/7)+'%';
+ place($('walker'),u,v);
+ world.style.transform='translate('+100*clamp(.5-u*zoom,1-zoom,0)+'%,'+100*clamp(.5-v*zoom,1-zoom,0)+'%) scale('+zoom+')';
+}
+function tip(){
+ if(found.size===clues.length)return '동물 여섯 종을 모두 찾았어! ‘동물 만나기’에서 친구들도 찾아봐.';
+ return clues.find(c=>!found.has(c.index)).hint+' 그곳을 눌러 봐.';
+}
+function clueAt(a,b){return clues.find(c=>c.boxes.some(([l,t,r,d])=>a>=l&&a<=r&&b>=t&&b<=d))}
+function advance(){
+ if(!path.length){
+  busy=false;frame=0;$('point').hidden=true;draw();
+  if(pending!==null){const id=pending;pending=null;discover(id)}
+  return;
+ }
+ busy=true;
+ const [a,b]=path.shift(),u=x,v=y;
+ facing=a<x?1:a>x?2:b<y?3:0;const stride=turn++%2?[0,1,2,1,0]:[0,3,4,3,0];
+ let start;
+ const duration=clamp(1300/(1+path.length),47,98);
+ x=a;y=b;
+ function tick(now){
+  start??=now;const f=reduced?1:Math.min(1,(now-start)/duration);
+  frame=stride[Math.round(f*4)];fx=u+(a-u)*f;fy=v+(b-v)*f;draw();
+  if(f===1)advance();else requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+}
+function move(a,b,walking=false){
+ const clue=clueAt(a,b);
+ if(!walking&&clue){a=clue.x;b=clue.y}
+ const t=grid[b]?.[a];
+ if(!pass(t)){
+  path=[];pending=null;
+  hint.textContent=t===5?'이쪽 길은 바닷속으로 이어져.':t===10?'여기서 다음 숲으로 갈 수 있어.':'나무와 바위를 돌아가 보자.';
+  return;
+ }
+ pending=walking?null:(clue?.index??null);
+ hint.textContent=clue?(walking?'Enter를 누르면 동물을 만날 수 있어.':'어떤 동물이 있을까?'):tip();
+ path=route(a,b)||[];place($('point'),(a+.5)/cols,(b+.5)/rows);$('point').hidden=false;
+ if(!busy)advance();
+}
+function discover(id){
+ found.add(id);
+ const pin=$('pins').children[id];pin.classList.toggle('done',true);pin.textContent='✓';
+ $('count').textContent=found.size===clues.length?'발견 완료 6 / 6':'발견 '+found.size+' / '+clues.length;
+ who.selectedIndex=id;mode(true);
+}
+function observation(){
+ const a=actors[who.selectedIndex],lens=$('lens');
+ hint.textContent=expanded?a.answer:a.question;
+ $('explain').textContent=a.lens?(expanded?'돋보기 닫기':'돋보기로 관찰'):(expanded?'다시 듣기':'친구의 힌트 보기');
+ $('explain').setAttribute('aria-expanded',String(expanded));
+ lens.hidden=!expanded||!a.lens;
+ if(lens.hidden)return;
+ const [u,v,portion]=a.lens,[iw,ih]=a.sourcePx;
+ const size=Math.min(iw,ih)*portion,detail=$('closeup');
+ detail.src=a.file;
+ Object.assign(detail.style,{width:100*iw/size+'%',height:100*ih/size+'%',left:(.5-(a.flipX?1-u:u)*iw/size)*100+'%',top:(.5-v*ih/size)*100+'%',transform:a.flipX?'scaleX(-1)':'none'});
+}
+function encounter(){
+ if(scene.hidden||!actors)return;
+ const a=actors[who.selectedIndex],el=$('animal');
+ const w=scene.clientWidth,h=scene.clientHeight;
+ if(!w||!h)return;
+ if(scene.dataset.place!==a.scene){scene.dataset.place=a.scene;scene.style.backgroundImage='url('+scenes[a.scene]+')'}
+ $('tag').textContent=a.name+' · '+a.place;
+ const [u,v]=a.anchor,[px,py]=a.pin,[l,t,r,b]=a.visibleRectPx,[iw,ih]=a.sourcePx;
+ const k=Math.min(w*a.maxVisibleWidth/r,h*a.maxVisibleHeight/b);
+ el.alt=a.name;el.src=a.file;el.dataset.id=a.id;el.className=a.type;
+ const pinX=l+r*px;
+ Object.assign(el.style,{width:iw*k+'px',height:ih*k+'px',left:u*w-(a.flipX?iw-pinX:pinX)*k+'px',top:v*h-(t+b*py)*k+'px',transform:a.flipX?'scaleX(-1)':'none'});
+ const shadow=$('shadow'),fish=a.type==='swim';
+ shadow.hidden=a.type==='branch';
+ place(shadow,u,v-(fish?.034:.006));
+ shadow.style.width=r*k*(fish?.78:.92)+'px';shadow.style.height=r*k*(fish?.125:.179)+'px';
+ observation();
+}
+function mode(detail){
+ path=[];pending=null;expanded=false;
+ view.classList.toggle('detail',detail);
+ world.hidden=$('mapTools').hidden=$('count').hidden=detail;
+ scene.hidden=$('picker').hidden=$('explain').hidden=!detail;
+ press('explore',!detail);press('encounter',detail);
+ if(detail)encounter();else{draw();hint.textContent=tip()}
+}
+async function setup(){
+ const r=await fetch('tools/jungle-v1/layout-proposal.json');if(!r.ok)throw Error('layout');
+ const data=await r.json();
+ ({actors,scenes,clues,grid}=data);[x,y]=[fx,fy]=data.arrival;[cols,rows]=data.dimensions;
+ prepareExplorers();
+ for(const a of actors)who.add(new Option(a.name));
+ for(const c of clues){let p=document.createElement('span');p.className='pin';p.textContent='?';place(p,c.u,c.v);$('pins').appendChild(p)}
+ if(!reduced)for(let i=0;i<9;i++){
+  const e=document.createElement('i');place(e,[.085,.412,.904][i%3]+i*.003,.92-(i%4)*.078);
+  e.style.animationDelay=-i*1.31+'s';$('motes').appendChild(e)
+ }
+ function cycle(n){who.selectedIndex=(who.selectedIndex+n+actors.length)%actors.length;expanded=false;encounter()}
+ $('prev').onclick=()=>cycle(-1);$('next').onclick=scene.onclick=()=>cycle(1);
+ who.onchange=()=>{expanded=false;encounter()};
+ $('explore').onclick=()=>mode(false);$('encounter').onclick=()=>mode(true);
+ $('explain').onclick=()=>{expanded=!expanded;observation()};
+ $('time').onclick=()=>{night=!night;view.classList.toggle('night',night);press('time',night);$('time').textContent=night?'낮으로':'밤으로'};
+ $('swap').onclick=()=>{girl=!girl;view.classList.toggle('girl',girl);draw()};
+ $('zoom').onclick=()=>{zoom=zoom===1?2.2:1;press('zoom',zoom>1);$('zoom').textContent=zoom>1?'전체 지도':'확대';draw()};
+ $('show').onclick=()=>{const p=$('pins');p.hidden=!p.hidden;press('show',!p.hidden);$('show').textContent=p.hidden?'단서 보기':'단서 숨기기';hint.textContent=p.hidden?tip():'물음표를 눌러 봐. 지도에서 직접 찾은 동물은 ✓로 표시돼.'};
+ world.onclick=e=>{
+  const box=world.getBoundingClientRect();
+  const u=(e.clientX-box.left)/box.width,v=(e.clientY-box.top)/box.height;
+  const near=$('pins').hidden?null:clues.find(c=>Math.hypot((u-c.u)*box.width,(v-c.v)*box.height)<Math.max(17,box.width*.026));
+  if(near)move(near.x,near.y);else move(Math.floor(u*cols),Math.floor(v*rows));
+ };
+ document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='Escape'&&!scene.hidden){if(expanded){expanded=false;observation()}else mode(false);return}
+  if(e.key==='Enter'&&scene.hidden&&e.target.tagName!=='BUTTON'&&!busy){const c=clueAt(x,y);if(c)discover(c.index);return}
+  let d=arrow.indexOf(e.key);if(d<0)return;e.preventDefault();
+  if(!scene.hidden){if(!e.repeat)cycle(d===1||d===3?-1:1);return}
+  if(e.target.tagName==="BUTTON")world.focus({preventScroll:true});
+  if(!busy)move(x+dirs[d][0],y+dirs[d][1],true);
+ });
+ new ResizeObserver(encounter).observe(scene);
+ mode(false);
+}
+setup().catch(()=>{hint.textContent='미리보기를 열지 못했어. 새로고침해 줘.'});
+</script>
+</body>
+</html>
