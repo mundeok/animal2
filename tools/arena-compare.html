@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>대결 배경 도감 · 동물의 세계</title>
+<link rel="stylesheet" href="static/arena-v1/arena.css">
+<style>
+@font-face{font-family:Dot;src:url(static/remaster/font/Galmuri11-Bold.woff2)}
+*{box-sizing:border-box}
+body{background:#102c2a;color:#fff3d5;font:16px/1.4 Dot,sans-serif;margin:0}
+main{max-width:1220px;margin:auto;padding:clamp(10px,2vw,24px)}
+header,figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{font-size:clamp(18px,3vw,28px);margin:0}
+button{font:inherit;color:inherit;padding:6px;border:1px solid #538076;border-radius:6px;background:#214f45;min-height:42px;cursor:pointer}
+button[aria-pressed=true]{background:#ffda82;color:#392714;border-color:#f3c36a;box-shadow:0 3px #955727}
+button:focus-visible{outline:3px solid white}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:15px 0}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0;border:3px solid #548878;background:#163e37;border-radius:9px;overflow:hidden}
+figure+figure{border-color:#ddaa53;background:#3f322b}
+figcaption{padding:8px 12px}
+figcaption span{color:#c0e4d4;font-size:14px}
+figure+figure figcaption span{color:#ffdc91}
+.arena-preview{position:relative;aspect-ratio:1.5;overflow:hidden}
+.tb-spot{position:absolute;bottom:9%;width:32%;aspect-ratio:1;left:9%}
+.tb-spot+.tb-spot{left:58%}
+.tb-shadow{position:absolute;left:8%;right:8%;bottom:-5%;height:13%;background:radial-gradient(ellipse,#13243a99,transparent 70%)}
+.tb-spot img{position:absolute;filter:drop-shadow(0 1px 1px #13203977)}
+.off .tb-spot{display:none}
+footer{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px auto}
+#count{font-size:14px;color:#bcd7c9}
+@media(max-width:760px){
+ main{max-width:510px}
+ nav{grid-template-columns:repeat(3,1fr);margin:10px 0}
+ section{grid-template-columns:1fr;gap:10px}
+ button,figcaption{font-size:14px}
+ figcaption{padding:5px 9px}
+ figcaption span{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>대결 배경 도감</h1><button id="toggle" aria-pressed="false">배경만 보기</button></header>
+<nav aria-label="지역 선택"></nav>
+<section aria-live="polite"></section>
+<footer><button id="prev">‹ 이전 지역</button><span id="count"></span><button id="next">다음 지역 ›</button></footer>
+</main>
+<script>
+const places={
+ desert:['모래 언덕','노을빛 고산','사막여우','이집트 땅거북','설표범'],
+ polar:['빙하 설원','오로라 빙판','북극여우','펭귄','일각고래'],
+ sea:['여름 해변','해 질 녘 바위 해안','게','짱뚱어','흰수염고래'],
+ deepsea:['햇살 산호초','심해 협곡','문어','오징어','돌고래'],
+ jungle:['폭포 앞 빈터','황혼의 뿌리 아치','앵무새','고릴라','수마트라 호랑이'],
+ forest:['가을 참나무 숲','달빛 숲','토끼','고슴도치','반달가슴곰']
+};
+const facesRight=new Set(['사막여우','앵무새','고릴라','일각고래','흰수염고래','돌고래','설표범','수마트라 호랑이']);
+const $=q=>document.querySelector(q),keys=Object.keys(places);
+let index=0;
+function animal(r,name,side){
+ const a=r.actors.find(t=>t.name===name),[x,y,w,h]=a.visibleRectPx,[fw,fh]=a.sourcePx;
+ const scale=100/Math.max(w,1.06*h);
+ const spot=document.createElement('div');spot.className='tb-spot';
+ const shade=document.createElement('div');shade.className='tb-shadow';
+ const img=new Image();img.alt=name;img.src=a.file;
+ img.style.width=fw*scale+'%';img.style.left=50-(x+w/2)*scale+'%';img.style.bottom=-(fh-y-h)*scale+'%';
+ if(facesRight.has(name)===Boolean(side))spot.style.transform='scaleX(-1)';
+ if(['앵무새','오징어','돌고래'].includes(name))img.style.bottom=(15-(fh-y-h)*scale)+'%';
+ spot.append(shade,img);return spot;
+}
+async function setup(){
+ const areas=await (await fetch('static/atlas-v1/layout.json')).json();
+ const choose=i=>{location.hash=keys[(i+keys.length)%keys.length]};
+ const buttons=keys.map((key,i)=>{
+   const b=document.createElement('button');b.textContent=areas.find(r=>r.id===key).name;
+   b.onclick=()=>choose(i);$('nav').append(b);return b;
+ });
+ function render(){
+   index=Math.max(0,keys.indexOf(location.hash.slice(1)));
+   const id=keys[index],r=areas.find(a=>a.id===id),items=places[id];
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+   $('#count').textContent=(index+1)+' / '+keys.length;
+   $('section').replaceChildren();
+   for(const [i,mode] of ['team','leader'].entries()){
+     const figure=document.createElement('figure'),cap=document.createElement('figcaption'),title=document.createElement('span');
+     title.textContent=items[i];cap.append(i?'대장전':'팀 배틀',title);
+     const stage=document.createElement('div');stage.className='arena-preview';
+     stage.dataset.area=id;stage.dataset.arena=mode;
+     stage.append(animal(r,items[2],0),animal(r,items[3+i],1));
+     figure.append(cap,stage);$('section').append(figure);
+   }
+ }
+ $('#prev').onclick=()=>choose(index-1);$('#next').onclick=()=>choose(index+1);
+ $('#toggle').onclick=e=>e.currentTarget.setAttribute('aria-pressed',$('section').classList.toggle('off'));
+ addEventListener('hashchange',render);render();
+}
+setup().catch(()=>{$('section').textContent='도감을 열지 못했어요. 새로고침해 주세요.'});
+</script>
+</body></html>
