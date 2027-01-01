@@ -1,0 +1,12 @@
+{
+  "id": "2027-01-01-atlas-v1-18958e0",
+  "title": "atlas-v1 재검수 결과",
+  "reviewedBranch": "gpt-art",
+  "reviewedCommit": "18958e0cdeb8bf7ea50c9c6fe99a3bbffa960ead",
+  "integration": "hold",
+  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-01-atlas-v1-18958e0/README.md",
+  "files": [
+    { "path": "reviews/2027-01-01-atlas-v1-18958e0/README.md", "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-01-atlas-v1-18958e0/README.md" },
+    { "path": "reviews/2027-01-01-atlas-v1-18958e0/spots-2.png", "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-01-atlas-v1-18958e0/spots-2.png" }
+  ]
+}
