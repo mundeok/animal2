@@ -16,13 +16,15 @@ match /arenaTeams/{id} {
 }
 match /duels/{id} {
   allow get: if request.auth != null;
+  allow list: if request.auth != null && resource.data.room != '';   // 랜덤 대결을 기다리는 방만 목록에 나온다
   allow create: if duelOk();
   allow update: if duelOk() && (resource.data.uid == request.auth.uid || resource.data.gone == true
     || resource.data.updatedAt < request.time - duration.value(30, 'm'));
   function duelOk() {
     let d = request.resource.data;
     return request.auth != null && d.uid == request.auth.uid && d.updatedAt == request.time && id.size() <= 16
-      && d.keys().hasOnly(['name', 'explorer', 'team', 'cheer', 'level', 'cid', 'match', 'seed', 'joined', 'round', 'acts', 'last', 'gone', 'uid', 'updatedAt'])
+      && d.keys().hasOnly(['name', 'explorer', 'team', 'cheer', 'level', 'cid', 'match', 'seed', 'joined', 'round', 'acts', 'last', 'gone', 'room', 'uid', 'updatedAt'])
+      && d.room is string && d.room.size() <= 12
       && d.name is string && d.name.size() > 0 && d.name.size() <= 8 && d.team is list && d.team.size() == 3
       && d.cid is string && d.cid.size() <= 16 && d.match is string && d.match.size() <= 16 && d.joined is string && d.joined.size() <= 16
       && d.acts is list && d.acts.size() <= 300 && d.last is list && d.last.size() <= 300

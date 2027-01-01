@@ -697,7 +697,14 @@
             // 다른 사람이 쓰고 있는 번호면 보안 규칙이 막는다. 그때는 false를 돌려준다.
             claim: (id, data) => _duelSet(id, data).then(() => true, e => { if (e.code === "permission-denied") return false; throw e; }),
             get: async id => { await _authReady; const s = await getDocFromServer(_duel(id)); return s.exists() ? s.data() : null; },
-            watch: (id, next, error) => onSnapshot(_duel(id), s => next(s.exists() ? s.data() : null), error)
+            watch: (id, next, error) => onSnapshot(_duel(id), s => next(s.exists() ? s.data() : null), error),
+            // 같은 반에서 랜덤 대결을 기다리는 방. at은 서버 시각이라 기기 시계가 틀려도 순서가 맞다.
+            waiting: (room, next, error) => onSnapshot(query(collection(db, "duels"), where("room", "==", room), where("joined", "==", ""), where("gone", "==", false), limit(60)), s => {
+                const rows = s.docs.map(d => ({ ...d.data(), id: d.id, at: d.data().updatedAt?.toMillis() || 0 })), last = Math.max(...rows.map(r => r.at));
+                next(rows);
+                // 기다리다 꺼진 기기의 방이 쌓이지 않게, 30분이 지난 방은 본 사람이 닫는다(보안 규칙도 그때만 허락한다).
+                s.docs.filter((d, i) => rows[i].at && rows[i].at < last - 31 * 60000).slice(0, 5).forEach(d => { const { uid, updatedAt, ...old } = d.data(); _duelSet(d.id, { ...old, gone: true }).catch(() => {}); });
+            }, error)
         };
     </script>
 </head>
