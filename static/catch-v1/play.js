@@ -90,7 +90,7 @@
   function add(text,style,icon,fn){
     const b=document.createElement('button');b.className='act '+style;
     if(typeof icon==='number'){const num=document.createElement('b');num.textContent=icon;b.append(num)}
-    else if(icon)b.append(pondIcon(icon));
+    else if(icon)b.append(typeof icon==='string'?pondIcon(icon):icon);
     b.append(text);b.onclick=fn;actions.append(b);buttons.push(b);return b;
   }
   function menu(){
@@ -99,7 +99,7 @@
     view('menu',current.r.name+' · '+(current.data.boss?'희귀 동물':gold?'황금 동물':'야생 동물'),
       done?'세 문제를 모두 맞혔어!':label(),
       done?'이제 도구를 써 보자.':current.data.look);
-    add(fx.names[tool()],'use primary'+(master?' master':''),tool()===0||master?'net':'bag',()=>toss(roll(),false));
+    add(fx.names[tool()],'use primary'+(master?' master':''),fx.icon(tool()),()=>toss(roll(),false));
     add(done?'다시 풀기':index?'이어 풀기':'퀴즈 풀기','bag','book',()=>{
       if(done){index=0;hp=100;missed.clear()}quiz()
     });
