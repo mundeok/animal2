@@ -180,7 +180,7 @@ function catchArt(make,art,net){
     const water=!!level||wet||dive||actor.type==='swim',air=actor.type==='air'||['제비','갈매기','참새','부엉이','펠리컨','독수리','앵무새'].includes(actor.name);
     const ground=actor.type==='ground',burrow=region.id==='underground'&&!air;
     return {base,bg,sprite,wet,level,dive,key,water,air,ground,burrow,sy:sy*.4,gold,night,
-      frog:actor.name==='개구리',type:actor.type,x:(b.x+b.w/2)*.4,y:(b.y+b.h)*.4,w:b.w*.4,h:b.h*.4};
+      name:actor.name,motion:behavior(actor.name,actor.type),frog:actor.name==='개구리',type:actor.type,x:(b.x+b.w/2)*.4,y:(b.y+b.h)*.4,w:b.w*.4,h:b.h*.4};
   }
   // Draw behind the animal so its markings and the waterline stay readable.
   function arrival(g,{x,y,w,h,gold},t){
@@ -237,7 +237,89 @@ function catchArt(make,art,net){
     }
     g.restore();
   }
-  function render(canvas,p,tool,success,at=-1,intro=null){
+  function behavior(name,type){
+    if(type==='air')return 'fly';
+    if(type==='surface')return 'float';
+    if(['개구리','맹꽁이','토끼','메뚜기','참새','짱뚱어'].includes(name))return 'jump';
+    if(['조개','불가사리','다슬기'].includes(name))return 'still';
+    if(['해파리','오징어'].includes(name))return 'pulse';
+    if(['붕어','피라냐','황쏘가리','미꾸라지'].includes(name))return 'fish';
+    if(type==='swim')return 'swim';
+    if(['게','개미','무당벌레','거미','달팽이','지렁이','땅강아지'].includes(name))return 'crawl';
+    return type==='branch'?'perch':'rest';
+  }
+  // The reference point is the feet on land and the waterline for surface animals.
+  function pose(p,time){
+    const {motion,name,w,h,x,y,level}=p;
+    const t=time/1000,beat=Math.sin(t*2.8),room=Math.max(0,Math.min(384-x-w/2,x-w/2)-2);
+    let dx=0,dy=0,stretch=1,width=1;
+    switch(motion){
+      case 'fly':
+        dx=Math.min(room,11)*Math.sin(t*2.4);
+        dy=5*Math.sin(t*4.3)+2*Math.sin(t*7);
+
+        break;
+      case 'jump':{
+        const f=(t+.68)%(name==='참새'?2.3:3.9),u=unit((f-1)/.49);
+        const squat=Math.sin(pi*unit((f-.78)/.22))+Math.sin(pi*unit((f-1.49)/.19));
+        dy=-Math.min(22,h*.34)*4*u*(1-u);
+        stretch=1-.085*squat+.013*beat;
+        break;
+      }
+      case 'fish':case 'float':case 'swim':
+        dx=Math.min(room,motion==='float'?5:12)*Math.sin(t*1.36);
+        dy=(p.wet||level?1.6:4)*Math.sin(t*2.7);
+        break;
+      case 'pulse':
+        dx=Math.min(room,5)*Math.sin(t*1.4);
+        dy=-6*beat;width=1-.07*beat;stretch=1+.045*beat;
+        break;
+      case 'crawl':
+        dx=Math.min(room,6)*Math.sin(t*(name==='달팽이' ? .42 : 1.9));
+        break;
+      case 'perch':stretch=1+.012*Math.sin(t*1.7);break;
+      case 'rest':stretch=1+.022*beat;break;
+    }
+    const height=h*stretch;
+    dy=Math.max(height-y+1,Math.min(255-y,dy));
+    return {dx,dy,width:w*width,height};
+  }
+  function drawAnimal(g,p,x,y,w,h,time){
+    const {sprite,motion,name}=p;
+    g.imageSmoothingEnabled=false;
+    if(time!==null&&name==='배추흰나비'){
+      // Fold the two wings around the diagonal thorax. The body stays at full width.
+      const fold=.64+.36*Math.cos(time*.015);
+      const layer=p.wings||(p.wings=make(sprite.width,sprite.height));
+      const c=layer.getContext('2d');c.imageSmoothingEnabled=false;
+      c.clearRect(0,0,layer.width,layer.height);
+      for(let row=0;row<layer.height;row+=3){
+        const mid=Math.round(layer.width*(.28+.30*row/layer.height));
+        const left=mid-Math.round(.055*layer.width),right=2*mid-left;
+        const span=Math.round(left*fold);
+        c.drawImage(sprite,0,row,left,3,left-span,row,span,3);
+        c.drawImage(sprite,left,row,right-left,3,left,row,right-left,3);
+        c.drawImage(sprite,right,row,layer.width-right,3,right,row,Math.round((layer.width-right)*fold),3);
+      }
+      g.drawImage(layer,x-w/2,y-h,w,h);return;
+    }
+    if(time===null||motion!=='fish'){
+      g.drawImage(sprite,x-w/2,y-h,w,h);return;
+    }
+    // Shift adjacent source columns together so the tail flexes without splitting the body.
+    const left=name==='황쏘가리',wave=time*.006;
+    const layer=p.flex||(p.flex=make(sprite.width,sprite.height+32));
+    const c=layer.getContext('2d');c.clearRect(0,0,layer.width,layer.height);
+    for(let i=0;i<36;i++){
+      const from=Math.round(i*layer.width/36),to=Math.round((i+1)*layer.width/36);
+      const f=unit(((left?35-i:i)/35-.42)/.58);
+      const offset=Math.round(14*f*f*Math.sin(wave-f*2.3));
+      c.drawImage(sprite,from,0,to-from,sprite.height,from,16+offset,to-from,sprite.height);
+    }
+    const pad=16*h/sprite.height;
+    g.drawImage(layer,x-w/2,y-h-pad,w,h+2*pad);
+  }
+  function render(canvas,p,tool,success,at=-1,intro=null,idle=null){
     const {base,bg,sprite,wet,level,dive,water,air,ground,burrow,sy,gold,night,x,y,w,h}=p;
     const g=canvas.getContext('2d'),{beats,reveal}=net.timing(gold),live=at>=0;
     const time=at-reveal,lose=live&&!success&&time>=0,escaped=lose?unit((time-70)/760):0;
@@ -264,22 +346,23 @@ function catchArt(make,art,net){
     const rim={nx,ny,angle:.18*swing-.58*(1-fall)+.29*lift,fall,swim:vanish,
       radius,crown:-(baseY-top)-6+impact*5+rock*2+(lose?ease(unit(time/450))*h*.32:0),lean:swing*3+lift*6,master:tool===4};
     const step=catching?0:count*Math.min(5,w*.064);
-    const ax=x+(catching?4:-4)*swing-step-escaped*(water?43:burrow?11:air?93:53);
+    const body=idle===null?{dx:0,dy:0,width:w,height:h}:pose(p,idle);
+    const ax=x+body.dx+(catching?4:-4)*swing-step-escaped*(water?43:burrow?11:air?93:53);
     const hop=air?Math.sin(pi*escaped)*Math.min(26,top*.6):ground?Math.abs(Math.sin(2*pi*escaped))*6:0;
-    const ay=y-(catching?3:1)*rock+(water?vanish*h*.4:burrow?vanish*h*.85:0)-hop;
+    const ay=y+body.dy-(catching?3:1)*rock+(water?vanish*h*.4:burrow?vanish*h*.85:0)-hop;
     const startX=clamp(x-w*.52-20,143,243),startY=clamp(baseY-3,65,192);
     const tx=93+(startX-93)*fall+swing*3,ty=180+(startY-180)*fall-4*fall*(1-fall)*50+rock*(rodUse?8:2);
     if(live&&catching&&vanish<1){hoop(g,false,rim);if(escaped>0)hoop(g,true,rim)}
     g.save();g.globalAlpha=1-vanish;
     if(ground||p.type==='air')oval(g,ax,sy,w*.455,Math.min(w*.075,5.4),'#19271750');
     if(wet||burrow){g.beginPath();g.rect(0,0,384,wet?sy:baseY+2);g.clip()}
-    g.imageSmoothingEnabled=false;g.drawImage(sprite,ax-w/2,ay-h,w,h);
+    drawAnimal(g,p,ax,ay,body.width,body.height,idle);
     g.restore();
     if(level&&vanish<1){
       g.save();g.scale(.4,.4);
       art.surface(g,{x:(ax-w/2)*2.5,y:(y-h)*2.5,w:w*2.5,h:h*2.5},bg,level);g.restore();
     }
-    if((wet||level)&&vanish<1)art.ripple(g,ax,sy,w*(1-vanish));
+    if((wet||level)&&vanish<1)art.ripple(g,ax,sy,w*(1-vanish)*(idle===null?1:1+.07*Math.sin(idle*.004)));
     if(night){g.fillStyle=p.key==='night'?'#283e771e':'#13235b6b';g.fillRect(0,0,384,256)}
     if(live&&vanish<1){
       g.save();g.globalAlpha=1-vanish;

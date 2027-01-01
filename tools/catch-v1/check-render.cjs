@@ -13,6 +13,10 @@ const all=require('../../static/atlas-v1/layout.json'),data=require('../../stati
    for(const alternate of [false,true]){
      const p=await fx.prepare(r,a,alternate,alternate,alternate&&!d.boss);
      assert.ok(p.x-p.w/2>0&&p.x+p.w/2<384&&p.y-p.h>0&&p.y<256,a.name);
+     // Exercise idle poses without modifying the underlying capture sprite.
+     const original=p.sprite.toBuffer('image/png');
+     for(const ms of [0,218,568,1240])fx.render(frame,p,d.tool,false,-1,null,ms);
+     assert.deepEqual(p.sprite.toBuffer('image/png'),original,a.name);
      fx.render(frame,p,d.tool,true);fx.photo(photo,frame,p);
      for(const tool of [d.tool,4])for(const success of [false,true]){
        const {beats,reveal}=net.timing(p.gold);

@@ -41,25 +41,30 @@
   const tool=()=>master?4:current.data.tool;
   const label=()=>gold?'황금 '+current.a.name:current.a.name;
   const roll=()=>Math.random()<fx.rate(current.data,hp,master);
-  let entrance=0;
-  function clearEntrance(){
-    if(!entrance)return;
-    cancelAnimationFrame(entrance);entrance=0;
+  let animation=0;
+  function clearMotion(){
+    if(!animation)return;
+    cancelAnimationFrame(animation);animation=0;
     if(scene)fx.render(field,scene,tool(),false);
   }
-  function introduce(){
-    if(!motion||(!current.data.boss&&!gold))return;
+  function animateAnimal(intro=false){
+    const special=intro&&(current.data.boss||gold);
+    if(!motion||animation||(!special&&scene.motion==='still'))return;
     const start=performance.now();
+    let last=-Infinity;
     function frame(now){
-      const t=Math.max(0,(now-start)/1450);
-      if(t>=1){clearEntrance();return}
-      fx.render(field,scene,tool(),false,-1,t);
-      entrance=requestAnimationFrame(frame);
+      const elapsed=Math.max(0,now-start),t=special?elapsed/1450:1;
+      if(t>=1&&scene.motion==='still'){clearMotion();return}
+      if(now-last>=(t<1?25:50)){
+        last=now;
+        fx.render(field,scene,tool(),false,-1,t<1?t:null,elapsed);
+      }
+      animation=requestAnimationFrame(frame);
     }
-    entrance=requestAnimationFrame(frame);
+    animation=requestAnimationFrame(frame);
   }
   function stop(){
-    clearEntrance();
+    clearMotion();
     playing?.cancel();playing=null;fieldSound.hush();
   }
   function url(){
@@ -73,7 +78,7 @@
     here.hash=String(p);$('switchView').href=here.href;
   }
   function view(kind,kicker,line,detail='',list=false){
-    clearEntrance();
+    clearMotion();
     const focus=actions.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
     mode=kind;buttons=[];actions.replaceChildren();actions.classList.toggle('list',list);
     $('kicker').textContent=kicker;$('line').textContent=line;$('detail').textContent=detail;
@@ -93,12 +98,13 @@
     else if(icon)b.append(typeof icon==='string'?pondIcon(icon):icon);
     b.append(text);b.onclick=fn;actions.append(b);buttons.push(b);return b;
   }
-  function menu(){
+  function menu(intro=false){
     fx.render(field,scene,tool(),false);
     const done=index===3;
     view('menu',current.r.name+' · '+(current.data.boss?'희귀 동물':gold?'황금 동물':'야생 동물'),
       done?'세 문제를 모두 맞혔어!':label(),
       done?'이제 도구를 써 보자.':current.data.look);
+    animateAnimal(intro===true);
     add(fx.names[tool()],'use primary'+(master?' master':''),fx.icon(tool()),()=>toss(roll(),false));
     add(done?'다시 풀기':index?'이어 풀기':'퀴즈 풀기','bag','book',()=>{
       if(done){index=0;hp=100;missed.clear()}quiz()
@@ -201,7 +207,7 @@
       scene=next;$('loading').hidden=true;
       if(example==='catch'||example==='escape'){
         url();toss(example==='catch',true);
-      }else{menu();if(showIntro)introduce()}
+      }else menu(showIntro);
     }catch(error){
       if(id!==version)return;
       console.error(error);$('loading').textContent='그림을 불러오지 못했어.';
@@ -230,7 +236,8 @@
   function setMotion(on){
     motion=on;active('motion',motion);$('motion').textContent='움직임 '+(motion?'켬':'끔');
     $('game').classList.toggle('still',!motion);
-    if(!motion){clearEntrance();playing?.finish()}
+    if(!motion){clearMotion();playing?.finish()}
+    else if(scene&&mode==='menu')animateAnimal();
   }
   $('area').replaceChildren(...areas.map(r=>new Option(r.name,r.id)));
   $('area').onchange=()=>choose(all.find(t=>t.r.id===$('area').value));

@@ -161,7 +161,16 @@ function atlasArt(A,canvas,load){
       g.fillRect(i*c,j*c,c-1,c-1);
     }));
     for(const [a,b] of route)oval(g,(a+.5)*c,(b+.5)*c,9,9,'#fff8d9e8');
-    if(hull){const size=s.guided?c*1.25:c;g.drawImage(hull,X-size*.86,Y-size*.95,size*1.72,size*1.1467);return}
+    const moving=s.phase!=null,beat=moving?Math.sin(Math.PI*s.phase):0;
+    const dx=[0,-1,1,0][dir],dy=[1,0,0,-1][dir];
+    if(hull){
+      const size=s.guided?c*1.25:c;
+      if(moving)for(let i=0;i<4;i++){
+        const f=(s.phase*.53+i*.25)%1;
+        oval(g,X-dx*(38+35*f)+5*Math.sin(8*f),Y-19-dy*(24+29*f)-20*f,8-6*f,8-6*f,'#cbffffba');
+      }
+      g.drawImage(hull,X-size*.86,Y-size*.95+beat*3,size*1.72,size*1.1467);return;
+    }
     const water=A.tile(r,Math.round(x),Math.round(y))===6;
     // The field trip shows a whole area on phones. Keep the feet anchored on the same tile.
     const scale=s.guided?Math.min(r.tiles[0].length===16?1.42:1.78,Y/(c*1.28)):1;
@@ -171,10 +180,21 @@ function atlasArt(A,canvas,load){
       g.lineWidth=8;g.strokeStyle='#12322b99';g.stroke();
       g.lineWidth=4;g.strokeStyle='#fff8a4';g.stroke();g.restore();
     }
+    if(moving){
+      const f=s.phase%1,side=Math.floor(s.phase)%2?1:-1;
+      g.save();g.globalAlpha=1-f;
+      if(water)ripple(g,X-dx*32*f,Y-dy*32*f,w*(.64+.84*f));
+      else for(let i=0;i<3;i++){
+        const d=12+f*(22+i*7),spread=side*(9+i*5),size=6-3*f;
+        g.fillStyle=i===0?'#ffefaf':'#fff7db';
+        g.fillRect(Math.round(X-dx*d+dy*spread),Math.round(Y-dy*d-dx*spread-12*f),size,size);
+      }
+      g.restore();
+    }
     g.save();g.imageSmoothingEnabled=false;
     if(water){ripple(g,X,Y,w);g.beginPath();g.rect(0,0,scene.width,Y);g.clip()}
     else oval(g,X,Y,w*.74,c*.23,'#11211c61');
-    g.drawImage(hero,frame*36,(dir+(girl?4:0))*48,36,48,X-w/2,Y-h*(water?.675:.94),w,h);g.restore();
+    g.drawImage(hero,frame*36,(dir+(girl?4:0))*48,36,48,X-w/2,Y-h*(water?.675:.94)+(water?beat*3:-4*beat*beat),w,h);g.restore();
     depth(g,r.id,X,Y,scene,scale);
   }
   return {terrain,walkFrame,encounter,scene,surface,ripple};

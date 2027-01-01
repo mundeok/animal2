@@ -6,14 +6,15 @@ function fieldTrip(options){
   const photos=fieldAlbum({areas,all,book,visit:options.visit,makeSample:options.makeSample}),album=photos.open;
   const zone=id=>areas.find(r=>r.id===id),canSwim=()=>book.has('개구리');
   const routeFrom=()=>Atlas.paths(r,pos,canSwim());
+  let between=null,stride=0;
   let r,pos,dir,land,plan,version=0,stepId=0,open=false;
   function leave(){
     version++;stepId++;open=false;land=null;
     $('trail').hidden=true;$('encounter').hidden=false;$('game').classList.remove('on-map');
     $('ledger').close();
   }
-  function draw(at=pos,frame=0,route=[]){
-    art.walkFrame(cv.getContext('2d'),r,land,{pos:at,dir,frame,route,guided:true,girl:settings().girl,swim:canSwim()});
+  function draw(at=pos,frame=0,route=[],phase=null){
+    art.walkFrame(cv.getContext('2d'),r,land,{pos:at,dir,frame,route,phase,guided:true,girl:settings().girl,swim:canSwim()});
   }
   function note(title,tip=''){
     $('hint').textContent=title;$('stepTip').textContent=tip;
@@ -67,7 +68,7 @@ function fieldTrip(options){
     follow.disabled=false;
   }
   async function show(region=r,arrival){
-    const id=++version;stepId++;
+    const id=++version;stepId++;between=null;stride=0;
     if(region!==r||arrival){r=region;pos=T.entry(r,arrival);dir=0}
     open=true;land=null;plan=null;
     $('game').classList.add('on-map');$('game').classList.remove('gold');
@@ -98,18 +99,29 @@ function fieldTrip(options){
     if(!path){
       note(tile===6&&!canSwim()&&r.id!=='deepsea'?'개구리를 만나면 헤엄칠 수 있어.':'이쪽은 길이 막혔어.','다른 곳을 눌러 봐.');return;
     }
-    if(!path.length)return;
+    if(!path.length&&!between)return;
     const id=++stepId,marks=plan.signals,goal=marks.findIndex(m=>T.same(m.xy,xy));
     const gate=Atlas.gate(r.id,tile);
     for(const [i,b] of Array.from($('signals').children).entries())b.classList.toggle('target',i===goal);
     $('exits').hidden=true;$('doors').setAttribute('aria-expanded','false');
     note(goal>=0?'흔적을 따라가는 중…':gate?'길을 따라가는 중…':'주변을 살펴보는 중…');
     // Count elapsed time, not rendered frames. Old devices can skip intermediate steps.
-    const origin=pos,start=performance.now(),ms=Math.min(116,1800/path.length);
+    const origin=pos,start=performance.now(),first=between||pos,initial=stride;
+    // A new destination can arrive mid-step. Finish that partial edge or retrace it.
+    const continuing=between&&path.length&&T.same(path[0],between.target);
+    const distance=between?Math.hypot(first[0]-origin[0],first[1]-origin[1]):0;
+    const offset=continuing?distance:-distance;
+    const ms=Math.max(94,Math.min(158,2300/Math.max(1,path.length)));
     function step(time){
       if(id!==stepId)return;
-      const progress=Math.max(0,(time-start)/ms),k=Math.floor(progress);
+      const elapsed=Math.max(0,(time-start)/ms),progress=elapsed+offset,k=Math.floor(progress);
+      stride=initial+Math.min(elapsed,path.length-offset);
       if(k>=path.length||!settings().motion){
+        between=null;
+        if(path.length) {
+          const [a,b]=path[path.length-2]||origin;
+          dir=xy[0]>a?2:xy[0]<a?1:xy[1]>b?0:3;
+        }
         if(gate&&zone(gate[0]))return show(zone(gate[0]),gate.slice(1));
         if(!gate)pos=xy;else if(path.length>1)pos=path[path.length-2];
         draw();
@@ -122,10 +134,12 @@ function fieldTrip(options){
         else note(r.name+' 탐험 중',marks.length?'돋보기를 누르면 동물을 만날 수 있어.':'다른 지역이나 시간대도 살펴봐.');
         return;
       }
-      pos=k?path[k-1]:origin;
-      const [x,y]=pos,[u,v]=path[k],f=progress-k;
+      pos=k>0?path[k-1]:origin;
+      const [x,y]=k<0?first:pos,[u,v]=k<0?origin:path[k],f=k<0?elapsed/distance:progress-k;
       dir=u>x?2:u<x?1:v>y?0:3;
-      draw([x+(u-x)*f,y+(v-y)*f],f<.25?0:(k%2)*2+(f<.75?1:2),path.slice(k+1));
+      between=[x+(u-x)*f,y+(v-y)*f];
+      between.target=k<0?first.target:path[k];
+      draw(between,1+Math.floor(stride*2)%4,path.slice(k+1),stride);
       requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
