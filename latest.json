@@ -1,6 +1,6 @@
 {
-  "id": "pond-discovery-v1",
-  "title": "연못 탐사 · 물결과 황금빛 등장, 다리 비교 돋보기, 관찰 수첩 도장",
+  "id": "pond-net-v1",
+  "title": "연못 포충망 · 세 번 흔들린 뒤 발견 도장 또는 연못으로 탈출",
   "baseBranch": "remaster",
   "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
   "integration": "hold",
@@ -17,16 +17,20 @@
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/pond.js"
     },
     {
-      "path": "static/pond-encounter-v1/ui.css",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/ui.css"
-    },
-    {
       "path": "static/pond-encounter-v1/discovery.js",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/discovery.js"
     },
     {
-      "path": "static/pond-encounter-v1/discovery.css",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/discovery.css"
+      "path": "static/pond-encounter-v1/capture.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/capture.js"
+    },
+    {
+      "path": "static/pond-encounter-v1/capture.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/capture.css"
+    },
+    {
+      "path": "tools/pond-encounter-v1/check-net.cjs",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-encounter-v1/check-net.cjs"
     },
     {
       "path": "tools/pond-encounter-v1/README.md",
@@ -34,6 +38,10 @@
     }
   ],
   "previous": [
+    {
+      "id": "pond-discovery-v1",
+      "manifest": "tools/pond-encounter-v1/manifest-discovery.json"
+    },
     {
       "id": "atlas-v1-r3",
       "manifest": "tools/atlas-v1/manifest-r3.json"
@@ -74,5 +82,11 @@
       "id": "underground-v1",
       "manifest": "tools/underground-v1/manifest.json"
     }
+  ],
+  "examples": [
+    "https://gpt-art.animal2.pages.dev/tools/pond-encounter#catch",
+    "https://gpt-art.animal2.pages.dev/tools/pond-encounter#escape",
+    "https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-catch",
+    "https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-escape"
   ]
 }

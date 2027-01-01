@@ -14,6 +14,10 @@ GPT는 작업 전에 [Claude의 최신 검수 목록](https://raw.githubusercont
 
 ## 연못에서 만난 개구리
 
+[성공](https://gpt-art.animal2.pages.dev/tools/pond-encounter#catch) · [탈출](https://gpt-art.animal2.pages.dev/tools/pond-encounter#escape) · [황금 개구리 성공](https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-catch) · [황금 개구리 탈출](https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-escape)
+
+가방에서 ‘포충망 쓰기’를 누르면 세 번 흔들린 뒤 결과가 나와요. ‘성공 예시’와 ‘탈출 예시’는 결과를 골라서 볼 때 사용하세요.
+
 [개구리 등장](https://gpt-art.animal2.pages.dev/tools/pond-encounter#normal) · [황금 개구리](https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold) · [관찰 수첩](https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-record)
 
 물결이 일면 개구리가 연못가로 뛰어올라요. ‘관찰하기’를 누르고 돋보기를 눌러 앞다리와 뒷다리를 번갈아 보세요. 효과음은 ‘소리 켬’으로 바꾸고 다시 볼 때 들을 수 있어요.

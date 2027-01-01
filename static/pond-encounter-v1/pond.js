@@ -15,6 +15,15 @@
   let mode='normal',gold=false,girl=false,moving=!reduced.matches;
   let page='',index=0,seen=false,removed=new Set(),inputs=[],imageReady=false;
   let cut=false,original,golden,portraits;
+  let hpNow=100,run=null,waiting=null,lastThrow=null;
+  const previewCases=['catch','escape','gold-catch','gold-escape'];
+  function cancelThrow(){
+    waiting=null;
+    if(run){run.cancel();run=null}
+  }
+  function skipThrow(){
+    if(run)run.finish();
+  }
   function image(path){
     return new Promise((ok,no)=>{
       const img=new Image();img.onload=()=>ok(img);img.onerror=()=>no(new Error(path));img.src=path;
@@ -68,18 +77,25 @@
     $('motion').textContent=moving?'움직임 켬':'움직임 끔';
     $('motion').setAttribute('aria-pressed',String(moving));
     $('frog').disabled=!moving;
+    if(!moving)skipThrow();
   }
   function status(hp,exp){
+    hpNow=hp;
     $('hp').style.width=hp+'%';$('hp').classList.toggle('low',hp<40);
     $('hp').parentElement.setAttribute('aria-label','체력 '+hp+'%');
     $('exp').style.width=exp+'%';
   }
   function view(next,kicker,line,detail='',list=false){
     const focusBack=actions.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
+    cancelThrow();
+    const ended=next==='record'||next==='escaped';
+    $('stage').classList.toggle('escaped',next==='escaped');
+    if(!ended&&next!=='throw')lastThrow=null;
     page=next;inputs=[];actions.replaceChildren();actions.classList.toggle('list',list);
     pondDiscovery.present(page,gold);
-    $('switch').hidden=page==='record';
-    $('replay').lastChild.textContent=page==='record'?'도장 다시 찍기':'다시 보기';
+    $('switch').hidden=ended||next==='throw';
+    $('replay').hidden=next==='throw';
+    $('replay').lastChild.textContent=ended&&lastThrow?'포획 다시 보기':page==='record'?'도장 다시 찍기':'다시 보기';
     $('kicker').textContent=kicker;$('line').textContent=line;$('detail').textContent=detail;
     if(page==='quiz'){
       for(let i=0;i<quiz.length;i++){
@@ -120,13 +136,54 @@
   }
   function bag(){
     const ready=index===quiz.length;
-    view('bag','탐험 가방','포충망',ready?'이제 개구리를 도감에 기록해 보자.':'수집 연출을 미리 볼 수 있어. 본판에서는 퀴즈를 맞히면 잡기 쉬워져.',true);
-    button(ready?'포충망 쓰기':'수집 연출 보기','primary','net',record);
+    view('bag','탐험 가방','포충망',ready?'이제 잡기 쉬워졌어. 포충망을 던져 볼까?':'퀴즈를 맞혀 체력을 낮추면 더 잘 잡혀.');
+    button('포충망 쓰기','primary throw-net','net',()=>toss());
     button('메뉴로','leave','boot',menu);
+    button('성공 예시','try-scene','star',()=>toss(true));
+    button('탈출 예시','try-scene','replay',()=>toss(false));
+  }
+  function toss(forced,replay=false){
+    if(page==='throw'||waiting)return;
+    if(!imageReady){waiting=()=>toss(forced,replay);return}
+    // Mirror only the ordinary Lv.1 net formula from main 7c3f5b9.
+    // The optional outcome is for preview links, examples and replay.
+    const success=forced===undefined?Math.random() < (hpNow < 40 ? .92 : .22):forced;
+    const example=forced!==undefined;
+    lastThrow={success};
+    place.classList.remove('arrive','hit-on');
+    view('throw',replay?'다시 보기':example?'포획 예시':'포획 도전','포충망을 던졌어!','쉿, 조용히 지켜보자.',true);
+    const steps=document.createElement('div');
+    steps.className='catch-steps';steps.setAttribute('aria-hidden','true');
+    for(let n=1;n<=3;n++){
+      const dot=document.createElement('i');dot.textContent=n;steps.append(dot);
+    }
+    actions.append(steps);
+    button('결과 보기','leave',null,skipThrow);
+    const done=()=>{
+      run=null;
+      if(success)record();else escaped();
+    };
+    if(!moving){done();return}
+    const update=(count,what)=>{
+      for(let k=0;k<3;k++)steps.children[k].classList.toggle('full',k<count);
+      if(what==='shake')$('line').textContent='흔들… '.repeat(count).trim();
+      if(what==='pause')$('line').textContent='잠깐, 조용해졌어…';
+      if(what==='win')$('line').textContent='잡았다!';
+      if(what==='hop')$('line').textContent='앗, 포충망이 들렸어!';
+      if(what==='water')$('line').textContent='퐁당!';
+      if(['win','hop','water'].includes(what))$('detail').textContent='';
+    };
+    run=pondNet.play({stage:$('stage'),gold,success,update,cue:pondDiscovery.cue,done});
+  }
+  function escaped(){
+    view('escaped','연못가에서','개구리가 빠져나갔어!',index===quiz.length?'물속으로 쏙 숨어 버렸어.':'다음엔 퀴즈로 체력을 낮춰 보자.',true);
+    share(gold?'gold-escape':'escape');
+    button('다시 만나기','primary','replay',()=>select(gold?'gold':'normal'));
+    button('성공 예시','leave','star',()=>toss(true));
   }
   function record(){
     view('record','연못 · 양서류',(gold?'황금 개구리':'개구리')+'를 기록했어!',gold?'금빛은 게임 속 특별한 모습이야.':'개구리는 촉촉한 피부로도 숨을 쉬어.',true);
-    share(gold?'gold-record':'record');
+    share(lastThrow?(gold?'gold-catch':'catch'):(gold?'gold-record':'record'));
     status(0,75);
     button(gold?'일반 개구리 만나기':'황금 개구리 만나기','primary',gold?'lotus':'star',()=>select(gold?'normal':'gold'));
     button('다시 만나기','leave','replay',()=>select(gold?'gold':'normal'));
@@ -171,20 +228,28 @@
     if(location.href!==url.href)history.replaceState(null,'',url.href);
   }
   function select(next){
+    cancelThrow();lastThrow=null;
+    const preview=previewCases.includes(next);
     const logged=next==='record'||next==='gold-record';
-    gold=next==='gold'||next==='gold-record';mode=logged?(gold?'gold':'normal'):next;index=0;removed.clear();seen=false;cut=false;
+    gold=next==='gold'||next.startsWith('gold-');mode=(logged||preview)?(gold?'gold':'normal'):next;index=0;removed.clear();seen=false;cut=false;
     game.classList.toggle('gold',gold);
     $('name').textContent=gold?'황금 개구리':'야생의 개구리';
     place.classList.remove('arrive','hit-on');
     status(100,0);paint();
     if(logged){record();return}
+    if(preview){
+      menu();share(next);toss(next.endsWith('catch'));return;
+    }
     if(next==='quiz')question();
     else{menu();pondDiscovery.enter(gold)}
     share(mode);
   }
-  const fromHash=()=>select(['gold','quiz','record','gold-record'].includes(location.hash.slice(1))?location.hash.slice(1):'normal');
+  const fromHash=()=>select(['gold','quiz','record','gold-record',...previewCases].includes(location.hash.slice(1))?location.hash.slice(1):'normal');
   choices.forEach(b=>b.onclick=()=>select(b.dataset.case==='record'&&gold?'gold-record':b.dataset.case));
-  $('replay').onclick=()=>page==='record'?record():select(mode);
+  $('replay').onclick=()=>{
+    if(lastThrow){toss(lastThrow.success,true);return}
+    if(page==='record')record();else select(mode);
+  };
   $('motion').onclick=()=>{moving=!moving;motion()};
   $('switch').onclick=()=>{girl=!girl;paint()};
   $('frog').onclick=()=>{jump();pondDiscovery.cue('hop')};
@@ -195,7 +260,8 @@
     if(/^[1-4]$/.test(e.key))inputs[Number(e.key)-1]?.click();
     if(e.key==='Escape'){
 
-      if(['bag','observe','quiz','leave','right'].includes(page))menu();
+      if(page==='throw')skipThrow();
+      else if(['bag','observe','quiz','leave','right'].includes(page))menu();
       else if(page==='menu')leave();
       else select(gold?'gold':'normal');
     }
@@ -210,6 +276,7 @@
     shore.addEventListener('load',ok,{once:true});shore.addEventListener('error',no,{once:true});
   });
   Promise.all([image('static/frog.png'),image('static/eco-v1/portraits.webp'),background]).then(([frog,hero])=>{
-    prepareFrog(frog);portraits=hero;imageReady=true;paint();pondDiscovery.loaded(page,gold);
+    prepareFrog(frog);portraits=hero;imageReady=true;paint();pondDiscovery.loaded(waiting?'throw':page,gold);
+    if(waiting){const resume=waiting;waiting=null;resume()}
   }).catch(error);
 })();

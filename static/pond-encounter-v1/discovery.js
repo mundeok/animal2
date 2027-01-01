@@ -29,7 +29,13 @@ const pondDiscovery=(()=>{
       v.gain.exponentialRampToValueAtTime(.0001,start+duration);
       o.connect(v);v.connect(out);o.start(start);o.stop(start+duration+.01);
     }
-    if(kind==='stamp'){
+    if(kind==='cast')chirp(0,185,650,.25,.19);
+    else if(kind==='land')chirp(0,170,52,.105,.52);
+    else if(kind==='shake'){
+      chirp(0,345,132,.086,.39);chirp(.152,276,91,.105,.23);
+    }else if(kind==='win'){
+      for(const f of [1173,1764,2841])chirp(0,f,f*1.01,.54,195/f);
+    }else if(kind==='stamp'){
       chirp(0,154,43,.12,.64);chirp(.027,460,104,.055,.19);
     }else if(kind==='glass')chirp(0,670,1060,.065,.16);
     else if(kind==='hop')chirp(0,260,710,.12,.28);
