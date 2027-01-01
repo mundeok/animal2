@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>대장 등장 · 동물의 세계</title>
+<link rel="stylesheet" href="static/arena-v1/arena.css">
+<script src="static/arena-v1/entrance.js"></script>
+<style>
+@font-face{font-family:Dot;src:url(static/remaster/font/Galmuri11-Bold.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#0e2928;color:#fff6dd;font:16px/1.4 Dot,system-ui,sans-serif}
+main{max-width:850px;padding:14px;margin:auto}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:clamp(18px,4vw,26px);margin:0}
+a{font-size:14px;color:#b7efd3}
+nav{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:14px 0}
+button,select{font:inherit;color:inherit;border:1px solid #518270;border-radius:6px;background:#234e44;box-shadow:0 3px #061d19;min-height:42px;padding:5px;cursor:pointer}
+button[aria-pressed=true],#replay{color:#4a2716;background:#ffdb83;border-color:#ffedb3;box-shadow:0 3px #a66d32}
+.bar{background:#172336;border-bottom:3px solid #d89845;padding:9px 12px;color:#ffe39b}
+.bar strong{color:#fff6dd}
+article{border:3px solid #d9a957;border-radius:10px;overflow:hidden}
+#tb-stage{position:relative;aspect-ratio:1.5;overflow:hidden;background-size:100% 100%}
+.tb-spot{position:absolute;bottom:9%;width:32%;aspect-ratio:1;left:9%}
+.tb-spot[data-side="1"]{left:58%}
+:is([data-area=garden],[data-area=underground]) .tb-spot[data-side="1"]{bottom:45%;width:25.6%;left:57.2%}
+.tb-shadow{position:absolute;left:10%;right:10%;bottom:-5%;height:13%;background:radial-gradient(ellipse,#14261cb8,#1c302470 55%,transparent 72%)}
+.tb-body{position:absolute;inset:0}
+.flip .tb-body{transform:scaleX(-1)}
+.tb-body img{position:absolute;filter:drop-shadow(0 0 1px #10202a);transform-origin:bottom}
+@media(prefers-reduced-motion:no-preference){
+ .in img{animation:arrive var(--duration) steps(8) both}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(-30%) scale(.7)}}
+footer{margin-top:14px}
+footer>*{flex:1;min-width:0}
+p{color:#bcdfce;font-size:14px;text-align:center;word-break:keep-all}
+@media(max-width:720px){nav{grid-template-columns:repeat(3,1fr)}main{padding:10px}button,select,.bar{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>대장 등장 연출</h1><a href="tools/arena-compare">배경 비교 ↗</a></header>
+<nav aria-label="지역 선택"></nav>
+<article>
+<div class="bar"><span id="region"></span><strong id="leader" aria-live="polite">준비 중</strong></div>
+<div id="tb-stage" data-arena="leader"></div>
+</article>
+<footer><button id="replay">다시 보기</button><select aria-label="재생 속도" id="rate"><option value="1">기본 속도</option><option value=".5">0.5배속</option></select><button id="next">다음 대장 ›</button></footer>
+<p id="note">지역을 고르면 그곳의 대장이 등장해요.</p>
+</main>
+<script>
+const $=q=>document.querySelector(q),stage=$('#tb-stage');
+const list={
+ garden:['벌','장수하늘소','garden-v3/encounter'],underground:['두더지','맹꽁이','underground-v1/roots'],
+ pond:['개구리','황쏘가리','pond-v1/shore'],desert:['사막여우','설표범'],polar:['북극여우','일각고래'],
+ sea:['게','흰수염고래'],deepsea:['문어','돌고래'],jungle:['앵무새','수마트라 호랑이'],forest:['토끼','반달가슴곰']
+};
+const keys=Object.keys(list);
+let serial=0,index=0,ready=false;
+function actor(area,name,side){
+ const a=area.actors.find(t=>t.name===name),[x,y,w,h]=a.visibleRectPx,[fw,fh]=a.sourcePx;
+ const scale=100/Math.max(w,1.06*h);
+ const spot=document.createElement('div');spot.className='tb-spot';spot.dataset.side=side;
+ spot.classList.toggle('flip',['사막여우','앵무새','일각고래','흰수염고래','돌고래','설표범','수마트라 호랑이','황쏘가리'].includes(name)===Boolean(side));
+ const body=document.createElement('div'),shadow=document.createElement('i'),img=new Image();
+ body.className='tb-body';shadow.className='tb-shadow';
+ img.alt=name;img.src=a.file;
+ img.style.width=fw*scale+'%';img.style.left=50-(x+w/2)*scale+'%';img.style.bottom=-(fh-y-h)*scale+'%';
+ if(['앵무새','벌','돌고래'].includes(name))body.style.translate='0 -15%';
+ body.append(img);spot.append(shadow,body);return spot;
+}
+function replay(){
+ if(!ready)return;
+ const rate=Number($('#rate').value),id=keys[index],boss=stage.querySelector('[data-side="1"]');
+ stage.style.setProperty('--duration',400/rate+'ms');
+ boss.classList.remove('in');void boss.offsetWidth;boss.classList.add('in');
+ LeaderEntrance.play(stage,id,list[id][1],rate);
+}
+async function setup(){
+ const areas=await (await fetch('static/atlas-v1/layout.json')).json();
+ const buttons=keys.map(id=>{
+   const b=document.createElement('button');b.textContent=areas.find(r=>r.id===id).name;
+   b.onclick=()=>{if(location.hash==='#'+id)render();else location.hash=id};
+   $('nav').append(b);return b;
+ });
+ async function render(){
+   const version=++serial;ready=false;LeaderEntrance.stop(stage);
+   index=keys.indexOf(location.hash.slice(1));if(index<0)index=7;
+   const id=keys[index],area=areas.find(r=>r.id===id),[mine,boss,file]=list[id];
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+   $('#leader').textContent='준비 중';$('#region').textContent=area.name+' 대장전';
+   const bg=new Image();bg.src='static/'+(file||'arena-v1/'+id+'-leader')+'.webp';
+   const fighters=[actor(area,mine,0),actor(area,boss,1)];
+   try{
+     await Promise.all([bg,...fighters.map(f=>f.querySelector('img'))].map(im=>im.decode()));
+     if(version!==serial)return;
+     stage.dataset.area=id;stage.style.backgroundImage='url("'+bg.src+'")';
+     stage.replaceChildren(...fighters);$('#leader').textContent=boss;
+     ready=true;replay();
+   }catch(e){if(version===serial)$('#leader').textContent='지역을 다시 눌러 주세요.'}
+ }
+ $('#next').onclick=()=>location.hash=keys[(index+1)%keys.length];
+ $('#replay').onclick=$('#rate').onchange=replay;
+ addEventListener('hashchange',render);render();
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('#note').textContent='기기의 움직임 줄이기 설정에 따라 이름표만 표시해요.';
+setup().catch(()=>$('#note').textContent='새로고침해 주세요.');
+</script>
+</body></html>
