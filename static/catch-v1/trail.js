@@ -143,5 +143,5 @@ function fieldTrip(options){
     const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
     if(d){e.preventDefault();walk([pos[0]+d[0],pos[1]+d[1]])}
   }
-  return {show,leave,record:photos.record,album,demo:photos.demo,keys,get open(){return open}};
+  return {show,leave,record:photos.record,album,preview:photos.preview,demo:photos.demo,keys,get open(){return open}};
 }

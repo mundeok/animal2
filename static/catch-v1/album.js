@@ -34,6 +34,52 @@ function albumModel(){
 }
 if(typeof module!=='undefined')module.exports=albumModel;
 
+// Each crest uses a 13 pixel motif on an enamel pin.
+function fieldPin(id){
+  const designs={
+    garden:['216952','ff7790','fff1c4','ffbf38','9ad544',
+      '.....aaa...../....ababa..../....aaaaa..../..aaacccaaa../.abacbbbcaba./.aaacbbbcaaa./..aaacccaaa../....aaaaa..../..dd.aaa.dd../..ddd.d.ddd../...ddddddd.../.....ddd...../......d......'],
+    underground:['673e38','ed8850','ffe5a4','fff0d9','9bd343',
+      '...dd...dd.../....dd.dd..../......d....../....bbbb...../...baaaba..../...bbaaaa..../...baaaa...../....bbaa...../....baa...cc./.....ba..cc../..cc.b......./...c........./.............'],
+    pond:['176782','77c951','c4f186','ff95b3','fff8c7',
+      '............./......d....../...c.ddd.c.../...ccdcdcc.../....ccccc..../..bbbbdbbbb../.baaaaaaaab../baaaaaa....../aaaaa...aaaaa/.aaaaaaaaaaa./...aaaaaaa.../..ddd...ddd../.............'],
+    desert:['de7046','ffbe44','ffef99','a04b38','fff6cf',
+      '............./.......bbb.../......bbbbb../......bbbbb../.......bbb.../....aa......./...daaaa....a/..ddaaaaa..aa/.dddaaaacccca/dddaacccaaaaa/daaccaaaaaaac/acccaaaaacccc/ccaaaaccccccc'],
+    polar:['36559a','8dcfea','f5fffb','5596ce','76ffdf',
+      '.........d.../..d...b.ddd../.....bbb.d.../....bbbb...../...bbbacb..../..babcaccb.../..baaaaacb.../.baaaaaaccb../bbaaaaaacccb./aaaaaaaaacccb/dddcccccccddd/...bbbbbbb.../.............'],
+    sea:['1175a0','45cddd','fffad8','1196c3','b2f5ff',
+      '............./.......bbbb../.....bbdaabb./....bbaabb.b./...bdaab...../...baacb...../..baaccab..d./.bdaacccbbaa./bdaaccccccaaa/aaacccddcccca/ccddddddddddd/..ddd....ddd./.............'],
+    deepsea:['21396b','ff7376','ffbd94','db4981','77f4ef',
+      '.........dd../.....b...dd../..a..a....../..a..a...ba../.ba..aa..aa../..aa.ca.aa.../...aaaacaa.b./.d..caa..aa../....caaaaa.../..baaca....d./...ccca....../..ccccaa...../.............'],
+    jungle:['115448','6dcf42','d5f871','34a55a','ffbc40',
+      '......aaaa.../....aaaabaa../...aaaabaaa../..aa..baaa.a./.aaaabaa..aa./.a..baaaaaa../.aaba..aaa.../.abaaaaa..a../.b..aaaaaa.../.baaa..aa..d./b.aaaa....dd./....aa.....d./.............'],
+    forest:['295260','56b764','c2eb76','2d8857','f7b55a',
+      '......b....../.....bba...../....bbaaa..../...bbaaccc.../.....baa...../....bbaaa..../...bbaaccc.../..bbaaccccc../....baaaa..../...bbaaacc.../..bbaaacccc../.bbaaacccccc./.....ddd.....']
+  };
+  const [bg,...colors]=designs[id],rows=colors.pop().split('/');
+  const pin=document.createElement('canvas');pin.width=28;pin.height=32;
+  pin.setAttribute('aria-hidden','true');
+  const ctx=pin.getContext('2d'),ink='#412635';
+  function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+  for(let i=0;i<10;i++){
+    for(const left of [true,false]){
+      const x=left?6-Math.floor(i/3):14+Math.floor(i/3);
+      rect(x,22+i,8,1,ink);
+      if(i<9)rect(x+1,22+i,6,1,'#c74340');
+      if(i<8)rect(x+(left?2:5),22+i,1,1,'#ffb452');
+    }
+  }
+  for(let y=0;y<26;y++)for(let x=1;x<27;x++){
+    const d=Math.hypot(x-13.5,y-12.5),lit=x+y<27;
+    if(d<13)rect(x,y,1,1,d>12?ink:d>11?(lit?'#fff6b1':'#a95824'):d>9.8?'#ffc14b':d>9?ink:'#'+bg);
+  }
+  rows.forEach((row,y)=>[...row].forEach((v,x)=>{
+    if(v!=='.')rect(x+7,y+6,1,1,'#'+colors['abcd'.indexOf(v)]);
+  }));
+  rect(5,5,5,1,'white');rect(7,3,1,5,'white');
+  return pin;
+}
+
 function fieldAlbum(options){
   'use strict';
   const {all,areas,book,makeSample}=options,M=albumModel();
@@ -67,6 +113,38 @@ function fieldAlbum(options){
     frame.append(e.photo,el('strong','',e.label),meta);
     return frame;
   }
+  function progress(r){
+    const total=all.filter(t=>t.r===r).length,n=M.filter(book,r.id).length;
+    return {n,total,earned:n===total};
+  }
+  function shelf(){
+    const completed=areas.filter(r=>progress(r).earned).length;
+    begin('탐험 배지 · '+completed+'/'+areas.length,'pin-grid');
+    for(const r of areas){
+      const {n,total,earned}=progress(r);
+      const tile=button('',()=>{area=r.id;list()},'pin-tile'+(earned?' earned':''));
+      tile.append(fieldPin(r.id),el('strong','',r.name),el('span','',earned?'획득 완료':n+' / '+total));
+      content.append(tile);
+    }
+    content.append(button('전체 사진 보기',open,'book-wide'));
+  }
+  function award(r,example=false){
+    const {total}=progress(r),complete=!example&&book.size===all.length;
+    begin(example?'배지 미리 보기':complete?'아홉 곳 탐험 완료!':'새 배지 획득!','pin-award');
+    const spotlight=el('div','spotlight');
+    spotlight.append(fieldPin(r.id));
+    for(let i=0;i<16;i++){
+      const star=el('i',''),a=i*Math.PI/8;
+      star.style.setProperty('--x',Math.round(Math.cos(a)*110)+'px');
+      star.style.setProperty('--y',Math.round(Math.sin(a)*80)+'px');
+      star.style.animationDelay=(.28+i%3*.1)+'s';
+      spotlight.append(star);
+    }
+    content.append(spotlight,el('h3','',r.name+' 탐험 배지'),
+      el('p','',example?r.name+' 동물 '+total+'종을 기록하면 받을 수 있어.':
+        complete?'배지 9개와 동물 사진 62종을 모두 모았어!':r.name+' 동물 '+total+'종을 모두 기록했어!'),
+      button('배지 모음 보기',shelf,'book-wide'));
+  }
   function list(first=null){
     const example=page===samples,entries=M.filter(page,first?'':area);
     begin(first?'비교할 동물 고르기':example?'수첩 예시':'내 수첩 · '+book.size+'종','book-grid');
@@ -82,7 +160,9 @@ function fieldAlbum(options){
       }
       region.value=area;
       region.onchange=()=>{area=region.value;list();$('prints').querySelector('select').focus()};
-      content.append(region);
+      const pins=button('탐험 배지 '+areas.filter(r=>progress(r).earned).length+'/'+areas.length,shelf,'pin-link');
+      pins.prepend(fieldPin(areas.find(r=>r.id===area)?.id||areas[0].id));
+      content.append(pins,region);
     }
     if(!entries.length){
       const p=el('div','empty-note');p.append(pondIcon('lens'),
@@ -159,8 +239,9 @@ function fieldAlbum(options){
     print.getContext('2d').drawImage(photo,0,0);
     print.setAttribute('aria-label',label);print.setAttribute('role','img');
     M.record(book,item,label,print,night);
+    if(progress(item.r).earned)award(item.r);
   }
   $('closeBook').onclick=()=>dialog.close();
   dialog.onclose=()=>{turn++;page=book;area='';content.replaceChildren()};
-  return {record,open,demo};
+  return {record,open,demo,preview:r=>award(r,true)};
 }

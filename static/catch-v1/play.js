@@ -199,6 +199,7 @@
       master=gold=false;
       showMap(areas.find(r=>r.id===p.get('a'))||areas[0]);
       if(p.get('album')==='fox')trail.demo();
+      else if(p.get('album')==='badge')trail.preview(areas.find(r=>r.id===p.get('a'))||areas[0]);
       return;
     }
     trail.leave();
