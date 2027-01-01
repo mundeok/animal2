@@ -63,7 +63,7 @@
 
     /* ---------- Particles: one low resolution canvas over the map ---------- */
     const cv = $('map-fx'), g = cv.getContext('2d'), PX = 3;
-    let bits = [], ambient = [], raf = 0, last = 0, camera = [0, 0];
+    let ambient = [], raf = 0, last = 0, camera = [0, 0];
     const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
     function ambientKind() {
         const night = isNightTime(), wet = currentWeather === 'rain', windy = currentWeather === 'windy';
@@ -86,10 +86,6 @@
         ambient = kind ? Array.from({ length: calm ? Math.ceil(kind.n / 4) : kind.n }, () => ({ x: rnd(0, cv.width), y: rnd(0, cv.height), p: rnd(0, 6.3), k: rnd(.6, 1.3), c: pick(kind.c) })) : [];
         camera = [view.camX, view.camY];
     }
-    // Small bursts at the explorer's feet and similar one-off effects, in map tiles.
-    function burst(x, y, colors, n, power = 1) {
-        for (let i = 0; i < n; i++) bits.push({ x, y, vx: rnd(-1.6, 1.6) * power, vy: rnd(-2.6, -.6) * power, life: rnd(.25, .5), c: pick(colors) });
-    }
     function frame(now) {
         raf = requestAnimationFrame(frame);
         if (!cv.offsetParent) { last = now; return; }
@@ -111,12 +107,6 @@
             else g.fillRect(x, y, kind.wide || s, s);
         }
         g.globalAlpha = 1;
-        bits = bits.filter(b => (b.life -= dt) > 0);
-        for (const b of bits) {
-            b.vy += 9 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
-            g.fillStyle = b.c;
-            g.fillRect(Math.round((b.x - view.camX) * u), Math.round((b.y - view.camY) * u), 2, 2);
-        }
     }
     raf = requestAnimationFrame(frame);
     wrap('applyWeatherVisual', f => function () { f(); resetFx(); });
@@ -138,11 +128,9 @@
         shownMap = e.detail;
         GameAudio.play(e.detail);
     });
-    const GROUND = { garden: ['#9ccf6a', '#6da548'], forest: ['#9cbf58', '#5f8a38'], jungle: ['#6fa84a', '#3f7030'], pond: ['#9cc060', '#6e9440'], desert: ['#f0d29a', '#d8ae6c'], polar: ['#ffffff', '#cfe4f2'], sea: ['#d8bd8c', '#b89a68'], deepsea: ['#d8f6ff', '#9fe0f2'], underground: ['#8f6a4a', '#5f4330'] };
     wrap('check', f => function (t) {
         const water = t === 6 || t === 7 || (mapName === 'sea' && (t === 28 || t === 29));
         GameAudio.sfx(water ? 'splash' : 'step');
-        if (GROUND[mapName]) burst(px + .5, py + .92, water ? ['#d9f4ff', '#8fd0ee'] : GROUND[mapName], [0, 8].includes(t) ? 2 : 6);
         f(t);
     });
     wrap('doMove', f => function (dx, dy) {
@@ -162,11 +150,12 @@
         locked = true; stopAllMovement();
         GameAudio.play(track(args)); GameAudio.sfx('encounter');
         curtain.className = 'close';
-        setTimeout(() => {
+        setTimeout(async () => {
             f(...args);
             if (mapName === 'pond') PondView.stage(field, args[0]);
             if (mapName === 'garden') GardenView.stage(field, curA);
-            if (mapName === 'underground') UndergroundView.stage(field, curA);
+            // Give the painted scene a moment to load, then open the curtain either way.
+            await Promise.race([FieldView.stage(field, curA, { gold: isShinyBattle, rare: isBossEncounter }), new Promise(ok => setTimeout(ok, 900))]);
             curtain.className = 'open';
             setTimeout(() => { curtain.className = ''; }, 420);
         }, 430);
@@ -179,7 +168,7 @@
             document.querySelector('.battle-field').className = 'battle-field ' + (mapName === 'lab' ? 'garden' : mapName);
             if (mapName === 'pond') PondView.stage(field, curA);
             if (mapName === 'lab' || mapName === 'garden') GardenView.stage(field, curA);
-            if (mapName === 'underground') UndergroundView.stage(field, curA);
+            FieldView.stage(field, curA, { intro: false });
             $('msg-box-battle').classList.add('split');
             $('quiz-box').style.display = 'grid';
             $('enemy-hp-panel').style.display = $('player-hp-panel').style.display = 'block';
@@ -209,7 +198,7 @@
         GameAudio.sfx(right ? 'correct' : 'wrong');
         if (right) {
             setTimeout(() => GameAudio.sfx('hit'), 120);
-            popText('-' + (before - hp), 'damage'); sparks('hit', 10);
+            popText('-' + (before - hp), 'damage'); sparks('hit', 10); FieldView.hit();
         } else {
             field.classList.remove('recoil'); void field.offsetWidth; field.classList.add('recoil');
         }
@@ -218,7 +207,7 @@
         const works = checkItemEffective(item, curA);
         f(item);
         GameAudio.sfx(works ? 'toss' : 'wrong');
-        if (works) setTimeout(() => GameAudio.sfx('shake'), 1050);
+        if (works) (FieldView.beats() || [1050]).forEach(ms => setTimeout(() => GameAudio.sfx('shake'), ms));
     });
     wrap('res', f => function (won) {
         f(won);

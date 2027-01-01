@@ -31,10 +31,15 @@ assert.deepEqual(['햇살 3-2', ' ABC1 ', '가', '<b>', null].map(R.roomCode), [
 const vm = require('vm'), box = { Image: function () { return {}; }, PondView: { prepareExplorers() {} }, document: { createElement: () => ({ style: {} }) } }; vm.createContext(box);
 for (const f of ['static/world-art.js', 'static/garden-v3/garden.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), box);
 vm.runInContext('this.art = WorldArt; this.gardenLayout = GardenView.layout;', box);
-const near = {};
+const near = {}, painted = JSON.parse(fs.readFileSync(path.join(root, 'static/atlas-v1/layout.json'), 'utf8'));
+// 새 지도와, 그림을 못 불러왔을 때 쓰는 예전 지도에서 모두 확인한다.
 const clear = (area, x, y, who, water) => {
     const map = area === 'garden' ? box.gardenLayout : Function('return ' + html.match(new RegExp(`const ${area} = (\\[[\\s\\S]*?\\]);`))[1])();
     if (area !== 'garden') box.art.prepare(area, map);
+    clearOn(map, area, x, y, who, water);
+    clearOn(painted.find(r => r.id === area).tiles.map(row => [...row].map(c => parseInt(c, 36))), area, x, y, who, water);
+};
+const clearOn = (map, area, x, y, who, water) => {
     const open = (x, y) => { const t = map[y]?.[x]; return t !== undefined && !box.art.isBlocked(t) && ![5, 6, 10, 23, 26].includes(t); };
     if (water) return assert(map[y][x] === 6 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => open(x + dx, y + dy)), `${area}: ${who} at ${x},${y} must float beside walkable ground`);
     for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) assert(open(x + dx, y + dy), `${area}: ${who} at ${x},${y} blocks the way`);

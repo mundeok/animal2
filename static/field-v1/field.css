@@ -1,0 +1,30 @@
+/* Painted habitat maps, registered to the game grid. */
+.field-landscape { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; pointer-events: none; }
+.field-ladder { z-index: 1; background: url('../world-gpt-v1/dry-prop-2-1.png') center / 90% 90% no-repeat; }
+#field-marker { position: absolute; z-index: 28; left: var(--px); top: calc(var(--py) - var(--tile) * 1.52); width: calc(var(--tile) * .46); height: calc(var(--tile) * .34);
+    margin-left: calc(var(--tile) * -.23); background: #173835; clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; }
+#field-marker::after { content: ''; position: absolute; inset: 14% 20% 26%; background: #ffe381; clip-path: inherit; }
+#field-marker[hidden] { display: none; }
+#player[data-behind="face"] > :is(#player-inner, #field-trail), #player[data-behind="face"]::before { visibility: hidden; }
+
+/* Walking */
+#player-inner { transform: translateY(calc(var(--tile) * var(--bob, 0))); }
+#field-trail { position: absolute; left: -150%; bottom: 0; width: calc(var(--tile) * 4); height: calc(var(--tile) * 4); margin-bottom: calc(var(--tile) * -1.44); pointer-events: none; }
+#field-sub { display: none; }
+#player[data-ride="sub"] #player-inner, #player[data-ride="sub"]::before { display: none; }
+#player[data-ride="sub"] #field-sub { display: block; position: absolute; left: -36%; bottom: -2%; width: calc(var(--tile) * 1.72); height: calc(var(--tile) * 1.147);
+    transform: translateY(calc(var(--tile) * var(--bob, 0))) scaleX(var(--flip, 1)); }
+
+/* Encounters. The canvas draws the scene, the explorer, the animal and the tools. */
+#field-scene { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.field-live > #field-scene { display: block; }
+.field-live::before, .field-live::after, .field-live .sprite-player, .field-live .shiny-star, .field-live .ball-throw { display: none !important; }
+.field-live .sprite-enemy { background: none !important; filter: none !important; animation: none !important; transform: none !important; z-index: 3; }
+.field-live .pop-text { right: auto !important; left: var(--field-x) !important; bottom: auto !important; top: calc(var(--field-top) - 10%) !important; }
+.field-tool { display: inline-flex; vertical-align: middle; margin-right: 6px; }
+@media (orientation: portrait) {
+    .field-live :is(.enemy-status, .player-status) { width: 52%; padding: 7px 8px; }
+    .field-live .enemy-status { left: 10px; top: 10px; }
+    .field-live .player-status { right: 10px; bottom: 10px; }
+    .field-live #boss-indicator { top: 12px; left: auto; right: 10px; transform: none; font-size: 12px; padding: 6px 8px; }
+}

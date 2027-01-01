@@ -597,8 +597,12 @@
     <script src="static/pond-v1/pond.js"></script>
     <link rel="stylesheet" href="static/garden-v3/garden.css">
     <script src="static/garden-v3/garden.js"></script>
-    <link rel="stylesheet" href="static/underground-v1/underground.css">
-    <script src="static/underground-v1/underground.js"></script>
+    <link rel="stylesheet" href="static/field-v1/field.css">
+    <script src="static/atlas-v1/engine.js"></script>
+    <script src="static/atlas-v1/art.js"></script>
+    <script src="static/catch-v1/effects.js"></script>
+    <script src="static/field-v1/layout.js"></script>
+    <script src="static/field-v1/field.js"></script>
     <link rel="stylesheet" href="static/team-battle/team-battle.css">
     <!-- Firebase SDK -->
     <script type="module">
@@ -1399,7 +1403,6 @@
         let isMoving = false;            // 이동 애니메이션 진행 중 여부
         let heldDir = null;              // 현재 누르고 있는 방향
         const TILE_MOVE_MS = 180;
-        let nextFoot = 0;
         const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
         let playerName = "탐험가"; 
         let isTutorialDone = false;  
@@ -1893,6 +1896,7 @@
                         if (mapLookup[sData.mapName]) {
                             mapName = sData.mapName;
                             curMap  = mapLookup[sData.mapName];
+                            FieldView.preload(mapName);
                             px = sData.px ?? 7;
                             py = sData.py ?? 12;
                             charDir = [0, 1, 2, 3].includes(sData.charDir) ? sData.charDir : 0;
@@ -2093,12 +2097,13 @@
             el.className = 'map-scenery';
             el.style.cssText = `left:${prop.left/mapWidth*100}%;top:${prop.top/mapHeight*100}%;width:${prop.w/mapWidth*100}%;height:${prop.h/mapHeight*100}%;background-image:url('${prop.image}');z-index:16`;
             if(prop.rotation) el.style.transform=`rotate(${prop.rotation}deg)`;
+            if(prop.style) Object.assign(el.style, prop.style);
             return el;
         }
 
         // 화면 크기에 맞춘 시야: 짧은 변에 9칸, 긴 변은 화면이 허락하는 만큼 넓게 보인다.
         const view = { tile: 48, w: 9, h: 9, camX: 0, camY: 0 };
-        let _fgNodes = [], _undergroundPainted = false;
+        let _fgNodes = [], _fieldPainted = false;
         function measureView() {
             const screen = document.getElementById('map-bg');
             const W = screen.clientWidth, H = screen.clientHeight;
@@ -2126,8 +2131,9 @@
             const x = Math.round(visualX * tile) - cx, y = Math.round(visualY * tile) - cy;
             p.style.left = x + 'px';
             p.style.top  = y + 'px';
-            if (mapName === 'pond' || mapName === 'garden' && garden.painted || mapName === 'underground' && _undergroundPainted) PondView.footing(p, curMap, visualX, visualY);
+            if (mapName === 'pond' || mapName === 'garden' && garden.painted || _fieldPainted) PondView.footing(p, curMap, visualX, visualY);
             else if (p.dataset.pondFoot) delete p.dataset.pondFoot;
+            FieldView.place(mapName, curMap, visualX, visualY);
             const screen = document.getElementById('map-bg');
             screen.style.setProperty('--px', x + tile / 2 + 'px');
             screen.style.setProperty('--py', y + tile / 2 + 'px');
@@ -2340,6 +2346,7 @@
                 prepareGardenLandscape();
                 [px, py] = GardenView.safePosition(garden, px, py);
             }
+            FieldView.prepare(mapName, curMap);
             const worldTheme = WorldArt.themes[mapName];
             if(worldTheme) [px,py]=WorldArt.safePosition(curMap,px,py,animalDB['개구리'].isCaught,mapName);
             grid.innerHTML = '';
@@ -2353,10 +2360,10 @@
             document.getElementById('map-bg').style.backgroundColor = worldTheme?.color || bgMap[mapName];
             const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree', 'tile-cabinet', 'tile-sea-rock-1', 'tile-sea-rock-2', 'tile-sea-rock-3', 'tile-sea-foam-rock', 'tile-sea-pier-end', 'tile-sea-boat', 'tile-sea-shell', 'tile-sea-starfish', 'tile-sea-seaweed', 'tile-sea-crab-hole'];
             _mapScenery = [];
-            const paintedPond = mapName === 'pond' && PondView.paint(grid, curMap);
+            _fieldPainted = FieldView.paint(grid, mapName, curMap);
+            const paintedPond = !_fieldPainted && mapName === 'pond' && PondView.paint(grid, curMap);
             const paintedGarden = mapName === 'garden' && GardenView.paint(grid, garden);
-            _undergroundPainted = mapName === 'underground' && UndergroundView.paint(grid, underground);
-            if (!paintedPond && !paintedGarden && !_undergroundPainted) for (let y = 0; y < MAP_H; y++) {
+            if (!paintedPond && !paintedGarden && !_fieldPainted) for (let y = 0; y < MAP_H; y++) {
                 for (let x = 0; x < MAP_W; x++) {
                     const t = curMap[y][x];
                     // t===5는 lab 이외 맵에서 "이전 맵으로" 포탈 → 포탈 이미지로 표시
@@ -2414,11 +2421,12 @@
                     grid.appendChild(d);
                 }
             }
-            if (paintedGarden) _mapScenery = GardenView.props;
+            if (_fieldPainted) _mapScenery = FieldView.scenery(mapName);
+            else if (paintedGarden) _mapScenery = GardenView.props;
             else if (mapName === 'garden') appendGardenScenery(grid, MAP_W, MAP_H);
             if (mapName === 'lab') appendLabScenery(grid, MAP_W, MAP_H);
-            if (worldTheme && !paintedPond && !_undergroundPainted) WorldArt.appendGround(grid,mapName,curMap);
-            if (worldTheme && !paintedPond && !_undergroundPainted) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
+            if (worldTheme && !paintedPond && !_fieldPainted) WorldArt.appendGround(grid,mapName,curMap);
+            if (worldTheme && !paintedPond && !_fieldPainted) appendSceneryProps(WorldArt.scenery(mapName,curMap),grid,MAP_W,MAP_H);
             TeamBattle.placeRival(grid, MAP_W, MAP_H);
             visualX = px; visualY = py;   // ★ 맵 전환 시 시각 위치 스냅
             buildForeground(MAP_W, MAP_H);
@@ -2483,13 +2491,11 @@
             isMoving = true;
             const startX = visualX, startY = visualY;
             let startTime = carried;
-            const stride = nextFoot ? [0, 3, 4, 3, 0] : [0, 1, 2, 1, 0];
-            nextFoot = 1 - nextFoot;
 
             function animStep(now) {
                 if (startTime === null) startTime = now;
                 const ratio = Math.min((now - startTime) / TILE_MOVE_MS, 1);
-                const f = reducedMotion?.matches ? 0 : stride[Math.round(ratio * 4)];
+                const f = reducedMotion?.matches ? 0 : FieldView.step(ratio, charDir, t);
                 if (f !== charFrame) setPlayerFrame(f, charDir);
                 // 보간 이동
                 visualX = startX + dx * ratio;
@@ -2502,11 +2508,12 @@
                     px = nx; py = ny;
                     visualX = nx; visualY = ny;
                     isMoving = false;
+                    FieldView.stepped();
                     updateVisualPos();
                     check(WorldArt.encounterTile(mapName,curMap,nx,ny));
                     // 방향 유지 중이면 즉시 다음 칸 이동
                     if (heldDir && !locked) { doMove.carry = startTime + TILE_MOVE_MS; dpadMove(heldDir); }
-                    if (!isMoving) setPlayerFrame(0, charDir);
+                    if (!isMoving) { setPlayerFrame(0, charDir); FieldView.rest(); }
                 }
             }
             requestAnimationFrame(animStep);
@@ -3277,6 +3284,7 @@
                 const effective = checkItemEffective(item, curA);
                 const hint = effective ? ' ✅' : ' ❌';
                 d.innerText = `${idx + 1}. ${item} (${inventory[item]})${hint}`;
+                const picture = FieldView.icon(item); picture.classList.add('field-tool'); d.prepend(picture);
                 if (inventory[item] > 0) {
                     d._touchFn = () => useItem(item);
                     d.onclick = (event) => { event.stopPropagation(); runBattleSelect(d); };
@@ -3322,6 +3330,8 @@
             const throwVerb = itemName === '낚싯대' ? '드리웠다!' : itemName === '물고기 떡밥' ? '던졌다!' : itemName === '특제 영양식' ? '내밀었다!' : '던졌다!';
             document.getElementById('battle-text').innerText = `${itemName} ${throwVerb}`;
 
+            // 그림 장면이 준비됐으면 도구와 동물의 움직임은 FieldView가 그린다. 확률과 판정 시점은 아래 그대로다.
+            FieldView.toss(itemName);
             // 볼 던지기 애니메이션
             const field = document.querySelector('.battle-field');
             const ball = document.createElement('div');
@@ -3355,8 +3365,9 @@
 
                 setTimeout(() => {
                     if (Math.random() < catchRate) {
-                        res(true); 
+                        setTimeout(() => res(true), FieldView.outcome(true));
                     } else {
+                        FieldView.outcome(false);
                         document.getElementById('battle-text').innerText = "앗! 아깝다!\n동물이 도망쳐 버렸다!";
                         if (enemySprite) enemySprite.style.opacity = "0";
 
@@ -3443,6 +3454,7 @@
             comboCount = 0;
             const _ceE = document.getElementById('combo-display'); if (_ceE) { _ceE.textContent=''; _ceE.classList.add('combo-hidden'); }
             clearBattleRuntimeState();
+            FieldView.leave();
             document.getElementById('battle-view').style.display = 'none';
             document.getElementById('map-view').style.display = 'grid';
             locked = false; draw(); updateMapProgress();

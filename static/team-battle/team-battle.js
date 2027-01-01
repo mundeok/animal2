@@ -12,8 +12,8 @@ const TeamBattle = (() => {
     };
     // 지도마다 기다리는 라이벌과 자리. 둘레 여덟 칸이 비어 있어 길을 막지 않는 자리만 쓴다 (tools/check-team-battle.cjs).
     const SPOTS = {
-        garden: ['minsu', 10, 3], underground: ['sujin', 10, 8], pond: ['sujin', 10, 2], desert: ['minsu', 10, 6], polar: ['sujin', 10, 6],
-        sea: ['minsu', 12, 5], deepsea: ['sujin', 9, 5], jungle: ['minsu', 8, 6], forest: ['sujin', 8, 6]
+        garden: ['minsu', 10, 3], underground: ['sujin', 10, 8], pond: ['sujin', 10, 2], desert: ['minsu', 12, 4], polar: ['sujin', 10, 8],
+        sea: ['minsu', 11, 5], deepsea: ['sujin', 9, 5], jungle: ['minsu', 8, 6], forest: ['sujin', 8, 6]
     };
     const FACES_RIGHT = new Set(['카멜레온', '흰수염고래', '낙타', '고릴라', '황쏘가리', '일각고래', '앵무새', '돌고래', '설표범', '수마트라 호랑이', '장수하늘소', '맹꽁이']);
     const FLOATS = new Set(['배추흰나비', '벌', '잠자리', '앵무새', '해파리']);

@@ -113,7 +113,7 @@ const GardenView = (() => {
         place(field, actors[/민수|수진/.exec(subject)?.[0] || subject] || other);
     }
 
-    // Puts one actor's feet and shadow on the painted ground. Also used by UndergroundView.
+    // Puts one actor's feet and shadow on the painted ground.
     function place(field, a) {
         PondView.prepareExplorers();
         const [left, top, w, h] = a.box;
