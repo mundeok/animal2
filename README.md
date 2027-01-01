@@ -12,6 +12,14 @@ GPT는 작업 전에 [Claude의 최신 검수 목록](https://raw.githubusercont
 
 [이번 수정과 재현 주소](./tools/atlas-v1/README.md) · [바다 동물별 비교](./tools/pond-encounter-v1/README.md)
 
+## 62종 포획 체험
+
+[아홉 지역의 동물 만나기](https://gpt-art.animal2.pages.dev/tools/animal-catch) · [검수 방법](./tools/catch-v1/README.md)
+
+[황금 배추흰나비](https://gpt-art.animal2.pages.dev/tools/animal-catch#a=garden&i=1&gold=1) · [붕어](https://gpt-art.animal2.pages.dev/tools/animal-catch#a=pond&i=3) · [흰수염고래](https://gpt-art.animal2.pages.dev/tools/animal-catch#a=sea&i=6) · [사막여우](https://gpt-art.animal2.pages.dev/tools/animal-catch#a=desert&i=0)
+
+동물을 고르고 왼쪽 위 도구를 눌러 도전해 보세요. 아래 두 버튼은 원하는 결말을 바로 보여 줍니다. 지도에서도 ‘동물 만나기’를 열어 선택한 동물의 ‘포획 체험’으로 이동할 수 있습니다.
+
 ## 연못에서 만난 개구리
 
 [성공](https://gpt-art.animal2.pages.dev/tools/pond-encounter#catch) · [탈출](https://gpt-art.animal2.pages.dev/tools/pond-encounter#escape) · [황금 개구리 성공](https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-catch) · [황금 개구리 탈출](https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-escape)

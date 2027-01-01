@@ -6,16 +6,7 @@ const pondNet=(()=>{
     const beats=[720,1200,gold?2010:1680];
     return {beats,reveal:beats[2]+430};
   }
-  // Logical pond coordinates, 384 x 256. All the mesh strands attach to the moving rim.
-  function draw(g,sprite,at,state){
-    const {gold,success,beats,reveal,x,y,w,h}=state;
-    const result=at-reveal,free=!success&&result>=0;
-    const fall=clamp(at/485),land=clamp((at-485)/190);
-    const waterX=207,waterY=132;
-    const flight=free?clamp((result-90)/460):0,swim=free?clamp((result-550)/510):0;
-    const celebrate=success?clamp(result/565):0;
-    const focus=ease(clamp((at-210)/510))*(1-ease(clamp((result-45)/(free?640:490))));
-    g.clearRect(0,0,384,256);
+  function brush(g){
     function ellipse(x,y,rx,ry,fill,stroke,width=1){
       g.beginPath();g.ellipse(x,y,rx,ry,0,0,2*pi);
       if(fill){g.fillStyle=fill;g.fill()}
@@ -25,6 +16,60 @@ const pondNet=(()=>{
       g.beginPath();g.moveTo(...points[0]);for(let j=1;j<points.length;j++)g.lineTo(...points[j]);
       g.strokeStyle=color;g.lineWidth=width;g.stroke();
     }
+    return {ellipse,line};
+  }
+  // Logical pond coordinates, 384 x 256. All the mesh strands attach to the moving rim.
+  function hoop(g,front,{nx,ny,angle,fall,swim,radius,crown,lean,master}){
+
+      const {ellipse,line}=brush(g);
+      g.save();g.translate(nx,ny);g.rotate(angle);
+      const size=.52+.48*fall;g.scale(size,size);
+      g.globalAlpha=1-.92*swim;
+      const wood='#994b23',ink='#283931',shine=master?'#ffffb5':'#ffdf8e';
+      if(!front){
+        ellipse(0,0,radius,6,'#14463725',ink,4);
+        ellipse(0,0,radius,6,null,'#e3a14b',2);
+        g.restore();return;
+      }
+      g.beginPath();g.moveTo(-radius,0);
+      g.bezierCurveTo(-radius+1,crown*.5,-radius*.72+lean,crown,lean,crown);
+      g.bezierCurveTo(radius*.72+lean,crown,radius-1,crown*.5,radius,0);
+      g.ellipse(0,0,radius,6,0,0,pi);g.closePath();
+      g.fillStyle=master?'#ffd32536':'#55d5bb26';g.fill();g.lineWidth=3;g.strokeStyle=ink;g.stroke();
+      g.lineWidth=1.5;g.strokeStyle=master?'#ffe16b':'#dcffdc';g.stroke();
+      g.save();g.clip();
+      // Crossing cords gather at the top and fan out as they meet the ground.
+      for(const d of [-1,1])for(let j=-9;j<=9;j++){
+        g.beginPath();g.moveTo(j*9+lean,crown-4);
+        g.quadraticCurveTo(j*10+lean+d*10,crown*.52,j*12+d*52,8);
+        g.lineWidth=1.9;g.strokeStyle='#15454383';g.stroke();
+        g.lineWidth=.86;g.strokeStyle='#eeffe6ce';g.stroke();
+      }
+      g.restore();
+      for(const [color,width,up] of [[ink,5,0],[wood,3,0],[shine,1.5,-1]]){
+        g.beginPath();g.ellipse(0,up,radius,6,0,0,pi);g.strokeStyle=color;g.lineWidth=width;g.stroke();
+      }
+      // Bamboo handle, wrapped grip, and the two red ties at the socket.
+      const tx=-radius*.8,ty=4;
+      g.save();g.translate(tx,ty);g.rotate(-.56);
+      for(const [color,width,up] of [[ink,8,0],['#a75322',5.5,0],['#f0a747',3,-1],[shine,1,-2]])
+        line([[1,up],[-73,up]],color,width);
+      line([[-55,0],[-74,0]],ink,10);line([[-55,0],[-74,0]],'#37746b',6.6);
+      for(let k=0;k<4;k++)line([[-57-4*k,-2],[-59-4*k,2]],'#83c9a7',1.5);
+      g.fillStyle='#3e2c1f';g.fillRect(-8,-5,12,10);g.fillStyle='#e55e37';g.fillRect(-7,-4,10,8);
+      g.fillStyle='#ffbd6c';g.fillRect(-6,-3,8,2);g.fillRect(-4,-4,1,8);g.restore();
+      g.restore();
+    }
+  function draw(g,sprite,at,state){
+    const {gold,success,beats,reveal,x,y,w,h}=state;
+    const result=at-reveal,free=!success&&result>=0;
+    const fall=clamp(at/485),land=clamp((at-485)/190);
+    const waterX=207,waterY=132;
+    const flight=free?clamp((result-90)/460):0,swim=free?clamp((result-550)/510):0;
+    const celebrate=success?clamp(result/565):0;
+    const focus=ease(clamp((at-210)/510))*(1-ease(clamp((result-45)/(free?640:490))));
+    g.clearRect(0,0,384,256);
+    const {ellipse,line}=brush(g);
     function star(cx,cy,r){
       const u=Math.max(1,Math.round(r/3));
       g.fillStyle=gold?'#ffac23':'#ffd557';
@@ -58,45 +103,7 @@ const pondNet=(()=>{
     const fx=x+(waterX-x)*flight+4*swing,fy=y+(waterY-y)*flight*flight-4*flight*(1-flight)*17-rock*3;
     if(flight<1)ellipse(fx,y+(waterY-y)*flight,w*.38*(1-flight*.55),3.7,'#1c3c2585');
     if(fall>.8)ellipse(x+lift*31,y+1,radius,6,'#1e331934');
-    function net(front){
-      g.save();g.translate(nx,ny);g.rotate(angle);
-      const size=.52+.48*fall;g.scale(size,size);
-      g.globalAlpha=1-.92*swim;
-      const wood='#994b23',ink='#283931',shine='#ffdf8e';
-      if(!front){
-        ellipse(0,0,radius,6,'#14463725',ink,4);
-        ellipse(0,0,radius,6,null,'#e3a14b',2);
-        g.restore();return;
-      }
-      g.beginPath();g.moveTo(-radius,0);
-      g.bezierCurveTo(-radius+1,crown*.5,-radius*.72+lean,crown,lean,crown);
-      g.bezierCurveTo(radius*.72+lean,crown,radius-1,crown*.5,radius,0);
-      g.ellipse(0,0,radius,6,0,0,pi);g.closePath();
-      g.fillStyle='#55d5bb26';g.fill();g.lineWidth=3;g.strokeStyle=ink;g.stroke();
-      g.lineWidth=1.5;g.strokeStyle='#dcffdc';g.stroke();
-      g.save();g.clip();
-      // Crossing cords gather at the top and fan out as they meet the ground.
-      for(const d of [-1,1])for(let j=-9;j<=9;j++){
-        g.beginPath();g.moveTo(j*9+lean,crown-4);
-        g.quadraticCurveTo(j*10+lean+d*10,crown*.52,j*12+d*52,8);
-        g.lineWidth=1.9;g.strokeStyle='#15454383';g.stroke();
-        g.lineWidth=.86;g.strokeStyle='#eeffe6ce';g.stroke();
-      }
-      g.restore();
-      for(const [color,width,up] of [[ink,5,0],[wood,3,0],[shine,1.5,-1]]){
-        g.beginPath();g.ellipse(0,up,radius,6,0,0,pi);g.strokeStyle=color;g.lineWidth=width;g.stroke();
-      }
-      // Bamboo handle, wrapped grip, and the two red ties at the socket.
-      const tx=-radius*.8,ty=4;
-      g.save();g.translate(tx,ty);g.rotate(-.56);
-      for(const [color,width,up] of [[ink,8,0],['#a75322',5.5,0],['#f0a747',3,-1],[shine,1,-2]])
-        line([[1,up],[-73,up]],color,width);
-      line([[-55,0],[-74,0]],ink,10);line([[-55,0],[-74,0]],'#37746b',6.6);
-      for(let k=0;k<4;k++)line([[-57-4*k,-2],[-59-4*k,2]],'#83c9a7',1.5);
-      g.fillStyle='#3e2c1f';g.fillRect(-8,-5,12,10);g.fillStyle='#e55e37';g.fillRect(-7,-4,10,8);
-      g.fillStyle='#ffbd6c';g.fillRect(-6,-3,8,2);g.fillRect(-4,-4,1,8);g.restore();
-      g.restore();
-    }
+    const net=front=>hoop(g,front,{nx,ny,angle,fall,swim,radius,crown,lean});
     net(false);
     if(flight>0&&swim<1)net(true);
     if(flight<1){
@@ -158,18 +165,27 @@ const pondNet=(()=>{
       state.x=(b.left+b.width/2-a.left)*384/a.width;state.y=(b.bottom-a.top)*256/a.height;
       state.w=Math.round(b.width*384/a.width);state.h=Math.round(b.height*256/a.height);
     }
-    const {beats,reveal}=state;
+    stage.classList.add('casting');measure();window.addEventListener('resize',measure);
+    return sequence({gold,success,update,cue,done,
+      paint:at=>land.style.setProperty('--zoom',draw(ctx,sprite,at,state)),
+      cleanup(){
+        stage.classList.remove('casting');land.style.removeProperty('--zoom');
+        window.removeEventListener('resize',measure);
+      }
+    });
+  }
+  function sequence({gold,success,update,cue,done,paint,cleanup=()=>{},tail='water'}){
+    const {beats,reveal}=timing(gold);
     const events=[[0,0,'cast'],[485,0,'land'],...beats.map((at,i)=>[at,i+1,'shake'])];
     if(gold)events.splice(4,0,[beats[1]+350,2,'pause']);
     events.push([reveal,3,success?'win':'hop']);
-    if(!success)events.push([reveal+481,3,'water']);
+    if(!success&&tail)events.push([reveal+481,3,tail]);
     const end=reveal+(success?565:1060);
     let start=null,frame=0,closed=false;
     function cancel(){
       if(closed)return;
       closed=true;cancelAnimationFrame(frame);
-      stage.classList.remove('casting');land.style.removeProperty('--zoom');
-      window.removeEventListener('resize',measure);
+      cleanup();
     }
     function finish(){if(!closed){cancel();done()}}
     function tick(now){
@@ -180,13 +196,12 @@ const pondNet=(()=>{
       let e;
       while(events.length&&events[0][0]<=at)e=events.shift();
       if(e){update(e[1],e[2]);if(e[2]!=='pause')cue(e[2])}
-      land.style.setProperty('--zoom',draw(ctx,sprite,at,state));
+      paint(at);
       frame=requestAnimationFrame(tick);
     }
-    stage.classList.add('casting');measure();window.addEventListener('resize',measure);
     tick(performance.now());
     return {cancel,finish};
   }
-  return {draw,play,timing};
+  return {draw,play,timing,hoop,sequence};
 })();
 if(typeof module!=='undefined')module.exports=pondNet;

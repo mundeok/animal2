@@ -109,7 +109,7 @@ function atlasArt(A,canvas,load){
     if(night){g.fillStyle='rgba(19,35,91,.42)';g.fillRect(0,0,W,H)}
   }
   function scene(r,a,night){return a.scene||(night&&r.scenes.night?'night':Object.keys(r.scenes)[0])}
-  async function encounter(r,a,girl,night){
+  async function encounter(r,a,girl,night,layers=false){
     const key=scene(r,a,night),dive=key==='under'||r.id==='deepsea';
     const [bg,img,hero,hull]=await Promise.all([load(r.scenes[key]),load(a.file),sheet(portraits),dive?load(sub):null]);
     const W=960,H=640,out=canvas(W,H),g=out.getContext('2d');
@@ -127,6 +127,8 @@ function atlasArt(A,canvas,load){
       const wet=!dive&&a.type==='surface';
       const level=({narwhal:.56,shark:.62,bluewhale:.60,piranha:.60})[a.file.split('/').pop().split('.')[0]];
       if(level)b.y=sy-b.h*level;
+      // The capture preview animates the subject independently over the same scene.
+      if(layers)return {base:out,bg,img,b,wet,level,sy,dive,key};
       if(wet||!['swim','branch'].includes(a.type)){
         oval(g,W*u,sy,b.w*(a.type==='rival'?.85:.91),Math.min(b.w*.15,H*.043),a.type==='air'?'#20311b35':'#1b2a245c');
       }
@@ -168,6 +170,6 @@ function atlasArt(A,canvas,load){
     g.drawImage(hero,frame*36,(dir+(girl?4:0))*48,36,48,X-w/2,Y-h*(water?.675:.94),w,h);g.restore();
     depth(g,r.id,X,Y,scene);
   }
-  return {terrain,walkFrame,encounter,scene};
+  return {terrain,walkFrame,encounter,scene,surface,ripple};
 }
 if(typeof module!=='undefined')module.exports=atlasArt;

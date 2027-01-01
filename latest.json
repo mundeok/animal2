@@ -1,43 +1,87 @@
 {
-  "id": "pond-net-v1",
-  "title": "연못 포충망 · 세 번 흔들린 뒤 발견 도장 또는 연못으로 탈출",
+  "id": "animal-catch-v1",
+  "title": "9지역 62종 · 도구별 포획과 탈출, 관찰 수첩",
   "baseBranch": "remaster",
   "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
   "integration": "hold",
   "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
-  "report": "tools/pond-encounter-v1/README.md",
-  "preview": "https://gpt-art.animal2.pages.dev/tools/pond-encounter",
+  "report": "tools/catch-v1/README.md",
+  "preview": "https://gpt-art.animal2.pages.dev/tools/animal-catch",
   "files": [
+    {
+      "path": "tools/animal-catch.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/animal-catch.html"
+    },
+    {
+      "path": "tools/atlas-check.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/atlas-check.html"
+    },
     {
       "path": "tools/pond-encounter.html",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-encounter.html"
     },
     {
-      "path": "static/pond-encounter-v1/pond.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/pond.js"
+      "path": "static/atlas-v1/art.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/art.js"
     },
     {
-      "path": "static/pond-encounter-v1/discovery.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/discovery.js"
+      "path": "static/atlas-v1/atlas.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/atlas.css"
+    },
+    {
+      "path": "static/atlas-v1/atlas.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/atlas-v1/atlas.js"
+    },
+    {
+      "path": "static/catch-v1/catalog.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/catch-v1/catalog.json"
+    },
+    {
+      "path": "static/catch-v1/effects.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/catch-v1/effects.js"
+    },
+    {
+      "path": "static/catch-v1/play.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/catch-v1/play.js"
+    },
+    {
+      "path": "static/catch-v1/screen.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/catch-v1/screen.css"
     },
     {
       "path": "static/pond-encounter-v1/capture.js",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/capture.js"
     },
     {
-      "path": "static/pond-encounter-v1/capture.css",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/capture.css"
+      "path": "static/pond-encounter-v1/discovery.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/discovery.js"
     },
     {
-      "path": "tools/pond-encounter-v1/check-net.cjs",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-encounter-v1/check-net.cjs"
+      "path": "static/pond-encounter-v1/sound.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/pond-encounter-v1/sound.js"
     },
     {
-      "path": "tools/pond-encounter-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/pond-encounter-v1/README.md"
+      "path": "tools/catch-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/catch-v1/README.md"
+    },
+    {
+      "path": "tools/catch-v1/check-render.cjs",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/catch-v1/check-render.cjs"
+    },
+    {
+      "path": "tools/catch-v1/compare.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/catch-v1/compare.html"
+    },
+    {
+      "path": "tools/catch-v1/verify.cjs",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/catch-v1/verify.cjs"
     }
   ],
   "previous": [
+    {
+      "id": "pond-net-v1",
+      "manifest": "tools/pond-encounter-v1/manifest-net.json"
+    },
     {
       "id": "pond-discovery-v1",
       "manifest": "tools/pond-encounter-v1/manifest-discovery.json"
@@ -84,9 +128,9 @@
     }
   ],
   "examples": [
-    "https://gpt-art.animal2.pages.dev/tools/pond-encounter#catch",
-    "https://gpt-art.animal2.pages.dev/tools/pond-encounter#escape",
-    "https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-catch",
-    "https://gpt-art.animal2.pages.dev/tools/pond-encounter#gold-escape"
+    "https://gpt-art.animal2.pages.dev/tools/animal-catch#a=garden&i=1&gold=1",
+    "https://gpt-art.animal2.pages.dev/tools/animal-catch#a=pond&i=3",
+    "https://gpt-art.animal2.pages.dev/tools/animal-catch#a=sea&i=6",
+    "https://gpt-art.animal2.pages.dev/tools/animal-catch#a=desert&i=0"
   ]
 }

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#113832">
+<title>아홉 곳의 탐험 수첩 · 동물의 세계</title>
+<base href="../">
+<link rel="preload" href="static/remaster/font/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/pond-encounter-v1/ui.css">
+<script defer src="static/pond-encounter-v1/icons.js"></script>
+<link rel="stylesheet" href="static/pond-encounter-v1/discovery.css">
+<script defer src="static/pond-encounter-v1/sound.js"></script>
+
+<link rel="stylesheet" href="static/pond-encounter-v1/capture.css">
+<script defer src="static/pond-encounter-v1/capture.js"></script>
+<link rel="stylesheet" href="static/catch-v1/screen.css">
+<script defer src="static/atlas-v1/engine.js"></script>
+<script defer src="static/atlas-v1/art.js"></script>
+<script defer src="static/catch-v1/effects.js"></script>
+<script defer src="static/catch-v1/play.js"></script>
+</head>
+<body>
+<main id="game">
+  <header><h1><i data-art="book"></i>탐험 수첩</h1>
+    <nav aria-label="장면 설정">
+      <button id="gold" aria-pressed="false"><i data-art="star"></i>황금</button>
+      <button id="night" aria-pressed="false">밤</button>
+      <button id="girl" aria-label="탐험가 변경"><i data-art="hat"></i>변경</button>
+    </nav>
+  </header>
+  <div class="console">
+    <div class="picker">
+      <select aria-label="지역" id="area"></select>
+      <button aria-label="이전 동물" id="prior">◀</button>
+      <select aria-label="동물" id="animal"></select>
+      <button aria-label="다음 동물" id="following">▶</button>
+    </div>
+    <section class="stage" id="stage" aria-label="동물과 만나기">
+      <canvas id="habitat" width="960" height="640" role="img" aria-label="탐험 장면"></canvas>
+      <div class="hud wild" id="wild" hidden>
+        <div id="title"></div>
+        <div class="meter">HP<div class="track"><div id="hp"></div></div></div>
+      </div>
+      <div id="loading" role="status">그림을 불러오고 있어.</div>
+      <section id="journal" aria-label="관찰 수첩" hidden>
+        <div class="spread">
+          <div class="leaf photo">
+            <div class="print">
+              <canvas id="photo" width="248" height="190" role="img" aria-label="관찰한 동물"></canvas>
+              <div><i data-art="lotus"></i><span id="site"></span></div>
+            </div>
+          </div>
+          <div class="leaf notes">
+            <div class="tab"></div>
+            <div class="entry"><i data-art="book"></i> 관찰 수첩</div>
+            <strong id="species"></strong>
+            <p id="trait"></p>
+            <div id="stamp"><i data-art="star"></i>발견 완료</div>
+          </div>
+        </div>
+      </section>
+      <div id="error" role="alert" hidden>그림을 불러오지 못했어요. 새로고침해 주세요.</div>
+    </section>
+    <section id="board" aria-label="탐험 메뉴">
+      <div class="paper">
+        <div id="prompt" aria-live="polite" aria-atomic="true">
+          <div class="kicker" id="kicker"></div>
+          <h2 id="line"></h2>
+          <p id="detail"></p>
+        </div>
+      </div>
+      <div id="actions"></div>
+    </section>
+  </div>
+  <footer>
+    <div class="options">
+      <button id="master" aria-pressed="false">마스터 포충망</button>
+      <button id="sound" aria-pressed="false" aria-label="효과음">소리 끔</button>
+      <button id="motion" aria-pressed="true">움직임 켬</button>
+    </div>
+    <p><a id="atlas" href="tools/atlas-check.html">지도 보기</a> · 시연용으로 저장되지 않아요.</p>
+  </footer>
+</main>
+</body>
+</html>

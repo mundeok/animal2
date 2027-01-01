@@ -164,6 +164,16 @@
     for(const [id,on] of Object.entries({meet:mode==='meet',walk:map,pair:duo,boy:!girl,girl,day:!night,night}))press($(id),on);
     for(const [id,name] of [['minsu','민수'],['sujin','수진'],['wild','']])press($(id),panels.every(v=>name?v.r.actors[v.n].name===name:!friend(v.r.actors[v.n])));
     areaButtons.forEach((b,i)=>press(b,p.r===regions[i]));
+    const actor=p.r.actors[p.n];
+    $('try').hidden=mode!=='meet'||friend(actor);
+    if(!$('try').hidden){
+      $('tryCatch').textContent=actor.name+' · 포획 체험';
+      $('tryCatch').onclick=()=>{
+        const url=new URL('tools/animal-catch.html',document.baseURI);
+        url.hash=new URLSearchParams({a:p.r.id,i:p.n,...(girl?{girl:1}:{}),...(night?{night:1}:{})});
+        location.href=url.href;
+      };
+    }
     $('subjects').replaceChildren(...p.r.actors.map((a,i)=>{
       const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>pick(0,i);press(b,i===p.n);if(friend(a))b.className='friend';return b;
     }));

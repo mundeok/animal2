@@ -72,3 +72,5 @@ nav button{font-size:14px;min-height:42px}
 .caption,#hint,#note{font-size:13px}
 }
 @media(max-width:374px){.title img{display:none}.bar select,.bar button,.row button{padding:3px;font-size:12px}.bar .zone{max-width:83px}#areas{grid-template-columns:repeat(3,1fr)}#areas img{aspect-ratio:2.8}}
+
+#try{margin-top:10px}#tryCatch{width:100%;background:#267453;color:#fffcec}
