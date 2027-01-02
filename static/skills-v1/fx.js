@@ -21,7 +21,7 @@ window.skillPixels = function(g,from,to,m,t,crit=false,down=false){
  const X=Math.abs(to[0]-from[0]),Y=to[1]-from[1]
  const x=X*p,y=Y*p
  g.globalAlpha=Math.min(1,(1-q)*4)
- if(q<.52){
+ if(q<.52&&(f!=='ink'||t<55)){
   // Leave the defender readable after contact.
   g.globalAlpha=Math.min(1,(.52-q)*6)
   if(['tongue','feeler','tail','grip'].includes(f)){
@@ -30,7 +30,14 @@ window.skillPixels = function(g,from,to,m,t,crit=false,down=false){
     let a=0,b=0
     const end=p*(1-Math.max(0,q-.18)*2.94)
     for(let i=1;i<=32;i++){
-     let u=end*i/32,l=X*u,h=Y*u+sin(u*3.14)*(j-(n-1)/2)*17+sin(8*u+j)*({tail:29,grip:10,feeler:6,tongue:2}[f])
+     const u=end*i/32,l=X*u,base=Y*u
+     let bend=sin(u*3.14)*(j-(n-1)/2)*17+sin(8*u+j)*({tail:29,grip:10,feeler:6,tongue:2}[f])
+     if(f==='grip'){
+      // Use the space on each side of the curved path, including the tip radius.
+      const center=from[1]+base, room=bend<0?center:g.canvas.height-center
+      bend*=Math.min(1,Math.max(0,room-5)/70)
+     }
+     const h=base+bend
      line(a,b,l,h,dark,n>1?5:9);line(a,b,l,h,j%2?cream:hue,n>1?3:6)
      if(f==='grip'&&i%4===0)box(l,h+2,cream,2)
      a=l;b=h
@@ -57,7 +64,7 @@ window.skillPixels = function(g,from,to,m,t,crit=false,down=false){
  if(t>=0){
   g.globalAlpha=Math.min(1,(1-q)*3)
   g.translate(X,Y)
-  if(q<.34){
+  if(q<.34&&(f!=='ink'||t<90)){
    const r=(crit?42:27)*(1-q*2)
    for(let j=0;j<12;j++){
     let a=j*tau/12
@@ -67,11 +74,15 @@ window.skillPixels = function(g,from,to,m,t,crit=false,down=false){
   }
   if(crit)ring(0,0,18+q*56,gold,1,3)
   if(f==='ink'){
-   for(let j=0;j<20;j++){
-    let a=j*2.4,r=(14+11*(j%4))*Math.min(1,q*5),b=cos(a)*r,d=sin(a)*r*.67+q*19
-    let s=round((j%3+1)*9*(1-q*.65))
+   g.save()
+   g.globalAlpha*=.68
+   for(let j=0;j<16;j++){
+    // Expand around the face, leaving the center visible.
+    const a=j*2.4,r=(32+6*(j%4))*(.82+.18*Math.min(1,q*5)),b=cos(a)*r,d=sin(a)*r*.79+q*9
+    let s=round((j%3+1)*7*(1-q*.65))
     box(b,d,dark,s,s*.65|0);box(b,d,dark,s*.65|0,s);box(b-3,d-4,'#594779',5,3)
    }
+   g.restore()
   }else if(['claw','tiger','kick','sting','bite'].includes(f)){
    for(let j=-1;j<=1;j++)for(let i=0;i<28;i++){
     const a=i-14,b=a*1.45+j*12+q*12

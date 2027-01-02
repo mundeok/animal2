@@ -1,47 +1,58 @@
 {
-  "id": "dex-v1",
-  "title": "탐험 도감 리마스터 · 62종 관찰과 비교",
+  "id": "ceremony-v1",
+  "title": "대장 등장과 배지 수여 18장면 · 도감 3건과 기술 2건 개선",
   "integration": "hold",
   "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
   "sourceBranch": "new-art",
-  "sourceCommit": "a2a97a18fdc55e9fa40df443ef02bf1f708194ff",
-  "report": "static/dex-v1/README.md",
-  "manifest": "static/dex-v1/sample.json",
-  "preview": "https://gpt-art.animal2.pages.dev/tools/dex",
+  "sourceCommit": "3e902a2637dcdc51c9a17d30510d99dab8f53b99",
+  "report": "static/ceremony-v1/README.md",
+  "manifest": "static/ceremony-v1/scenes.json",
+  "preview": "https://gpt-art.animal2.pages.dev/tools/ceremony",
   "previous": {
-    "id": "skills-v1",
-    "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
-    "report": "tools/skills-v1/README.md",
-    "manifest": "static/skills-v1/moves.json",
-    "commit": "a6568970af5244e92d09e8dcad52e6a2da8e0f28",
+    "id": "dex-v1",
+    "preview": "https://gpt-art.animal2.pages.dev/tools/dex",
+    "report": "static/dex-v1/README.md",
+    "manifest": "static/dex-v1/sample.json",
+    "commit": "4896d0809245e0aecec50fba6600d556dd02c96a",
     "previous": {
-      "id": "guardians-v1",
-      "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
-      "report": "static/guardians-v1/README.md",
-      "manifest": "static/guardians-v1/manifest.json",
-      "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
+      "id": "skills-v1",
+      "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
+      "report": "tools/skills-v1/README.md",
+      "manifest": "static/skills-v1/moves.json",
+      "commit": "a6568970af5244e92d09e8dcad52e6a2da8e0f28",
+      "previous": {
+        "id": "guardians-v1",
+        "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
+        "report": "static/guardians-v1/README.md",
+        "manifest": "static/guardians-v1/manifest.json",
+        "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
+      }
     }
   },
   "files": [
     {
-      "path": "static/dex-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/README.md"
+      "path": "static/ceremony-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/README.md"
     },
     {
-      "path": "tools/dex.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/dex.html"
+      "path": "tools/ceremony.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/ceremony.html"
     },
     {
-      "path": "static/dex-v1/dex.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/dex.js"
+      "path": "static/ceremony-v1/show.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/show.css"
+    },
+    {
+      "path": "static/ceremony-v1/scenes.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/scenes.json"
     },
     {
       "path": "static/dex-v1/dex.css",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/dex.css"
     },
     {
-      "path": "static/dex-v1/sample.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/sample.json"
+      "path": "static/skills-v1/fx.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/fx.js"
     }
   ]
 }

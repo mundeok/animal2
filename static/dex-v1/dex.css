@@ -35,3 +35,26 @@ dialog::backdrop{background:#061f1bd9}.bar{position:sticky;top:0;background:var(
  h2{font-size:19px}.heading{gap:6px;margin-bottom:6px}.heading small{font-size:12px}.photo{height:clamp(145px,23vh,210px)}.fact{font-size:14px;padding:7px 0;grid-template-columns:75px 1fr}.fact svg{margin:0}.actions{gap:5px;margin-top:10px}.actions button{font-size:13px}
  dialog{padding:0 10px 12px;font-size:14px}.duo{gap:8px}
 }
+
+/* Keep the marker legible over both the silhouette and the paper. */
+.locked b{
+ text-shadow:-2px -2px #243930,2px -2px #243930,-2px 2px #243930,2px 2px #243930,0 4px #243930;
+}
+/* Only the empty strip above the worm has stray pixels. Fit the clip to the art. */
+.photo:has(img[src$="/worm.png"]),.locked:has(img[src$="/worm.png"]){container-type:size}
+:is(.photo,.locked) img[src$="/worm.png"]{
+ width:min(72cqw,71.89cqh);height:auto;aspect-ratio:162/169;clip-path:inset(4% 0 0);
+ top:54%;bottom:auto;transform:translateY(-50%);
+}
+.card img[src$="/worm.png"]{clip-path:inset(5% 0 0)}
+@media(min-width:731px) and (orientation:portrait) and (min-height:900px){
+ #index,#detail{padding:clamp(15px,2vh,26px)}
+ #detail>.locked,#zoom .photo{height:clamp(300px,35dvh,430px)}
+ #detail .fact{padding:clamp(15px,2dvh,25px) 0;font-size:17px;grid-template-columns:94px 1fr}
+ #detail .heading{margin-bottom:16px}
+ #detail .actions{margin:22px 0 14px}
+ #detail .actions button,.turn button{min-height:50px;font-size:16px}
+ .card{min-height:132px;font-size:15px}
+ .card img{height:75px;width:82px}
+ #detail>.locked{height:57dvh}
+}

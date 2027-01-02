@@ -1,0 +1,146 @@
+{
+  "garden": {
+    "region": "화단",
+    "name": "장수하늘소",
+    "badge": "꽃잎 배지",
+    "portrait": "static/guardians-v1/animals/garden.png",
+    "badgeImage": "static/guardians-v1/badges/garden.png",
+    "background": "static/guardians-v1/backgrounds/garden.webp",
+    "crown": [
+      0.2,
+      0.38,
+      0.15
+    ],
+    "hello": "긴 더듬이로 네 발소리를 듣고 있었지. 화단의 힘을 보여 주마!",
+    "win": "큰턱보다 단단한 마음을 가졌구나. 배지를 받아라!",
+    "protect": "나는 크고 오래된 나무가 있는 숲에서 살아가지. 오래된 숲을 아껴 다오!"
+  },
+  "underground": {
+    "region": "땅속",
+    "name": "맹꽁이",
+    "badge": "흙덩이 배지",
+    "portrait": "static/guardians-v1/animals/underground.png",
+    "badgeImage": "static/guardians-v1/badges/underground.png",
+    "background": "static/guardians-v1/backgrounds/underground.webp",
+    "crown": [
+      0.13,
+      0.13,
+      0.2
+    ],
+    "hello": "맹! 꽁! 흙 속에서 푹 쉬었으니 힘이 넘친다고!",
+    "win": "꽁... 졌다! 너라면 이 배지를 가질 만해.",
+    "protect": "논과 웅덩이가 사라지면 알을 낳을 곳이 없어. 비 온 뒤 생기는 웅덩이도 지켜 줘!"
+  },
+  "pond": {
+    "region": "연못",
+    "name": "황쏘가리",
+    "badge": "물방울 배지",
+    "portrait": "static/guardians-v1/animals/pond.png",
+    "badgeImage": "static/guardians-v1/badges/pond.png",
+    "background": "static/guardians-v1/backgrounds/pond.webp",
+    "crown": [
+      0.17,
+      0.25,
+      0.15
+    ],
+    "hello": "맑은 물에는 내가 있지. 금빛 지느러미를 따라올 수 있겠니?",
+    "win": "물살처럼 시원한 승부였어! 배지를 줄게.",
+    "protect": "나는 나라에서 보호하는 천연기념물이야. 내가 사는 강을 깨끗하게 지켜 줘!"
+  },
+  "desert": {
+    "region": "사막",
+    "name": "설표범",
+    "badge": "모래바람 배지",
+    "portrait": "static/guardians-v1/animals/desert.png",
+    "badgeImage": "static/guardians-v1/badges/desert.png",
+    "background": "static/arena-v1/desert-leader.webp",
+    "crown": [
+      0.165,
+      0.2,
+      0.14
+    ],
+    "hello": "높고 메마른 산에서 내려왔다. 내 걸음을 따라올 수 있겠나?",
+    "win": "절벽도 뛰어넘을 기세로군. 배지는 네 것이다.",
+    "protect": "몰래 하는 사냥과 기후 변화 때문에 살 곳이 줄고 있다. 높은 산의 자연을 지켜 다오."
+  },
+  "polar": {
+    "region": "극지",
+    "name": "일각고래",
+    "badge": "얼음꽃 배지",
+    "portrait": "static/guardians-v1/animals/polar.png",
+    "badgeImage": "static/guardians-v1/badges/polar.png",
+    "background": "static/arena-v1/polar-leader.webp",
+    "crown": [
+      0.34,
+      0.1,
+      0.13
+    ],
+    "hello": "이 긴 엄니는 사실 이빨이란다. 얼음 바다의 힘을 느껴 보렴!",
+    "win": "얼음도 녹일 만큼 뜨거운 승부였어! 배지를 받으렴.",
+    "protect": "얼음이 녹아 배가 많아지면 시끄러워서 먹이를 찾기 힘들단다. 조용한 얼음 바다를 지켜 주렴."
+  },
+  "sea": {
+    "region": "바다",
+    "name": "흰수염고래",
+    "badge": "파도 배지",
+    "portrait": "static/guardians-v1/animals/sea.png",
+    "badgeImage": "static/guardians-v1/badges/sea.png",
+    "background": "static/arena-v1/sea-leader.webp",
+    "crown": [
+      0.19,
+      0.1,
+      0.12
+    ],
+    "hello": "나는 지구에서 가장 큰 동물이란다. 나를 넘을 수 있겠니?",
+    "win": "작은 몸에 바다만 한 용기가 있구나. 배지를 주마.",
+    "protect": "옛날에 사람들이 너무 많이 잡아서 우리 수가 크게 줄었단다. 이제는 마음껏 헤엄치게 지켜 다오."
+  },
+  "deepsea": {
+    "region": "바닷속",
+    "name": "돌고래",
+    "badge": "산호 배지",
+    "portrait": "static/guardians-v1/animals/deepsea.png",
+    "badgeImage": "static/guardians-v1/badges/deepsea.png",
+    "background": "static/arena-v1/deepsea-leader.webp",
+    "crown": [
+      0.16,
+      0.2,
+      0.14
+    ],
+    "hello": "끼릭끼릭! 초음파로 네가 오는 걸 벌써 알았지!",
+    "win": "와, 최고로 신나는 승부였어! 이 배지 가져가!",
+    "protect": "나는 물 밖에서 숨을 쉬어. 그물에 걸리면 올라갈 수 없으니 바다에 그물을 버리지 말아 줘!"
+  },
+  "jungle": {
+    "region": "열대우림",
+    "name": "수마트라 호랑이",
+    "badge": "줄무늬 배지",
+    "portrait": "static/guardians-v1/animals/jungle.png",
+    "badgeImage": "static/guardians-v1/badges/jungle.png",
+    "background": "static/arena-v1/jungle-leader.webp",
+    "crown": [
+      0.125,
+      0.08,
+      0.16
+    ],
+    "hello": "줄무늬 사이로 너를 지켜보고 있었다. 밀림의 왕에게 덤비겠나?",
+    "win": "훌륭하다. 밀림이 너를 인정했다!",
+    "protect": "숲이 농장으로 바뀌고 몰래 하는 사냥도 있어서 우리는 얼마 남지 않았다. 열대우림을 지켜 다오."
+  },
+  "forest": {
+    "region": "숲",
+    "name": "반달가슴곰",
+    "badge": "도토리 배지",
+    "portrait": "static/guardians-v1/animals/forest.png",
+    "badgeImage": "static/guardians-v1/badges/forest.png",
+    "background": "static/arena-v1/forest-leader.webp",
+    "crown": [
+      0.26,
+      0.05,
+      0.28
+    ],
+    "hello": "겨울잠 자기 전에 몸 좀 풀어 볼까? 가슴의 반달을 잘 봐!",
+    "win": "배불리 먹은 것보다 기분 좋은 승부였어. 배지를 줄게!",
+    "protect": "나는 올무라는 덫이 제일 무서워. 산에서 올무를 보면 만지지 말고 어른에게 꼭 알려 줘!"
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../"><title>동물의 세계 · 지역 대장 극장</title>
+<link rel="stylesheet" href="static/ceremony-v1/show.css">
+<style>
+@font-face{font-family:Galmuri;src:url(static/remaster/font/Galmuri11.woff2)}
+@font-face{font-family:Galmuri;font-weight:bold;src:url(static/remaster/font/Galmuri11-Bold.woff2)}
+body{background:#0d2029;margin:0;color:#ffedc0;font:16px Galmuri,sans-serif;height:100dvh;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px}
+button,select{font:bold 14px Galmuri;color:inherit;background:#193b47;border:1px solid #57828a;border-radius:5px;min-height:40px;padding:4px 10px;cursor:pointer}
+button[aria-pressed=true]{background:#ffdc83;color:#162e36}main{position:relative;flex:1;min-height:260px;cursor:pointer}
+@media(max-width:600px){nav{gap:4px}select{width:100%}button{flex:1;padding:3px}}
+@media(max-height:460px){nav{padding:3px}button,select{min-height:33px}}
+</style></head>
+<body>
+<nav><select aria-label="지역 대장"></select><button id="come">등장</button><button id="gift">배지 수여</button><button id="again">다시 보기</button></nav>
+<main><div id="tb-show" aria-live="polite" hidden></div></main>
+<script>
+const select=document.querySelector('select'),box=document.querySelector('#tb-show')
+let scenes,mode='come',seq=0
+function measure(src) {
+    return boxes[src] ||= new Promise(done => {
+        const m = new Image();
+        m.onerror = () => done(null);
+        m.onload = () => {
+            try {
+                const s = 96 / Math.max(m.naturalWidth, m.naturalHeight), c = document.createElement('canvas');
+                const w = c.width = Math.max(1, Math.round(m.naturalWidth * s)), h = c.height = Math.max(1, Math.round(m.naturalHeight * s)), g = c.getContext('2d');
+                g.drawImage(m, 0, 0, w, h);
+                const d = g.getImageData(0, 0, w, h).data; let l = w, r = 0, t = h, b = 0;
+                for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 60) { l = Math.min(l, x); r = Math.max(r, x + 1); t = Math.min(t, y); b = Math.max(b, y + 1); }
+                done(r > l ? { l, t, w: r - l, h: b - t, fw: w, fh: h } : null);
+            } catch (e) { done(null); }
+        };
+        m.src = src;
+    });
+}
+const boxes={}
+async function play(m){
+ const n=++seq,key=select.value,l=scenes[key],gift=m==='gift'
+ mode=m
+ const [b]=await Promise.all([measure(l.portrait),...[l.portrait,l.background,'static/guardians-v1/crown.png',...(gift?[l.badgeImage]:[])].map(src=>{const img=new Image();img.src=src;return img.decode()})])
+ if(n!==seq)return
+ if(!b)throw Error(l.name)
+ const [cx,cy,size]=l.crown
+ box.hidden=true
+ box.dataset.area=key
+ box.className=m
+ box.style.backgroundImage='url('+l.background+')'
+ box.innerHTML=`<div class="tb-hero" style="--ar:${b.w/b.h}"><img src="${l.portrait}" alt="${l.name}" style="width:${100*b.fw/b.w}%;left:${-100*b.l/b.w}%;top:${-100*b.t/b.h}%"><b class="tb-crown" style="background-image:url(static/guardians-v1/crown.png);left:${100*cx}%;bottom:${100*(1-cy)}%;width:${100*size}%"></b></div>
+ ${gift?'<img class="tb-badge got" alt="" src="'+l.badgeImage+'">':''}
+ <div class="tb-title"><small>${gift?l.badge:l.region+'의 대장'}</small><strong>${l.name}</strong></div>
+ <p>“${gift?l.win:l.hello}”${gift?'<br><b>“'+l.protect+'”</b>':''}</p><em>누르면 ${gift?'다음 지역':'배지 수여'} ▶</em>`
+ box.hidden=false
+ for(const k of ['come','gift'])document.getElementById(k).setAttribute('aria-pressed',String(m===k))
+}
+fetch('static/ceremony-v1/scenes.json').then(r=>r.json()).then(data=>{
+ scenes=data
+ for(const [key,l] of Object.entries(data))select.add(new Option(l.region+' · '+l.name,key))
+ select.value='forest'
+ select.onchange=()=>play(mode)
+ document.querySelector('#again').onclick=()=>play(mode)
+ for(const k of ['come','gift'])document.getElementById(k).onclick=()=>play(k)
+ box.onclick=()=>{if(mode==='gift')select.selectedIndex=(select.selectedIndex+1)%select.length;play(mode==='gift'?'come':'gift')}
+ return play('come')
+}).catch(()=>document.querySelector('main').textContent='장면을 불러오지 못했어요. 새로고침해 주세요.')
+</script></body></html>
