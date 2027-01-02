@@ -1578,7 +1578,7 @@
                 const medal = i < 3 ? medals[i] : `${i+1}위`;
                 const tags = [];
                 if (r.allCaught) tags.push('🏅완주');
-                if (r.quizScore > 0) tags.push(`퀴즈 ${r.quizScore}/8`);
+                if (r.quizScore > 0) tags.push(`퀴즈 ${r.quizScore}/9`);
                 if (r.shinyCount > 0) tags.push(`✨×${r.shinyCount}`);
                 return `<div class="rank-row ${medalClass}${meClass}">
                     <div class="rank-num">${medal}</div>
@@ -1770,15 +1770,26 @@
             const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught);
             const data = { pLevel, pExp, maxExp, inventory, earnedBadges, playerName, isTutorialDone, hardMode, reEncounterMode, finalQuizBestScore, shinyDB,
                            mapName, px, py, charDir, playerChar, explorerId: playerChar }; // ★ 맵 위치, 주인공 저장
-            localStorage.setItem('beastGame_animals', JSON.stringify(caught));
-            localStorage.setItem('beastGame_player', JSON.stringify(data));
+            try {
+                localStorage.setItem('beastGame_animals', JSON.stringify(caught));
+                localStorage.setItem('beastGame_player', JSON.stringify(data));
+            } catch (e) { console.warn('저장하지 못했습니다.', e); }   // 저장이 막힌 기기에서도 놀이는 멈추지 않는다
             updateRanking();
         }
         function loadGame() {
+            // 한쪽을 읽지 못해도 기록을 지우지 않는다. 읽은 쪽은 그대로 쓰고, 못 읽은 글은 _broken 이름으로 남겨 둔다.
+            const read = key => {
+                const raw = localStorage.getItem(key);
+                try { return JSON.parse(raw); } catch (e) {
+                    console.warn('저장을 읽지 못했습니다.', key, e);
+                    try { localStorage.setItem(key + '_broken', raw); } catch (_) {}
+                    return null;
+                }
+            };
             try {
-                const sAnimals = JSON.parse(localStorage.getItem('beastGame_animals'));
-                const sData = JSON.parse(localStorage.getItem('beastGame_player'));
-                if (sAnimals) sAnimals.forEach(k => { if (animalDB[k]) animalDB[k].isCaught = true; });
+                const sAnimals = read('beastGame_animals');
+                const sData = read('beastGame_player');
+                if (Array.isArray(sAnimals)) sAnimals.forEach(k => { if (animalDB[k]) animalDB[k].isCaught = true; });
                 if (sData) {
                     pLevel = sData.pLevel || 1; pExp = sData.pExp || 0; maxExp = sData.maxExp || 100;
                     // 인벤토리: 키 순서 보장 + 낚싯대 없는 구세이브 마이그레이션
@@ -1810,7 +1821,7 @@
                         }
                     }
                 }
-            } catch (e) { localStorage.clear(); }
+            } catch (e) { console.warn('저장을 이어 오지 못했습니다.', e); }
         }
 
         function resetGame() {
@@ -3036,6 +3047,7 @@
                 box.appendChild(d);
             });
 
+            box.classList.toggle('many', box.children.length > 3);
             if (hardMode) startQuizTimer();
         }
 
@@ -3090,7 +3102,7 @@
                     if (stg >= currentBattleQuizzes.length) {
                         if (isReviewBattle) {
                             hp = 0; updateHpBar(enemyHpBar, hp);
-                            document.getElementById('battle-text').innerText = "완벽하다! 4문제 전부 맞혔다!";
+                            document.getElementById('battle-text').innerText = `완벽하다! ${totalQuizzes}문제 전부 맞혔다!`;
                             setTimeout(() => reviewVictory(), 800);
                             return;
                         }
@@ -3204,6 +3216,8 @@
             backBtn._touchFn = () => resetBattleMenu();
             backBtn.onclick = (event) => { event.stopPropagation(); runBattleSelect(backBtn); };
             box.appendChild(backBtn);
+            // 칸이 네 개 이상이면 두 줄로 놓는다. 선택지를 누르면 바로 골라져서 밀어 내려 볼 수 없기 때문이다.
+            box.classList.add('many');
         }
 
         function useItem(itemName) {
@@ -3613,6 +3627,7 @@
                 reEncounterMode = true;
                 finalQuizBestScore = 0;
                 shinyDB = {}; // ★ 새 게임 시 색다른 표본 기록 초기화
+                completedQuests = new Set(); questProgress = {};   // 앞 학생의 퀘스트가 새 학생에게 이어지지 않게 한다
                 const _hBtn = document.getElementById('hard-mode-btn');
                 if (_hBtn) { _hBtn.classList.remove('active'); _hBtn.innerText = '🔬 박사'; }
                 const _rBtn = document.getElementById('reenc-btn');

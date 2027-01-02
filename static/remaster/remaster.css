@@ -231,3 +231,15 @@ body { background: var(--ink); }
 .character-option:hover, .character-option:focus-visible, .character-option.current { outline: 4px solid var(--sun-d); }
 .character-option:active { transform: translateY(2px); }
 #change-character-btn { width: 100%; margin-top: 12px; padding: 10px 18px; border: 0; border-radius: 4px; background: var(--leaf-d); color: #fff; font-size: clamp(13px, 2.8vmin, 17px); font-weight: 700; cursor: pointer; }
+
+/* Every choice must be visible at once: a touch on a choice picks it, so the box cannot be scrolled by hand. */
+.quiz-box { grid-auto-rows: minmax(0, 1fr); }
+.quiz-box.many { grid-template-columns: 1fr 1fr; gap: 8px; flex: 1.7; }
+.quiz-box.many .menu-item::before { display: none; }
+.quiz-box.many .menu-item { min-width: 0; padding: 2px 10px 6px; line-height: 1.2; font-size: clamp(13px, 2.1vmin, 18px); }
+.quiz-box .field-tool { flex: none; }
+@media (max-width: 760px) and (orientation: portrait) {
+    .quiz-box { gap: 7px; flex: 1.3; }
+    .quiz-box.many { gap: 6px; flex: 2; }
+    .quiz-box .menu-item { padding: 2px 10px 6px; line-height: 1.2; }
+}
