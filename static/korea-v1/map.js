@@ -28,8 +28,8 @@ const KoreaMap = (() => {
         const id = idOf(names[at]), list = id ? Korea.regions[id].animals : [], go = $('#korea-go');
         $('h3').textContent = names[at];
         $('#korea-quest').textContent = Korea.PLACES[names[at]][4];
-        $('#korea-animals').textContent = id ? `만난 동물 ${list.filter(k => animalDB[k].isCaught).length} / ${list.length}: ${list.map(k => animalDB[k].isCaught ? k : '???').join(', ')}` : '아직 길을 만들고 있어요.';
-        go.textContent = id ? '탐험하러 가기' : '준비 중'; go.disabled = !id;
+        $('#korea-animals').textContent = !id ? '아직 길을 만들고 있어요.' : Korea.regions[id].walk ? '동물은 아직 준비 중이에요. 먼저 길을 걸어 볼 수 있어요.' : `만난 동물 ${list.filter(k => animalDB[k].isCaught).length} / ${list.length}: ${list.map(k => animalDB[k].isCaught ? k : '???').join(', ')}`;
+        go.textContent = !id ? '준비 중' : Korea.regions[id].walk ? '둘러보러 가기' : '탐험하러 가기'; go.disabled = !id;
         pins.forEach((p, n) => { p.setAttribute('aria-pressed', n === at); svg.children[n].classList.toggle('on', n === at); });
     }
     function open() {

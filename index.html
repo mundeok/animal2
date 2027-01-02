@@ -2560,6 +2560,10 @@
                 showTrophyCabinetButton(false);
             }
             
+            // 한국 지도의 관찰 지점
+            const stop = Korea.regions[mapName]?.stops?.find(([x, y]) => x === px && y === py);
+            if (stop) { msg(`🔎 <b>${stop[2]}</b><br>${stop[3]}`); return; }
+
             if (mapName !== 'lab' && t !== 10 && t !== 5 && Math.random() < 0.04) {
                 // 맵별 바닥 아이템: 동물 종류에 맞는 도구 위주로 드롭
                 let foundItem = "포충망";
@@ -3513,7 +3517,7 @@
             if (!dexOpen()) return;
             const rows = dexRows();
             wait.hidden = true; book.hidden = false;
-            mountAnimalBook(book, rows, { close: closePokedex, regions: Object.values(Korea.regions).map(r => ({ name: r.name, scene: r.scene, ids: r.animals.map(k => animalDB[k].id) })), start: rows.find(a => a.caught)?.name });
+            mountAnimalBook(book, rows, { close: closePokedex, regions: Object.values(Korea.regions).filter(r => !r.walk).map(r => ({ name: r.name, scene: r.scene, ids: r.animals.map(k => animalDB[k].id) })), start: rows.find(a => a.caught)?.name });
             book.scrollTop = 0;
         }
         function hidePokedex() { document.getElementById('pokedex-view').style.display = 'none'; document.getElementById('map-view').style.display = 'grid'; }

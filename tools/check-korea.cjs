@@ -45,7 +45,7 @@ assert.deepEqual(Object.entries(Korea.PLACES).map(([n, p]) => [n, ...p]), JSON.p
 
 // 지역: 목록의 동물이 모두 걸어갈 수 있는 칸에서 나오고, 대장 곁까지 갈 수 있고, 나가는 문은 과학실 쪽뿐이다.
 for (const [id, r] of Object.entries(Korea.regions)) {
-    assert(Korea.PLAN.includes(r.name) && r.tiles.length === 20 && r.tiles.every(t => t.length === 24), id); has(r.map); Object.values(r.scenes).forEach(has); has(`static/${r.scene}.webp`);
+    assert(Korea.PLAN.includes(r.name) && r.tiles.length === 20 && r.tiles.every(t => t.length === 24), id); has(r.map); Object.values(r.scenes).forEach(has); if (!r.walk) has(`static/${r.scene}.webp`);
     assert.deepEqual(r.actors.map(a => a.name).sort(), [...r.animals].sort()); r.actors.forEach(a => { has(a.file); assert(all[a.name] && r.scenes[a.scene]); });
     const area = { id, tiles: r.tiles }, reach = A.paths(area, r.spawn, false).prev, seen = new Set([...reach.keys()].map(k => A.tile(area, ...k.split(',').map(Number))));
     assert(seen.has(5)); assert(![10, 23, 26].some(t => r.tiles.join('').includes(t.toString(36))), 'Only one way out');
@@ -54,6 +54,9 @@ for (const [id, r] of Object.entries(Korea.regions)) {
     // 지피티가 준 이동 좌표와 걸을 수 있는 칸이 같아야 한다.
     const given = path.join(root, `static/${id}-v1/layout.json`);
     if (fs.existsSync(given)) JSON.parse(fs.readFileSync(given, 'utf8')).tiles.forEach((row, y) => [...row].forEach((c, x) => assert.equal(A.free(id, parseInt(c, 36), false), A.free(id, parseInt(r.tiles[y][x], 36), false), `${id} ${x},${y}`)));
+    for (const [x, y, name, note] of r.stops) assert(reach.has(`${x},${y}`) && A.tile(area, x, y) !== 5 && name && note, `${id} ${name}`);
+    assert(A.tile(area, ...r.spawn) !== 5);
+    if (r.walk) { assert(!Korea.leaders[id] && !r.animals.length); continue; }
     const l = Korea.leaders[id]; assert(l && l.team.length === 3 && l.team.every(k => r.animals.includes(k))); has(l.art); has(l.medal);
     assert([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => reach.has(`${l.at[0] + x},${l.at[1] + y}`)), `${id}: leader out of reach`);
 }
@@ -105,8 +108,8 @@ function wins(right, smart, l) {
     return n / 1000;
 }
 for (const [name, l] of Object.entries(DATA.leaders)) {
-    const ready = Object.keys(Korea.regions).find(id => Korea.regions[id].name === name), x = { ...l, boost: ready ? Korea.leaders[ready].boost : l.boost };
+    const ready = Object.keys(Korea.regions).find(id => Korea.regions[id].name === name), x = { ...l, boost: Korea.leaders[ready] ? Korea.leaders[ready].boost : l.boost };
     const plain = wins(.5, false, x), good = wins(.8, true, x); console.log(`${name} 대장 ${l.leader}: 아무 팀 ${Math.round(plain * 100)}%, 상성을 맞춘 팀 ${Math.round(good * 100)}%`);
     assert(plain > .12 && plain < .6 && good > .5 && good > plain + .1, name);
 }
-console.log(`PASS: ${Object.keys(Korea.regions).length} region, ${Object.keys(Korea.dex).length} Korean animals in the game, 47 written, saves and ranking unchanged.`);
+console.log(`PASS: ${Object.keys(Korea.regions).length} regions, ${Object.keys(Korea.dex).length} Korean animals in the game, 47 written, saves and ranking unchanged.`);
