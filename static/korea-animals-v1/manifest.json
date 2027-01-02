@@ -17,7 +17,8 @@
     "static/korea-animals-v1/sheet-2.webp",
     "static/korea-animals-v1/sheet-3.webp",
     "static/korea-animals-v1/sheet-4.webp",
-    "static/korea-animals-v1/six.webp"
+    "static/korea-animals-v1/six.webp",
+    "static/korea-animals-v1/anatomy.webp"
   ],
   "animals": [
     {
@@ -140,19 +141,34 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 0,
+      "sheet": 5,
       "rect": [
-        512,
+        0,
         256,
         256,
         256
       ],
       "visibleRectPx": [
         10,
-        28,
+        34,
         236,
-        200
-      ]
+        188
+      ],
+      "preReview": {
+        "sheet": 0,
+        "rect": [
+          512,
+          256,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          28,
+          236,
+          200
+        ]
+      }
     },
     {
       "no": 69,
@@ -266,7 +282,7 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 4,
+      "sheet": 5,
       "rect": [
         512,
         256,
@@ -275,9 +291,9 @@
       ],
       "visibleRectPx": [
         10,
-        63,
+        84,
         236,
-        129
+        88
       ],
       "previous": {
         "sheet": 0,
@@ -292,6 +308,21 @@
           76,
           236,
           103
+        ]
+      },
+      "preReview": {
+        "sheet": 4,
+        "rect": [
+          512,
+          256,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          63,
+          236,
+          129
         ]
       }
     },
@@ -325,7 +356,7 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 1,
+      "sheet": 5,
       "rect": [
         0,
         0,
@@ -334,10 +365,25 @@
       ],
       "visibleRectPx": [
         10,
-        54,
+        23,
         236,
-        148
-      ]
+        209
+      ],
+      "preReview": {
+        "sheet": 1,
+        "rect": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          54,
+          236,
+          148
+        ]
+      }
     },
     {
       "no": 76,
@@ -347,7 +393,7 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 1,
+      "sheet": 5,
       "rect": [
         256,
         0,
@@ -356,10 +402,25 @@
       ],
       "visibleRectPx": [
         10,
-        50,
+        10,
         236,
-        156
-      ]
+        236
+      ],
+      "preReview": {
+        "sheet": 1,
+        "rect": [
+          256,
+          0,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          50,
+          236,
+          156
+        ]
+      }
     },
     {
       "no": 77,
@@ -593,19 +654,34 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 2,
+      "sheet": 5,
       "rect": [
-        0,
+        512,
         0,
         256,
         256
       ],
       "visibleRectPx": [
         10,
-        26,
+        23,
         236,
-        203
-      ]
+        209
+      ],
+      "preReview": {
+        "sheet": 2,
+        "rect": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          26,
+          236,
+          203
+        ]
+      }
     },
     {
       "no": 88,
@@ -615,19 +691,34 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 2,
+      "sheet": 5,
       "rect": [
         256,
-        0,
+        256,
         256,
         256
       ],
       "visibleRectPx": [
         10,
-        56,
+        78,
         236,
-        143
-      ]
+        99
+      ],
+      "preReview": {
+        "sheet": 2,
+        "rect": [
+          256,
+          0,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          56,
+          236,
+          143
+        ]
+      }
     },
     {
       "no": 89,

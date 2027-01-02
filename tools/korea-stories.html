@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 땅 특별 이야기</title>
+<link rel="stylesheet" href="static/korea-v1/map.css">
+<style>
+main{max-width:800px}
+header a{color:#c9eddf;font-size:13px}
+nav,#actions,.line{display:flex;gap:8px;align-items:center;justify-content:space-between}
+nav{margin-bottom:13px}
+select{flex:1;min-width:0;font:inherit;padding:10px;background:#fff2d3;color:#163949}
+button{min-height:44px;padding:6px 12px}
+#stage{position:relative}
+canvas{display:block;width:100%;aspect-ratio:3/2}
+#label,#skip{position:absolute;bottom:3%;background:#092840e8;border:1px solid #e6c786;color:#ffedb5;padding:6px 10px}
+#label{left:2%;font-size:14px}
+#skip{right:2%;font-size:13px}
+.sheet{margin-top:14px}
+h2{font-size:clamp(16px,3vw,21px)}
+#page{font-size:13px;color:#885325;white-space:nowrap}
+p{margin:9px 0 14px;line-height:1.7}
+#actions button{flex:1;background:#125d55;color:white;border-color:#197569}
+#actions button:disabled{opacity:.7}
+#rule{font-size:13px;text-align:center;color:#c1dcd9;margin-top:15px}
+@media(max-width:485px){nav{gap:4px}button{font-size:13px;padding:5px 9px}#actions{flex-wrap:wrap}#actions button{flex-basis:100%}#label{font-size:12px}}
+</style>
+<main>
+<header><h1>우리 땅 특별 이야기</h1><a href="tools/korea.html">지도 ↗</a></header>
+<nav><button id="prev" aria-label="이전 이야기">◀</button><select id="menu" aria-label="이야기 선택"></select><button id="next" aria-label="다음 이야기">▶</button><button id="again">다시 보기</button></nav>
+<div class="frame"><div id="stage"><canvas width="768" height="512" aria-label="동물 등장 장면"></canvas><span id="label"></span><button id="skip">연출 건너뛰기</button></div></div>
+<section class="sheet" aria-live="polite"><div class="line"><h2 id="title">이야기 준비 중</h2><span id="page"></span></div><p id="copy"></p><div id="actions"></div></section>
+<div id="rule"></div>
+<footer>미리보기에서는 모두 열려 있어요. 게임 기록과 보상은 바뀌지 않아요.</footer>
+</main>
+<script src="static/korea-stories-v1/scene.js"></script>
+<script src="static/korea-stories-v1/show.js"></script>
+</html>

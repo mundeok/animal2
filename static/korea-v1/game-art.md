@@ -2,6 +2,8 @@
 
 [그림 미리보기](https://gpt-art.animal2.pages.dev/tools/korea-art) · [교체 목록](final.txt) · [지역별 파일](encounters.json) · [규격 원문](https://github.com/mundeok/animal2/blob/cf2e49327d019170260234af09ddd475c6998da8/static/korea-v1/README.md)
 
+[후속 수정 6종](../korea-stories-v1/README.md)도 같은 파일명에 반영했습니다. 게와 울도하늘소는 다리를 셀 수 있게 위에서 본 그림으로 바뀌었습니다.
+
 ## Claude 적용 순서
 
 1. `korea-v1` 시험판의 별도 작업 사본에서 [final.txt](final.txt)에 적힌 74개 파일만 같은 경로로 복사합니다. 대상 브랜치에 이미 별도 확정한 파일이 있으면 목록을 합칩니다. `map.js`, `map.css`, `README.md`, 검사 도구와 게임 코드는 대상 브랜치 것을 유지합니다. 본판 통합은 보류합니다.
