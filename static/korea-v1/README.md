@@ -32,7 +32,7 @@
 - `static/<지역>-v1`: 10곳의 지도와 이동 좌표. 맨 아래 길(독도는 선착장 왼쪽)을 과학실로 가는 문으로 바꾸었다.
 - `peninsula.png`, `places.json`: 한국 지도와 이름표 자리. gpt-art의 `map.js`, `map.css`, `tools/check-korea.cjs`는 이름이 같지만 미리보기용이다. 덮어쓰지 않는다. 해안선 자료의 사용 조건은 `world-atlas-LICENSE.txt`에 있다.
 
-## 지피티 그림 (gpt-art e31abf6)
+## 지피티 그림 (gpt-art e31abf6, 고친 6종은 8a77565)
 
 동물 44종, 대장 10마리, 배지 10개, 만나는 장면 10장이 모두 지피티 그림이다. 목록은 `final.txt`, 안내는 gpt-art의 `static/korea-v1/game-art.md`에 있다. 임시 그림과 그리던 도구는 지웠다.
 고친 그림이 오면 같은 이름으로 덮어쓰고 `python3 tools/build-korea-art.py`, `python3 tools/build-dex-shadows.py`, `node tools/check-korea.cjs`를 차례로 돌린다. 첫 도구는 그림 둘레의 옅은 얼룩만 지우고 색은 바꾸지 않는다.
@@ -41,8 +41,6 @@
 - 대장전과 라이벌 대결의 배경도 그 지역의 만나는 장면을 쓴다(`korea.css`).
 - 호미곶은 바위 곁에서 만나면 해안 장면, 바다 전망대에서 만나면 물속 장면이다(`regions.homigot.at`).
 - 물 위와 물속 장면은 세계 연못과 바닷속 그림을 함께 쓴다.
-
-그림의 다리 수가 실제와 다른 동물(칠게, 흰발농게, 울도하늘소)이 있어 다리 수를 세는 문제는 내지 않는다.
 
 ## 확인
 
