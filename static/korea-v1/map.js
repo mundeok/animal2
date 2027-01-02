@@ -36,6 +36,7 @@ function start([plan,places]){
  function render(){
   const r=regions[selected],photo=album.photos.find(p=>p.region===r.name)
   el('place').textContent=r.name
+  el("trip").style.display=r.name==="포항 호미곶"?"block":"none"
   el('quest').textContent=pins[selected].hint
   const row=(label,values)=>'<div><b>'+label+'</b><span>'+values.join(' · ')+'</span></div>'
   el('species').innerHTML=row('대장',[r.leader])+row('동물',r.others)+(r.alsoAppears.length?row('추가',r.alsoAppears)+'<small>추가 동물은 지역 완주에 필요 없어요.</small>':'')+(photo?row('목장',[photo.animal+' 사진 수첩']):'')

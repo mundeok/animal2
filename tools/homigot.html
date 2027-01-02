@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>포항 호미곶 · 우리 땅 생태 탐험</title>
+<link rel="stylesheet" href="static/korea-v1/map.css">
+<style>
+main{max-width:880px}
+a{color:#bdf4e0;font-size:14px}
+canvas{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair}
+nav,.controls{display:flex;gap:6px;margin:12px 0}
+button{font-size:14px;flex:1;min-height:44px;padding:4px}
+button[aria-pressed=true],nav button:hover{background:#ffce6a;color:#193646}
+#hint{padding:9px 12px;background:#fff1cd;color:#183848;border-left:5px solid #e5993a;min-height:44px}
+footer{margin:8px auto}
+@media(min-width:900px){main{max-width:min(880px,97vh)}}
+@media(max-width:450px){button{font-size:12px;padding:2px 0}#hint{font-size:14px}nav,.controls{gap:4px}}
+</style>
+<main>
+<header><h1>포항 호미곶</h1><a href="tools/korea.html">한반도 지도 ↗</a></header>
+<div class="frame"><canvas width="1152" height="960" tabindex="0" aria-label="호미곶 지도. 땅을 누르거나 방향키로 걸어요."></canvas></div>
+<nav aria-label="목적지"></nav>
+<p id="hint" role="status">지도를 펼치는 중이에요.</p>
+<div class="controls">
+<button id="hero">탐험가 변경</button>
+<button id="night" aria-pressed="false">밤 풍경</button>
+<button id="mask" aria-pressed="false">이동 칸</button>
+<button id="back">출발점</button>
+</div>
+<footer>이동 미리보기 · 성게, 전복, 해삼과 대장 문어는 아직 등장하지 않아요.</footer>
+</main>
+<script src="static/atlas-v1/engine.js"></script>
+<script src="static/atlas-v1/art.js"></script>
+<script src="static/homigot-v1/walk.js"></script>
+</html>
