@@ -175,6 +175,17 @@ scenes: { field: 'static/korea-v1/scene-homigot.webp', under: 'static/deepsea-v1
     const stories = { ibis: { place: '우포늪', win: 'upo' }, bear: { place: '지리산', win: 'jiri' }, fox: { place: '소백산', badges: 3, gift: '토종여우' },
         sealion: { place: '독도', win: 'dokdo', gift: '강치' }, tiger: { place: '경주 대덕산', badges: 10, gift: '한국호랑이' } };
     const told = new Set();     // 끝까지 본 이야기. beastGame_korea의 stories에 저장하고, 이야기 동물의 도감과 팀 자격은 늘 여기서 되살린다.
+    // 목장 사진 수첩. 도감 109개, 포획, 대결, 배지, 랭킹과 상관없다. photos에는 처음 붙인 사진의 구도만 두고 beastGame_korea에 함께 저장한다.
+    const farms = { ulleung: '칡소', jeju: '제주마' }, photos = {};
+    function readPhotos(saved) {
+        for (const id in photos) delete photos[id];
+        for (const id in farms) {
+            const p = saved?.[id], far = p && 1 - 1 / p.z + 1e-9;
+            if (p && [p.x, p.y, p.z].every(Number.isFinite) && p.z >= 1 && p.z <= 1.75 && p.x >= 0 && p.x <= far && p.y >= 0 && p.y <= far) photos[id] = { x: p.x, y: p.y, z: p.z };
+        }
+    }
+    // 이미 사진이 있는 목장은 바꾸지 않는다. 새로 붙였을 때만 참이다.
+    const keepPhoto = (id, { x, y, z }) => !photos[id] && !!farms[id] && !!(photos[id] = { x, y, z });
     const isStory = name => !!DATA.animals[name]?.story, isMemory = name => !!DATA.animals[name]?.memory;     // 기억의 동물(강치, 한국호랑이)은 한 팀에 한 마리만
     const openStories = won => { const n = Object.keys(leaders).filter(id => won[id]).length; return Object.keys(stories).filter(id => stories[id].win ? won[stories[id].win] : n >= stories[id].badges); };
     // 비율에 맞추어 한 마리를 고른다. ran은 0 이상 1 미만이다.
@@ -185,7 +196,7 @@ scenes: { field: 'static/korea-v1/scene-homigot.webp', under: 'static/deepsea-v1
     }
     const layouts = () => Object.entries(regions).map(([id, r]) => ({ id, name: r.name, map: r.map, tiles: r.tiles, spawn: r.spawn, scenes: r.scenes, feet: r.feet, actors: r.actors }));
     const maps = Object.fromEntries(Object.entries(regions).map(([id, r]) => [id, r.tiles.map(row => [...row].map(c => parseInt(c, 36)))]));
-    return { PLACES, PLAN, WORLD_LAST, regions, dex, files, types, battle, themes, leaders, maps, isWorld, stories, told, isStory, isMemory, openStories, encounter, layouts };
+    return { PLACES, PLAN, WORLD_LAST, regions, dex, files, types, battle, themes, leaders, maps, isWorld, stories, told, isStory, isMemory, openStories, farms, photos, readPhotos, keepPhoto, encounter, layouts };
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.Korea;
 // 지도와 장면 목록에 한국 지역을 더한다. layout.js 다음, field.js 앞에서 불러온다.

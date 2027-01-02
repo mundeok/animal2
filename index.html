@@ -1310,6 +1310,7 @@
                 <div class="stat-row"><span>🗺️ 한국 동물</span><span class="stat-val">${korean.filter(k => animalDB[k].isCaught).length} / ${korean.length}마리</span></div>
                 <div class="stat-row"><span>🌅 한국 배지</span><span class="stat-val">${TeamBattle.koreaBadgeCount()} / ${Korea.PLAN.length}개</span></div>
                 <div class="stat-row"><span>📖 특별 이야기</span><span class="stat-val">${Object.keys(Korea.stories).filter(id => Korea.told.has(id)).length} / ${Object.keys(Korea.stories).length}편</span></div>
+                <div class="stat-row"><span>📷 목장 사진</span><span class="stat-val">${Object.keys(Korea.photos).length} / ${Object.keys(Korea.farms).length}장</span></div>
                 <div class="stat-row"><span>📋 퀘스트 완료</span><span class="stat-val">${questDone} / ${questTotal}</span></div>
                 <div class="stat-row"><span>❌ 틀린 문제 기록</span><span class="stat-val">${wrongCount}개</span></div>
             `;
@@ -1792,13 +1793,13 @@
         let strangers = [];     // 이 판이 모르는 동물 이름. 더 새로운 판에서 잡은 것이므로 지우지 않고 그대로 다시 저장한다.
         function saveGame() {
             const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught && Korea.isWorld(animalDB[k]));
-            const korea = Object.keys(Korea.dex).filter(k => animalDB[k].isCaught && !Korea.isStory(k)), stories = [...Korea.told];
+            const korea = Object.keys(Korea.dex).filter(k => animalDB[k].isCaught && !Korea.isStory(k)), stories = [...Korea.told], photos = Korea.photos;
             const data = { pLevel, pExp, maxExp, inventory, earnedBadges, playerName, isTutorialDone, hardMode, reEncounterMode, finalQuizBestScore, shinyDB,
                            mapName, px, py, charDir, playerChar, explorerId: playerChar }; // ★ 맵 위치, 주인공 저장
             try {
                 localStorage.setItem('beastGame_animals', JSON.stringify([...caught, ...strangers]));
                 // 한국 기록은 다른 칸에 둔다. 예전 판이 이 저장을 열고 다시 저장해도 지워지지 않는다.
-                if (korea.length || stories.length) localStorage.setItem('beastGame_korea', JSON.stringify({ caught: korea, stories }));
+                if (korea.length || stories.length || Object.keys(photos).length) localStorage.setItem('beastGame_korea', JSON.stringify({ caught: korea, stories, photos }));
                 localStorage.setItem('beastGame_player', JSON.stringify(data));
             } catch (e) { console.warn('저장하지 못했습니다.', e); }   // 저장이 막힌 기기에서도 놀이는 멈추지 않는다
             updateRanking();
@@ -1819,6 +1820,7 @@
                 const sKorea = read('beastGame_korea'), names = [sAnimals, sKorea?.caught].flatMap(a => Array.isArray(a) ? a : []).filter(k => typeof k === 'string');
                 strangers = [...new Set(names.filter(k => !Object.hasOwn(animalDB, k)))];
                 names.forEach(k => { if (Object.hasOwn(animalDB, k) && !Korea.isStory(k)) animalDB[k].isCaught = true; });
+                Korea.readPhotos(sKorea?.photos);
                 Korea.told.clear();     // 이야기에서 만난 동물은 이야기를 본 기록으로만 되살린다
                 if (Array.isArray(sKorea?.stories)) sKorea.stories.forEach(id => { if (typeof id === 'string') Korea.told.add(id); });
                 for (const [id, s] of Object.entries(Korea.stories)) if (s.gift && Korea.told.has(id) && animalDB[s.gift]) animalDB[s.gift].isCaught = true;
@@ -3662,7 +3664,7 @@
                 const _rankBak2 = localStorage.getItem('beastGame_rankings');
                 localStorage.clear();
                 if (_rankBak2) localStorage.setItem('beastGame_rankings', _rankBak2);
-                Object.values(animalDB).forEach(d => d.isCaught = false); strangers = []; Korea.told.clear();
+                Object.values(animalDB).forEach(d => d.isCaught = false); strangers = []; Korea.told.clear(); Korea.readPhotos();
                 inventory = { "포충망": 0, "낚싯대": 3, "물고기 떡밥": 10, "특제 영양식": 10, "마스터 포충망": 0 };
                 pLevel = 1; pExp = 0; maxExp = 100; earnedBadges = [];
                 mapName = 'lab'; px = 7; py = 12; charDir = 0; curMap = lab;
@@ -3928,6 +3930,7 @@
     <script src="static/team-battle/team-battle.js"></script>
     <script src="static/korea-v1/map.js"></script>
     <script src="static/korea-stories-v1/book.js"></script>
+    <script src="static/korea-farm-v1/album.js"></script>
     <script src="static/remaster/remaster.js"></script>
     <script>startGame();</script>
 

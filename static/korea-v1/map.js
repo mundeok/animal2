@@ -8,7 +8,7 @@ const KoreaMap = (() => {
         <h2 id="korea-title">우리 땅 생태 탐험</h2><p id="korea-count"></p>
         <nav><button type="button" aria-label="이전 지역">◀</button><h3 aria-live="polite"></h3><button type="button" aria-label="다음 지역">▶</button></nav>
         <p id="korea-quest"></p><p id="korea-animals"></p>
-        <button type="button" id="korea-tales"></button>
+        <div id="korea-extra"><button type="button" id="korea-tales"></button><button type="button" id="korea-farm"></button></div>
         <footer><button type="button" id="korea-go"></button><button type="button" id="korea-close">닫기</button></footer></div></section>`;
     document.body.append(view);
     const $ = s => view.querySelector(s), names = Korea.PLAN, svg = $('svg');
@@ -32,6 +32,7 @@ const KoreaMap = (() => {
         $('#korea-animals').textContent = !id ? '아직 길을 만들고 있어요.' : `만난 동물 ${list.filter(k => animalDB[k].isCaught).length} / ${list.length}: ${list.map(k => animalDB[k].isCaught ? k : '???').join(', ')}`;
         go.textContent = id ? '탐험하러 가기' : '준비 중'; go.disabled = !id;
         pins.forEach((p, n) => { p.setAttribute('aria-pressed', n === at); svg.children[n].classList.toggle('on', n === at); });
+        tales();
     }
     function open() {
         if (locked || isMoving || mapName !== 'lab' || !isTutorialDone) return;
@@ -39,14 +40,18 @@ const KoreaMap = (() => {
         $('#korea-map').style.backgroundImage = "url('static/korea-v1/peninsula.png')";    // 처음 열 때 불러온다
         $('#korea-count').textContent = `모은 한국 배지 ${TeamBattle.koreaBadgeCount()} / ${names.length}`;
         pins.forEach((p, n) => { const id = idOf(names[n]); p.classList.toggle('soon', !id); p.classList.toggle('won', !!id && TeamBattle.hasBadge(id)); });
-        show(at); tales(); view.hidden = false; $('#korea-go').focus();
+        show(at); view.hidden = false; $('#korea-go').focus();
     }
-    // 이야기 단추: 아직 안 본 열린 이야기가 있으면 알려 준다.
+    // 이야기와 사진 단추: 아직 안 본 열린 이야기가 있거나, 고른 지역에 사진을 안 찍은 목장이 있으면 알려 준다.
     function tales() {
-        const open = Korea.openStories(TeamBattle.badges()), fresh = open.filter(id => !Korea.told.has(id)).length, all = Object.keys(Korea.stories);
-        $('#korea-tales').textContent = `📖 특별 이야기 ${all.filter(id => Korea.told.has(id)).length} / ${all.length}${fresh ? ` · 새 이야기 ${fresh}편` : ''}`;
+        const fresh = Korea.openStories(TeamBattle.badges()).filter(id => !Korea.told.has(id)).length, all = Object.keys(Korea.stories);
+        $('#korea-tales').textContent = fresh ? `📖 새 이야기 ${fresh}편` : `📖 이야기 ${all.filter(id => Korea.told.has(id)).length}/${all.length}`;
         $('#korea-tales').classList.toggle('new', fresh > 0);
+        const farm = farmHere();
+        $('#korea-farm').textContent = farm ? `📷 ${Korea.farms[farm]} 사진 찍기` : `📷 사진 ${Object.keys(Korea.photos).length}/${Object.keys(Korea.farms).length}`;
+        $('#korea-farm').classList.toggle('new', !!farm);
     }
+    const farmHere = () => { const id = idOf(names[at]); return Korea.farms[id] && !Korea.photos[id] ? id : ''; };
     function close() { view.hidden = true; locked = false; }
     function enter(id) {
         if (view.hidden || !id) return;
@@ -62,7 +67,8 @@ const KoreaMap = (() => {
     }
     $('#korea-go').onclick = () => enter(idOf(names[at]));
     $('#korea-close').onclick = close;
-    $('#korea-tales').onclick = () => KoreaStories.open(() => { tales(); show(at); $('#korea-tales').focus(); });
+    $('#korea-tales').onclick = () => KoreaStories.open(() => { show(at); $('#korea-tales').focus(); });
+    $('#korea-farm').onclick = () => KoreaFarm.open(farmHere(), () => { show(at); $('#korea-farm').focus(); });
     $('nav button').onclick = () => show(at - 1); $('nav button:last-child').onclick = () => show(at + 1);
     view.onclick = e => { if (e.target === view) close(); };
     view.addEventListener('keydown', e => {

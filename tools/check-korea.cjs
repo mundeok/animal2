@@ -73,6 +73,10 @@ tales.forEach((t, i) => {
     assert.equal(s.gift, t.newEntry ? t.animal : undefined); assert.equal(Korea.isMemory(t.animal), t.memory); assert.equal(Korea.isStory(t.animal), t.newEntry);
     assert(t.choices[t.answer] && t.question && t.lesson && t.reward); has(t.sprite); has(t.background); assert(art[t.sprite.replace('static/', '')].slice(2).every((v, n) => Math.abs(v - t.crop[n]) <= 2), t.id);
 });
+// 목장 사진 수첩: 기획의 두 동물이고, 도감과 대결 자료에는 없어야 한다.
+const farms = JSON.parse(fs.readFileSync(path.join(root, 'static/korea-farm-v1/farms.json'), 'utf8'));
+assert.deepEqual(farms.map(f => ({ region: f.region, animal: f.animal })), plan.album.photos); assert.deepEqual(Object.fromEntries(farms.map(f => [f.id, f.animal])), Korea.farms);
+for (const f of farms) { has(f.src); assert(Korea.regions[f.id].name === f.region && !all[f.animal] && !DATA.animals[f.animal] && !D.ANIMALS[f.animal]); assert(f.questions.length === plan.album.correctAnswersPerPhoto && f.questions.every(q => q.choices[q.answer] && q.hint && q.explain)); }
 // 배지 수마다 열리는 이야기. 어떤 순서로 받아도 같다.
 const won = (...ids) => Object.fromEntries(ids.map(k => [k, 1])), list = Object.keys(Korea.leaders), opens = (...ids) => Korea.openStories(won(...ids)).join();
 assert.equal(opens(), ''); assert.equal(opens('jeju', 'baekdu'), ''); assert.equal(opens('jeju', 'upo'), 'ibis'); assert.equal(opens('jeju', 'baekdu', 'dokdo'), 'fox,sealion'); assert.equal(opens('dokdo', 'baekdu', 'jeju'), 'fox,sealion');
@@ -105,10 +109,17 @@ make.store.setItem('beastGame_korea', '{oops'); g = make(true); g.loadGame(); as
 // 이야기 기록: 이야기 동물은 본 기록으로만 되살아나고, 랭킹과 포획 기록에는 들지 않는다.
 make.store = store(); g = make(true); g.animalDB['붕어'].isCaught = true; g.saveGame(); const plainRank = g.rank();
 Korea.told.add('sealion'); Korea.told.add('ibis'); g.animalDB['강치'].isCaught = true; g.saveGame();
-assert.deepEqual(saved('beastGame_korea'), { caught: [], stories: ['sealion', 'ibis'] }); assert.deepEqual(g.rank(), plainRank, 'Stories must not change the world ranking');
+assert.deepEqual(saved('beastGame_korea'), { caught: [], stories: ['sealion', 'ibis'], photos: {} }); assert.deepEqual(g.rank(), plainRank, 'Stories must not change the world ranking');
 Korea.told.clear(); g = make(true); g.loadGame(); assert(g.animalDB['강치'].isCaught && !g.animalDB['따오기'].isCaught && !g.animalDB['토종여우'].isCaught && Korea.told.has('ibis'));
-make.store.setItem('beastGame_korea', '{"caught":["성게","강치"],"stories":["later"]}'); g = make(true); g.loadGame(); assert(g.animalDB['성게'].isCaught && !g.animalDB['강치'].isCaught); g.saveGame(); assert.deepEqual(saved('beastGame_korea'), { caught: ['성게'], stories: ['later'] });
+make.store.setItem('beastGame_korea', '{"caught":["성게","강치"],"stories":["later"]}'); g = make(true); g.loadGame(); assert(g.animalDB['성게'].isCaught && !g.animalDB['강치'].isCaught); g.saveGame(); assert.deepEqual(saved('beastGame_korea'), { caught: ['성게'], stories: ['later'], photos: {} });
 make.store = store(); g = make(true); g.loadGame(); assert.equal(Korea.told.size, 0);
+// 목장 사진: 첫 사진만 남고, 다시 열어도 그대로이고, 다른 플레이어의 저장으로 넘어가지 않고, 랭킹이 바뀌지 않는다.
+g.saveGame(); const noPhoto = g.rank(), mine = make.store;
+assert(Korea.keepPhoto('ulleung', { x: .04, y: .05, z: 1.1 }) && !Korea.keepPhoto('ulleung', { x: 0, y: 0, z: 1 }) && !Korea.keepPhoto('seorak', { x: 0, y: 0, z: 1 })); g.saveGame();
+assert.deepEqual(saved('beastGame_korea').photos, { ulleung: { x: .04, y: .05, z: 1.1 } }); assert.deepEqual(g.rank(), noPhoto);
+make.store = store(); g = make(true); g.loadGame(); assert.deepEqual(Korea.photos, {}); g.saveGame(); assert.equal(make.store.getItem('beastGame_korea'), null);
+make.store = mine; g = make(true); g.loadGame(); assert.deepEqual(Korea.photos, { ulleung: { x: .04, y: .05, z: 1.1 } });
+make.store.setItem('beastGame_korea', '{"photos":{"ulleung":{"x":9,"y":0,"z":1.1},"jeju":{"x":0,"y":0,"z":"2"},"x":1}}'); g = make(true); g.loadGame(); assert.deepEqual(Korea.photos, {});
 
 // 대장전: 상성을 맞추면 이기기 쉬워야 한다.
 for (const k in DATA.animals) D.ANIMALS[k] = DATA.animals[k].battle;
@@ -136,4 +147,4 @@ for (const [name, l] of Object.entries(DATA.leaders)) {
     const plain = wins(.5, false, x), good = wins(.8, true, x); console.log(`${name} 대장 ${l.leader}: 아무 팀 ${Math.round(plain * 100)}%, 상성을 맞춘 팀 ${Math.round(good * 100)}%`);
     assert(plain > .12 && plain < .6 && good > .5 && good > plain + .1, name);
 }
-console.log(`PASS: ${Object.keys(Korea.regions).length} regions, ${Object.keys(Korea.dex).length} Korean entries (44 wild, 3 from stories), 5 stories, saves and ranking unchanged.`);
+console.log(`PASS: ${Object.keys(Korea.regions).length} regions, ${Object.keys(Korea.dex).length} Korean entries (44 wild, 3 from stories), 5 stories, 2 farm photos, saves and ranking unchanged.`);
