@@ -45,9 +45,9 @@ globalThis.Korea = (() => {
         '두루미': [.26, .4], '재두루미': [.26, .39], '저어새': [.25, .33], '산양': [.27, .33], '노루': [.25, .36], '고라니': [.24, .33], '멧돼지': [.3, .32], '반달가슴곰': [.283, .34], '혹돔': [.28, .32], '다람쥐': [.16, .18] };
     // 그림의 크기와 그려진 자리는 art.js에 재어 두었다. 그림을 바꾸면 tools/build-korea-art.py를 다시 돌린다.
     function actor(name, wet) {
-        const file = files[name] || shared[name], [w, h, ...rect] = ART[file], [mw, mh] = SIZE[name] || [.23, .25], air = name === '운문산반딧불이' || name === '하늘다람쥐';
+        const file = files[name] || shared[name], [w, h, ...rect] = ART[file], [mw, mh] = SIZE[name] || [.23, .25], air = ['운문산반딧불이', '하늘다람쥐', '바다제비'].includes(name), sink = { '호사비오리': .05, '물닭': .05, '청둥오리': .05, '논병아리': .02 }[name] || 0;      // 물에 뜬 새는 다리가 잠긴다
         return { name, file: 'static/' + file, scene: wet || 'field', type: wet === 'under' ? 'swim' : wet ? 'surface' : air ? 'air' : 'ground', sourcePx: [w, h], visibleRectPx: rect,
-            anchor: wet ? [.67, .5] : air ? [.68, .42] : [.68, .56], shadowY: wet ? .5 : .56, maxVisibleWidth: mw, maxVisibleHeight: mh, flipX: false };
+            anchor: wet ? [.67, wet === 'water' ? .5 + sink : .5] : air ? [.68, name === '운문산반딧불이' ? .5 : .42] : [.68, .56], shadowY: wet ? .5 : .56, maxVisibleWidth: mw, maxVisibleHeight: mh, flipX: false };
     }
     const regions = {
         homigot: {
@@ -155,15 +155,15 @@ globalThis.Korea = (() => {
     const stands = {
         homigot: { at: [12, 14], shape: [1.3, 1.3, .9], swim: true, boost: 1, arena: 'deepsea', crown: [.5, .03, .34],
             art: 'static/korea-v1/leader-homigot.png', medal: 'static/korea-v1/badge-homigot.png' },
-        baekdu: { at: [13, 10], arena: 'pond', crown: [.31, .03, .22] },
-        cheorwon: { at: [15, 9], arena: 'garden', crown: [.28, .02, .2] },
-        seorak: { at: [11, 7], arena: 'forest', crown: [.3, .14, .2] },
-        seocheon: { at: [13, 8], arena: 'sea', crown: [.36, .02, .22] },
-        upo: { at: [13, 10], arena: 'pond', crown: [.32, .02, .2] },
+        baekdu: { at: [13, 10], arena: 'pond', crown: [.3, .05, .2] },
+        cheorwon: { at: [15, 9], arena: 'garden', crown: [.39, .04, .26] },
+        seorak: { at: [11, 7], arena: 'forest', crown: [.2, .13, .2] },
+        seocheon: { at: [13, 8], arena: 'sea', crown: [.33, .05, .22] },
+        upo: { at: [13, 10], arena: 'pond', crown: [.33, .06, .2] },
         jiri: { at: [14, 10], arena: 'forest', crown: [.26, .05, .28] },
-        ulleung: { at: [11, 9], arena: 'garden', crown: [.26, .03, .2] },
-        dokdo: { at: [15, 9], arena: 'sea', crown: [.3, .03, .2] },
-        jeju: { at: [14, 7], arena: 'garden', crown: [.31, .03, .22] }
+        ulleung: { at: [11, 9], arena: 'garden', crown: [.18, .04, .2] },
+        dokdo: { at: [15, 9], arena: 'sea', crown: [.25, .04, .2] },
+        jeju: { at: [14, 7], arena: 'garden', crown: [.35, .04, .25] }
     };
     // 그리는 크기는 그림의 모양에 맞추고, 그림 파일은 지역 id로 찾는다.
     for (const [id, x] of Object.entries(stands)) if (!x.shape) {

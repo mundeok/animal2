@@ -34,7 +34,7 @@
 
 ## 임시 그림을 진짜 그림으로 바꾸기
 
-지금 동물, 대장, 배지, 만나는 장면은 모두 임시 그림이다(`tools/build-korea-placeholders.py`). 바꾸는 순서:
+새 동물 44종은 지피티 그림이다(gpt-art bc9e20c, `static/korea-animals-v1`). 그림이 고쳐지면 `python3 tools/import-korea-animals.py`로 다시 가져온다. 이야기 동물 3종의 그림도 그 시트에 있다. 대장은 동물 그림을 크게 키운 임시 그림이고, 배지와 만나는 장면도 임시다(`tools/build-korea-placeholders.py`). 바꾸는 순서:
 
 1. 같은 이름으로 `static/korea-v1/`에 덮어쓴다. 이름은 `korea.js`의 `files`를 본다.
 2. 그 파일 이름을 `static/korea-v1/final.txt`에 한 줄씩 적는다. 그러면 임시 그림 도구가 다시 덮지 않는다.
@@ -42,12 +42,14 @@
 
 | 그림 | 파일 | 형식 |
 |---|---|---|
-| 새 동물 44종 | `<이름>.png` | 투명 배경, 왼쪽을 봄, 384×384 이상 |
+| 새 동물 44종(완료) | `<이름>.png` | 투명 배경, 왼쪽을 봄, 384×384 이상 |
 | 대장 10마리 | `leader-<지역>.png` | 768×768, 긴 변 720, 투명 배경. 왕관 자리는 `stands`의 `crown` |
 | 배지 10개 | `badge-<지역>.png` | 256×256, 투명 배경. 이름은 `animals.js`의 `leaders`(가칭) |
 | 만나는 장면 | `scene-<지역>.webp` | 1536×1024. 탐험가 발은 왼쪽에서 23%, 위에서 86%, 동물 발은 68%, 56% |
 
 호미곶의 장면, 물 위와 물속 장면은 세계 연못과 바닷속 그림을 빌려 쓴다. 지역 id: baekdu, cheorwon, seorak, seocheon, upo, jiri, homigot, ulleung, dokdo, jeju.
+
+그림의 다리 수가 실제와 다른 동물(칠게, 흰발농게, 울도하늘소)이 있어 다리 수를 세는 문제는 내지 않는다.
 
 ## 확인
 
