@@ -1,148 +1,36 @@
 {
-  "id": "guardians-v1",
-  "title": "지역 대장 9종 · 왕관 · 배지 9종 · 대장전 및 챔피언전 배경 4종",
-  "baseBranch": "remaster",
-  "baseCommit": "7c3f5b95cf6c03b31af530ce8fc9cb4cbd134924",
+  "id": "skills-v1",
+  "title": "팀 배틀 62종 124기술 검수와 동작 비교",
   "integration": "hold",
   "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
   "sourceBranch": "new-art",
-  "sourceCommit": "edd80dc6e55e8b3c5602701e03bb74a552475cf6",
-  "report": "static/guardians-v1/README.md",
-  "manifest": "static/guardians-v1/manifest.json",
-  "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
+  "sourceCommit": "576c58e3ab2f72bd2e26f982abbf4f9055c41031",
+  "report": "tools/skills-v1/README.md",
+  "manifest": "static/skills-v1/moves.json",
+  "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
+  "previous": {
+    "id": "guardians-v1",
+    "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
+    "report": "static/guardians-v1/README.md",
+    "manifest": "static/guardians-v1/manifest.json",
+    "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
+  },
   "files": [
     {
-      "path": "static/guardians-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/README.md"
+      "path": "tools/skills-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/skills-v1/README.md"
     },
     {
-      "path": "static/guardians-v1/manifest.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/manifest.json"
+      "path": "tools/skill-compare.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/skill-compare.html"
     },
     {
-      "path": "tools/guardians.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/guardians.html"
+      "path": "static/skills-v1/fx.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/fx.js"
     },
     {
-      "path": "static/guardians-v1/crown.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/crown.png"
-    },
-    {
-      "path": "static/guardians-v1/animals/garden.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/garden.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/garden.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/garden.png"
-    },
-    {
-      "path": "static/guardians-v1/backgrounds/garden.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/backgrounds/garden.webp"
-    },
-    {
-      "path": "static/guardians-v1/animals/underground.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/underground.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/underground.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/underground.png"
-    },
-    {
-      "path": "static/guardians-v1/backgrounds/underground.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/backgrounds/underground.webp"
-    },
-    {
-      "path": "static/guardians-v1/animals/pond.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/pond.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/pond.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/pond.png"
-    },
-    {
-      "path": "static/guardians-v1/backgrounds/pond.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/backgrounds/pond.webp"
-    },
-    {
-      "path": "static/guardians-v1/animals/desert.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/desert.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/desert.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/desert.png"
-    },
-    {
-      "path": "static/arena-v1/desert-leader.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/arena-v1/desert-leader.webp"
-    },
-    {
-      "path": "static/guardians-v1/animals/polar.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/polar.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/polar.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/polar.png"
-    },
-    {
-      "path": "static/arena-v1/polar-leader.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/arena-v1/polar-leader.webp"
-    },
-    {
-      "path": "static/guardians-v1/animals/sea.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/sea.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/sea.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/sea.png"
-    },
-    {
-      "path": "static/arena-v1/sea-leader.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/arena-v1/sea-leader.webp"
-    },
-    {
-      "path": "static/guardians-v1/animals/deepsea.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/deepsea.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/deepsea.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/deepsea.png"
-    },
-    {
-      "path": "static/arena-v1/deepsea-leader.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/arena-v1/deepsea-leader.webp"
-    },
-    {
-      "path": "static/guardians-v1/animals/jungle.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/jungle.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/jungle.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/jungle.png"
-    },
-    {
-      "path": "static/arena-v1/jungle-leader.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/arena-v1/jungle-leader.webp"
-    },
-    {
-      "path": "static/guardians-v1/animals/forest.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/animals/forest.png"
-    },
-    {
-      "path": "static/guardians-v1/badges/forest.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/badges/forest.png"
-    },
-    {
-      "path": "static/arena-v1/forest-leader.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/arena-v1/forest-leader.webp"
-    },
-    {
-      "path": "static/guardians-v1/backgrounds/champion.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/guardians-v1/backgrounds/champion.webp"
+      "path": "static/skills-v1/moves.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/moves.json"
     }
-  ],
-  "examples": [
-    "https://gpt-art.animal2.pages.dev/tools/guardians#jungle",
-    "https://gpt-art.animal2.pages.dev/tools/guardians#polar",
-    "https://gpt-art.animal2.pages.dev/tools/guardians#champion"
   ]
 }

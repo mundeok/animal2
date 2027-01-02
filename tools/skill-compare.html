@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../"><title>기술 연구실 · 동물의 세계</title>
+<style>
+@font-face{font-family:Galmuri;src:url(static/remaster/font/Galmuri11.woff2)}@font-face{font-family:Galmuri;font-weight:700 900;src:url(static/remaster/font/Galmuri11-Bold.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#101e28;color:#f6fbef;font:16px/1.5 Galmuri,system-ui,sans-serif;word-break:keep-all}
+main{max-width:1120px;margin:auto;padding:28px 4%}header,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px;margin:0}header span,small,footer{color:#a0c1c6;font-size:13px}
+button,select{background:#233a48;color:inherit;font:bold 15px Galmuri,system-ui;border:1px solid #45606a;border-radius:9px;min-height:43px;padding:6px 12px;cursor:pointer}
+select{flex:1;min-width:0}button:hover,select:hover{border-color:#92f4d9}button[aria-pressed=true],#play{background:#88f1c8;color:#13332d}
+nav{margin:16px 0 10px;flex-wrap:nowrap}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{position:relative;margin:0;overflow:hidden;border-radius:12px;border:1px solid #486579}figure+figure{border-color:#88f1c8}
+canvas{display:block;width:100%;image-rendering:pixelated}figcaption{position:absolute;left:8px;top:8px;background:#091526e6;border-radius:6px;padding:3px 8px;font-size:13px;font-weight:700}figure+figure figcaption{color:#88f1c8}
+article{margin:12px 0;background:#1a303d;padding:13px 16px;border-radius:10px}b{color:#ffda73}p{margin:4px 0;color:#def6fa}input[type=range]{flex:1;min-width:70px;accent-color:#89e9cc}label{cursor:pointer}output{font-size:13px;font-variant-numeric:tabular-nums}footer{margin-top:18px}#quick{margin-top:14px}#quick button{font-size:13px;min-height:37px}a{color:#91efce}#note{color:#92ebd0}
+@media(max-width:680px){main{padding:10px}h1{font-size:19px}section{grid-template-columns:1fr;gap:6px}nav{margin-top:9px;gap:4px}button,select{padding:4px 7px;font-size:14px}#who{flex:4}#move{flex:6}article{font-size:14px;margin:8px 0;padding:8px}figcaption{font-size:11px}.row{gap:5px}header span{font-size:11px}}
+</style></head>
+<body><main>
+<header><h1>동물의 세계 · 기술 연구실</h1><span>62종 / 124개 기술</span></header>
+<nav><button id="prev" aria-label="이전 기술">◀</button><select id="who" aria-label="동물"></select><select id="move" aria-label="기술"></select><button id="next" aria-label="다음 기술">▶</button></nav>
+<section><figure><canvas width="360" height="188"></canvas><figcaption>기존 동작 재현</figcaption></figure>
+<figure><canvas width="360" height="188"></canvas><figcaption>개선안</figcaption></figure></section>
+<article aria-live="polite"><b id="title">불러오는 중…</b><p id="why"></p><div id="note"></div></article>
+<div class="row"><button id="play">재생</button><button id="slow" aria-pressed="false">½ 속도</button><input type="range" id="time" aria-label="장면 시각" min="0" max="1600" value="0" step="1"><output id="clock"></output></div>
+<div class="row" id="quick"><button id="contact">타격 순간</button><button id="after">효과 보기</button><label><input id="crit" type="checkbox">결정타</label><label><input id="repeat" type="checkbox" checked>반복</label></div>
+<footer>같은 배경과 배치에서 비교하는 무음 시안입니다. 피해량은 고정 조건의 예시예요. 본판 저장과 대결에는 영향을 주지 않아요. <a href="https://github.com/mundeok/animal2/blob/gpt-art/tools/skills-v1/README.md">검수 보고서</a></footer>
+</main>
+<script src="static/skills-v1/fx.js"></script>
+<script>
+const $=id=>document.getElementById(id), contexts=[...document.querySelectorAll('canvas')].map(c=>c.getContext('2d'))
+const cache=new Map(), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+function load(src){
+ if(cache.size>=12&&!cache.has(src))cache.delete(cache.keys().next().value)
+ if(!cache.has(src))cache.set(src,new Promise((resolve,reject)=>{
+  let i=new Image();i.onload=()=>resolve(i);i.onerror=()=>{cache.delete(src);reject(Error(src))};i.src=src
+ }))
+ return cache.get(src)
+}
+let all,scene,serial=0,playing=false,half=false,frame,last,at=0
+const types={hit:'강타',swift:'선제',heal:'회복',guard:'방어',daze:'방해'}
+function draw(g,modern){
+ const {a,b,m,bg,hero,foe,crown}=scene,t=at-810,crit=$('crit').checked
+ g.imageSmoothingEnabled=false
+ const s=Math.max(360/bg.width,188/bg.height)
+ g.drawImage(bg,(360-bg.width*s)/2,(188-bg.height*s)/2,bg.width*s,bg.height*s)
+ g.fillStyle='#0613272b';g.fillRect(0,0,360,188)
+ function sprite(v,img,x,y,left,hurt){
+  const rect=v.boss?[0,0,img.width,img.height]:v.rect
+  const scale=(v.boss?115:76)/Math.max(rect[2],rect[3])
+  const w=Math.round(rect[2]*scale),h=Math.round(rect[3]*scale)
+  g.save();g.translate(Math.round(x),Math.round(y))
+  g.fillStyle='#0c203c66';g.beginPath();g.ellipse(0,h*.48,w*.48,6,0,0,Math.PI*2);g.fill()
+  if((v.boss?false:v.right)!==left)g.scale(-1,1)
+  if(hurt)g.filter='brightness(2.1)'
+  g.drawImage(img,...rect,-Math.round(w/2),-Math.round(h/2),w,h)
+  g.restore()
+  if(v.boss){
+   const [cx,cy,size]=v.crown,d=Math.round(size*w)
+   g.drawImage(crown,Math.round(x+(.5-cx)*w-d/2),Math.round(y+(cy-.5)*h-.74*d),d,d)
+  }
+ }
+ const swift=m.kind==='swift',u=(t+190)/(swift?400:440)
+ let dx=0,dy=0
+ if(u>=0&&u<=1){
+  dx=swift?Math.min(u/.45,1,(1-u)/.45)*74:u<.25?-32*u:u<.55?-8+43*(u-.25)/.3:35*(1-u)/.45
+  dy=swift?0:-8*Math.max(0,Math.min((u-.25)/.3,(1-u)/.45))
+  if(modern){
+   dx*=swift ? .73 : .45
+   if(['jump','tiger','wind'].includes(m.theme))dy-=Math.sin(u*Math.PI)*22
+   if(m.kind==='guard'||m.kind==='heal'){dx=0;dy=4*Math.sin(u*Math.PI)}
+  }
+ }
+ const hurt=t>=0&&t<360,flash=hurt&&Math.floor(t/84)%2===0
+ const A=[76+dx,114+dy],B=[277+(hurt?(flash?5:-4):0),93]
+ sprite(a,hero,...A,true,false);sprite(b,foe,...B,false,flash)
+ if(modern)skillPixels(g,[A[0]+21,A[1]],B,m,t,crit)
+ if(t<0||t>750)return
+ function sparks([x,y],color){
+  g.save();g.globalAlpha=Math.max(0,1-t/550);g.fillStyle=color
+  for(let i=0;i<10;i++){
+   const r=t*.096,angle=i*Math.PI/5
+   g.fillRect(Math.round(x+r*Math.cos(angle)),Math.round(y+r*Math.sin(angle)),crit?8:5,crit?8:5)
+  }
+  g.restore()
+ }
+ if(!modern){
+  sparks(B,crit?'#ffd05c':'white')
+  if(m.healed)sparks(A,'#8be07a')
+  if(m.kind==='daze')sparks(B,'#c8a6f0')
+  if(m.kind==='guard'){g.strokeStyle='#bfe9ff';g.lineWidth=4;g.beginPath();g.arc(...A,42,0,Math.PI*2);g.stroke()}
+ }
+ function num([x,y],value,c){
+  g.fillStyle=c;g.font='900 20px Galmuri,system-ui';g.textAlign='center';g.strokeStyle='#122038';g.lineWidth=4
+  const h=Math.max(23,y-41-t*.053)
+  g.strokeText(value,x,h);g.fillText(value,x,h)
+ }
+ num(B,crit?'★ −'+m.critical:'−'+m.dmg,crit?'#ffdc65':'white')
+ if(m.healed)num(A,'+'+m.healed,'#8effad')
+}
+function render(n){
+ if(!scene)return
+ at=Math.round(n);$('time').value=at;$('clock').value=(at/1000).toFixed(2)+'초'
+ contexts.forEach((g,i)=>draw(g,i===1))
+}
+function tick(now){
+ let n=at+(now-last)*(half ? .5 : 1);last=now
+ if(n>=1600&&!$('repeat').checked){render(1600);run(false);return}
+ render(n%1600);frame=requestAnimationFrame(tick)
+}
+function run(on){
+ cancelAnimationFrame(frame);playing=!!scene&&on;$('play').textContent=playing?'정지':at>=1600?'다시 보기':'재생'
+ if(playing){last=performance.now();frame=requestAnimationFrame(tick)}
+}
+function seek(n){run(false);render(n)}
+async function choose(i,k){
+ const id=++serial;run(false);scene=null
+ let a=all[i],b=all.find(v=>v.name===a.foe),m=a.moves[k]
+ $('who').value=i;$('move').replaceChildren(...a.moves.map((v,j)=>new Option((j?'★ ':'')+v.label,j)));$('move').value=k
+ $('crit').disabled=!k;if(!k)$('crit').checked=false
+ $('title').textContent=a.region+(a.boss?' 대장 ':' ')+a.name+' · '+m.label+' ('+types[m.kind]+')'
+ $('why').textContent=m.why+'.'
+ const effect={guard:'다음에 받는 피해 절반',heal:'내 체력 +'+m.healed,daze:'상대 다음 기술 위력 40% 감소',swift:'행동 순서 우선',hit:'강한 타격'}
+ $('note').textContent=b.name+'에게 피해 · '+effect[m.kind]+(m.edge===1?'':m.edge>1?' · 상성 유리':' · 상성 불리')
+ const base='static/guardians-v1/',path=['garden','pond','underground'].includes(a.area)?base+'backgrounds/'+a.area+'.webp':'static/arena-v1/'+a.area+(a.boss?'-leader':'-team')+'.webp'
+ try{
+  let [hero,foe,bg,crown]=await Promise.all([a.boss?base+'animals/'+a.area+'.png':a.file,b.file,path,base+'crown.png'].map(load))
+  if(id!==serial)return
+  scene={a,b,m,hero,foe,bg,crown};render(reduced?1010:0);run(!reduced)
+ }catch(e){if(id===serial)$('note').textContent='그림을 열 수 없어요. '+e.message}
+}
+function step(d){let n=(2*Number($('who').value)+Number($('move').value)+d+2*all.length)%(2*all.length);choose(n>>1,n%2)}
+$('who').onchange=()=>choose(+$('who').value,1)
+$('move').onchange=()=>choose(+$('who').value,+$('move').value)
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('time').oninput=e=>seek(+e.target.value);$('contact').onclick=()=>seek(810);$('after').onclick=()=>seek(1010)
+$('play').onclick=()=>{if(at===1600)render(0);run(!playing)}
+$('slow').onclick=()=>{$('slow').setAttribute('aria-pressed',String(half=!half))}
+$('crit').onchange=()=>render(at)
+fetch('static/skills-v1/moves.json').then(r=>r.json()).then(data=>{
+ all=data;all.forEach((a,i)=>$('who').add(new Option((a.boss?'◆ ':'')+a.name,i)))
+ for(const n of ['오징어','문어','개구리','돌고래','수마트라 호랑이','반달가슴곰']){
+  const el=document.createElement('button');el.textContent=n;el.onclick=()=>choose(all.findIndex(a=>a.name===n),1);$('quick').append(el)
+ }
+ choose(all.findIndex(a=>a.name==='오징어'),1)
+}).catch(()=>$('title').textContent='기술표를 불러오지 못했어요.')
+</script></body></html>
