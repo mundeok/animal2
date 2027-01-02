@@ -1,6 +1,6 @@
 {
   "id": "2027-01-02-korea-plan-v1-4db2501",
-  "title": "우리 땅 생태 탐험 기획 검토",
+  "title": "우리 땅 생태 탐험 기획 검토 · 결정과 동물 재검증 반영",
   "reviewedBranch": "gpt-art",
   "reviewedCommit": "4db2501db175b5134363eeb8c762328297d25810",
   "comparedBranch": "new-art",
@@ -19,5 +19,6 @@
     "reviews/2027-01-02-skills-v1-a656897/README.md",
     "reviews/2027-01-02-catch-v1-9e5d164/README.md",
     "reviews/2027-01-01-atlas-v1-18958e0/README.md"
-  ]
+  ],
+  "revision": 2
 }
