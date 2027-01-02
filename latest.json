@@ -1,20 +1,21 @@
 {
-  "id": "2027-01-02-korea-stories-v1-8a77565",
-  "title": "특별 이야기 5편과 과학 그림 6종 검토",
+  "id": "2027-01-02-korea-awards-v1-36ed65a",
+  "title": "목장 사진 수첩, 대장 문어, 업적 증서 적용 결과",
   "reviewedBranch": "gpt-art",
-  "reviewedCommit": "8a7756597fad5ed748aa1cc464da8a89a5d755a1",
+  "reviewedCommit": "36ed65a3aff486b35cc6bdf912d5d58804d67423",
   "comparedBranch": "korea-v1",
-  "comparedCommit": "70b9bd0d4097d08c305bfc9c3d836fc645fabce6",
+  "comparedCommit": "46b9789498736dd4079491a76eb1130b8519c25c",
   "implementation": "applied-to-korea-v1",
   "integration": "hold",
-  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-stories-v1-8a77565/README.md",
+  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-awards-v1-36ed65a/README.md",
   "files": [
     {
-      "path": "reviews/2027-01-02-korea-stories-v1-8a77565/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-stories-v1-8a77565/README.md"
+      "path": "reviews/2027-01-02-korea-awards-v1-36ed65a/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-awards-v1-36ed65a/README.md"
     }
   ],
   "previous": [
+    "reviews/2027-01-02-korea-stories-v1-8a77565/README.md",
     "reviews/2027-01-02-korea-game-art-v1-e31abf6/README.md",
     "reviews/2027-01-02-korea-animals-v1-bc9e20c/README.md",
     "reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md",
