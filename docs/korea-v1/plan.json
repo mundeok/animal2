@@ -1,15 +1,16 @@
 {
-  "status": "candidates",
+  "status": "reviewed-plan",
   "integration": "hold",
   "regions": [
     {
       "name": "백두산",
       "others": [
-        "고산쥐토끼",
-        "꽃사슴",
+        "우는토끼",
+        "검은담비",
         "오색딱따구리"
       ],
-      "leader": "먹황새"
+      "leader": "호사비오리",
+      "alsoAppears": []
     },
     {
       "name": "철원 평야",
@@ -18,16 +19,23 @@
         "큰기러기",
         "재두루미"
       ],
-      "leader": "두루미"
+      "leader": "두루미",
+      "alsoAppears": [
+        "삵"
+      ]
     },
     {
       "name": "설악산",
       "others": [
         "담비",
-        "사향노루",
+        "오소리",
         "열목어"
       ],
-      "leader": "산양"
+      "leader": "산양",
+      "alsoAppears": [
+        "삵",
+        "하늘다람쥐"
+      ]
     },
     {
       "name": "서천 갯벌",
@@ -36,7 +44,8 @@
         "흰발농게",
         "검은머리물떼새"
       ],
-      "leader": "저어새"
+      "leader": "저어새",
+      "alsoAppears": []
     },
     {
       "name": "우포늪",
@@ -45,7 +54,13 @@
         "물닭",
         "논병아리"
       ],
-      "leader": "따오기"
+      "leader": "따오기",
+      "alsoAppears": [
+        "수달",
+        "삵",
+        "청둥오리",
+        "큰기러기"
+      ]
     },
     {
       "name": "지리산",
@@ -54,16 +69,20 @@
         "하늘다람쥐",
         "수달"
       ],
-      "leader": "반달가슴곰"
+      "leader": "반달가슴곰",
+      "alsoAppears": [
+        "담비"
+      ]
     },
     {
       "name": "포항 호미곶",
       "others": [
         "성게",
         "전복",
-        "고등어"
+        "해삼"
       ],
-      "leader": "문어"
+      "leader": "문어",
+      "alsoAppears": []
     },
     {
       "name": "울릉도",
@@ -72,7 +91,10 @@
         "울릉도달팽이",
         "섬참새"
       ],
-      "leader": "흑비둘기"
+      "leader": "흑비둘기",
+      "alsoAppears": [
+        "슴새"
+      ]
     },
     {
       "name": "독도",
@@ -81,7 +103,8 @@
         "슴새",
         "오징어"
       ],
-      "leader": "괭이갈매기"
+      "leader": "괭이갈매기",
+      "alsoAppears": []
     },
     {
       "name": "제주도",
@@ -90,7 +113,8 @@
         "제주도롱뇽",
         "운문산반딧불이"
       ],
-      "leader": "팔색조"
+      "leader": "팔색조",
+      "alsoAppears": []
     }
   ],
   "reuse": [
@@ -122,7 +146,10 @@
       "unlock": {
         "wonRegion": "우포늪"
       },
-      "newEntry": false
+      "newEntry": false,
+      "reward": "따오기 복원 기록",
+      "battleRequires": "wildCatch",
+      "memory": false
     },
     {
       "animal": "반달가슴곰",
@@ -130,7 +157,10 @@
       "unlock": {
         "wonRegion": "지리산"
       },
-      "newEntry": false
+      "newEntry": false,
+      "reward": "반달가슴곰 복원 기록",
+      "battleRequires": "wildCatch",
+      "memory": false
     },
     {
       "animal": "토종여우",
@@ -138,7 +168,10 @@
       "unlock": {
         "minKoreaBadges": 3
       },
-      "newEntry": true
+      "newEntry": true,
+      "reward": "여우 관찰 기록",
+      "battleRequires": "storyComplete",
+      "memory": false
     },
     {
       "animal": "강치",
@@ -146,7 +179,10 @@
       "unlock": {
         "wonRegion": "독도"
       },
-      "newEntry": true
+      "newEntry": true,
+      "reward": "강치 기억의 결정",
+      "battleRequires": "storyComplete",
+      "memory": true
     },
     {
       "animal": "한국호랑이",
@@ -154,8 +190,34 @@
       "unlock": {
         "minKoreaBadges": 10
       },
-      "newEntry": true
+      "newEntry": true,
+      "reward": "한국호랑이 기억의 결정",
+      "battleRequires": "storyComplete",
+      "memory": true
     }
   ],
-  "finalTitle": "한반도 생태 수호자"
+  "finalTitle": "한반도 생태 수호자",
+  "rules": {
+    "entry": "afterTutorial",
+    "regionOrder": "free",
+    "worldCompletion": 62,
+    "worldRanking": "worldOnly",
+    "collectionGoal": 100,
+    "storyCompletionCountsAsCatch": false,
+    "storyOnly": {
+      "wildEncounter": false,
+      "shiny": false,
+      "randomRival": false,
+      "teamModes": [
+        "일반 팀 대결",
+        "대장전",
+        "챔피언전",
+        "친구 대결",
+        "랜덤 대결"
+      ],
+      "requiresCompatiblePeers": true,
+      "maxMemoryPerTeam": 1
+    },
+    "repeatReward": false
+  }
 }
