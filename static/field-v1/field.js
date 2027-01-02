@@ -133,7 +133,7 @@ const FieldView = (() => {
     function step(ratio, dir, tile) {
         const player = document.getElementById('player');
         const phase = strides + ratio, sub = player.dataset.ride === 'sub';
-        const wet = tile === 6 && mapName !== 'deepsea' || tile === 7 || mapName === 'sea' && (tile === 28 || tile === 29);
+        const wet = tile === 6 && mapName !== 'deepsea' || tile === 7 || (mapName === 'sea' || Korea.regions[mapName]) && (tile === 28 || tile === 29);
         const beat = Math.sin(Math.PI * phase), swim = player.dataset.pondFoot === 'swim';
         player.style.setProperty('--bob', sub || swim ? beat * 3 / 48 : -4 / 48 * beat * beat);
         if (dir === 1 || dir === 2) player.style.setProperty('--flip', dir === 1 ? -1 : 1);

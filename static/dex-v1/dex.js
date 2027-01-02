@@ -2,6 +2,8 @@
 window.mountAnimalBook=function(host,rows,options={}){
  const root=host.shadowRoot||host.attachShadow({mode:'open'})
  const areas={'화단':'garden-v3/encounter','땅속':'underground-v1/roots','연못':'pond-v1/shore','사막':'desert-v1/day','극지':'polar-v1/day','바다':'sea-v1/beach','바닷속':'deepsea-v1/reef','열대우림':'jungle-v1/floor','숲':'forest-v1/day'}
+ // Added for Korea: a region lists its animals by number, so one animal can appear under two tabs.
+ const regions=options.regions||[];for(const r of regions)areas[r.name]=r.scene
  const scenes={'설표범':'desert-v1/alpine','피라냐':'jungle-v1/river','짱뚱어':'sea-v1/mudflat','조개':'sea-v1/mudflat'}
  for(const n of ['붕어','다슬기','미꾸라지','황쏘가리','물방개'])scenes[n]='pond-v1/under'
  for(const n of ['상어','흰수염고래'])scenes[n]='sea-v1/channel'
@@ -86,7 +88,7 @@ window.mountAnimalBook=function(host,rows,options={}){
  function list(reset=false){
   const q=$('input').value.trim().replaceAll(' ','')
   const f=$('select').selectedIndex
-  filtered=rows.filter(a=>(area==='전체'||a.habitat===area)&&[true,a.caught,!a.caught,a.caught&&a.rare,a.caught&&a.gold][f]&&(!q||a.caught&&a.name.replaceAll(' ','').includes(q)))
+  filtered=rows.filter(a=>(area==='전체'||a.habitat===area||regions.some(r=>r.name===area&&r.ids.includes(a.id)))&&[true,a.caught,!a.caught,a.caught&&a.rare,a.caught&&a.gold][f]&&(!q||a.caught&&a.name.replaceAll(' ','').includes(q)))
   $('#status').textContent=area+' · '+filtered.length+'종'
   const cards=$('#cards')
   cards.innerHTML=filtered.map(a=>`<button class="card ${a.caught?'':'unknown'}"><small>${id(a)}</small>${a.caught&&(a.rare||a.gold)?icon('star'):''}<img alt="" loading="lazy" src="static/remaster/thumbs/${a.file}"><span>${a.caught?html(a.name):'???'}</span></button>`).join('')||'<p>검색 결과가 없어요.</p>'

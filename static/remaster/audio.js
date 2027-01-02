@@ -73,6 +73,7 @@ const GameAudio = (() => {
         }
     }
     function play(name) {
+        name = globalThis.Korea?.regions[name]?.song || name;
         if (song === name) return;
         song = SONGS[name] ? name : null; step = 0; nextAt = 0;
     }

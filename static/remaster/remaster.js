@@ -2,7 +2,7 @@
    Game rules stay in index.html; this file only wraps those functions and adds what is seen and heard. */
 (() => {
     const $ = id => document.getElementById(id);
-    const OUTDOOR = new Set(['garden', 'pond', 'desert', 'polar', 'sea', 'jungle', 'forest']);
+    const OUTDOOR = new Set(['garden', 'pond', 'desert', 'polar', 'sea', 'jungle', 'forest', ...Object.keys(Korea.regions)]);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wrap = (name, make) => { window[name] = make(window[name]); };
 
@@ -73,9 +73,10 @@
         if (mapName === 'polar') return { n: wet || windy ? 90 : 46, c: ['#ffffff', '#dff0ff'], vy: windy ? 26 : 18, vx: windy ? -50 : -6, sway: 6, a: .95, big: true };
         if (wet) return { n: 80, c: ['#b9d8ff', '#8fb8ec'], vy: 210, vx: -40, streak: 5, a: .6 };
         if (mapName === 'desert') return { n: windy ? 50 : 18, c: ['#f7dca4', '#e9bf7c'], vy: 3, vx: windy ? 120 : 34, streak: 0, wide: windy ? 5 : 2, a: .6 };
-        if (night) return mapName === 'sea' ? null : { n: 18, c: ['#fff6a0', '#d8ff8a'], vy: 0, vx: 0, sway: 9, blink: true, a: 1, big: true };
-        if (mapName === 'sea') return windy ? { n: 20, c: ['#ffffff'], vy: 2, vx: -90, wide: 6, a: .4 } : null;
-        const leaf = { garden: ['#ffc4dc', '#fff0f6', '#ffe08a'], pond: ['#d6f0a4', '#ffffff'], jungle: ['#a7d957', '#5f9f3c'], forest: ['#e6a23c', '#c96f2e', '#a8c454'] }[mapName];
+        const coast = mapName === 'sea' || Korea.regions[mapName]?.song === 'sea';
+        if (night) return coast ? null : { n: 18, c: ['#fff6a0', '#d8ff8a'], vy: 0, vx: 0, sway: 9, blink: true, a: 1, big: true };
+        if (coast) return windy ? { n: 20, c: ['#ffffff'], vy: 2, vx: -90, wide: 6, a: .4 } : null;
+        const leaf = { garden: ['#ffc4dc', '#fff0f6', '#ffe08a'], pond: ['#d6f0a4', '#ffffff'], jungle: ['#a7d957', '#5f9f3c'], forest: ['#e6a23c', '#c96f2e', '#a8c454'] }[mapName] || ['#a8c454', '#d6f0a4'];
         return { n: windy ? 34 : 12, c: leaf, vy: 11, vx: windy ? -80 : -9, sway: 8, a: .9, big: true };
     }
     let kind = null;
@@ -129,7 +130,7 @@
         GameAudio.play(e.detail);
     });
     wrap('check', f => function (t) {
-        const water = t === 6 || t === 7 || (mapName === 'sea' && (t === 28 || t === 29));
+        const water = t === 6 || t === 7 || ((mapName === 'sea' || Korea.regions[mapName]) && (t === 28 || t === 29));
         GameAudio.sfx(water ? 'splash' : 'step');
         f(t);
     });

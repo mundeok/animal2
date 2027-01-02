@@ -575,8 +575,10 @@
     <script src="static/atlas-v1/art.js"></script>
     <script src="static/catch-v1/effects.js"></script>
     <script src="static/field-v1/layout.js"></script>
+    <script src="static/korea-v1/korea.js"></script>
     <script src="static/field-v1/field.js"></script>
     <link rel="stylesheet" href="static/team-battle/team-battle.css">
+    <link rel="stylesheet" href="static/korea-v1/korea.css">
     <link rel="stylesheet" href="static/arena-v1/arena.css">
     <!-- Firebase SDK -->
     <script type="module">
@@ -770,6 +772,7 @@
                     <div class="btn-ui" id="team-btn" onclick="TeamBattle.openTeam()">🐾 팀</div>
                     <div class="btn-ui" id="arena-btn" onclick="TeamBattle.openArena()">⚔️ 대결장</div>
                     <div class="btn-ui" id="leader-btn" onclick="TeamBattle.openLeaders()">🎖️ 대장전</div>
+                    <div class="btn-ui" id="korea-btn" style="display:none" onclick="KoreaMap.open()">🗺️ 한국</div>
                     <div class="btn-ui" id="hard-mode-btn" onclick="toggleHardMode()">🔬 박사</div>
                     <div class="btn-ui" id="reenc-btn" onclick="toggleReEncounter()">🔁 재조우</div>
                     <div class="btn-ui" style="background:#92400e !important;" onclick="openRanking()">🏆 랭킹</div>
@@ -1040,6 +1043,13 @@
             "반달가슴곰": "asiatic_bear.png"
         };
 
+        // 한국 동물은 static/korea-v1/korea.js에서 온다. 완주, 랭킹, 박사님 보상, 최종 시험은 계속 세계 62종만 센다.
+        Object.assign(animalDB, Korea.dex); Object.assign(fullFileMap, Korea.files);
+        const worldAnimals = () => Object.values(animalDB).filter(Korea.isWorld);
+        const worldShinyCount = () => Object.keys(shinyDB || {}).filter(k => animalDB[k] && Korea.isWorld(animalDB[k])).length;
+        // 지역에 사는 동물. 한국 지역은 목록을 따로 갖고, 세계 지역은 habitat으로 찾는다.
+        const areaAnimals = area => Korea.regions[area] ? Korea.regions[area].animals.map(k => animalDB[k]) : worldAnimals().filter(d => d.habitat === MAP_LABELS[area]);
+
         const badgeDB = {
             "newbie": { icon: "🌱", name: "꼬마 탐험가", check: () => Object.values(animalDB).some(d => d.isCaught) },
             "garden": { icon: "🌸", name: "화단 마스터", check: () => ["배추흰나비", "달팽이", "벌", "메뚜기", "무당벌레", "사마귀", "거미", "참새", "제비"].every(name => animalDB[name].isCaught) },
@@ -1049,10 +1059,10 @@
             "polar": { icon: "❄️", name: "극지 마스터", check: () => ["펭귄", "북극곰", "순록", "북극여우", "바다표범"].every(name => animalDB[name].isCaught) },
             "sea": { icon: "🌊", name: "바다 마스터", check: () => ["게", "짱뚱어", "조개", "상어", "갈매기", "펠리컨"].every(name => animalDB[name].isCaught) },
             "deepsea": { icon: "🐙", name: "바닷속 마스터", check: () => ["불가사리", "해파리", "문어", "오징어"].every(n => animalDB[n].isCaught) },
-            "master": { icon: "👑", name: "동물 박사", check: () => Object.values(animalDB).filter(d => !d.isBoss && d.isCaught).length >= 48 },
+            "master": { icon: "👑", name: "동물 박사", check: () => worldAnimals().filter(d => !d.isBoss && d.isCaught).length >= 48 },
             "jungle": { icon: "🌴", name: "열대우림 마스터", check: () => ["고릴라","앵무새","카멜레온","나무늘보","피라냐"].every(n => animalDB[n].isCaught) },
             "forest": { icon: "🌲", name: "숲 마스터", check: () => ["다람쥐","토끼","고슴도치","독수리","부엉이"].every(n => animalDB[n].isCaught) },
-            "allmaster": { icon: "🌟", name: "완전한 동물 박사", check: () => Object.values(animalDB).every(d => d.isCaught) },
+            "allmaster": { icon: "🌟", name: "완전한 동물 박사", check: () => worldAnimals().every(d => d.isCaught) },
             "hardcatch": { icon: "🔬", name: "박사 모드 첫 포획", check: () => (parseInt(localStorage.getItem('hardModeCatch')||'0')) >= 1 },
             "hardmaster": { icon: "💎", name: "박사 모드 마스터", check: () => (parseInt(localStorage.getItem('hardModeCatch')||'0')) >= 10 },
             "bosscatch": { icon: "⚠️", name: "멸종위기종 첫 포획", check: () => parseInt(localStorage.getItem('bossCatch')||'0') >= 1 },
@@ -1067,6 +1077,7 @@
         let inventory = { "포충망": 0, "낚싯대": 3, "물고기 떡밥": 10, "특제 영양식": 10, "마스터 포충망": 0 };
         let pLevel = 1, pExp = 0, maxExp = 100;
         const MAP_LABELS = {lab:'과학실',garden:'화단',underground:'땅속',pond:'연못',desert:'사막',polar:'극지',sea:'바다',deepsea:'바닷속',jungle:'열대우림',forest:'숲'};
+        for (const id in Korea.regions) MAP_LABELS[id] = Korea.regions[id].name;
         const MAP_SEARCH_HINTS = {lab:'박사님에게 말을 걸어 탐험을 준비해요.',garden:'풀밭과 꽃밭을 걸으면 동물을 만날 수 있어요.',underground:'흙과 뿌리 주변에서 동물을 찾아보세요.',pond:'물가 풀밭에서 개구리를 찾고, 물속도 탐험해요.',desert:'모래와 선인장 주변에서 동물을 찾아보세요.',polar:'눈밭과 얼음 위에서 동물을 찾아보세요.',sea:'갯벌과 얕은 물에서 동물을 찾아보세요.',deepsea:'해초와 바다 밑바닥에서 동물을 찾아보세요.',jungle:'흙길을 벗어나 풀숲에서 동물을 찾아보세요.',forest:'풀밭과 나무 그늘에서 동물을 찾아보세요.'};
         let mapName = 'lab', px = 7, py = 12, locked = false, wait = false, curA, stg, hp, inQuizMode = false;
         let hardMode = false, quizTimer = null, currentHardModeCorrectQ = -1;
@@ -1269,8 +1280,9 @@
 
         /* ===== 통계 & 오답 복습 ===== */
         function openStats() {
-            const caught = Object.values(animalDB).filter(a => a.isCaught).length;
-            const total  = Object.keys(animalDB).length;
+            const caught = worldAnimals().filter(a => a.isCaught).length;
+            const total  = worldAnimals().length;
+            const korean = Object.keys(Korea.dex);
             const correct = parseInt(localStorage.getItem('quizCorrect') || '0');
             const perfect = parseInt(localStorage.getItem('perfectBattle') || '0');
             const hardCatch = parseInt(localStorage.getItem('hardModeCatch') || '0');
@@ -1289,6 +1301,8 @@
                 <div class="stat-row"><span>🔬 박사모드 포획</span><span class="stat-val">${hardCatch}마리</span></div>
                 <div class="stat-row"><span>🏆 희귀동물 포획</span><span class="stat-val">${bossCatch}마리</span></div>
                 <div class="stat-row"><span>🎖️ 대장 배지</span><span class="stat-val">${TeamBattle.badgeCount()} / 9개</span></div>
+                <div class="stat-row"><span>🗺️ 한국 동물</span><span class="stat-val">${korean.filter(k => animalDB[k].isCaught).length} / ${korean.length}마리</span></div>
+                <div class="stat-row"><span>🌅 한국 배지</span><span class="stat-val">${TeamBattle.koreaBadgeCount()} / ${Korea.PLAN.length}개</span></div>
                 <div class="stat-row"><span>📋 퀘스트 완료</span><span class="stat-val">${questDone} / ${questTotal}</span></div>
                 <div class="stat-row"><span>❌ 틀린 문제 기록</span><span class="stat-val">${wrongCount}개</span></div>
             `;
@@ -1371,7 +1385,7 @@
             grid.innerHTML = '';
 
             // 보스는 색다른 표본으로 등장하지 않으므로 전시 칸과 수집 목표에서 제외한다.
-            const shinyAnimals = Object.keys(animalDB).filter(k => !animalDB[k].isBoss);
+            const shinyAnimals = Object.keys(animalDB).filter(k => !animalDB[k].isBoss && (Korea.isWorld(animalDB[k]) || shinyDB[k]));   // 한국 동물은 얻었을 때만 칸이 생긴다
             let shinyCount = 0;
             
             shinyAnimals.forEach(k => {
@@ -1527,7 +1541,7 @@
             document.getElementById('ending-title').innerText = titleText;
             document.getElementById('ending-cert-name').innerText = playerName + ' 탐험가';
             document.getElementById('ending-cert-body').innerHTML =
-                `위 탐험가는 <b>동물의 세계 탐험 프로젝트</b>에서<br>${new Set(Object.values(animalDB).map(d=>d.habitat)).size}개 서식지 <b>${Object.values(animalDB).length}종</b>의 동물을 모두 탐험하고<br>최종 탐험 시험을 완료하였기에<br>이 수료증을 수여합니다.`;
+                `위 탐험가는 <b>동물의 세계 탐험 프로젝트</b>에서<br>${new Set(worldAnimals().map(d=>d.habitat)).size}개 서식지 <b>${worldAnimals().length}종</b>의 동물을 모두 탐험하고<br>최종 탐험 시험을 완료하였기에<br>이 수료증을 수여합니다.`;
             document.getElementById('ending-rank').innerText = rankText;
             document.getElementById('ending-score').innerText = `최종 점수: ${score} / ${total}`;
             document.getElementById('ending-date').innerText = dateStr + ' · OO초등학교 과학탐구';
@@ -1542,20 +1556,20 @@
 
         /* ========== 랭킹 시스템 ========== */
         function calcTotalScore() {
-            const caught = Object.values(animalDB).filter(d => d.isCaught).length;
-            const totalAnimals = Object.values(animalDB).length;
+            const caught = worldAnimals().filter(d => d.isCaught).length;
+            const totalAnimals = worldAnimals().length;
             const allCaught = caught === totalAnimals;
-            const shinyCount = Object.keys(shinyDB || {}).length;
+            const shinyCount = worldShinyCount();
             return (caught * 100) + (pLevel * 50) + (finalQuizBestScore * 200) + (allCaught ? 1000 : 0) + (shinyCount * 50);
         }
 
         function updateRanking() {
             if (!playerName || !isTutorialDone) return;
             if (hasBadWord(playerName)) return; // 욕설 닉네임은 랭킹 저장 차단
-            const caught = Object.values(animalDB).filter(d => d.isCaught).length;
-            const totalAnimals = Object.values(animalDB).length;
+            const caught = worldAnimals().filter(d => d.isCaught).length;
+            const totalAnimals = worldAnimals().length;
             const allCaught = caught === totalAnimals;
-            const shinyCount = Object.keys(shinyDB || {}).length;
+            const shinyCount = worldShinyCount();
             const score = calcTotalScore();
             if (score > 30000) return; // 클라이언트 1차 유효성 방어
             const now = new Date();
@@ -1587,7 +1601,7 @@
                     <div class="rank-num">${medal}</div>
                     <div>
                         <div class="rank-name">${r.name}${isMe ? ' 👈나' : ''}</div>
-                        <div class="rank-detail">Lv.${r.level} · ${r.caught}/${Object.keys(animalDB).length}마리${tags.length ? ' · ' + tags.join(' · ') : ''}<br>${r.date}</div>
+                        <div class="rank-detail">Lv.${r.level} · ${r.caught}/${worldAnimals().length}마리${tags.length ? ' · ' + tags.join(' · ') : ''}<br>${r.date}</div>
                     </div>
                     <div>
                         <div class="rank-score">${r.score.toLocaleString()}</div>
@@ -1624,12 +1638,11 @@
 
         /* ===== 맵 완료 알림 ===== */
         function checkMapComplete() {
-            const habitatMap = { garden:'화단', underground:'땅속', pond:'연못', desert:'사막', polar:'극지', sea:'바다', deepsea:'바닷속', jungle:'열대우림', forest:'숲' };
-            const hab = habitatMap[mapName];
+            const hab = mapName !== 'lab' && MAP_LABELS[mapName];
             if (!hab) return;
             const key = 'mapDone_' + mapName;
             if (localStorage.getItem(key)) return; // 이미 알림 표시함
-            const normals = Object.values(animalDB).filter(d => d.habitat === hab && !d.isBoss);
+            const normals = areaAnimals(mapName).filter(d => !d.isBoss);
             if (normals.length === 0 || !normals.every(d => d.isCaught)) return;
             localStorage.setItem(key, '1');
             const emoji = { '화단':'🌸','땅속':'⛏️','연못':'💧','사막':'🏜️','극지':'❄️','바다':'🌊','바닷속':'🐙','열대우림':'🌴','숲':'🌲' };
@@ -1637,7 +1650,7 @@
             const bossMsg = (boss && !boss.isCaught) ? `<br><span style="color:#dc2626;font-size:14px">⚠️ ${rareLabel(bossName)}은 아직 미발견!</span>` : '';
             const pop = document.getElementById('badge-popup');
             if (pop) {
-                pop.innerHTML = `🎉 <b>${emoji[hab]} ${hab} 일반 동물 완료!</b><br>서식지 일반 동물을 모두 포획했습니다!${bossMsg}`;
+                pop.innerHTML = `🎉 <b>${emoji[hab] || '🗺️'} ${hab} 일반 동물 완료!</b><br>서식지 일반 동물을 모두 포획했습니다!${bossMsg}`;
                 pop.style.cssText += '; border-color: #4ade80; font-size: 20px;';
                 pop.style.display = 'block';
                 setTimeout(() => { pop.style.cssText = ''; pop.style.display = 'none'; }, 5000);
@@ -1769,12 +1782,16 @@
             no.onclick = () => { cleanup(); callback(false); };
         }
 
+        let strangers = [];     // 이 판이 모르는 동물 이름. 더 새로운 판에서 잡은 것이므로 지우지 않고 그대로 다시 저장한다.
         function saveGame() {
-            const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught);
+            const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught && Korea.isWorld(animalDB[k]));
+            const korea = Object.keys(Korea.dex).filter(k => animalDB[k].isCaught);
             const data = { pLevel, pExp, maxExp, inventory, earnedBadges, playerName, isTutorialDone, hardMode, reEncounterMode, finalQuizBestScore, shinyDB,
                            mapName, px, py, charDir, playerChar, explorerId: playerChar }; // ★ 맵 위치, 주인공 저장
             try {
-                localStorage.setItem('beastGame_animals', JSON.stringify(caught));
+                localStorage.setItem('beastGame_animals', JSON.stringify([...caught, ...strangers]));
+                // 한국 기록은 다른 칸에 둔다. 예전 판이 이 저장을 열고 다시 저장해도 지워지지 않는다.
+                if (korea.length) localStorage.setItem('beastGame_korea', JSON.stringify({ caught: korea }));
                 localStorage.setItem('beastGame_player', JSON.stringify(data));
             } catch (e) { console.warn('저장하지 못했습니다.', e); }   // 저장이 막힌 기기에서도 놀이는 멈추지 않는다
             updateRanking();
@@ -1792,7 +1809,9 @@
             try {
                 const sAnimals = read('beastGame_animals');
                 const sData = read('beastGame_player');
-                if (Array.isArray(sAnimals)) sAnimals.forEach(k => { if (animalDB[k]) animalDB[k].isCaught = true; });
+                const sKorea = read('beastGame_korea'), names = [sAnimals, sKorea?.caught].flatMap(a => Array.isArray(a) ? a : []).filter(k => typeof k === 'string');
+                strangers = [...new Set(names.filter(k => !Object.hasOwn(animalDB, k)))];
+                names.forEach(k => { if (Object.hasOwn(animalDB, k)) animalDB[k].isCaught = true; });
                 if (sData) {
                     pLevel = sData.pLevel || 1; pExp = sData.pExp || 0; maxExp = sData.maxExp || 100;
                     // 인벤토리: 키 순서 보장 + 낚싯대 없는 구세이브 마이그레이션
@@ -1814,7 +1833,7 @@
                     shinyDB            = sData.shinyDB            || {};
                     // ★ 맵 위치 복원
                     if (sData.mapName) {
-                        const mapLookup = { lab, garden, pond, desert, polar, sea, underground, jungle, deepsea, forest };
+                        const mapLookup = { lab, garden, pond, desert, polar, sea, underground, jungle, deepsea, forest, ...Korea.maps };
                         if (mapLookup[sData.mapName]) {
                             mapName = sData.mapName;
                             curMap  = mapLookup[sData.mapName];
@@ -2381,6 +2400,7 @@
                     else if (mapName === 'lab' && t === 10) { mapName = 'garden'; curMap = garden; px = 7; py = 1; msg("화단으로 나왔다."); }
                     else if (mapName === 'garden' && t === 23) { mapName = 'underground'; curMap = underground; px = 7; py = 8; msg("땅속으로 들어왔다!"); updateMapProgress(); renderQuestPanel(); }
                     else if (mapName === 'underground' && t === 26) { mapName = 'garden'; curMap = garden; px = 7; py = 8; msg("눈부신 햇살! 땅 위로 올라왔다."); updateMapProgress(); renderQuestPanel(); }
+                    else if (Korea.regions[mapName]) { mapName = 'lab'; curMap = lab; px = 7; py = 14; msg('과학실로 돌아왔다.'); }
                     else {
                         const seq = ['garden', 'pond', 'desert', 'polar', 'sea', 'deepsea', 'jungle', 'forest'];
                         const maps = [garden, pond, desert, polar, sea, deepsea, jungle, forest];
@@ -2450,8 +2470,8 @@
                 locked = true;
                 setTimeout(() => { locked = false; }, 800);
 
-                let caught = Object.values(animalDB).filter(d => d.isCaught).length;
-                let normalCaught = Object.values(animalDB).filter(d => d.isCaught && !d.isBoss).length;
+                let caught = worldAnimals().filter(d => d.isCaught).length;
+                let normalCaught = worldAnimals().filter(d => d.isCaught && !d.isBoss).length;
 
                 if (!isTutorialDone) {
                     isTutorialDone = true;
@@ -2463,10 +2483,10 @@
                 }
 
                 // ★ 전체 56종 포획 → 최종 탐험 시험
-                const allCaught = Object.values(animalDB).every(d => d.isCaught);
+                const allCaught = worldAnimals().every(d => d.isCaught);
                 if (allCaught) {
                     if (!earnedBadges.includes('final_exam_passed')) {
-                        { const _tot = Object.values(animalDB).length; const _habN = new Set(Object.values(animalDB).map(d=>d.habitat)).size;
+                        { const _tot = worldAnimals().length; const _habN = new Set(worldAnimals().map(d=>d.habitat)).size;
                         msg(`👨‍🔬 박사: 세…세상에!! ${_tot}마리를 전부 포획했다고?! 믿기 힘들군…!<br>자네야말로 <span style='color:#f59e0b;font-weight:bold'>[완전한 동물 박사]</span>일세! 🌟<br>마지막으로 <b>최종 탐험 시험 (${_habN}문제)</b>에 도전해보게나!<br>각 서식지에서 한 문제씩 출제되지. 부디 좋은 결과를 바라네!`); }
                         setTimeout(() => startFinalQuiz(), 3200);
                     } else {
@@ -2476,7 +2496,7 @@
                     return;
                 }
 
-                { const _normalTot = Object.values(animalDB).filter(d => !d.isBoss).length;
+                { const _normalTot = worldAnimals().filter(d => !d.isBoss).length;
                 if (normalCaught >= _normalTot) {
                     msg(`👨‍🔬 박사: 세상에! 일반 동물 ${_normalTot}마리를 모두 잡았군!<br>자네야말로 진정한 <span style='color:#ef4444;'>[동물 마스터]</span>일세!!`);
                     return;
@@ -2538,7 +2558,9 @@
             if (mapName !== 'lab' && t !== 10 && t !== 5 && Math.random() < 0.04) {
                 // 맵별 바닥 아이템: 동물 종류에 맞는 도구 위주로 드롭
                 let foundItem = "포충망";
-                if (mapName === 'pond' || mapName === 'sea' || mapName === 'deepsea') {
+                if (Korea.regions[mapName]) {
+                    const items = Korea.regions[mapName].items; foundItem = items[Math.floor(Math.random() * items.length)];
+                } else if (mapName === 'pond' || mapName === 'sea' || mapName === 'deepsea') {
                     foundItem = Math.random() < 0.5 ? "낚싯대" : "물고기 떡밥";
                 } else if (mapName === 'desert' || mapName === 'polar') {
                     foundItem = "특제 영양식";
@@ -2576,7 +2598,8 @@
             const rain  = currentWeather === 'rain';
             const windy = currentWeather === 'windy';
             const clear = currentWeather === 'clear';
-            if (mapName === 'garden') {
+            if (Korea.regions[mapName]) a = Korea.encounter(mapName, t, ran);
+            else if (mapName === 'garden') {
                 if (t === 1) {
                     if      (night) a = ran < 0.4 ? "달팽이" : (ran < 0.7 ? "사마귀" : "거미");
                     else if (rain)  a = ran < 0.8 ? "달팽이" : "사마귀"; // 비: 달팽이 폭발, 나비류 없음
@@ -3180,7 +3203,7 @@
                 '다람쥐':'육상포유류','토끼':'육상포유류','고슴도치':'육상포유류','반달가슴곰':'육상포유류',
                 '독수리':'조류(초식)','부엉이':'조류(초식)',
             };
-            return typeMap[name] || '기타';
+            return Korea.types[name] || typeMap[name] || '기타';
         }
 
         function checkItemEffective(itemName, animalName) {
@@ -3421,13 +3444,13 @@
 
         function updateMapProgress() {
             const label = MAP_LABELS[mapName] || mapName;
-            const list = Object.values(animalDB).filter(d => !d.isBoss && d.habitat === label);
+            const list = mapName === 'lab' ? [] : areaAnimals(mapName).filter(d => !d.isBoss);
             const prog = document.getElementById('map-progress');
             if (!prog) return;
             prog.style.display = 'block';
             const caught = list.filter(d => d.isCaught).length;
             const pct = list.length ? Math.round((caught / list.length) * 100) : 0;
-            const bossEntry = Object.values(animalDB).find(d => d.isBoss && d.habitat === label);
+            const bossEntry = mapName !== 'lab' && areaAnimals(mapName).find(d => d.isBoss);
             const bossTag = bossEntry ? (bossEntry.isCaught ? ' ⚠️✅' : ' ⚠️?') : '';
             document.getElementById('prog-label').innerText = list.length ? `${label} ${caught}/${list.length}마리${bossTag}` : label;
             const fill = document.getElementById('prog-bar-fill');
@@ -3440,7 +3463,8 @@
                 hint.style.cssText = 'font-size:.8em;max-width:180px;margin-top:4px;line-height:1.4';
                 prog.appendChild(hint);
             }
-            hint.textContent = MAP_SEARCH_HINTS[mapName] || '';
+            hint.textContent = MAP_SEARCH_HINTS[mapName] || Korea.regions[mapName]?.hint || '';
+            KoreaMap.button();
         }
 
         /* ========== 탐험 도감 ========== */
@@ -3484,7 +3508,7 @@
             if (!dexOpen()) return;
             const rows = dexRows();
             wait.hidden = true; book.hidden = false;
-            mountAnimalBook(book, rows, { close: closePokedex, start: rows.find(a => a.caught)?.name });
+            mountAnimalBook(book, rows, { close: closePokedex, regions: Object.values(Korea.regions).map(r => ({ name: r.name, scene: r.scene, ids: r.animals.map(k => animalDB[k].id) })), start: rows.find(a => a.caught)?.name });
             book.scrollTop = 0;
         }
         function hidePokedex() { document.getElementById('pokedex-view').style.display = 'none'; document.getElementById('map-view').style.display = 'grid'; }
@@ -3586,9 +3610,9 @@
 
             const hasSave = !!localStorage.getItem('beastGame_player');
             if (hasSave) {
-                const caught = Object.values(animalDB).filter(d => d.isCaught).length;
-                const normalTotal = Object.values(animalDB).filter(d => !d.isBoss).length;
-                const bossTotal = Object.values(animalDB).filter(d => d.isBoss).length;
+                const caught = worldAnimals().filter(d => d.isCaught).length;
+                const normalTotal = worldAnimals().filter(d => !d.isBoss).length;
+                const bossTotal = worldAnimals().filter(d => d.isBoss).length;
                 saveInfo.textContent = `${playerName} · Lv.${pLevel} · ${caught}/${normalTotal + bossTotal}마리`;
                 contBtn.style.display  = 'flex';
                 startBtn.style.display = 'none';
@@ -3622,7 +3646,7 @@
                 const _rankBak2 = localStorage.getItem('beastGame_rankings');
                 localStorage.clear();
                 if (_rankBak2) localStorage.setItem('beastGame_rankings', _rankBak2);
-                Object.values(animalDB).forEach(d => d.isCaught = false);
+                Object.values(animalDB).forEach(d => d.isCaught = false); strangers = [];
                 inventory = { "포충망": 0, "낚싯대": 3, "물고기 떡밥": 10, "특제 영양식": 10, "마스터 포충망": 0 };
                 pLevel = 1; pExp = 0; maxExp = 100; earnedBadges = [];
                 mapName = 'lab'; px = 7; py = 12; charDir = 0; curMap = lab;
@@ -3881,10 +3905,12 @@
 
     <script src="static/remaster/audio.js"></script>
     <script src="static/team-battle/team-data.js"></script>
+    <script>Object.assign(TeamData.ANIMALS, Korea.battle);</script>
     <script src="static/team-battle/team-rules.js"></script>
     <script src="static/team-battle/team-live.js"></script>
     <script src="static/arena-v1/entrance.js"></script>
     <script src="static/team-battle/team-battle.js"></script>
+    <script src="static/korea-v1/map.js"></script>
     <script src="static/remaster/remaster.js"></script>
     <script>startGame();</script>
 

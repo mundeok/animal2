@@ -23,7 +23,7 @@ window.SkillFx = (() => {
     // 돌진을 시작할 때 부른다. 타격 순간에 돌려받은 함수를 부르면 그때를 0으로 맞춘다. 그릴 수 없으면 null이다.
     function start(stage, who, name, index, kind) {
         stop();
-        const theme = THEMES[name]?.split(' ')[index], spots = [0, 1].map(i => stage.querySelector(`.tb-spot[data-side="${i}"]`));
+        const theme = (THEMES[name] || globalThis.Korea?.themes[name])?.split(' ')[index], spots = [0, 1].map(i => stage.querySelector(`.tb-spot[data-side="${i}"]`));
         if (!theme || !window.skillPixels || !stage.clientHeight) return null;
         // 화면 크기가 달라도 연출이 동물과 같은 비율로 보이게, 동물 너비를 기준으로 점 크기를 정한다.
         const size = BODY / spots[0].offsetWidth, canvas = document.createElement('canvas'), g = canvas.getContext('2d');
