@@ -37,6 +37,13 @@ function start([plan,places]){
   const r=regions[selected],photo=album.photos.find(p=>p.region===r.name)
   el('place').textContent=r.name
   const url={'서천 갯벌':'south.html?area=seocheon','우포늪':'south.html?area=upo','지리산':'south.html?area=jiri','제주도':'south.html?area=jeju','백두산':'north.html?area=baekdu','철원 평야':'north.html?area=cheorwon','설악산':'north.html?area=seorak','포항 호미곶':'homigot.html','울릉도':'islands.html?area=ulleung','독도':'islands.html?area=dokdo'}[r.name]
+  const farm=el('farm')
+  farm.hidden=!photo
+  if(photo){
+   farm.style.display='block'
+   farm.href='tools/korea-farm.html#'+(r.name==='울릉도'?'ulleung':'jeju')
+   farm.textContent=photo.animal+' 사진 찍기 →'
+  }else farm.style.display='none'
   el('trip').style.display=url?'block':'none'
   if(url){
    el('trip').href='tools/'+url

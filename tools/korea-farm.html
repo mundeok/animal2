@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>목장 사진 수첩 · 우리 땅 생태 탐험</title>
+<link rel="stylesheet" href="static/korea-v1/map.css">
+<link rel="stylesheet" href="static/korea-farm-v1/farm.css">
+<main>
+<header><h1>목장 사진 수첩</h1><a href="tools/korea.html">한국 지도 ↗</a></header>
+<nav aria-label="목장 선택">
+<button data-tab="ulleung">울릉도 칡소</button>
+<button data-tab="jeju">제주마</button>
+<button data-tab="album" id="count">수첩 0/2</button>
+</nav>
+<section id="shoot">
+<div class="frame">
+<div id="lens">
+<canvas tabindex="0" width="1200" height="800" aria-label="사진 구도 조절"></canvas>
+<div id="hud" aria-hidden="true"><strong id="site"></strong><b id="ratio"></b><i></i></div>
+</div>
+</div>
+<div class="sheet" id="controls">
+<div class="line">
+<button id="minus" aria-label="축소">−</button>
+<input id="scale" type="range" min="100" max="175" step="1" value="112" aria-label="사진 확대율">
+<button id="plus" aria-label="확대">＋</button>
+<button id="reset">처음 구도</button>
+</div>
+<button id="snap" disabled>사진 찍기</button>
+<p id="tip" role="status">목장으로 가는 중이에요.</p>
+</div>
+<section class="sheet" id="quiz" hidden>
+<div class="line"><b id="number"></b><button id="retry">다시 찍기</button></div>
+<h2 id="ask" tabindex="-1"></h2>
+<div id="answers"></div><p id="feedback" role="status"></p>
+<button id="continue" hidden>다음 문제</button>
+</section>
+</section>
+<section id="album" class="sheet" hidden>
+<div class="line"><h2>우리 목장의 두 친구</h2><span id="score"></span></div>
+<p id="message" role="status"></p>
+<div id="pages"></div>
+<p id="note"></p>
+</section>
+<footer>목장 사진은 도감 109종과 별도로 모아요. 기기의 카메라를 사용하지 않아요.</footer>
+</main>
+<script src="static/korea-farm-v1/farm.js"></script>
+</html>

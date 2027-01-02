@@ -1,19 +1,19 @@
 {
-  "id": "korea-stories-v1",
-  "title": "특별 이야기 5편과 과학 그림 6종 수정",
+  "id": "korea-farm-v1",
+  "title": "울릉도 칡소와 제주마 목장 사진 수첩",
   "status": "ready-for-review",
   "integration": "hold",
   "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
-  "review": "2027-01-02-korea-animals-v1-bc9e20c",
+  "review": "2027-01-02-korea-game-art-v1-e31abf6",
   "targetBranch": "korea-v1",
-  "report": "static/korea-stories-v1/README.md",
-  "manifest": "static/korea-stories-v1/stories.json",
+  "report": "static/korea-farm-v1/README.md",
+  "manifest": "static/korea-farm-v1/farms.json",
+  "stories": "static/korea-stories-v1/stories.json",
   "gameArt": "static/korea-v1/encounters.json",
   "final": "static/korea-v1/final.txt",
   "plan": "docs/korea-v1/plan.json",
   "maps": "static/korea-v1/maps.json",
-  "preview": "https://gpt-art.animal2.pages.dev/tools/korea-stories",
-  "compare": "https://gpt-art.animal2.pages.dev/tools/korea-animals?v=7#fix",
+  "preview": "https://gpt-art.animal2.pages.dev/tools/korea-farm",
   "corrections": [
     "static/korea-v1/beangoose.png",
     "static/korea-v1/fiddler.png",
@@ -24,488 +24,499 @@
   ],
   "files": [
     {
-      "path": "static/korea-animals-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/README.md"
+      "path": "static/korea-farm-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-farm-v1/README.md"
     },
     {
-      "path": "static/korea-animals-v1/anatomy.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/anatomy.webp"
+      "path": "static/korea-farm-v1/farm.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-farm-v1/farm.css"
     },
     {
-      "path": "static/korea-animals-v1/manifest.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/manifest.json"
+      "path": "static/korea-farm-v1/farm.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-farm-v1/farm.js"
     },
     {
-      "path": "static/korea-animals-v1/view.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/view.js"
+      "path": "static/korea-farm-v1/farms.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-farm-v1/farms.json"
     },
     {
-      "path": "static/korea-stories-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/README.md"
+      "path": "static/korea-farm-v1/jeju.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-farm-v1/jeju.webp"
     },
     {
-      "path": "static/korea-stories-v1/bear.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/bear.webp"
+      "path": "static/korea-farm-v1/ulleung.webp",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-farm-v1/ulleung.webp"
     },
     {
-      "path": "static/korea-stories-v1/fox.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/fox.png"
+      "path": "static/korea-v1/map.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.js"
     },
     {
-      "path": "static/korea-stories-v1/fox.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/fox.webp"
+      "path": "tools/korea-farm.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-farm.html"
     },
     {
-      "path": "static/korea-stories-v1/ibis.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/ibis.webp"
-    },
-    {
-      "path": "static/korea-stories-v1/scene.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/scene.js"
-    },
-    {
-      "path": "static/korea-stories-v1/sealion.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/sealion.png"
-    },
-    {
-      "path": "static/korea-stories-v1/sealion.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/sealion.webp"
-    },
-    {
-      "path": "static/korea-stories-v1/show.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/show.js"
-    },
-    {
-      "path": "static/korea-stories-v1/stories.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/stories.json"
-    },
-    {
-      "path": "static/korea-stories-v1/tiger.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/tiger.png"
-    },
-    {
-      "path": "static/korea-stories-v1/tiger.webp",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/tiger.webp"
-    },
-    {
-      "path": "static/korea-v1/beangoose.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/beangoose.png"
-    },
-    {
-      "path": "static/korea-v1/fiddler.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/fiddler.png"
-    },
-    {
-      "path": "static/korea-v1/game-art.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/game-art.md"
-    },
-    {
-      "path": "static/korea-v1/lenok.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/lenok.png"
-    },
-    {
-      "path": "static/korea-v1/longhorn.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/longhorn.png"
-    },
-    {
-      "path": "static/korea-v1/mudcrab.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/mudcrab.png"
-    },
-    {
-      "path": "static/korea-v1/ulleungsnail.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/ulleungsnail.png"
-    },
-    {
-      "path": "tools/korea-animals.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-animals.html"
-    },
-    {
-      "path": "tools/korea-stories.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-stories.html"
+      "path": "tools/korea.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea.html"
     }
   ],
   "previous": {
-    "id": "korea-game-art-v1",
-    "title": "한국 시험판 그림 74개 · 야생 44종, 대장 10종, 배지 10개, 조우 장면 10곳",
+    "id": "korea-stories-v1",
+    "title": "특별 이야기 5편과 과학 그림 6종 수정",
     "status": "ready-for-review",
     "integration": "hold",
     "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
+    "review": "2027-01-02-korea-animals-v1-bc9e20c",
     "targetBranch": "korea-v1",
-    "testedCommit": "cf2e49327d019170260234af09ddd475c6998da8",
-    "report": "static/korea-v1/game-art.md",
-    "manifest": "static/korea-v1/encounters.json",
+    "report": "static/korea-stories-v1/README.md",
+    "manifest": "static/korea-stories-v1/stories.json",
+    "gameArt": "static/korea-v1/encounters.json",
     "final": "static/korea-v1/final.txt",
     "plan": "docs/korea-v1/plan.json",
     "maps": "static/korea-v1/maps.json",
-    "preview": "https://gpt-art.animal2.pages.dev/tools/korea-art",
+    "preview": "https://gpt-art.animal2.pages.dev/tools/korea-stories",
+    "compare": "https://gpt-art.animal2.pages.dev/tools/korea-animals?v=7#fix",
+    "corrections": [
+      "static/korea-v1/beangoose.png",
+      "static/korea-v1/fiddler.png",
+      "static/korea-v1/lenok.png",
+      "static/korea-v1/longhorn.png",
+      "static/korea-v1/mudcrab.png",
+      "static/korea-v1/ulleungsnail.png"
+    ],
     "files": [
       {
-        "path": "static/korea-v1/abalone.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/abalone.png"
+        "path": "static/korea-animals-v1/README.md",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/README.md"
       },
       {
-        "path": "static/korea-v1/badge-baekdu.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-baekdu.png"
+        "path": "static/korea-animals-v1/anatomy.webp",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/anatomy.webp"
       },
       {
-        "path": "static/korea-v1/badge-cheorwon.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-cheorwon.png"
+        "path": "static/korea-animals-v1/manifest.json",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/manifest.json"
       },
       {
-        "path": "static/korea-v1/badge-dokdo.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-dokdo.png"
+        "path": "static/korea-animals-v1/view.js",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/view.js"
       },
       {
-        "path": "static/korea-v1/badge-homigot.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-homigot.png"
+        "path": "static/korea-stories-v1/README.md",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/README.md"
       },
       {
-        "path": "static/korea-v1/badge-jeju.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-jeju.png"
+        "path": "static/korea-stories-v1/bear.webp",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/bear.webp"
       },
       {
-        "path": "static/korea-v1/badge-jiri.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-jiri.png"
+        "path": "static/korea-stories-v1/fox.png",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/fox.png"
       },
       {
-        "path": "static/korea-v1/badge-seocheon.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-seocheon.png"
+        "path": "static/korea-stories-v1/fox.webp",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/fox.webp"
       },
       {
-        "path": "static/korea-v1/badge-seorak.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-seorak.png"
+        "path": "static/korea-stories-v1/ibis.webp",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/ibis.webp"
       },
       {
-        "path": "static/korea-v1/badge-ulleung.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-ulleung.png"
+        "path": "static/korea-stories-v1/scene.js",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/scene.js"
       },
       {
-        "path": "static/korea-v1/badge-upo.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-upo.png"
+        "path": "static/korea-stories-v1/sealion.png",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/sealion.png"
       },
       {
-        "path": "static/korea-v1/badger.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badger.png"
+        "path": "static/korea-stories-v1/sealion.webp",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/sealion.webp"
+      },
+      {
+        "path": "static/korea-stories-v1/show.js",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/show.js"
+      },
+      {
+        "path": "static/korea-stories-v1/stories.json",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/stories.json"
+      },
+      {
+        "path": "static/korea-stories-v1/tiger.png",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/tiger.png"
+      },
+      {
+        "path": "static/korea-stories-v1/tiger.webp",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-stories-v1/tiger.webp"
       },
       {
         "path": "static/korea-v1/beangoose.png",
         "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/beangoose.png"
       },
       {
-        "path": "static/korea-v1/blackheadsnake.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/blackheadsnake.png"
-      },
-      {
-        "path": "static/korea-v1/boar.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/boar.png"
-      },
-      {
-        "path": "static/korea-v1/coot.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/coot.png"
-      },
-      {
-        "path": "static/korea-v1/cucumber.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/cucumber.png"
-      },
-      {
-        "path": "static/korea-v1/encounters.json",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/encounters.json"
-      },
-      {
         "path": "static/korea-v1/fiddler.png",
         "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/fiddler.png"
-      },
-      {
-        "path": "static/korea-v1/final.txt",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/final.txt"
-      },
-      {
-        "path": "static/korea-v1/firefly.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/firefly.png"
-      },
-      {
-        "path": "static/korea-v1/flyingsquirrel.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/flyingsquirrel.png"
       },
       {
         "path": "static/korea-v1/game-art.md",
         "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/game-art.md"
       },
       {
-        "path": "static/korea-v1/goral.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/goral.png"
-      },
-      {
-        "path": "static/korea-v1/grebe.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/grebe.png"
-      },
-      {
-        "path": "static/korea-v1/gull.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/gull.png"
-      },
-      {
-        "path": "static/korea-v1/ibis.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/ibis.png"
-      },
-      {
-        "path": "static/korea-v1/jejusalamander.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/jejusalamander.png"
-      },
-      {
-        "path": "static/korea-v1/leader-baekdu.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-baekdu.png"
-      },
-      {
-        "path": "static/korea-v1/leader-cheorwon.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-cheorwon.png"
-      },
-      {
-        "path": "static/korea-v1/leader-dokdo.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-dokdo.png"
-      },
-      {
-        "path": "static/korea-v1/leader-homigot.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-homigot.png"
-      },
-      {
-        "path": "static/korea-v1/leader-jeju.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-jeju.png"
-      },
-      {
-        "path": "static/korea-v1/leader-jiri.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-jiri.png"
-      },
-      {
-        "path": "static/korea-v1/leader-seocheon.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-seocheon.png"
-      },
-      {
-        "path": "static/korea-v1/leader-seorak.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-seorak.png"
-      },
-      {
-        "path": "static/korea-v1/leader-ulleung.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-ulleung.png"
-      },
-      {
-        "path": "static/korea-v1/leader-upo.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-upo.png"
-      },
-      {
         "path": "static/korea-v1/lenok.png",
         "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/lenok.png"
-      },
-      {
-        "path": "static/korea-v1/leopardcat.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leopardcat.png"
       },
       {
         "path": "static/korea-v1/longhorn.png",
         "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/longhorn.png"
       },
       {
-        "path": "static/korea-v1/mallard.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/mallard.png"
-      },
-      {
-        "path": "static/korea-v1/marten.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/marten.png"
-      },
-      {
-        "path": "static/korea-v1/merganser.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/merganser.png"
-      },
-      {
         "path": "static/korea-v1/mudcrab.png",
         "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/mudcrab.png"
-      },
-      {
-        "path": "static/korea-v1/murrelet.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/murrelet.png"
-      },
-      {
-        "path": "static/korea-v1/napedcrane.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/napedcrane.png"
-      },
-      {
-        "path": "static/korea-v1/oystercatcher.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/oystercatcher.png"
-      },
-      {
-        "path": "static/korea-v1/pika.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/pika.png"
-      },
-      {
-        "path": "static/korea-v1/pitta.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/pitta.png"
-      },
-      {
-        "path": "static/korea-v1/razorclam.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/razorclam.png"
-      },
-      {
-        "path": "static/korea-v1/redcrane.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/redcrane.png"
-      },
-      {
-        "path": "static/korea-v1/redsquirrel.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/redsquirrel.png"
-      },
-      {
-        "path": "static/korea-v1/roedeer.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/roedeer.png"
-      },
-      {
-        "path": "static/korea-v1/russetsparrow.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/russetsparrow.png"
-      },
-      {
-        "path": "static/korea-v1/sable.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/sable.png"
-      },
-      {
-        "path": "static/korea-v1/scene-baekdu.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-baekdu.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-cheorwon.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-cheorwon.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-dokdo.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-dokdo.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-homigot.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-homigot.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-jeju.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-jeju.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-jiri.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-jiri.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-seocheon.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-seocheon.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-seorak.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-seorak.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-ulleung.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-ulleung.webp"
-      },
-      {
-        "path": "static/korea-v1/scene-upo.webp",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-upo.webp"
-      },
-      {
-        "path": "static/korea-v1/shearwater.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/shearwater.png"
-      },
-      {
-        "path": "static/korea-v1/snakehead.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/snakehead.png"
-      },
-      {
-        "path": "static/korea-v1/spoonbill.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/spoonbill.png"
-      },
-      {
-        "path": "static/korea-v1/stormpetrel.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/stormpetrel.png"
       },
       {
         "path": "static/korea-v1/ulleungsnail.png",
         "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/ulleungsnail.png"
       },
       {
-        "path": "static/korea-v1/urchin.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/urchin.png"
+        "path": "tools/korea-animals.html",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-animals.html"
       },
       {
-        "path": "static/korea-v1/waterdeer.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/waterdeer.png"
-      },
-      {
-        "path": "static/korea-v1/whiteeye.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/whiteeye.png"
-      },
-      {
-        "path": "static/korea-v1/woodpecker.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/woodpecker.png"
-      },
-      {
-        "path": "static/korea-v1/woodpigeon.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/woodpigeon.png"
-      },
-      {
-        "path": "static/korea-v1/wrasse.png",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/wrasse.png"
-      },
-      {
-        "path": "tools/korea-art.html",
-        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-art.html"
+        "path": "tools/korea-stories.html",
+        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-stories.html"
       }
     ],
     "previous": {
-      "id": "korea-animals-six-v1",
-      "title": "한국 동물 6종 캐릭터 수정 전후 비교",
-      "status": "preview",
+      "id": "korea-game-art-v1",
+      "title": "한국 시험판 그림 74개 · 야생 44종, 대장 10종, 배지 10개, 조우 장면 10곳",
+      "status": "ready-for-review",
       "integration": "hold",
       "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
-      "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
-      "report": "static/korea-animals-v1/README.md",
-      "manifest": "static/korea-animals-v1/manifest.json",
+      "targetBranch": "korea-v1",
+      "testedCommit": "cf2e49327d019170260234af09ddd475c6998da8",
+      "report": "static/korea-v1/game-art.md",
+      "manifest": "static/korea-v1/encounters.json",
+      "final": "static/korea-v1/final.txt",
       "plan": "docs/korea-v1/plan.json",
-      "preview": "https://gpt-art.animal2.pages.dev/tools/korea-animals#six",
-      "compare": "https://gpt-art.animal2.pages.dev/tools/korea-animals#compare",
       "maps": "static/korea-v1/maps.json",
+      "preview": "https://gpt-art.animal2.pages.dev/tools/korea-art",
       "files": [
         {
-          "path": "static/korea-animals-v1/six.webp",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/six.webp"
+          "path": "static/korea-v1/abalone.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/abalone.png"
         },
         {
-          "path": "static/korea-animals-v1/README.md",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/README.md"
+          "path": "static/korea-v1/badge-baekdu.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-baekdu.png"
         },
         {
-          "path": "static/korea-animals-v1/manifest.json",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/manifest.json"
+          "path": "static/korea-v1/badge-cheorwon.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-cheorwon.png"
         },
         {
-          "path": "static/korea-animals-v1/sheet-1.webp",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/sheet-1.webp"
+          "path": "static/korea-v1/badge-dokdo.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-dokdo.png"
         },
         {
-          "path": "static/korea-animals-v1/sheet-2.webp",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/sheet-2.webp"
+          "path": "static/korea-v1/badge-homigot.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-homigot.png"
         },
         {
-          "path": "static/korea-animals-v1/sheet-3.webp",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/sheet-3.webp"
+          "path": "static/korea-v1/badge-jeju.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-jeju.png"
         },
         {
-          "path": "static/korea-animals-v1/sheet-4.webp",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/sheet-4.webp"
+          "path": "static/korea-v1/badge-jiri.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-jiri.png"
         },
         {
-          "path": "static/korea-animals-v1/view.js",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/view.js"
+          "path": "static/korea-v1/badge-seocheon.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-seocheon.png"
         },
         {
-          "path": "tools/korea-animals.html",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-animals.html"
+          "path": "static/korea-v1/badge-seorak.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-seorak.png"
+        },
+        {
+          "path": "static/korea-v1/badge-ulleung.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-ulleung.png"
+        },
+        {
+          "path": "static/korea-v1/badge-upo.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badge-upo.png"
+        },
+        {
+          "path": "static/korea-v1/badger.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/badger.png"
+        },
+        {
+          "path": "static/korea-v1/beangoose.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/beangoose.png"
+        },
+        {
+          "path": "static/korea-v1/blackheadsnake.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/blackheadsnake.png"
+        },
+        {
+          "path": "static/korea-v1/boar.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/boar.png"
+        },
+        {
+          "path": "static/korea-v1/coot.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/coot.png"
+        },
+        {
+          "path": "static/korea-v1/cucumber.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/cucumber.png"
+        },
+        {
+          "path": "static/korea-v1/encounters.json",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/encounters.json"
+        },
+        {
+          "path": "static/korea-v1/fiddler.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/fiddler.png"
+        },
+        {
+          "path": "static/korea-v1/final.txt",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/final.txt"
+        },
+        {
+          "path": "static/korea-v1/firefly.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/firefly.png"
+        },
+        {
+          "path": "static/korea-v1/flyingsquirrel.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/flyingsquirrel.png"
+        },
+        {
+          "path": "static/korea-v1/game-art.md",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/game-art.md"
+        },
+        {
+          "path": "static/korea-v1/goral.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/goral.png"
+        },
+        {
+          "path": "static/korea-v1/grebe.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/grebe.png"
+        },
+        {
+          "path": "static/korea-v1/gull.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/gull.png"
+        },
+        {
+          "path": "static/korea-v1/ibis.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/ibis.png"
+        },
+        {
+          "path": "static/korea-v1/jejusalamander.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/jejusalamander.png"
+        },
+        {
+          "path": "static/korea-v1/leader-baekdu.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-baekdu.png"
+        },
+        {
+          "path": "static/korea-v1/leader-cheorwon.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-cheorwon.png"
+        },
+        {
+          "path": "static/korea-v1/leader-dokdo.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-dokdo.png"
+        },
+        {
+          "path": "static/korea-v1/leader-homigot.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-homigot.png"
+        },
+        {
+          "path": "static/korea-v1/leader-jeju.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-jeju.png"
+        },
+        {
+          "path": "static/korea-v1/leader-jiri.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-jiri.png"
+        },
+        {
+          "path": "static/korea-v1/leader-seocheon.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-seocheon.png"
+        },
+        {
+          "path": "static/korea-v1/leader-seorak.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-seorak.png"
+        },
+        {
+          "path": "static/korea-v1/leader-ulleung.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-ulleung.png"
+        },
+        {
+          "path": "static/korea-v1/leader-upo.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leader-upo.png"
+        },
+        {
+          "path": "static/korea-v1/lenok.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/lenok.png"
+        },
+        {
+          "path": "static/korea-v1/leopardcat.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/leopardcat.png"
+        },
+        {
+          "path": "static/korea-v1/longhorn.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/longhorn.png"
+        },
+        {
+          "path": "static/korea-v1/mallard.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/mallard.png"
+        },
+        {
+          "path": "static/korea-v1/marten.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/marten.png"
+        },
+        {
+          "path": "static/korea-v1/merganser.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/merganser.png"
+        },
+        {
+          "path": "static/korea-v1/mudcrab.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/mudcrab.png"
+        },
+        {
+          "path": "static/korea-v1/murrelet.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/murrelet.png"
+        },
+        {
+          "path": "static/korea-v1/napedcrane.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/napedcrane.png"
+        },
+        {
+          "path": "static/korea-v1/oystercatcher.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/oystercatcher.png"
+        },
+        {
+          "path": "static/korea-v1/pika.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/pika.png"
+        },
+        {
+          "path": "static/korea-v1/pitta.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/pitta.png"
+        },
+        {
+          "path": "static/korea-v1/razorclam.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/razorclam.png"
+        },
+        {
+          "path": "static/korea-v1/redcrane.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/redcrane.png"
+        },
+        {
+          "path": "static/korea-v1/redsquirrel.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/redsquirrel.png"
+        },
+        {
+          "path": "static/korea-v1/roedeer.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/roedeer.png"
+        },
+        {
+          "path": "static/korea-v1/russetsparrow.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/russetsparrow.png"
+        },
+        {
+          "path": "static/korea-v1/sable.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/sable.png"
+        },
+        {
+          "path": "static/korea-v1/scene-baekdu.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-baekdu.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-cheorwon.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-cheorwon.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-dokdo.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-dokdo.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-homigot.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-homigot.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-jeju.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-jeju.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-jiri.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-jiri.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-seocheon.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-seocheon.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-seorak.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-seorak.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-ulleung.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-ulleung.webp"
+        },
+        {
+          "path": "static/korea-v1/scene-upo.webp",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/scene-upo.webp"
+        },
+        {
+          "path": "static/korea-v1/shearwater.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/shearwater.png"
+        },
+        {
+          "path": "static/korea-v1/snakehead.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/snakehead.png"
+        },
+        {
+          "path": "static/korea-v1/spoonbill.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/spoonbill.png"
+        },
+        {
+          "path": "static/korea-v1/stormpetrel.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/stormpetrel.png"
+        },
+        {
+          "path": "static/korea-v1/ulleungsnail.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/ulleungsnail.png"
+        },
+        {
+          "path": "static/korea-v1/urchin.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/urchin.png"
+        },
+        {
+          "path": "static/korea-v1/waterdeer.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/waterdeer.png"
+        },
+        {
+          "path": "static/korea-v1/whiteeye.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/whiteeye.png"
+        },
+        {
+          "path": "static/korea-v1/woodpecker.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/woodpecker.png"
+        },
+        {
+          "path": "static/korea-v1/woodpigeon.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/woodpigeon.png"
+        },
+        {
+          "path": "static/korea-v1/wrasse.png",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/wrasse.png"
+        },
+        {
+          "path": "tools/korea-art.html",
+          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-art.html"
         }
       ],
       "previous": {
-        "id": "korea-animals-v1",
-        "title": "한반도 신규 동물 그림 47종 시안과 기존 그림 비교",
+        "id": "korea-animals-six-v1",
+        "title": "한국 동물 6종 캐릭터 수정 전후 비교",
         "status": "preview",
         "integration": "hold",
         "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
@@ -513,10 +524,14 @@
         "report": "static/korea-animals-v1/README.md",
         "manifest": "static/korea-animals-v1/manifest.json",
         "plan": "docs/korea-v1/plan.json",
-        "preview": "https://gpt-art.animal2.pages.dev/tools/korea-animals",
+        "preview": "https://gpt-art.animal2.pages.dev/tools/korea-animals#six",
         "compare": "https://gpt-art.animal2.pages.dev/tools/korea-animals#compare",
         "maps": "static/korea-v1/maps.json",
         "files": [
+          {
+            "path": "static/korea-animals-v1/six.webp",
+            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/six.webp"
+          },
           {
             "path": "static/korea-animals-v1/README.md",
             "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/README.md"
@@ -551,515 +566,564 @@
           }
         ],
         "previous": {
-          "id": "korea-maps-v1",
-          "title": "한반도 탐험 지도 10곳 · 서천 갯벌, 우포늪, 지리산, 제주도 추가",
+          "id": "korea-animals-v1",
+          "title": "한반도 신규 동물 그림 47종 시안과 기존 그림 비교",
           "status": "preview",
           "integration": "hold",
           "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
           "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
-          "report": "static/korea-v1/complete.md",
-          "manifest": "static/korea-v1/maps.json",
+          "report": "static/korea-animals-v1/README.md",
+          "manifest": "static/korea-animals-v1/manifest.json",
           "plan": "docs/korea-v1/plan.json",
-          "preview": "https://gpt-art.animal2.pages.dev/tools/korea",
+          "preview": "https://gpt-art.animal2.pages.dev/tools/korea-animals",
+          "compare": "https://gpt-art.animal2.pages.dev/tools/korea-animals#compare",
+          "maps": "static/korea-v1/maps.json",
           "files": [
             {
-              "path": "static/homigot-v1/walk.js",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/walk.js"
+              "path": "static/korea-animals-v1/README.md",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/README.md"
             },
             {
-              "path": "static/jeju-v1/layout.json",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jeju-v1/layout.json"
+              "path": "static/korea-animals-v1/manifest.json",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/manifest.json"
             },
             {
-              "path": "static/jeju-v1/map.webp",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jeju-v1/map.webp"
+              "path": "static/korea-animals-v1/sheet-1.webp",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/sheet-1.webp"
             },
             {
-              "path": "static/jiri-v1/layout.json",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jiri-v1/layout.json"
+              "path": "static/korea-animals-v1/sheet-2.webp",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/sheet-2.webp"
             },
             {
-              "path": "static/jiri-v1/map.webp",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jiri-v1/map.webp"
+              "path": "static/korea-animals-v1/sheet-3.webp",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/sheet-3.webp"
             },
             {
-              "path": "static/korea-v1/complete.md",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/complete.md"
+              "path": "static/korea-animals-v1/sheet-4.webp",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/sheet-4.webp"
             },
             {
-              "path": "static/korea-v1/map.js",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.js"
+              "path": "static/korea-animals-v1/view.js",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-animals-v1/view.js"
             },
             {
-              "path": "static/korea-v1/maps.json",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/maps.json"
-            },
-            {
-              "path": "static/seocheon-v1/layout.json",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/seocheon-v1/layout.json"
-            },
-            {
-              "path": "static/seocheon-v1/map.webp",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/seocheon-v1/map.webp"
-            },
-            {
-              "path": "static/upo-v1/layout.json",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/upo-v1/layout.json"
-            },
-            {
-              "path": "static/upo-v1/map.webp",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/upo-v1/map.webp"
-            },
-            {
-              "path": "tools/check-korea.cjs",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/check-korea.cjs"
-            },
-            {
-              "path": "tools/south.html",
-              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/south.html"
+              "path": "tools/korea-animals.html",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-animals.html"
             }
           ],
           "previous": {
-            "id": "north-v1",
-            "title": "백두산·철원 평야·설악산 이동 지도",
+            "id": "korea-maps-v1",
+            "title": "한반도 탐험 지도 10곳 · 서천 갯벌, 우포늪, 지리산, 제주도 추가",
             "status": "preview",
             "integration": "hold",
             "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
             "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
-            "report": "static/korea-v1/north.md",
-            "manifest": "static/baekdu-v1/layout.json",
+            "report": "static/korea-v1/complete.md",
+            "manifest": "static/korea-v1/maps.json",
             "plan": "docs/korea-v1/plan.json",
-            "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=baekdu",
+            "preview": "https://gpt-art.animal2.pages.dev/tools/korea",
             "files": [
-              {
-                "path": "static/baekdu-v1/layout.json",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/baekdu-v1/layout.json"
-              },
-              {
-                "path": "static/baekdu-v1/map.webp",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/baekdu-v1/map.webp"
-              },
-              {
-                "path": "static/cheorwon-v1/layout.json",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/cheorwon-v1/layout.json"
-              },
-              {
-                "path": "static/cheorwon-v1/map.webp",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/cheorwon-v1/map.webp"
-              },
               {
                 "path": "static/homigot-v1/walk.js",
                 "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/walk.js"
+              },
+              {
+                "path": "static/jeju-v1/layout.json",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jeju-v1/layout.json"
+              },
+              {
+                "path": "static/jeju-v1/map.webp",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jeju-v1/map.webp"
+              },
+              {
+                "path": "static/jiri-v1/layout.json",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jiri-v1/layout.json"
+              },
+              {
+                "path": "static/jiri-v1/map.webp",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/jiri-v1/map.webp"
+              },
+              {
+                "path": "static/korea-v1/complete.md",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/complete.md"
               },
               {
                 "path": "static/korea-v1/map.js",
                 "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.js"
               },
               {
-                "path": "static/korea-v1/north.md",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/north.md"
+                "path": "static/korea-v1/maps.json",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/maps.json"
               },
               {
-                "path": "static/seorak-v1/layout.json",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/seorak-v1/layout.json"
+                "path": "static/seocheon-v1/layout.json",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/seocheon-v1/layout.json"
               },
               {
-                "path": "static/seorak-v1/map.webp",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/seorak-v1/map.webp"
+                "path": "static/seocheon-v1/map.webp",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/seocheon-v1/map.webp"
               },
               {
-                "path": "tools/islands.html",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/islands.html"
+                "path": "static/upo-v1/layout.json",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/upo-v1/layout.json"
               },
               {
-                "path": "tools/north.html",
-                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/north.html"
+                "path": "static/upo-v1/map.webp",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/upo-v1/map.webp"
+              },
+              {
+                "path": "tools/check-korea.cjs",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/check-korea.cjs"
+              },
+              {
+                "path": "tools/south.html",
+                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/south.html"
               }
             ],
             "previous": {
-              "id": "islands-v1",
-              "title": "울릉도와 독도 · 두 섬 이동 지도",
+              "id": "north-v1",
+              "title": "백두산·철원 평야·설악산 이동 지도",
               "status": "preview",
               "integration": "hold",
               "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
               "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
-              "report": "static/korea-v1/islands.md",
-              "manifest": "static/ulleung-v1/layout.json",
+              "report": "static/korea-v1/north.md",
+              "manifest": "static/baekdu-v1/layout.json",
               "plan": "docs/korea-v1/plan.json",
-              "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=ulleung",
+              "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=baekdu",
               "files": [
                 {
-                  "path": "static/dokdo-v1/layout.json",
-                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dokdo-v1/layout.json"
+                  "path": "static/baekdu-v1/layout.json",
+                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/baekdu-v1/layout.json"
                 },
                 {
-                  "path": "static/dokdo-v1/map.webp",
-                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dokdo-v1/map.webp"
+                  "path": "static/baekdu-v1/map.webp",
+                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/baekdu-v1/map.webp"
+                },
+                {
+                  "path": "static/cheorwon-v1/layout.json",
+                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/cheorwon-v1/layout.json"
+                },
+                {
+                  "path": "static/cheorwon-v1/map.webp",
+                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/cheorwon-v1/map.webp"
                 },
                 {
                   "path": "static/homigot-v1/walk.js",
                   "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/walk.js"
                 },
                 {
-                  "path": "static/korea-v1/islands.md",
-                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/islands.md"
-                },
-                {
                   "path": "static/korea-v1/map.js",
                   "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.js"
                 },
                 {
-                  "path": "static/ulleung-v1/layout.json",
-                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ulleung-v1/layout.json"
+                  "path": "static/korea-v1/north.md",
+                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/north.md"
                 },
                 {
-                  "path": "static/ulleung-v1/map.webp",
-                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ulleung-v1/map.webp"
+                  "path": "static/seorak-v1/layout.json",
+                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/seorak-v1/layout.json"
+                },
+                {
+                  "path": "static/seorak-v1/map.webp",
+                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/seorak-v1/map.webp"
                 },
                 {
                   "path": "tools/islands.html",
                   "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/islands.html"
+                },
+                {
+                  "path": "tools/north.html",
+                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/north.html"
                 }
               ],
               "previous": {
-                "id": "homigot-v1",
-                "title": "포항 호미곶 · 이동 지도와 전망대",
+                "id": "islands-v1",
+                "title": "울릉도와 독도 · 두 섬 이동 지도",
                 "status": "preview",
                 "integration": "hold",
                 "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
                 "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
-                "report": "static/homigot-v1/README.md",
-                "manifest": "static/homigot-v1/layout.json",
+                "report": "static/korea-v1/islands.md",
+                "manifest": "static/ulleung-v1/layout.json",
                 "plan": "docs/korea-v1/plan.json",
-                "preview": "https://gpt-art.animal2.pages.dev/tools/homigot",
+                "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=ulleung",
                 "files": [
                   {
-                    "path": "static/homigot-v1/README.md",
-                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/README.md"
+                    "path": "static/dokdo-v1/layout.json",
+                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dokdo-v1/layout.json"
                   },
                   {
-                    "path": "static/homigot-v1/layout.json",
-                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/layout.json"
-                  },
-                  {
-                    "path": "static/homigot-v1/map.webp",
-                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/map.webp"
+                    "path": "static/dokdo-v1/map.webp",
+                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dokdo-v1/map.webp"
                   },
                   {
                     "path": "static/homigot-v1/walk.js",
                     "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/walk.js"
                   },
                   {
-                    "path": "tools/homigot.html",
-                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/homigot.html"
-                  },
-                  {
-                    "path": "tools/korea.html",
-                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea.html"
+                    "path": "static/korea-v1/islands.md",
+                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/islands.md"
                   },
                   {
                     "path": "static/korea-v1/map.js",
                     "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.js"
+                  },
+                  {
+                    "path": "static/ulleung-v1/layout.json",
+                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ulleung-v1/layout.json"
+                  },
+                  {
+                    "path": "static/ulleung-v1/map.webp",
+                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ulleung-v1/map.webp"
+                  },
+                  {
+                    "path": "tools/islands.html",
+                    "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/islands.html"
                   }
                 ],
                 "previous": {
-                  "id": "korea-map-v1",
-                  "title": "우리 땅 생태 탐험 · 한반도 지도 10곳과 특별 이야기 입장 미리보기",
+                  "id": "homigot-v1",
+                  "title": "포항 호미곶 · 이동 지도와 전망대",
                   "status": "preview",
                   "integration": "hold",
                   "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
                   "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
-                  "report": "static/korea-v1/README.md",
-                  "manifest": "static/korea-v1/places.json",
+                  "report": "static/homigot-v1/README.md",
+                  "manifest": "static/homigot-v1/layout.json",
                   "plan": "docs/korea-v1/plan.json",
-                  "preview": "https://gpt-art.animal2.pages.dev/tools/korea",
+                  "preview": "https://gpt-art.animal2.pages.dev/tools/homigot",
                   "files": [
+                    {
+                      "path": "static/homigot-v1/README.md",
+                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/README.md"
+                    },
+                    {
+                      "path": "static/homigot-v1/layout.json",
+                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/layout.json"
+                    },
+                    {
+                      "path": "static/homigot-v1/map.webp",
+                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/map.webp"
+                    },
+                    {
+                      "path": "static/homigot-v1/walk.js",
+                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/homigot-v1/walk.js"
+                    },
+                    {
+                      "path": "tools/homigot.html",
+                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/homigot.html"
+                    },
                     {
                       "path": "tools/korea.html",
                       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea.html"
                     },
                     {
-                      "path": "static/korea-v1/README.md",
-                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/README.md"
-                    },
-                    {
-                      "path": "static/korea-v1/map.css",
-                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.css"
-                    },
-                    {
                       "path": "static/korea-v1/map.js",
                       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.js"
-                    },
-                    {
-                      "path": "static/korea-v1/peninsula.png",
-                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/peninsula.png"
-                    },
-                    {
-                      "path": "static/korea-v1/places.json",
-                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/places.json"
-                    },
-                    {
-                      "path": "docs/korea-v1/plan.json",
-                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/plan.json"
-                    },
-                    {
-                      "path": "tools/korea-v1/draw.cjs",
-                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-v1/draw.cjs"
-                    },
-                    {
-                      "path": "tools/korea-v1/world-atlas-LICENSE.txt",
-                      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-v1/world-atlas-LICENSE.txt"
                     }
                   ],
                   "previous": {
-                    "id": "korea-plan-v3",
-                    "title": "한반도 도감 109개 확정 · 지역별 배치, 목장 수첩과 대결 규칙",
-                    "status": "final-plan",
+                    "id": "korea-map-v1",
+                    "title": "우리 땅 생태 탐험 · 한반도 지도 10곳과 특별 이야기 입장 미리보기",
+                    "status": "preview",
                     "integration": "hold",
                     "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
                     "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
-                    "report": "docs/korea-v1/README.md",
-                    "manifest": "docs/korea-v1/plan.json",
+                    "report": "static/korea-v1/README.md",
+                    "manifest": "static/korea-v1/places.json",
+                    "plan": "docs/korea-v1/plan.json",
+                    "preview": "https://gpt-art.animal2.pages.dev/tools/korea",
                     "files": [
                       {
-                        "path": "docs/korea-v1/README.md",
-                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/README.md"
+                        "path": "tools/korea.html",
+                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea.html"
+                      },
+                      {
+                        "path": "static/korea-v1/README.md",
+                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/README.md"
+                      },
+                      {
+                        "path": "static/korea-v1/map.css",
+                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.css"
+                      },
+                      {
+                        "path": "static/korea-v1/map.js",
+                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/map.js"
+                      },
+                      {
+                        "path": "static/korea-v1/peninsula.png",
+                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/peninsula.png"
+                      },
+                      {
+                        "path": "static/korea-v1/places.json",
+                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/korea-v1/places.json"
                       },
                       {
                         "path": "docs/korea-v1/plan.json",
                         "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/plan.json"
                       },
                       {
-                        "path": "docs/korea-v1/catalog.md",
-                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/catalog.md"
+                        "path": "tools/korea-v1/draw.cjs",
+                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-v1/draw.cjs"
                       },
                       {
-                        "path": "docs/korea-v1/sources.md",
-                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/sources.md"
-                      },
-                      {
-                        "path": "docs/korea-v1/check.cjs",
-                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/check.cjs"
+                        "path": "tools/korea-v1/world-atlas-LICENSE.txt",
+                        "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/korea-v1/world-atlas-LICENSE.txt"
                       }
                     ],
                     "previous": {
-                      "id": "korea-expansion-review-v1",
-                      "report": "docs/korea-v1/expansion-review.md",
-                      "commit": "c3a573c394285c658c99c4b0f5997721822cef6a",
+                      "id": "korea-plan-v3",
+                      "title": "한반도 도감 109개 확정 · 지역별 배치, 목장 수첩과 대결 규칙",
+                      "status": "final-plan",
+                      "integration": "hold",
+                      "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
+                      "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
+                      "report": "docs/korea-v1/README.md",
+                      "manifest": "docs/korea-v1/plan.json",
+                      "files": [
+                        {
+                          "path": "docs/korea-v1/README.md",
+                          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/README.md"
+                        },
+                        {
+                          "path": "docs/korea-v1/plan.json",
+                          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/plan.json"
+                        },
+                        {
+                          "path": "docs/korea-v1/catalog.md",
+                          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/catalog.md"
+                        },
+                        {
+                          "path": "docs/korea-v1/sources.md",
+                          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/sources.md"
+                        },
+                        {
+                          "path": "docs/korea-v1/check.cjs",
+                          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/check.cjs"
+                        }
+                      ],
                       "previous": {
-                        "id": "korea-plan-v2",
-                        "title": "한국 동물 교차검토 2판 · 이야기 보상 및 대결 규칙 확정",
-                        "report": "docs/korea-v1/README.md",
-                        "manifest": "docs/korea-v1/plan.json",
-                        "commit": "712b7562af031eee7a09734d65ce518659480bae",
+                        "id": "korea-expansion-review-v1",
+                        "report": "docs/korea-v1/expansion-review.md",
+                        "commit": "c3a573c394285c658c99c4b0f5997721822cef6a",
                         "previous": {
-                          "id": "korea-plan-v1",
-                          "title": "우리 땅 생태 탐험 · Claude 기획 공유",
-                          "integration": "hold",
-                          "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
+                          "id": "korea-plan-v2",
+                          "title": "한국 동물 교차검토 2판 · 이야기 보상 및 대결 규칙 확정",
                           "report": "docs/korea-v1/README.md",
                           "manifest": "docs/korea-v1/plan.json",
-                          "files": [
-                            {
-                              "path": "docs/korea-v1/README.md",
-                              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/README.md"
-                            },
-                            {
-                              "path": "docs/korea-v1/plan.json",
-                              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/plan.json"
-                            }
-                          ],
+                          "commit": "712b7562af031eee7a09734d65ce518659480bae",
                           "previous": {
-                            "id": "ceremony-v1",
-                            "title": "대장 등장과 배지 수여 18장면 · 도감 3건과 기술 2건 개선",
+                            "id": "korea-plan-v1",
+                            "title": "우리 땅 생태 탐험 · Claude 기획 공유",
                             "integration": "hold",
                             "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
-                            "sourceBranch": "new-art",
-                            "sourceCommit": "3e902a2637dcdc51c9a17d30510d99dab8f53b99",
-                            "report": "static/ceremony-v1/README.md",
-                            "manifest": "static/ceremony-v1/scenes.json",
-                            "preview": "https://gpt-art.animal2.pages.dev/tools/ceremony",
-                            "previous": {
-                              "id": "dex-v1",
-                              "preview": "https://gpt-art.animal2.pages.dev/tools/dex",
-                              "report": "static/dex-v1/README.md",
-                              "manifest": "static/dex-v1/sample.json",
-                              "commit": "4896d0809245e0aecec50fba6600d556dd02c96a",
-                              "previous": {
-                                "id": "skills-v1",
-                                "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
-                                "report": "tools/skills-v1/README.md",
-                                "manifest": "static/skills-v1/moves.json",
-                                "commit": "a6568970af5244e92d09e8dcad52e6a2da8e0f28",
-                                "previous": {
-                                  "id": "guardians-v1",
-                                  "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
-                                  "report": "static/guardians-v1/README.md",
-                                  "manifest": "static/guardians-v1/manifest.json",
-                                  "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
-                                }
-                              }
-                            },
+                            "report": "docs/korea-v1/README.md",
+                            "manifest": "docs/korea-v1/plan.json",
                             "files": [
                               {
-                                "path": "static/ceremony-v1/README.md",
-                                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/README.md"
+                                "path": "docs/korea-v1/README.md",
+                                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/README.md"
                               },
                               {
-                                "path": "tools/ceremony.html",
-                                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/ceremony.html"
-                              },
-                              {
-                                "path": "static/ceremony-v1/show.css",
-                                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/show.css"
-                              },
-                              {
-                                "path": "static/ceremony-v1/scenes.json",
-                                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/scenes.json"
-                              },
-                              {
-                                "path": "static/dex-v1/dex.css",
-                                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/dex.css"
-                              },
-                              {
-                                "path": "static/skills-v1/fx.js",
-                                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/fx.js"
+                                "path": "docs/korea-v1/plan.json",
+                                "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/plan.json"
                               }
                             ],
-                            "commit": "53f6a042c91d5ae308a25ed0cabf6f1f6d1f1d13"
-                          },
-                          "commit": "4db2501db175b5134363eeb8c762328297d25810"
+                            "previous": {
+                              "id": "ceremony-v1",
+                              "title": "대장 등장과 배지 수여 18장면 · 도감 3건과 기술 2건 개선",
+                              "integration": "hold",
+                              "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
+                              "sourceBranch": "new-art",
+                              "sourceCommit": "3e902a2637dcdc51c9a17d30510d99dab8f53b99",
+                              "report": "static/ceremony-v1/README.md",
+                              "manifest": "static/ceremony-v1/scenes.json",
+                              "preview": "https://gpt-art.animal2.pages.dev/tools/ceremony",
+                              "previous": {
+                                "id": "dex-v1",
+                                "preview": "https://gpt-art.animal2.pages.dev/tools/dex",
+                                "report": "static/dex-v1/README.md",
+                                "manifest": "static/dex-v1/sample.json",
+                                "commit": "4896d0809245e0aecec50fba6600d556dd02c96a",
+                                "previous": {
+                                  "id": "skills-v1",
+                                  "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
+                                  "report": "tools/skills-v1/README.md",
+                                  "manifest": "static/skills-v1/moves.json",
+                                  "commit": "a6568970af5244e92d09e8dcad52e6a2da8e0f28",
+                                  "previous": {
+                                    "id": "guardians-v1",
+                                    "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
+                                    "report": "static/guardians-v1/README.md",
+                                    "manifest": "static/guardians-v1/manifest.json",
+                                    "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
+                                  }
+                                }
+                              },
+                              "files": [
+                                {
+                                  "path": "static/ceremony-v1/README.md",
+                                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/README.md"
+                                },
+                                {
+                                  "path": "tools/ceremony.html",
+                                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/ceremony.html"
+                                },
+                                {
+                                  "path": "static/ceremony-v1/show.css",
+                                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/show.css"
+                                },
+                                {
+                                  "path": "static/ceremony-v1/scenes.json",
+                                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/scenes.json"
+                                },
+                                {
+                                  "path": "static/dex-v1/dex.css",
+                                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/dex.css"
+                                },
+                                {
+                                  "path": "static/skills-v1/fx.js",
+                                  "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/fx.js"
+                                }
+                              ],
+                              "commit": "53f6a042c91d5ae308a25ed0cabf6f1f6d1f1d13"
+                            },
+                            "commit": "4db2501db175b5134363eeb8c762328297d25810"
+                          }
                         }
-                      }
+                      },
+                      "commit": "d5db80d0af65546f295d5940c0d888635652415a"
                     },
-                    "commit": "d5db80d0af65546f295d5940c0d888635652415a"
+                    "commit": "904ed33971ab980aa92af0c1e0dc8bc34b450dd3"
                   },
-                  "commit": "904ed33971ab980aa92af0c1e0dc8bc34b450dd3"
+                  "commit": "6151c2a8dfc330077f525eb014a3a1e4cf135526"
                 },
-                "commit": "6151c2a8dfc330077f525eb014a3a1e4cf135526"
+                "regions": [
+                  {
+                    "id": "ulleung",
+                    "manifest": "static/ulleung-v1/layout.json",
+                    "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=ulleung"
+                  },
+                  {
+                    "id": "dokdo",
+                    "manifest": "static/dokdo-v1/layout.json",
+                    "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=dokdo"
+                  }
+                ],
+                "commit": "ac8739e811c7aeede8b91a11df75c2bd71c7791e"
               },
               "regions": [
                 {
-                  "id": "ulleung",
-                  "manifest": "static/ulleung-v1/layout.json",
-                  "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=ulleung"
+                  "id": "baekdu",
+                  "manifest": "static/baekdu-v1/layout.json",
+                  "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=baekdu"
                 },
                 {
-                  "id": "dokdo",
-                  "manifest": "static/dokdo-v1/layout.json",
-                  "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=dokdo"
+                  "id": "cheorwon",
+                  "manifest": "static/cheorwon-v1/layout.json",
+                  "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=cheorwon"
+                },
+                {
+                  "id": "seorak",
+                  "manifest": "static/seorak-v1/layout.json",
+                  "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=seorak"
                 }
               ],
-              "commit": "ac8739e811c7aeede8b91a11df75c2bd71c7791e"
+              "commit": "0efd6f33d6b6fd0537e81750d1db151f901f08a0"
             },
             "regions": [
               {
                 "id": "baekdu",
+                "name": "백두산",
+                "map": "static/baekdu-v1/map.webp",
                 "manifest": "static/baekdu-v1/layout.json",
+                "walkable": 190,
                 "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=baekdu"
               },
               {
                 "id": "cheorwon",
+                "name": "철원 평야",
+                "map": "static/cheorwon-v1/map.webp",
                 "manifest": "static/cheorwon-v1/layout.json",
+                "walkable": 265,
                 "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=cheorwon"
               },
               {
                 "id": "seorak",
+                "name": "설악산",
+                "map": "static/seorak-v1/map.webp",
                 "manifest": "static/seorak-v1/layout.json",
+                "walkable": 147,
                 "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=seorak"
+              },
+              {
+                "id": "seocheon",
+                "name": "서천 갯벌",
+                "map": "static/seocheon-v1/map.webp",
+                "manifest": "static/seocheon-v1/layout.json",
+                "walkable": 213,
+                "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=seocheon"
+              },
+              {
+                "id": "upo",
+                "name": "우포늪",
+                "map": "static/upo-v1/map.webp",
+                "manifest": "static/upo-v1/layout.json",
+                "walkable": 207,
+                "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=upo"
+              },
+              {
+                "id": "jiri",
+                "name": "지리산",
+                "map": "static/jiri-v1/map.webp",
+                "manifest": "static/jiri-v1/layout.json",
+                "walkable": 204,
+                "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=jiri"
+              },
+              {
+                "id": "homigot",
+                "name": "포항 호미곶",
+                "map": "static/homigot-v1/map.webp",
+                "manifest": "static/homigot-v1/layout.json",
+                "walkable": 142,
+                "preview": "https://gpt-art.animal2.pages.dev/tools/homigot"
+              },
+              {
+                "id": "ulleung",
+                "name": "울릉도",
+                "map": "static/ulleung-v1/map.webp",
+                "manifest": "static/ulleung-v1/layout.json",
+                "walkable": 158,
+                "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=ulleung"
+              },
+              {
+                "id": "dokdo",
+                "name": "독도",
+                "map": "static/dokdo-v1/map.webp",
+                "manifest": "static/dokdo-v1/layout.json",
+                "walkable": 119,
+                "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=dokdo"
+              },
+              {
+                "id": "jeju",
+                "name": "제주도",
+                "map": "static/jeju-v1/map.webp",
+                "manifest": "static/jeju-v1/layout.json",
+                "walkable": 231,
+                "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=jeju"
               }
             ],
-            "commit": "0efd6f33d6b6fd0537e81750d1db151f901f08a0"
+            "commit": "1d07e190912802830451b4d568b195b656206f1a"
           },
-          "regions": [
-            {
-              "id": "baekdu",
-              "name": "백두산",
-              "map": "static/baekdu-v1/map.webp",
-              "manifest": "static/baekdu-v1/layout.json",
-              "walkable": 190,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=baekdu"
-            },
-            {
-              "id": "cheorwon",
-              "name": "철원 평야",
-              "map": "static/cheorwon-v1/map.webp",
-              "manifest": "static/cheorwon-v1/layout.json",
-              "walkable": 265,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=cheorwon"
-            },
-            {
-              "id": "seorak",
-              "name": "설악산",
-              "map": "static/seorak-v1/map.webp",
-              "manifest": "static/seorak-v1/layout.json",
-              "walkable": 147,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=seorak"
-            },
-            {
-              "id": "seocheon",
-              "name": "서천 갯벌",
-              "map": "static/seocheon-v1/map.webp",
-              "manifest": "static/seocheon-v1/layout.json",
-              "walkable": 213,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=seocheon"
-            },
-            {
-              "id": "upo",
-              "name": "우포늪",
-              "map": "static/upo-v1/map.webp",
-              "manifest": "static/upo-v1/layout.json",
-              "walkable": 207,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=upo"
-            },
-            {
-              "id": "jiri",
-              "name": "지리산",
-              "map": "static/jiri-v1/map.webp",
-              "manifest": "static/jiri-v1/layout.json",
-              "walkable": 204,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=jiri"
-            },
-            {
-              "id": "homigot",
-              "name": "포항 호미곶",
-              "map": "static/homigot-v1/map.webp",
-              "manifest": "static/homigot-v1/layout.json",
-              "walkable": 142,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/homigot"
-            },
-            {
-              "id": "ulleung",
-              "name": "울릉도",
-              "map": "static/ulleung-v1/map.webp",
-              "manifest": "static/ulleung-v1/layout.json",
-              "walkable": 158,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=ulleung"
-            },
-            {
-              "id": "dokdo",
-              "name": "독도",
-              "map": "static/dokdo-v1/map.webp",
-              "manifest": "static/dokdo-v1/layout.json",
-              "walkable": 119,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=dokdo"
-            },
-            {
-              "id": "jeju",
-              "name": "제주도",
-              "map": "static/jeju-v1/map.webp",
-              "manifest": "static/jeju-v1/layout.json",
-              "walkable": 231,
-              "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=jeju"
-            }
-          ],
-          "commit": "1d07e190912802830451b4d568b195b656206f1a"
+          "commit": "19b39e75ffcc1ef76d111c346678bd5314028eaf"
         },
-        "commit": "19b39e75ffcc1ef76d111c346678bd5314028eaf"
+        "gallery": "https://gpt-art.animal2.pages.dev/tools/korea-animals",
+        "commit": "bc9e20c105998990ba1211ff10d623232a0a9b4b"
       },
-      "gallery": "https://gpt-art.animal2.pages.dev/tools/korea-animals",
-      "commit": "bc9e20c105998990ba1211ff10d623232a0a9b4b"
+      "commit": "e31abf63a83177aba74e08fbd6b554f229649810"
     },
-    "commit": "e31abf63a83177aba74e08fbd6b554f229649810"
+    "commit": "8a7756597fad5ed748aa1cc464da8a89a5d755a1"
   }
 }
