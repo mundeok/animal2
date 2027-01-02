@@ -16,7 +16,8 @@
     "static/korea-animals-v1/sheet-1.webp",
     "static/korea-animals-v1/sheet-2.webp",
     "static/korea-animals-v1/sheet-3.webp",
-    "static/korea-animals-v1/sheet-4.webp"
+    "static/korea-animals-v1/sheet-4.webp",
+    "static/korea-animals-v1/six.webp"
   ],
   "animals": [
     {
@@ -183,19 +184,34 @@
       ],
       "story": false,
       "leader": "철원 평야",
-      "sheet": 0,
+      "sheet": 4,
       "rect": [
+        0,
         256,
-        512,
         256,
         256
       ],
       "visibleRectPx": [
-        37,
+        34,
         10,
-        182,
+        188,
         236
-      ]
+      ],
+      "previous": {
+        "sheet": 0,
+        "rect": [
+          256,
+          512,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          37,
+          10,
+          182,
+          236
+        ]
+      }
     },
     {
       "no": 71,
@@ -250,19 +266,34 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 0,
+      "sheet": 4,
       "rect": [
+        512,
         256,
-        768,
         256,
         256
       ],
       "visibleRectPx": [
         10,
-        76,
+        63,
         236,
-        103
-      ]
+        129
+      ],
+      "previous": {
+        "sheet": 0,
+        "rect": [
+          256,
+          768,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          76,
+          236,
+          103
+        ]
+      }
     },
     {
       "no": 74,
@@ -606,19 +637,34 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 2,
+      "sheet": 4,
       "rect": [
-        512,
+        256,
         0,
         256,
         256
       ],
       "visibleRectPx": [
+        14,
         10,
-        39,
-        236,
-        178
-      ]
+        227,
+        236
+      ],
+      "previous": {
+        "sheet": 2,
+        "rect": [
+          512,
+          0,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          39,
+          236,
+          178
+        ]
+      }
     },
     {
       "no": 90,
@@ -806,19 +852,34 @@
       ],
       "story": true,
       "leader": null,
-      "sheet": 2,
+      "sheet": 4,
       "rect": [
         512,
-        768,
+        0,
         256,
         256
       ],
       "visibleRectPx": [
+        13,
         10,
-        38,
-        236,
-        179
-      ]
+        229,
+        236
+      ],
+      "previous": {
+        "sheet": 2,
+        "rect": [
+          512,
+          768,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          38,
+          236,
+          179
+        ]
+      }
     },
     {
       "no": 99,
@@ -850,19 +911,34 @@
       ],
       "story": true,
       "leader": null,
-      "sheet": 3,
+      "sheet": 4,
       "rect": [
         256,
-        0,
+        256,
         256,
         256
       ],
       "visibleRectPx": [
+        17,
         10,
-        51,
-        236,
-        154
-      ]
+        221,
+        236
+      ],
+      "previous": {
+        "sheet": 3,
+        "rect": [
+          256,
+          0,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          51,
+          236,
+          154
+        ]
+      }
     },
     {
       "no": 101,
@@ -941,19 +1017,34 @@
       ],
       "story": false,
       "leader": null,
-      "sheet": 3,
+      "sheet": 4,
       "rect": [
-        512,
-        256,
+        0,
+        0,
         256,
         256
       ],
       "visibleRectPx": [
+        27,
         10,
-        18,
-        236,
-        220
-      ]
+        201,
+        236
+      ],
+      "previous": {
+        "sheet": 3,
+        "rect": [
+          512,
+          256,
+          256,
+          256
+        ],
+        "visibleRectPx": [
+          10,
+          18,
+          236,
+          220
+        ]
+      }
     },
     {
       "no": 105,

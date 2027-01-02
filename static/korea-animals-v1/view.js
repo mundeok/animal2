@@ -1,7 +1,7 @@
 'use strict'
 const el=id=>document.getElementById(id), modal=el('zoom')
 async function start(){
- const m=await (await fetch('static/korea-animals-v1/manifest.json')).json()
+ const m=await (await fetch('static/korea-animals-v1/manifest.json?v=6')).json()
  const imgs=await Promise.all(m.sheets.map(async src=>{
   const img=new Image()
   img.src=src
@@ -78,14 +78,31 @@ async function start(){
    img.src='static/'+file+'.png'
   }
  }
- function tab(){
-  const pair=location.hash==='#compare'
-  el('pairs').hidden=!pair
-  el('filters').hidden=el('list').hidden=pair
-  el('compare').setAttribute('aria-pressed',pair)
-  el('all').setAttribute('aria-pressed',!pair)
-  if(pair)compare()
+ function revisions(){
+  const root=el('sixList')
+  if(root.childElementCount)return
+  root.innerHTML='<p>왼쪽은 첫 시안, 오른쪽은 새 캐릭터예요.</p>'
+  for(const a of animals.filter(a=>a.previous).sort((a,b)=>a.rect[1]-b.rect[1]||a.rect[0]-b.rect[0])){
+   const block=document.createElement('section')
+   block.innerHTML='<figure><canvas></canvas><figcaption>'+a.name+' · 처음</figcaption></figure><figure><canvas></canvas><figcaption>'+a.name+' · 수정</figcaption></figure>'
+   const [before,after]=block.querySelectorAll('canvas')
+   paint(before,a.previous)
+   paint(after,a)
+   root.append(block)
+  }
  }
+ function tab(){
+  const pair=location.hash==='#compare',six=location.hash==='#six'
+  el('pairs').hidden=!pair
+  el('sixList').hidden=!six
+  el('filters').hidden=el('list').hidden=pair||six
+  el('compare').setAttribute('aria-pressed',pair)
+  el('sixTab').setAttribute('aria-pressed',six)
+  el('all').setAttribute('aria-pressed',!pair&&!six)
+  if(pair)compare()
+  if(six)revisions()
+ }
+ el('sixTab').onclick=()=>location.hash='six'
  el('compare').onclick=()=>location.hash='compare'
  el('all').onclick=()=>location.hash='all'
  window.addEventListener('hashchange',tab)
