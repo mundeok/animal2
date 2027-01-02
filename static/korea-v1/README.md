@@ -16,12 +16,16 @@
 - 대장이라고 `isBoss`를 붙이지 않는다. 붙이면 멸종위기 문구와 희귀 확률이 따라온다.
 - 친구 대결과 실시간 대결에는 아직 세계 동물만 나간다.
 
+## 지피티 그림 (gpt-art 6151c2a, 904ed33)
+
+- `static/homigot-v1/map.webp`, `layout.json`: 호미곶 지도와 이동 좌표. 걷는 칸은 그대로 두고, 그 안에서만 동물이 나오는 칸(바위 곁, 전망대)과 과학실로 가는 문을 나누었다. 발 높이(`lift`)와 등대 불빛(`lamp`)도 시안을 따랐다.
+- `peninsula.png`, `places.json`: 한국 지도와 이름표 자리. 지피티의 `map.js`, `map.css`는 미리보기용이라 가져오지 않았다. 이 폴더의 `map.js`는 게임용이다. gpt-art와 이름이 같으니 덮어쓰지 않는다. 해안선 자료의 사용 조건은 `world-atlas-LICENSE.txt`에 있다.
+
 ## 임시 그림 (지피티 자료로 바꿀 것)
 
 | 파일 | 쓰는 곳 | 형식 |
 |---|---|---|
-| `static/sea-v1/map.webp` 빌려 씀 | 호미곶 지도 | 1344×1120, 24×20칸 이동표 |
-| `static/deepsea-v1/reef.webp` 빌려 씀 | 조우 장면 | 1536×1024 |
+| `static/deepsea-v1/reef.webp` 빌려 씀 | 호미곶 조우 장면 | 1536×1024 |
 | `urchin.png`, `abalone.png`, `cucumber.png` | 동물 그림 | 투명 배경. 바꾼 뒤 `actors`의 크기 값도 고친다 |
 | `static/remaster/thumbs/korea-v1/*.png` | 작은 그림 | 96×96 |
 | `leader-homigot.png` | 대장 문어 | 768×768, 긴 변 720 |

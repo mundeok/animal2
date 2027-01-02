@@ -867,5 +867,5 @@ const TeamBattle = (() => {
         else if ((e.key === ' ' || e.key === 'Enter') && skip) { e.preventDefault(); skip(); }
     }, true);
 
-    return { SPOTS, ambush, canBattle, badgeCount, koreaBadgeCount, demo, meet, openArena, openLeaders, openTeam, placeRival };
+    return { SPOTS, ambush, canBattle, badgeCount, koreaBadgeCount, hasBadge: area => !!record().badges[area], demo, meet, openArena, openLeaders, openTeam, placeRival };
 })();

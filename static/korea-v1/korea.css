@@ -1,11 +1,19 @@
-#korea-view { position: fixed; inset: 0; z-index: 2500; display: grid; place-items: center; padding: 12px; background: rgba(12, 22, 30, .72); }
+#korea-view { position: fixed; inset: 0; z-index: 2500; display: grid; place-items: center; padding: 10px; background: rgba(12, 22, 30, .78); }
 #korea-view[hidden], #tb-champ[hidden] { display: none; }
-#korea-view section { width: min(760px, 100%); max-height: 100%; overflow: auto; display: grid; gap: 12px; padding: 18px; background: var(--paper); color: var(--ink); border-radius: 4px; box-shadow: var(--frame); }
-#korea-view h2, #korea-view p { margin: 0; } #korea-view h2 { font-size: 22px; } #korea-view p { font-size: 15px; }
-#korea-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
-#korea-view button { min-height: 48px; padding: 8px 10px; border: 0; border-radius: 4px; background: var(--leaf); color: #fff; font-size: 16px; cursor: pointer; }
-#korea-list button { min-height: 68px; display: grid; gap: 4px; place-content: center; text-align: center; } #korea-list small { font-size: 13px; }
-#korea-view button:disabled { background: #e3dabd; color: #5d5a4b; cursor: default; }
+#korea-view section { --mw: min(calc((100dvh - 36px) * .8533), 62vw, 560px); display: grid; grid-template-columns: var(--mw) minmax(0, 300px); background: var(--paper); color: var(--ink); border-radius: 4px; box-shadow: var(--frame); max-height: 100%; overflow: auto; }
+#korea-map { position: relative; container-type: inline-size; aspect-ratio: 512 / 600; align-self: start; background: #17608f center / 100% 100%; image-rendering: pixelated; }
+#korea-map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#korea-map circle { pointer-events: all; cursor: pointer; fill: transparent; stroke: #ffdb51; stroke-width: 3; } #korea-map .on circle { stroke: #fff; r: 12; }
+#korea-map button { position: absolute; transform: translate(-50%, -50%); padding: 1cqw 1.65cqw; border: 2px solid #152f42; border-radius: 0; background: #fff2c8; color: #183a44; box-shadow: inset 0 -3px #e7c483, 0 2px #152f42; font: bold max(11px, 3.1cqw) var(--font, inherit); font-family: inherit; white-space: nowrap; cursor: pointer; }
+#korea-map button::before { content: ''; position: absolute; inset: -1.6cqw -1cqw; }
+#korea-map button.soon { background: #d9dccb; box-shadow: inset 0 -3px #b9bda9, 0 2px #152f42; }
+#korea-map button[aria-pressed=true] { background: #ffca50; box-shadow: inset 0 -3px #eb983b, 0 2px #152f42; z-index: 2; }
+#korea-map button.won::after { content: '★'; position: absolute; right: -.65em; top: -.85em; color: #ffe446; text-shadow: 1px 2px #12263c, -1px -1px #12263c; }
+#korea-side { display: flex; flex-direction: column; gap: 12px; padding: 18px; min-width: 0; word-break: keep-all; } #korea-side :is(h2, h3, p) { margin: 0; }
+#korea-side h2 { font-size: 20px; } #korea-side h3 { font-size: 20px; } #korea-side p { font-size: 15px; line-height: 1.5; } #korea-quest { min-height: 4.5em; }
+#korea-side nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; border-top: 2px dashed #d3b578; padding-top: 12px; }
+#korea-side button { min-height: 44px; min-width: 44px; padding: 8px 12px; border: 0; border-radius: 4px; background: var(--ink-2); color: #fff; font: inherit; font-size: 16px; cursor: pointer; }
+#korea-side footer { display: grid; gap: 8px; margin-top: auto; } #korea-side #korea-go { background: var(--leaf); font-weight: bold; } #korea-side #korea-go:disabled { background: #e3dabd; color: #5d5a4b; cursor: default; }
 #korea-view button:focus-visible { outline: 3px solid var(--sun-d); outline-offset: 2px; }
-#korea-view footer { text-align: right; } #korea-view footer button { background: var(--ink-2); padding-inline: 24px; }
-@media (max-height: 480px) { #korea-view section { padding: 10px 14px; gap: 8px; } #korea-list { grid-template-columns: repeat(5, 1fr); gap: 7px; } #korea-list button { min-height: 52px; padding: 5px; } }
+@media (max-height: 480px) { #korea-side { padding: 10px 12px; gap: 6px; } #korea-side h2 { font-size: 16px; } #korea-side h3 { font-size: 17px; } #korea-side p { font-size: 13px; line-height: 1.4; } #korea-side nav { padding-top: 6px; } #korea-quest { min-height: 0; } #korea-side footer { grid-template-columns: 1.6fr 1fr; } }
+@media (orientation: portrait) and (max-width: 700px) { #korea-view section { --mw: min(calc(100vw - 32px), calc((100dvh - 290px) * .8533)); grid-template-columns: 1fr; width: calc(100vw - 32px); } #korea-map { width: var(--mw); justify-self: center; } #korea-side { padding: 12px; gap: 8px; } #korea-side h2 { font-size: 17px; } #korea-side nav { padding-top: 8px; } #korea-quest { min-height: 3em; } #korea-side footer { grid-template-columns: 1.6fr 1fr; } }

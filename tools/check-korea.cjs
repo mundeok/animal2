@@ -20,6 +20,7 @@ for (const [name, d] of Object.entries(Korea.dex)) {
     for (const [label, kind, why] of skills) { assert(D.KINDS[kind] && why && label.length <= 12 && !labels.has(label), label); labels.add(label); }
     assert.equal(Korea.themes[name].split(' ').length, 2);
 }
+assert.deepEqual(Object.entries(Korea.PLACES).map(([n, p]) => [n, ...p]), JSON.parse(fs.readFileSync(path.join(root, 'static/korea-v1/places.json'), 'utf8')), 'places.json');
 for (const key of ['files', 'types', 'battle', 'themes']) assert.deepEqual(Object.keys(Korea[key]).sort(), Object.keys(Korea.dex).sort(), key);
 
 // 지역: 목록의 동물이 모두 걸어갈 수 있는 칸에서 나오고, 대장 곁까지 갈 수 있고, 나가는 문은 과학실 쪽뿐이다.
@@ -30,6 +31,9 @@ for (const [id, r] of Object.entries(Korea.regions)) {
     assert(seen.has(5)); assert(![10, 23, 26].some(t => r.tiles.join('').includes(t.toString(36))), 'Only one way out');
     const met = new Set(); for (const t of seen) for (let i = 0; i < 400; i++) { const k = Korea.encounter(id, t, i / 400); if (k) met.add(k); }
     assert.deepEqual([...met].sort(), [...r.animals].sort(), `${id}: every animal can be met without swimming`);
+    // 지피티가 준 이동 좌표와 걸을 수 있는 칸이 같아야 한다.
+    const given = path.join(root, `static/${id}-v1/layout.json`);
+    if (fs.existsSync(given)) JSON.parse(fs.readFileSync(given, 'utf8')).tiles.forEach((row, y) => [...row].forEach((c, x) => assert.equal(A.free(id, parseInt(c, 36), false), A.free(id, parseInt(r.tiles[y][x], 36), false), `${id} ${x},${y}`)));
     const l = Korea.leaders[id]; assert(l && l.team.length === 3 && l.team.every(k => r.animals.includes(k))); has(l.art); has(l.medal);
     assert([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => reach.has(`${l.at[0] + x},${l.at[1] + y}`)), `${id}: leader out of reach`);
 }

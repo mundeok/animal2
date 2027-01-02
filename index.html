@@ -2070,7 +2070,8 @@
             view.camX = Math.max(0, Math.min(visualX - (view.w - 1) / 2, MAP_W - view.w));
             view.camY = Math.max(0, Math.min(visualY - (view.h - 1) / 2, MAP_H - view.h));
             const cx = Math.round(view.camX * tile), cy = Math.round(view.camY * tile);
-            const x = Math.round(visualX * tile) - cx, y = Math.round(visualY * tile) - cy;
+            const korea = _fieldPainted && Korea.regions[mapName];     // 한국 지도는 발 높이를 지도에 맞춘다
+            const x = Math.round(visualX * tile) - cx, y = Math.round((visualY - (korea?.lift?.(visualX, visualY) || 0)) * tile) - cy;
             p.style.left = x + 'px';
             p.style.top  = y + 'px';
             if (mapName === 'pond' || mapName === 'garden' && garden.painted || _fieldPainted) PondView.footing(p, curMap, visualX, visualY);
@@ -2079,6 +2080,7 @@
             const screen = document.getElementById('map-bg');
             screen.style.setProperty('--px', x + tile / 2 + 'px');
             screen.style.setProperty('--py', y + tile / 2 + 'px');
+            if (korea?.lamp) { screen.style.setProperty('--lx', korea.lamp[0] * tile - cx + 'px'); screen.style.setProperty('--ly', korea.lamp[1] * tile - cy + 'px'); }
             grid.style.transform = `translate3d(${-cx}px, ${-cy}px, 0)`;
             const front = document.getElementById('map-front');
             if (front) front.style.transform = grid.style.transform;
@@ -2290,7 +2292,7 @@
             }
             FieldView.prepare(mapName, curMap);
             const worldTheme = WorldArt.themes[mapName];
-            if(worldTheme) [px,py]=WorldArt.safePosition(curMap,px,py,animalDB['개구리'].isCaught,mapName);
+            if(worldTheme || Korea.regions[mapName]) [px,py]=WorldArt.safePosition(curMap,px,py,animalDB['개구리'].isCaught,mapName);
             grid.innerHTML = '';
             grid.classList.remove('blended-coast','blended-ground');
             delete grid.dataset.groundReady;

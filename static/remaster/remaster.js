@@ -57,6 +57,8 @@
         el.style.background = lamp
             ? `radial-gradient(circle at var(--px) var(--py), rgba(255,214,140,.1) 0, rgba(${rgb},${(a * .3).toFixed(3)}) calc(var(--tile) * 1.6), rgba(${rgb},${a.toFixed(3)}) calc(var(--tile) * 4.6))`
             : `rgba(${rgb},${a.toFixed(3)})`;
+        // 등대 불빛처럼 지도에 켜지는 빛 (한국 지역의 lamp)
+        if (lamp && Korea.regions[mapName]?.lamp && curMap.painted) el.style.background = 'radial-gradient(circle at var(--lx) var(--ly), rgba(255,250,212,.9) 0, rgba(255,205,98,.55) calc(var(--tile) * .45), rgba(255,176,73,0) calc(var(--tile) * 2.2)), ' + el.style.background;
     }
     wrap('updateTimeOfDay', f => function () { f(); light(); });
     wrap('applyWeatherVisual', f => function () { f(); light(); });
