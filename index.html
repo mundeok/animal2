@@ -622,6 +622,8 @@
 
         // Firestore에 랭킹 저장 (doc ID = uid → 이름 충돌 없음)
         window._fbSaveRanking = async function(entry) {
+            // 시험 주소(브랜치 미리보기)에서 놀아 본 기록은 학생 랭킹에 올리지 않는다.
+            if (/\.animal2\.pages\.dev$|-git-.*\.vercel\.app$/.test(location.hostname)) return;
             await _authReady.catch(() => {});
             let user = auth.currentUser;
             if (!user) {
