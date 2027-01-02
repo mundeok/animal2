@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>한반도 동물 47종 · 그림 수첩</title>
+<link rel="stylesheet" href="static/korea-v1/map.css">
+<style>
+a{color:#bff2dc}
+header a{font-size:13px}
+#filters,#row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+select,input{border:2px solid #c89e56;padding:9px;background:#fff1cd;color:#143849;font:inherit;min-width:0}
+input{flex:1}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(143px,44%),1fr));gap:12px}
+.card{color:#143849;background:#fff2d5;border:2px solid #cfa860;padding:0 0 8px;font-weight:bold;box-shadow:0 4px #081e2a}
+.card span{display:flex;justify-content:space-between;font-size:12px;padding:6px 9px 0;color:#835623}
+.card:hover{transform:translateY(-2px)}
+canvas{display:block;width:100%;image-rendering:pixelated;margin:auto}
+.card canvas{width:92%}
+dialog{background:#153949;color:#fff4d4;padding:14px;width:min(94vw,460px);border:3px solid #ebb55d}
+dialog::backdrop{background:#041927c9}
+dialog canvas{width:min(100%,49vh);background:#fff1d1;cursor:pointer}
+dialog canvas.dark{background:#092233}
+dialog p{margin:9px 0}
+#row{margin:9px 0 0}
+#save{flex:1;text-align:center;color:#ffe6a9}
+nav{margin-bottom:10px}
+#n{color:#ffd76e}
+@media(max-width:490px){#filters{font-size:13px}#n{width:100%}h1{font-size:17px}}
+#tabs{display:flex;gap:8px;margin-bottom:14px}
+#tabs button{flex:1;font-size:14px;min-height:44px}
+#tabs [aria-pressed=true]{background:#ffcf68;color:#142e40;border-color:#fac25c}
+#pairs section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px auto;max-width:620px}
+#pairs figure{margin:0;text-align:center;background:#fff2d5;color:#163849;border:2px solid #cfa860;padding:7px}
+#pairs figcaption{font-size:14px;font-weight:bold}
+#pairs p{text-align:center;color:#d2e9e2;font-size:13px}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><h1>한반도 그림 수첩</h1><a href="tools/korea.html">탐험 지도 ↗</a></header>
+<div id="tabs"><button id="all">신규 47종</button><button id="compare">기존 그림과 비교</button></div>
+<div id="pairs" hidden></div>
+<div id="filters">
+<select aria-label="지역" id="area"><option value="">전체 지역</option><option value="story">특별 이야기</option></select>
+<input id="search" type="search" placeholder="이름 또는 번호" aria-label="동물 찾기">
+<span id="n" role="status">불러오는 중</span>
+</div>
+<div id="list"></div>
+<footer>신규 도감 그림 검수용 · 동물의 실제 크기 비율은 서로 달라요.</footer>
+</main>
+<dialog id="zoom">
+<nav><h2 id="who"></h2><button id="quit" aria-label="닫기">닫기</button></nav>
+<canvas id="big" width="256" height="256"></canvas>
+<p id="where"></p>
+<div id="row"><button id="prev" aria-label="이전">◀</button><button id="bg">배경</button><a id="save">PNG 저장</a><button id="next" aria-label="다음">▶</button></div>
+</dialog>
+<script src="static/korea-animals-v1/view.js"></script>
+</html>

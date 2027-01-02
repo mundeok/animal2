@@ -1,0 +1,1070 @@
+{
+  "size": 256,
+  "regions": [
+    "백두산",
+    "철원 평야",
+    "설악산",
+    "서천 갯벌",
+    "우포늪",
+    "지리산",
+    "포항 호미곶",
+    "울릉도",
+    "독도",
+    "제주도"
+  ],
+  "sheets": [
+    "static/korea-animals-v1/sheet-1.webp",
+    "static/korea-animals-v1/sheet-2.webp",
+    "static/korea-animals-v1/sheet-3.webp",
+    "static/korea-animals-v1/sheet-4.webp"
+  ],
+  "animals": [
+    {
+      "no": 63,
+      "name": "우는토끼",
+      "places": [
+        "백두산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        37,
+        236,
+        182
+      ]
+    },
+    {
+      "no": 64,
+      "name": "검은담비",
+      "places": [
+        "백두산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        68,
+        236,
+        120
+      ]
+    },
+    {
+      "no": 65,
+      "name": "오색딱따구리",
+      "places": [
+        "백두산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        26,
+        10,
+        203,
+        236
+      ]
+    },
+    {
+      "no": 66,
+      "name": "호사비오리",
+      "places": [
+        "백두산"
+      ],
+      "story": false,
+      "leader": "백두산",
+      "sheet": 0,
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        34,
+        236,
+        187
+      ]
+    },
+    {
+      "no": 67,
+      "name": "청둥오리",
+      "places": [
+        "철원 평야",
+        "우포늪"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        34,
+        236,
+        188
+      ]
+    },
+    {
+      "no": 68,
+      "name": "큰기러기",
+      "places": [
+        "철원 평야",
+        "우포늪"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        28,
+        236,
+        200
+      ]
+    },
+    {
+      "no": 69,
+      "name": "재두루미",
+      "places": [
+        "철원 평야"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        32,
+        10,
+        191,
+        236
+      ]
+    },
+    {
+      "no": 70,
+      "name": "두루미",
+      "places": [
+        "철원 평야"
+      ],
+      "story": false,
+      "leader": "철원 평야",
+      "sheet": 0,
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        37,
+        10,
+        182,
+        236
+      ]
+    },
+    {
+      "no": 71,
+      "name": "담비",
+      "places": [
+        "설악산",
+        "지리산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        60,
+        236,
+        136
+      ]
+    },
+    {
+      "no": 72,
+      "name": "오소리",
+      "places": [
+        "설악산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        53,
+        236,
+        149
+      ]
+    },
+    {
+      "no": 73,
+      "name": "열목어",
+      "places": [
+        "설악산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 0,
+      "rect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        76,
+        236,
+        103
+      ]
+    },
+    {
+      "no": 74,
+      "name": "산양",
+      "places": [
+        "설악산"
+      ],
+      "story": false,
+      "leader": "설악산",
+      "sheet": 0,
+      "rect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        13,
+        236,
+        230
+      ]
+    },
+    {
+      "no": 75,
+      "name": "칠게",
+      "places": [
+        "서천 갯벌"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        54,
+        236,
+        148
+      ]
+    },
+    {
+      "no": 76,
+      "name": "흰발농게",
+      "places": [
+        "서천 갯벌"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        50,
+        236,
+        156
+      ]
+    },
+    {
+      "no": 77,
+      "name": "검은머리물떼새",
+      "places": [
+        "서천 갯벌"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        40,
+        236,
+        176
+      ]
+    },
+    {
+      "no": 78,
+      "name": "저어새",
+      "places": [
+        "서천 갯벌"
+      ],
+      "story": false,
+      "leader": "서천 갯벌",
+      "sheet": 1,
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        16,
+        10,
+        224,
+        236
+      ]
+    },
+    {
+      "no": 79,
+      "name": "물닭",
+      "places": [
+        "우포늪"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        25,
+        236,
+        205
+      ]
+    },
+    {
+      "no": 80,
+      "name": "논병아리",
+      "places": [
+        "우포늪"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        42,
+        236,
+        172
+      ]
+    },
+    {
+      "no": 81,
+      "name": "따오기",
+      "places": [
+        "우포늪"
+      ],
+      "story": false,
+      "leader": "우포늪",
+      "sheet": 1,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        13,
+        10,
+        229,
+        236
+      ]
+    },
+    {
+      "no": 82,
+      "name": "삵",
+      "places": [
+        "철원 평야",
+        "설악산",
+        "우포늪",
+        "지리산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        52,
+        236,
+        152
+      ]
+    },
+    {
+      "no": 83,
+      "name": "하늘다람쥐",
+      "places": [
+        "설악산",
+        "지리산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        52,
+        236,
+        151
+      ]
+    },
+    {
+      "no": 84,
+      "name": "성게",
+      "places": [
+        "포항 호미곶"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        27,
+        236,
+        202
+      ]
+    },
+    {
+      "no": 85,
+      "name": "전복",
+      "places": [
+        "포항 호미곶"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        42,
+        236,
+        172
+      ]
+    },
+    {
+      "no": 86,
+      "name": "해삼",
+      "places": [
+        "포항 호미곶"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 1,
+      "rect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        68,
+        236,
+        120
+      ]
+    },
+    {
+      "no": 87,
+      "name": "울도하늘소",
+      "places": [
+        "울릉도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        26,
+        236,
+        203
+      ]
+    },
+    {
+      "no": 88,
+      "name": "울릉도달팽이",
+      "places": [
+        "울릉도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        56,
+        236,
+        143
+      ]
+    },
+    {
+      "no": 89,
+      "name": "섬참새",
+      "places": [
+        "울릉도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        39,
+        236,
+        178
+      ]
+    },
+    {
+      "no": 90,
+      "name": "흑비둘기",
+      "places": [
+        "울릉도"
+      ],
+      "story": false,
+      "leader": "울릉도",
+      "sheet": 2,
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        21,
+        236,
+        213
+      ]
+    },
+    {
+      "no": 91,
+      "name": "바다제비",
+      "places": [
+        "독도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        26,
+        10,
+        204,
+        236
+      ]
+    },
+    {
+      "no": 92,
+      "name": "슴새",
+      "places": [
+        "울릉도",
+        "독도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        41,
+        236,
+        173
+      ]
+    },
+    {
+      "no": 93,
+      "name": "괭이갈매기",
+      "places": [
+        "울릉도",
+        "독도"
+      ],
+      "story": false,
+      "leader": "독도",
+      "sheet": 2,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        29,
+        236,
+        198
+      ]
+    },
+    {
+      "no": 94,
+      "name": "노루",
+      "places": [
+        "제주도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        24,
+        10,
+        207,
+        236
+      ]
+    },
+    {
+      "no": 95,
+      "name": "제주도롱뇽",
+      "places": [
+        "제주도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        71,
+        236,
+        113
+      ]
+    },
+    {
+      "no": 96,
+      "name": "운문산반딧불이",
+      "places": [
+        "제주도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        50,
+        236,
+        156
+      ]
+    },
+    {
+      "no": 97,
+      "name": "팔색조",
+      "places": [
+        "제주도"
+      ],
+      "story": false,
+      "leader": "제주도",
+      "sheet": 2,
+      "rect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        14,
+        236,
+        228
+      ]
+    },
+    {
+      "no": 98,
+      "name": "토종여우",
+      "places": [
+        "소백산"
+      ],
+      "story": true,
+      "leader": null,
+      "sheet": 2,
+      "rect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        38,
+        236,
+        179
+      ]
+    },
+    {
+      "no": 99,
+      "name": "강치",
+      "places": [
+        "독도"
+      ],
+      "story": true,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        32,
+        236,
+        192
+      ]
+    },
+    {
+      "no": 100,
+      "name": "한국호랑이",
+      "places": [
+        "경주 대덕산"
+      ],
+      "story": true,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        51,
+        236,
+        154
+      ]
+    },
+    {
+      "no": 101,
+      "name": "고라니",
+      "places": [
+        "철원 평야"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        11,
+        10,
+        233,
+        236
+      ]
+    },
+    {
+      "no": 102,
+      "name": "뿔쇠오리",
+      "places": [
+        "독도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        27,
+        10,
+        202,
+        236
+      ]
+    },
+    {
+      "no": 103,
+      "name": "멧돼지",
+      "places": [
+        "백두산",
+        "설악산",
+        "지리산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        49,
+        236,
+        158
+      ]
+    },
+    {
+      "no": 104,
+      "name": "청설모",
+      "places": [
+        "백두산",
+        "설악산"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        18,
+        236,
+        220
+      ]
+    },
+    {
+      "no": 105,
+      "name": "맛조개",
+      "places": [
+        "서천 갯벌"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        98,
+        236,
+        59
+      ]
+    },
+    {
+      "no": 106,
+      "name": "동박새",
+      "places": [
+        "울릉도",
+        "제주도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        37,
+        236,
+        181
+      ]
+    },
+    {
+      "no": 107,
+      "name": "혹돔",
+      "places": [
+        "독도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        62,
+        236,
+        132
+      ]
+    },
+    {
+      "no": 108,
+      "name": "비바리뱀",
+      "places": [
+        "제주도"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        39,
+        236,
+        178
+      ]
+    },
+    {
+      "no": 109,
+      "name": "가물치",
+      "places": [
+        "우포늪"
+      ],
+      "story": false,
+      "leader": null,
+      "sheet": 3,
+      "rect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "visibleRectPx": [
+        10,
+        86,
+        236,
+        84
+      ]
+    }
+  ]
+}
