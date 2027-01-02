@@ -1,0 +1,161 @@
+{
+  "status": "candidates",
+  "integration": "hold",
+  "regions": [
+    {
+      "name": "백두산",
+      "others": [
+        "고산쥐토끼",
+        "꽃사슴",
+        "오색딱따구리"
+      ],
+      "leader": "먹황새"
+    },
+    {
+      "name": "철원 평야",
+      "others": [
+        "청둥오리",
+        "큰기러기",
+        "재두루미"
+      ],
+      "leader": "두루미"
+    },
+    {
+      "name": "설악산",
+      "others": [
+        "담비",
+        "사향노루",
+        "열목어"
+      ],
+      "leader": "산양"
+    },
+    {
+      "name": "서천 갯벌",
+      "others": [
+        "칠게",
+        "흰발농게",
+        "검은머리물떼새"
+      ],
+      "leader": "저어새"
+    },
+    {
+      "name": "우포늪",
+      "others": [
+        "붕어",
+        "물닭",
+        "논병아리"
+      ],
+      "leader": "따오기"
+    },
+    {
+      "name": "지리산",
+      "others": [
+        "삵",
+        "하늘다람쥐",
+        "수달"
+      ],
+      "leader": "반달가슴곰"
+    },
+    {
+      "name": "포항 호미곶",
+      "others": [
+        "성게",
+        "전복",
+        "고등어"
+      ],
+      "leader": "문어"
+    },
+    {
+      "name": "울릉도",
+      "others": [
+        "울도하늘소",
+        "울릉도달팽이",
+        "섬참새"
+      ],
+      "leader": "흑비둘기"
+    },
+    {
+      "name": "독도",
+      "others": [
+        "바다제비",
+        "슴새",
+        "오징어"
+      ],
+      "leader": "괭이갈매기"
+    },
+    {
+      "name": "제주도",
+      "others": [
+        "노루",
+        "제주도롱뇽",
+        "운문산반딧불이"
+      ],
+      "leader": "팔색조"
+    }
+  ],
+  "reuse": [
+    {
+      "id": 8,
+      "name": "붕어"
+    },
+    {
+      "id": 9,
+      "name": "수달"
+    },
+    {
+      "id": 49,
+      "name": "문어"
+    },
+    {
+      "id": 56,
+      "name": "오징어"
+    },
+    {
+      "id": 62,
+      "name": "반달가슴곰"
+    }
+  ],
+  "stories": [
+    {
+      "animal": "따오기",
+      "place": "우포늪",
+      "unlock": {
+        "wonRegion": "우포늪"
+      },
+      "newEntry": false
+    },
+    {
+      "animal": "반달가슴곰",
+      "place": "지리산",
+      "unlock": {
+        "wonRegion": "지리산"
+      },
+      "newEntry": false
+    },
+    {
+      "animal": "토종여우",
+      "place": "소백산",
+      "unlock": {
+        "minKoreaBadges": 3
+      },
+      "newEntry": true
+    },
+    {
+      "animal": "강치",
+      "place": "독도",
+      "unlock": {
+        "wonRegion": "독도"
+      },
+      "newEntry": true
+    },
+    {
+      "animal": "한국호랑이",
+      "place": "경주 대덕산",
+      "unlock": {
+        "minKoreaBadges": 10
+      },
+      "newEntry": true
+    }
+  ],
+  "finalTitle": "한반도 생태 수호자"
+}
