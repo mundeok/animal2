@@ -67,3 +67,20 @@
 강치는 지구에서 사라진 동물, 경주 호랑이는 이곳에서 사라진 동물, 여우는 돌아오고 있는 동물로 설명합니다.
 
 [강치](https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&currentPageNo=1&docSeq=45126&menuSeq=971) · [경주기록](https://parks.seoul.go.kr/program/detailView.do?bIdx=2741) · [여우복원](https://www.mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1882200&boardMasterId=939&decorator=&maxIndexPages=10&maxPageItems=10&menuId=10598&orgCd=&pagerOffset=10&searchKey=&searchValue=)
+
+## 3판 추가 점검 · 2027-01-02
+
+[교차검토 원문과 후보별 조사 링크](https://github.com/mundeok/animal2/blob/3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac/reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md) 및 [검토 데이터](https://github.com/mundeok/animal2/blob/3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac/reviews/2027-01-02-korea-expansion-v1-c3a573c/animals.json)를 기준으로 합니다. 채택 동물과 출현 지역은 이 문서 상단의 초기 검토보다 [확정판](README.md)을 우선합니다.
+
+| 항목 | 검토 근거와 한계 |
+|---|---|
+| 멧돼지·청설모·다람쥐 | [설악산 2020년 카메라 조사](https://www.nanet.go.kr/detail/KDMT12021000038913)와 위 백두산 조사표를 참고했습니다. 지리산 멧돼지는 [기존 촬영 기록](https://knnews.co.kr/news/articleView.php?idxno=557757)을 근거로 포함하되 최근 개체 수나 순위를 가르치지 않습니다. |
+| 맛조개 | [월하성 어촌체험마을](https://cms.seantour.com/CN012/introduction-to-the-village.do)의 지역 자료를 확인했습니다. 바지락은 별도 번호에서 제외합니다. |
+| 동박새 | [한국민족문화대백과사전](https://encykorea.aks.ac.kr/Article/E0075071)이 제주도와 울릉도를 함께 언급합니다. |
+| 혹돔 | [독도종합정보시스템](https://www.dokdo.re.kr/home/cms/cmsCont.do?cntnts_sn=134)의 암반 서식 어류입니다. 연령과 성별에 따른 이마 모양은 문제 출제 전 별도 검토합니다. |
+| 비바리뱀 | [국립생태원](https://www.nie.re.kr/nie/bbs/BMSR00029/view.do?boardId=695967622&menuNo=200098)이 제주 지역 서식을 확인합니다. 세계적으로 제주에만 산다고 표현하지 않습니다. |
+| 가물치 | [낙동강유역환경청](https://www.mcee.go.kr/ndg/web/board/read.do?boardCategoryId=&boardId=244900&boardMasterId=157&decorator=&maxIndexPages=10&maxPageItems=10&menuId=3290&orgCd=&pagerOffset=1380&searchKey=&searchValue=)의 우포늪 어류 목록에 포함됩니다. 공기 호흡에 관한 문제는 별도로 감수합니다. |
+| 등검은실잠자리 | [국내 수서곤충 목록](https://www.researchgate.net/publication/259632642_Revised_checklist_of_the_Korean_aquatic_insects)과 [국립생물자원관 도감](https://www.nibr.go.kr/aiibook/access/ecatalogt.jsp?Dir=1484&callmode=admin&catimage=&eclang=ko&start=28&um=s)에서 Cercion calamorum과 Paracercion calamorum의 명칭을 대조했습니다. 우포늪 야외 성충 기록은 확인하지 못했습니다. |
+| 목장 사진 | [울릉도 농가](https://go.seoul.co.kr/news/newsView.php?id=20190730500008)와 [제주마 방목지](https://inmun360.culture.go.kr/content/657.do?cid=2371123&mode=view&page=&parentCid=2396995)를 참고합니다. 특정 농가의 사육 수는 야생 개체 수가 아닙니다. |
+
+이 점검은 게임 배치와 도감 범위를 정하는 목적입니다. 109개 전체 보호 등급의 법령 대조와 개별 퀴즈 검증은 별도 작업입니다.

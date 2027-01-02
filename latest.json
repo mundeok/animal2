@@ -1,15 +1,13 @@
 {
-  "id": "korea-expansion-review-v1",
-  "title": "Claude 교차검토 요청 · 한국 추가 후보 13개와 제주 목장 2개",
+  "id": "korea-plan-v3",
+  "title": "한반도 도감 109개 확정 · 지역별 배치, 목장 수첩과 대결 규칙",
+  "status": "final-plan",
   "integration": "hold",
   "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
-  "report": "docs/korea-v1/expansion-review.md",
+  "reviewedAgainst": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
+  "report": "docs/korea-v1/README.md",
   "manifest": "docs/korea-v1/plan.json",
   "files": [
-    {
-      "path": "docs/korea-v1/expansion-review.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/expansion-review.md"
-    },
     {
       "path": "docs/korea-v1/README.md",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/README.md"
@@ -17,6 +15,10 @@
     {
       "path": "docs/korea-v1/plan.json",
       "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/plan.json"
+    },
+    {
+      "path": "docs/korea-v1/catalog.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/catalog.md"
     },
     {
       "path": "docs/korea-v1/sources.md",
@@ -28,91 +30,93 @@
     }
   ],
   "previous": {
-    "id": "korea-plan-v2",
-    "title": "한국 동물 교차검토 2판 · 이야기 보상 및 대결 규칙 확정",
-    "report": "docs/korea-v1/README.md",
-    "manifest": "docs/korea-v1/plan.json",
-    "commit": "712b7562af031eee7a09734d65ce518659480bae",
+    "id": "korea-expansion-review-v1",
+    "report": "docs/korea-v1/expansion-review.md",
+    "commit": "c3a573c394285c658c99c4b0f5997721822cef6a",
     "previous": {
-      "id": "korea-plan-v1",
-      "title": "우리 땅 생태 탐험 · Claude 기획 공유",
-      "integration": "hold",
-      "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
+      "id": "korea-plan-v2",
+      "title": "한국 동물 교차검토 2판 · 이야기 보상 및 대결 규칙 확정",
       "report": "docs/korea-v1/README.md",
       "manifest": "docs/korea-v1/plan.json",
-      "files": [
-        {
-          "path": "docs/korea-v1/README.md",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/README.md"
-        },
-        {
-          "path": "docs/korea-v1/plan.json",
-          "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/plan.json"
-        }
-      ],
+      "commit": "712b7562af031eee7a09734d65ce518659480bae",
       "previous": {
-        "id": "ceremony-v1",
-        "title": "대장 등장과 배지 수여 18장면 · 도감 3건과 기술 2건 개선",
+        "id": "korea-plan-v1",
+        "title": "우리 땅 생태 탐험 · Claude 기획 공유",
         "integration": "hold",
         "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
-        "sourceBranch": "new-art",
-        "sourceCommit": "3e902a2637dcdc51c9a17d30510d99dab8f53b99",
-        "report": "static/ceremony-v1/README.md",
-        "manifest": "static/ceremony-v1/scenes.json",
-        "preview": "https://gpt-art.animal2.pages.dev/tools/ceremony",
-        "previous": {
-          "id": "dex-v1",
-          "preview": "https://gpt-art.animal2.pages.dev/tools/dex",
-          "report": "static/dex-v1/README.md",
-          "manifest": "static/dex-v1/sample.json",
-          "commit": "4896d0809245e0aecec50fba6600d556dd02c96a",
-          "previous": {
-            "id": "skills-v1",
-            "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
-            "report": "tools/skills-v1/README.md",
-            "manifest": "static/skills-v1/moves.json",
-            "commit": "a6568970af5244e92d09e8dcad52e6a2da8e0f28",
-            "previous": {
-              "id": "guardians-v1",
-              "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
-              "report": "static/guardians-v1/README.md",
-              "manifest": "static/guardians-v1/manifest.json",
-              "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
-            }
-          }
-        },
+        "report": "docs/korea-v1/README.md",
+        "manifest": "docs/korea-v1/plan.json",
         "files": [
           {
-            "path": "static/ceremony-v1/README.md",
-            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/README.md"
+            "path": "docs/korea-v1/README.md",
+            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/README.md"
           },
           {
-            "path": "tools/ceremony.html",
-            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/ceremony.html"
-          },
-          {
-            "path": "static/ceremony-v1/show.css",
-            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/show.css"
-          },
-          {
-            "path": "static/ceremony-v1/scenes.json",
-            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/scenes.json"
-          },
-          {
-            "path": "static/dex-v1/dex.css",
-            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/dex.css"
-          },
-          {
-            "path": "static/skills-v1/fx.js",
-            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/fx.js"
+            "path": "docs/korea-v1/plan.json",
+            "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/docs/korea-v1/plan.json"
           }
         ],
-        "commit": "53f6a042c91d5ae308a25ed0cabf6f1f6d1f1d13"
-      },
-      "commit": "4db2501db175b5134363eeb8c762328297d25810"
+        "previous": {
+          "id": "ceremony-v1",
+          "title": "대장 등장과 배지 수여 18장면 · 도감 3건과 기술 2건 개선",
+          "integration": "hold",
+          "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
+          "sourceBranch": "new-art",
+          "sourceCommit": "3e902a2637dcdc51c9a17d30510d99dab8f53b99",
+          "report": "static/ceremony-v1/README.md",
+          "manifest": "static/ceremony-v1/scenes.json",
+          "preview": "https://gpt-art.animal2.pages.dev/tools/ceremony",
+          "previous": {
+            "id": "dex-v1",
+            "preview": "https://gpt-art.animal2.pages.dev/tools/dex",
+            "report": "static/dex-v1/README.md",
+            "manifest": "static/dex-v1/sample.json",
+            "commit": "4896d0809245e0aecec50fba6600d556dd02c96a",
+            "previous": {
+              "id": "skills-v1",
+              "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
+              "report": "tools/skills-v1/README.md",
+              "manifest": "static/skills-v1/moves.json",
+              "commit": "a6568970af5244e92d09e8dcad52e6a2da8e0f28",
+              "previous": {
+                "id": "guardians-v1",
+                "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
+                "report": "static/guardians-v1/README.md",
+                "manifest": "static/guardians-v1/manifest.json",
+                "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
+              }
+            }
+          },
+          "files": [
+            {
+              "path": "static/ceremony-v1/README.md",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/README.md"
+            },
+            {
+              "path": "tools/ceremony.html",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/ceremony.html"
+            },
+            {
+              "path": "static/ceremony-v1/show.css",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/show.css"
+            },
+            {
+              "path": "static/ceremony-v1/scenes.json",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/ceremony-v1/scenes.json"
+            },
+            {
+              "path": "static/dex-v1/dex.css",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/dex.css"
+            },
+            {
+              "path": "static/skills-v1/fx.js",
+              "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/fx.js"
+            }
+          ],
+          "commit": "53f6a042c91d5ae308a25ed0cabf6f1f6d1f1d13"
+        },
+        "commit": "4db2501db175b5134363eeb8c762328297d25810"
+      }
     }
-  },
-  "status": "review_requested",
-  "manifestRole": "previous_100_entry_plan",
-  "reviewBaseline": 102
+  }
 }

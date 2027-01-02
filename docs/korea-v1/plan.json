@@ -1,13 +1,17 @@
 {
-  "status": "reviewed-plan",
+  "status": "final-plan",
   "integration": "hold",
+  "implementation": "not-started",
+  "review": "3b8fa7d005224750a8be5bc846e9ba7aed0ef5ac",
   "regions": [
     {
       "name": "백두산",
       "others": [
         "우는토끼",
         "검은담비",
-        "오색딱따구리"
+        "오색딱따구리",
+        "멧돼지",
+        "청설모"
       ],
       "leader": "호사비오리",
       "alsoAppears": []
@@ -17,7 +21,8 @@
       "others": [
         "청둥오리",
         "큰기러기",
-        "재두루미"
+        "재두루미",
+        "고라니"
       ],
       "leader": "두루미",
       "alsoAppears": [
@@ -34,7 +39,10 @@
       "leader": "산양",
       "alsoAppears": [
         "삵",
-        "하늘다람쥐"
+        "하늘다람쥐",
+        "멧돼지",
+        "청설모",
+        "다람쥐"
       ]
     },
     {
@@ -42,7 +50,8 @@
       "others": [
         "칠게",
         "흰발농게",
-        "검은머리물떼새"
+        "검은머리물떼새",
+        "맛조개"
       ],
       "leader": "저어새",
       "alsoAppears": []
@@ -52,7 +61,8 @@
       "others": [
         "붕어",
         "물닭",
-        "논병아리"
+        "논병아리",
+        "가물치"
       ],
       "leader": "따오기",
       "alsoAppears": [
@@ -71,7 +81,8 @@
       ],
       "leader": "반달가슴곰",
       "alsoAppears": [
-        "담비"
+        "담비",
+        "멧돼지"
       ]
     },
     {
@@ -89,11 +100,13 @@
       "others": [
         "울도하늘소",
         "울릉도달팽이",
-        "섬참새"
+        "섬참새",
+        "동박새"
       ],
       "leader": "흑비둘기",
       "alsoAppears": [
-        "슴새"
+        "슴새",
+        "괭이갈매기"
       ]
     },
     {
@@ -101,7 +114,9 @@
       "others": [
         "바다제비",
         "슴새",
-        "오징어"
+        "오징어",
+        "뿔쇠오리",
+        "혹돔"
       ],
       "leader": "괭이갈매기",
       "alsoAppears": []
@@ -111,10 +126,13 @@
       "others": [
         "노루",
         "제주도롱뇽",
-        "운문산반딧불이"
+        "운문산반딧불이",
+        "비바리뱀"
       ],
       "leader": "팔색조",
-      "alsoAppears": []
+      "alsoAppears": [
+        "동박새"
+      ]
     }
   ],
   "reuse": [
@@ -135,8 +153,249 @@
       "name": "오징어"
     },
     {
+      "id": 57,
+      "name": "다람쥐"
+    },
+    {
       "id": 62,
       "name": "반달가슴곰"
+    }
+  ],
+  "newEntries": [
+    {
+      "id": 63,
+      "name": "우는토끼",
+      "type": "wild"
+    },
+    {
+      "id": 64,
+      "name": "검은담비",
+      "type": "wild"
+    },
+    {
+      "id": 65,
+      "name": "오색딱따구리",
+      "type": "wild"
+    },
+    {
+      "id": 66,
+      "name": "호사비오리",
+      "type": "wild"
+    },
+    {
+      "id": 67,
+      "name": "청둥오리",
+      "type": "wild"
+    },
+    {
+      "id": 68,
+      "name": "큰기러기",
+      "type": "wild"
+    },
+    {
+      "id": 69,
+      "name": "재두루미",
+      "type": "wild"
+    },
+    {
+      "id": 70,
+      "name": "두루미",
+      "type": "wild"
+    },
+    {
+      "id": 71,
+      "name": "담비",
+      "type": "wild"
+    },
+    {
+      "id": 72,
+      "name": "오소리",
+      "type": "wild"
+    },
+    {
+      "id": 73,
+      "name": "열목어",
+      "type": "wild"
+    },
+    {
+      "id": 74,
+      "name": "산양",
+      "type": "wild"
+    },
+    {
+      "id": 75,
+      "name": "칠게",
+      "type": "wild"
+    },
+    {
+      "id": 76,
+      "name": "흰발농게",
+      "type": "wild"
+    },
+    {
+      "id": 77,
+      "name": "검은머리물떼새",
+      "type": "wild"
+    },
+    {
+      "id": 78,
+      "name": "저어새",
+      "type": "wild"
+    },
+    {
+      "id": 79,
+      "name": "물닭",
+      "type": "wild"
+    },
+    {
+      "id": 80,
+      "name": "논병아리",
+      "type": "wild"
+    },
+    {
+      "id": 81,
+      "name": "따오기",
+      "type": "wild"
+    },
+    {
+      "id": 82,
+      "name": "삵",
+      "type": "wild"
+    },
+    {
+      "id": 83,
+      "name": "하늘다람쥐",
+      "type": "wild"
+    },
+    {
+      "id": 84,
+      "name": "성게",
+      "type": "wild"
+    },
+    {
+      "id": 85,
+      "name": "전복",
+      "type": "wild"
+    },
+    {
+      "id": 86,
+      "name": "해삼",
+      "type": "wild"
+    },
+    {
+      "id": 87,
+      "name": "울도하늘소",
+      "type": "wild"
+    },
+    {
+      "id": 88,
+      "name": "울릉도달팽이",
+      "type": "wild"
+    },
+    {
+      "id": 89,
+      "name": "섬참새",
+      "type": "wild"
+    },
+    {
+      "id": 90,
+      "name": "흑비둘기",
+      "type": "wild"
+    },
+    {
+      "id": 91,
+      "name": "바다제비",
+      "type": "wild"
+    },
+    {
+      "id": 92,
+      "name": "슴새",
+      "type": "wild"
+    },
+    {
+      "id": 93,
+      "name": "괭이갈매기",
+      "type": "wild"
+    },
+    {
+      "id": 94,
+      "name": "노루",
+      "type": "wild"
+    },
+    {
+      "id": 95,
+      "name": "제주도롱뇽",
+      "type": "wild"
+    },
+    {
+      "id": 96,
+      "name": "운문산반딧불이",
+      "type": "wild"
+    },
+    {
+      "id": 97,
+      "name": "팔색조",
+      "type": "wild"
+    },
+    {
+      "id": 98,
+      "name": "토종여우",
+      "type": "story"
+    },
+    {
+      "id": 99,
+      "name": "강치",
+      "type": "story"
+    },
+    {
+      "id": 100,
+      "name": "한국호랑이",
+      "type": "story"
+    },
+    {
+      "id": 101,
+      "name": "고라니",
+      "type": "wild"
+    },
+    {
+      "id": 102,
+      "name": "뿔쇠오리",
+      "type": "wild"
+    },
+    {
+      "id": 103,
+      "name": "멧돼지",
+      "type": "wild"
+    },
+    {
+      "id": 104,
+      "name": "청설모",
+      "type": "wild"
+    },
+    {
+      "id": 105,
+      "name": "맛조개",
+      "type": "wild"
+    },
+    {
+      "id": 106,
+      "name": "동박새",
+      "type": "wild"
+    },
+    {
+      "id": 107,
+      "name": "혹돔",
+      "type": "wild"
+    },
+    {
+      "id": 108,
+      "name": "비바리뱀",
+      "type": "wild"
+    },
+    {
+      "id": 109,
+      "name": "가물치",
+      "type": "wild"
     }
   ],
   "stories": [
@@ -202,7 +461,7 @@
     "regionOrder": "free",
     "worldCompletion": 62,
     "worldRanking": "worldOnly",
-    "collectionGoal": 100,
+    "collectionGoal": 109,
     "storyCompletionCountsAsCatch": false,
     "storyOnly": {
       "wildEncounter": false,
@@ -219,5 +478,70 @@
       "maxMemoryPerTeam": 1
     },
     "repeatReward": false
-  }
+  },
+  "album": {
+    "enabled": true,
+    "photos": [
+      {
+        "region": "울릉도",
+        "animal": "칡소"
+      },
+      {
+        "region": "제주도",
+        "animal": "제주마"
+      }
+    ],
+    "correctAnswersPerPhoto": 2,
+    "repeatReward": false,
+    "dex": false,
+    "battle": false,
+    "wild": false,
+    "shiny": false,
+    "countsForProgress": false
+  },
+  "deferred": [
+    {
+      "name": "등검은실잠자리",
+      "region": "우포늪",
+      "condition": "학명 대조 완료. 현지 성충 관찰 기록이나 유충 관찰 장면 필요"
+    },
+    {
+      "name": "고등어",
+      "region": "포항 호미곶",
+      "condition": "회유하는 앞바다 전용 장면 필요. 기존 오징어의 호미곶 출현도 함께 보류"
+    },
+    {
+      "name": "꿩",
+      "region": "울릉도",
+      "condition": "사람이 들여온 경위와 최근 분포를 설명할 자료 보완"
+    },
+    {
+      "name": "도화새우",
+      "region": "독도",
+      "condition": "깊은 바다 전용 장면 필요. 독도새우라는 통칭과 구분"
+    },
+    {
+      "name": "남생이",
+      "region": "우포늪",
+      "condition": "현장 조사 자료 추가 확인"
+    },
+    {
+      "name": "꽁치",
+      "region": "포항 호미곶",
+      "condition": "최근 지역 어획 자료와 고등어와 구별할 학습 목표 필요"
+    },
+    {
+      "name": "흑염소",
+      "region": "울릉도",
+      "condition": "목장 사진 수첩 시범 운영 뒤 품종과 사육 자료 재검토"
+    },
+    {
+      "name": "제주 흑돼지",
+      "region": "제주도",
+      "condition": "수첩 시범 운영 뒤 보호 개체와 일반 사육 개체 구분 검토"
+    }
+  ],
+  "excluded": [
+    "바지락"
+  ]
 }
