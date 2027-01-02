@@ -45,21 +45,23 @@ assert.deepEqual(Object.entries(Korea.PLACES).map(([n, p]) => [n, ...p]), JSON.p
 
 // 지역: 목록의 동물이 모두 걸어갈 수 있는 칸에서 나오고, 대장 곁까지 갈 수 있고, 나가는 문은 과학실 쪽뿐이다.
 for (const [id, r] of Object.entries(Korea.regions)) {
-    assert(Korea.PLAN.includes(r.name) && r.tiles.length === 20 && r.tiles.every(t => t.length === 24), id); has(r.map); Object.values(r.scenes).forEach(has); if (!r.walk) has(`static/${r.scene}.webp`);
-    assert.deepEqual(r.actors.map(a => a.name).sort(), [...r.animals].sort()); r.actors.forEach(a => { has(a.file); assert(all[a.name] && r.scenes[a.scene]); });
+    assert(Korea.PLAN.includes(r.name) && r.tiles.length === 20 && r.tiles.every(t => t.length === 24), id); has(r.map); Object.values(r.scenes).forEach(has); has(`static/${r.scene}.webp`);
+    const here = [...r.animals, ...(r.also || [])].sort(), row = plan.regions.find(x => x.name === r.name);
+    assert.deepEqual([r.animals, r.also || []].map(a => [...a].sort()), [[...row.others, row.leader], row.alsoAppears].map(a => a.sort()), id);
+    assert.deepEqual(r.actors.map(a => a.name).sort(), here); r.actors.forEach(a => { has(a.file); assert(all[a.name] && r.scenes[a.scene]); });
     const area = { id, tiles: r.tiles }, reach = A.paths(area, r.spawn, false).prev, seen = new Set([...reach.keys()].map(k => A.tile(area, ...k.split(',').map(Number))));
     assert(seen.has(5)); assert(![10, 23, 26].some(t => r.tiles.join('').includes(t.toString(36))), 'Only one way out');
     const met = new Set(); for (const t of seen) for (let i = 0; i < 400; i++) { const k = Korea.encounter(id, t, i / 400); if (k) met.add(k); }
-    assert.deepEqual([...met].sort(), [...r.animals].sort(), `${id}: every animal can be met without swimming`);
+    assert.deepEqual([...met].sort(), here, `${id}: every animal can be met without swimming`);
     // 지피티가 준 이동 좌표와 걸을 수 있는 칸이 같아야 한다.
     const given = path.join(root, `static/${id}-v1/layout.json`);
     if (fs.existsSync(given)) JSON.parse(fs.readFileSync(given, 'utf8')).tiles.forEach((row, y) => [...row].forEach((c, x) => assert.equal(A.free(id, parseInt(c, 36), false), A.free(id, parseInt(r.tiles[y][x], 36), false), `${id} ${x},${y}`)));
     for (const [x, y, name, note] of r.stops) assert(reach.has(`${x},${y}`) && A.tile(area, x, y) !== 5 && name && note, `${id} ${name}`);
     assert(A.tile(area, ...r.spawn) !== 5);
-    if (r.walk) { assert(!Korea.leaders[id] && !r.animals.length); continue; }
-    const l = Korea.leaders[id]; assert(l && l.team.length === 3 && l.team.every(k => r.animals.includes(k))); has(l.art); has(l.medal);
+    const l = Korea.leaders[id]; assert(l && l.team.length === 3 && l.team.every(k => here.includes(k))); has(l.art); has(l.medal);
     assert([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => reach.has(`${l.at[0] + x},${l.at[1] + y}`)), `${id}: leader out of reach`);
 }
+assert.equal(Object.keys(Korea.regions).length, 10); assert.equal(Object.keys(Korea.dex).length, 44);
 assert.equal(Korea.encounter('garden', 1, .5), '');
 
 // 저장: 게임의 saveGame, loadGame을 그대로 돌린다.

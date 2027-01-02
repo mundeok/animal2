@@ -576,6 +576,7 @@
     <script src="static/catch-v1/effects.js"></script>
     <script src="static/field-v1/layout.js"></script>
     <script src="static/korea-v1/animals.js"></script>
+    <script src="static/korea-v1/art.js"></script>
     <script src="static/korea-v1/korea.js"></script>
     <script src="static/field-v1/field.js"></script>
     <link rel="stylesheet" href="static/team-battle/team-battle.css">
@@ -3517,7 +3518,7 @@
             if (!dexOpen()) return;
             const rows = dexRows();
             wait.hidden = true; book.hidden = false;
-            mountAnimalBook(book, rows, { close: closePokedex, regions: Object.values(Korea.regions).filter(r => !r.walk).map(r => ({ name: r.name, scene: r.scene, ids: r.animals.map(k => animalDB[k].id) })), start: rows.find(a => a.caught)?.name });
+            mountAnimalBook(book, rows, { close: closePokedex, regions: Object.values(Korea.regions).map(r => ({ name: r.name, scene: r.scene, ids: r.animals.map(k => animalDB[k].id) })), start: rows.find(a => a.caught)?.name });
             book.scrollTop = 0;
         }
         function hidePokedex() { document.getElementById('pokedex-view').style.display = 'none'; document.getElementById('map-view').style.display = 'grid'; }
