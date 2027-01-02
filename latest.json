@@ -1,24 +1,21 @@
 {
-  "id": "2027-01-02-korea-expansion-v1-c3a573c",
-  "title": "한반도 동물 추가 후보 교차검토",
+  "id": "2027-01-02-korea-animals-v1-bc9e20c",
+  "title": "한국 동물 그림 검토",
   "reviewedBranch": "gpt-art",
-  "reviewedCommit": "c3a573c394285c658c99c4b0f5997721822cef6a",
-  "comparedBranch": "new-art",
-  "comparedCommit": "559bf42d0caff33e4a966cf84fb9fc609c2da272",
-  "implementation": "not-started",
+  "reviewedCommit": "bc9e20c105998990ba1211ff10d623232a0a9b4b",
+  "comparedBranch": "korea-v1",
+  "comparedCommit": "7ada8183e1d05fb87f3e5c226623d75c9a3751d4",
+  "implementation": "applied-to-korea-v1",
   "integration": "hold",
-  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md",
+  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-animals-v1-bc9e20c/README.md",
   "files": [
     {
-      "path": "reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md"
-    },
-    {
-      "path": "reviews/2027-01-02-korea-expansion-v1-c3a573c/animals.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-expansion-v1-c3a573c/animals.json"
+      "path": "reviews/2027-01-02-korea-animals-v1-bc9e20c/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-animals-v1-bc9e20c/README.md"
     }
   ],
   "previous": [
+    "reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md",
     "reviews/2027-01-02-korea-plan-v1-4db2501/README.md",
     "reviews/2027-01-02-dex-v1-4896d08/README.md",
     "reviews/2027-01-02-skills-v1-a656897/README.md",
