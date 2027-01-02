@@ -33,29 +33,35 @@ const FieldView = (() => {
     const maps = {};
     function preload(name) {
         const r = areas[name];
-        if (!r || name === 'garden' || maps[name]) return;
-        const img = maps[name] = new Image();
-        img.alt = ''; img.className = 'field-landscape';
-        img.onload = () => {
-            // A slow network can finish after the map has opened. Redraw only while nothing else is going on.
-            if (mapName === name && !curMap.painted && !locked && !isMoving && document.getElementById('map-view').style.display !== 'none') draw();
-        };
-        img.onerror = () => { delete maps[name]; };
-        img.src = r.map;
+        if (!r) return Promise.resolve();
+        if (maps[name]) return ArtQueue.settle(maps[name]);
+        const img = maps[name] = name === 'garden' ? GardenView.load() : new Image();
+        if (name !== 'garden') { img.alt = ''; img.className = 'field-landscape'; }
+        img.addEventListener('load', () => arrived(name));
+        img.addEventListener('error', () => { delete maps[name]; if (name === 'garden') img.removeAttribute('src'); });
+        if (name !== 'garden') img.src = r.map;
+        return ArtQueue.settle(img);
+    }
+    // A slow network can finish after the map has opened. Redraw at the first moment nothing else is going on.
+    function arrived(name) {
+        if (mapName !== name || curMap.painted) return;
+        const title = document.getElementById('title-view').style, onTitle = title.display !== 'none' && title.opacity !== '0';
+        if (!onTitle && !locked && !isMoving && document.getElementById('map-view').style.display !== 'none') draw();
+        else setTimeout(() => arrived(name), 200);
     }
     function prepare(name, map) {
         preload(name);
         const at = TRAIL.indexOf(name), r = areas[name];
-        const next = name === 'garden' ? ['underground', 'pond'] : at > 0 ? [TRAIL[at - 1], TRAIL[(at + 1) % TRAIL.length]] : [];
-        next.forEach(preload);
-        if (r) Object.values(r.scenes).forEach(load);
-        if (!maps[name] || map.painted) return;
+        const next = name === 'lab' ? ['garden'] : name === 'garden' ? ['underground', 'pond'] : at > 0 ? [TRAIL[at - 1], TRAIL[(at + 1) % TRAIL.length]] : [];
+        // This map first, then its encounter scenes, and the neighbours last.
+        ArtQueue.plan([() => preload(name), ...Object.values(r?.scenes || {}).map(src => () => load(src)), ...next.map(n => () => preload(n))]);
+        if (name === 'garden' || !maps[name] || map.painted) return;
         if (!maps[name].complete || !maps[name].naturalWidth) return;
         r.tiles.forEach((row, y) => [...row].forEach((c, x) => { map[y][x] = parseInt(c, 36); }));
         map.painted = true;
     }
     function paint(grid, name, map) {
-        if (!maps[name] || !map.painted) return false;
+        if (name === 'garden' || !maps[name] || !map.painted) return false;
         PondView.prepareExplorers();
         grid.appendChild(maps[name]);
         map.forEach((row, y) => row.forEach((tile, x) => {

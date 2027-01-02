@@ -3,7 +3,6 @@ const PondView = (() => {
     const landscape = new Image();
     landscape.alt = '';
     landscape.className = 'pond-landscape';
-    landscape.src = 'static/pond-v1/map.webp';
 
     // Keep the original high-resolution sheets for the picker. Build a small,
     // fixed pixel grid once for the pond, never while stepping or animating.
@@ -47,6 +46,7 @@ const PondView = (() => {
 
     function paint(grid, map) {
         prepareExplorers();
+        if (!landscape.src) landscape.src = 'static/pond-v1/map.webp';
         // Keep the normal tile renderer available if the sheet cannot be loaded.
         if (map.length !== 20 || map[0].length !== 24 || !landscape.complete || !landscape.naturalWidth) return false;
         grid.appendChild(landscape);

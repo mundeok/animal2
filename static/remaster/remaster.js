@@ -26,9 +26,9 @@
     /* ---------- Title: slow crossfade through the habitats ---------- */
     const backdrop = document.createElement('div');
     backdrop.id = 'title-backdrop';
+    // index.html fills in each picture when the opening has received it.
     ['garden', 'pond', 'desert', 'polar', 'sea'].forEach((n, i) => {
         const d = document.createElement('div');
-        d.style.backgroundImage = `url('static/op_${n}.png')`;
         d.style.animationDelay = `${i * 7 - 1.5}s`;
         backdrop.appendChild(d);
     });

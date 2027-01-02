@@ -5,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>동물의 세계</title>
-    <link rel="preload" as="image" href="static/eco-v1/portraits.webp">
-    <link rel="preload" as="image" href="static/eco-v1/walk.webp">
+    <link rel="preload" as="image" href="static/remaster/title/garden.webp" fetchpriority="high">
     <style>
         #fade-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #000; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease-in-out; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'NeoDunggeunmo', monospace; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -591,8 +590,10 @@
         #player-inner { background-size: 100% 100%; }
 
     </style>
+    <link rel="stylesheet" href="static/remaster/font/font.css">
     <link rel="stylesheet" href="static/remaster/remaster.css">
     <link rel="stylesheet" href="static/pond-v1/pond.css">
+    <script src="static/remaster/loader.js"></script>
     <script src="static/world-art.js?v=habitats-v2-bridge"></script>
     <script src="static/pond-v1/pond.js"></script>
     <link rel="stylesheet" href="static/garden-v3/garden.css">
@@ -744,8 +745,8 @@
                 <img class="t-animal" src="static/fox.png" alt="">
                 <img class="t-animal" src="static/frog.png" alt="">
                 <img class="t-animal" src="static/penguin.png" alt="">
-                <img class="t-animal" src="static/parrot.png" alt="">
-                <img class="t-animal" src="static/owl.png" alt="">
+                <img class="t-animal" src="static/remaster/title/parrot.webp" alt="">
+                <img class="t-animal" src="static/remaster/title/owl.webp" alt="">
             </div>
             <div id="title-buttons">
                 <!-- 저장 있을 때: 계속하기 + 새 게임 -->
@@ -1897,7 +1898,6 @@
                         if (mapLookup[sData.mapName]) {
                             mapName = sData.mapName;
                             curMap  = mapLookup[sData.mapName];
-                            FieldView.preload(mapName);
                             px = sData.px ?? 7;
                             py = sData.py ?? 12;
                             charDir = [0, 1, 2, 3].includes(sData.charDir) ? sData.charDir : 0;
@@ -3892,11 +3892,11 @@
 
         /* ===== 오프닝 슬라이드쇼 ===== */
         const OP_SLIDES = [
-            { img: 'static/op_garden.png', label: '🌿 화단의 세계' },
-            { img: 'static/op_pond.png',   label: '💧 연못의 세계' },
-            { img: 'static/op_desert.png', label: '🏜️ 사막의 세계' },
-            { img: 'static/op_polar.png',  label: '❄️ 극지의 세계' },
-            { img: 'static/op_sea.png',    label: '🌊 바다의 세계' },
+            { img: 'static/remaster/title/garden.webp', label: '🌿 화단의 세계' },
+            { img: 'static/remaster/title/pond.webp',   label: '💧 연못의 세계' },
+            { img: 'static/remaster/title/desert.webp', label: '🏜️ 사막의 세계' },
+            { img: 'static/remaster/title/polar.webp',  label: '❄️ 극지의 세계' },
+            { img: 'static/remaster/title/sea.webp',    label: '🌊 바다의 세계' },
         ];
         const OP_SLIDE_MS = 2600; // 슬라이드당 표시 시간
         const OP_TITLE_MS = 2800; // 타이틀 표시 시간
@@ -3909,10 +3909,16 @@
                 const div = document.createElement('div');
                 div.className = 'op-slide';
                 div.id = `op-slide-${i}`;
-                div.style.backgroundImage = `url('${s.img}')`;
                 container.appendChild(div);
-                new Image().src = s.img; // 프리로드
             });
+            // 오프닝 그림은 나오는 순서대로 한 장씩 받고, 사이에 처음 걸을 지도와 탐험가 그림을 받는다.
+            const slide = i => () => ArtQueue.picture(OP_SLIDES[i].img).then(img => {
+                if (!img.naturalWidth) return;
+                OP_SLIDES[i].ready = true;
+                for (const el of [document.getElementById(`op-slide-${i}`), document.querySelectorAll('#title-backdrop div')[i]]) if (el) el.style.backgroundImage = `url('${OP_SLIDES[i].img}')`;
+            });
+            ArtQueue.plan([slide(0), slide(1), () => FieldView.preload(mapName === 'lab' ? 'garden' : mapName),
+                () => ArtQueue.picture('static/eco-v1/walk.webp'), () => ArtQueue.picture('static/eco-v1/portraits.webp'), slide(2), slide(3), slide(4)]);
             // 탭/클릭 → 건너뛰기
             const opEl = document.getElementById('opening-screen');
             opEl.addEventListener('click',      () => finishOpening(), { once: true });
@@ -3920,8 +3926,14 @@
             showOpSlide(0);
         }
 
-        function showOpSlide(idx) {
+        function showOpSlide(idx, waited = 0) {
             if (opDone) return;
+            // 느린 인터넷에서는 다음 그림이 올 때까지 지금 그림을 조금 더 보여 주고, 너무 늦으면 제목으로 넘어간다.
+            if (!OP_SLIDES[idx].ready) {
+                if (waited > 6000) return showOpMainTitle();
+                opTimer = setTimeout(() => showOpSlide(idx, waited + 150), 150);
+                return;
+            }
             // 슬라이드 전환
             document.querySelectorAll('.op-slide').forEach(el => {
                 el.classList.remove('active');
@@ -3980,7 +3992,8 @@
             }
         }
 
-        window.onload = () => {
+        // 그림을 다 받을 때까지 기다리지 않는다. remaster.js가 함수를 감싼 바로 뒤에 부른다.
+        function startGame() {
             loadGame();
             setCharacter(playerChar);
             loadQuestState();
@@ -3997,7 +4010,7 @@
             applyWeatherVisual();
             setInterval(tickGameTime, 1000);
             initOpeningScreen();   // ★ 오프닝 슬라이드쇼 시작 (타이틀 위에 덮어씌움)
-        };
+        }
 
         function updateHpBar(bar, hpPercent) {
             if (!bar) return;
@@ -4019,6 +4032,7 @@
     <script src="static/arena-v1/entrance.js"></script>
     <script src="static/team-battle/team-battle.js"></script>
     <script src="static/remaster/remaster.js"></script>
+    <script>startGame();</script>
 
     <!-- 퀘스트 완료 토스트 -->
     <div id="quest-toast"></div>

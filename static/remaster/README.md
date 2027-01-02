@@ -8,6 +8,14 @@
 - `scenes/`, `thumbs/`, `rival-*.png`: 저장소의 기존 그림으로 `python3 tools/build-remaster-art.py`가 생성
 - `font/`: Galmuri11 (SIL OFL 1.1, https://github.com/quiple/galmuri)
 
+## 그림 불러오기
+
+- 게임은 `index.html` 맨 끝의 `startGame()`에서 바로 시작한다. 그림을 모두 받을 때까지 기다리지 않는다.
+- `loader.js`의 `ArtQueue`가 미리 받을 그림을 한 장씩 받는다. 첫 화면에서는 오프닝 그림과 처음 걸을 지도, 지도에서는 지금 지도 → 그 지역 조우 장면 → 바로 옆 지역 지도 순서다. 지금 화면에 필요한 그림은 줄을 서지 않고 바로 받는다.
+- 새 그림을 `new Image().src`로 한꺼번에 미리 받지 말고 `ArtQueue.plan`에 넣는다.
+- 지도 그림이 늦게 오면 예전 타일을 먼저 보여 주고, 걷거나 대화하지 않는 순간에 새 그림으로 바꾼다.
+- `title/`과 `font/*-core`, `*-rest`, `font.css`는 `python3 tools/build-light-art.py`가 원본(`static/op_*.png`, `font/Galmuri11*.woff2`)으로 만든다. 드문 글자와 한자는 화면에 나올 때만 `-rest`를 받는다.
+
 ## 주인공과 연못
 
 - 시작할 때 고른 탐험가는 기록 창에서 바꿀 수 있다. 기존 저장의 `explorerId`와 `playerChar`를 모두 읽고 함께 저장한다.

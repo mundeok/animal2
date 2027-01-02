@@ -4,7 +4,8 @@ const GardenView = (() => {
     const landscape = new Image();
     landscape.alt = '';
     landscape.className = 'garden-landscape';
-    landscape.src = 'static/garden-v3/map.webp';
+    // Starts the download once. FieldView asks for it when the garden is next.
+    const load = () => { if (!landscape.src) landscape.src = 'static/garden-v3/map.webp'; return landscape; };
 
     // [y][x]: 0 path, 1 grass, 2 flowers, 3 blocked, 5 lab, 10 pond, 23 burrow. Same as tools/garden-v3/layout-proposal.json.
     const layout = [
@@ -70,11 +71,10 @@ const GardenView = (() => {
     // Copies the new layout into the shared garden array, so portals and encounters keep reading the same map.
     function prepare(map) {
         if (map.painted) return true;
-        if (!ready()) return false;
+        if (!load() || !ready()) return false;
         layout.forEach((row, y) => row.forEach((tile, x) => { map[y][x] = tile; }));
         map.painted = true;
         props.forEach(p => { new Image().src = p.image; });
-        new Image().src = 'static/garden-v3/encounter.webp';
         return true;
     }
 
@@ -126,5 +126,5 @@ const GardenView = (() => {
         set('shadow', a.type === 'air' ? .57 : .82);
     }
 
-    return { layout, props, prepare, paint, safePosition, stage, place };
+    return { load, layout, props, prepare, paint, safePosition, stage, place };
 })();

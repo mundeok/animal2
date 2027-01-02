@@ -1,6 +1,4 @@
 /* Remaster skin. Loaded after the original styles in index.html and overrides them. */
-@font-face { font-family: 'Galmuri11'; src: url('font/Galmuri11.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Galmuri11'; src: url('font/Galmuri11-Bold.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
 
 :root {
     --ink: #20303c; --ink-2: #34495a; --paper: #fff9ea; --paper-2: #f1e6c8; --line: #cdbb8e;
