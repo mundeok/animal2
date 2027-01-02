@@ -7,21 +7,41 @@ const part = (a, b) => { const i = html.indexOf(a); assert(i > 0, a); return htm
 
 // 자료: 새 동물마다 번호, 문제, 그림, 그림자, 분류, 기술이 모두 있어야 한다.
 const world = Function(part('const animalDB = {', 'const fullFileMap') + 'return animalDB')(), all = { ...world, ...Korea.dex }, ids = Object.values(all).map(d => d.id), labels = new Set(Object.values(D.ANIMALS).flatMap(a => [a[4][0], a[5][0]]));
+const effects = new Set([...fs.readFileSync(path.join(root, 'static/skills-v1/play.js'), 'utf8').matchAll(/'([a-z]+) ([a-z]+)'/g)].flatMap(m => [m[1], m[2]]));
 assert.equal(Object.keys(world).length, Korea.WORLD_LAST); assert.equal(new Set(ids).size, ids.length);
-for (const [name, d] of Object.entries(Korea.dex)) {
-    assert(!world[name] && d.id > Korea.WORLD_LAST && d.id <= 109 && !d.isBoss && Korea.PLAN.includes(d.habitat), name);
-    assert(d.look && d.move && d.trait && d.q.length >= 5 && d.q.length <= 7, name);
-    for (const q of d.q) assert(q.o.length === 3 && q.o[q.a] && new Set(q.o).size === 3, q.q);
+const DATA = require(path.join(root, 'static/korea-v1/animals.js')), plan = JSON.parse(fs.readFileSync(path.join(__dirname, 'korea-v1-plan.json'), 'utf8'));
+// 확정 기획의 번호, 이름, 구분과 같아야 한다. 그림이 없는 동물도 글과 문제는 모두 본다.
+assert.deepEqual(Object.entries(DATA.animals).map(([name, a]) => ({ id: a.dex.id, name, type: a.story ? 'story' : 'wild' })), plan.newEntries.slice().sort((a, b) => a.id - b.id));
+assert.deepEqual(Object.keys(DATA.animals).filter(k => DATA.animals[k].memory), plan.stories.filter(x => x.memory).map(x => x.animal));
+const asked = new Set(), spots = [0, 0, 0]; let long = 0, count = 0;
+for (const [name, { dex: d, type, battle, themes }] of Object.entries(DATA.animals)) {
+    assert(!world[name] && !d.isBoss && d.isCaught === false && (Korea.PLAN.includes(d.habitat) || ['소백산', '경주 대덕산'].includes(d.habitat)), name);
+    assert(d.icon && d.look && d.move && d.trait.endsWith('.') && d.trait.length <= 90 && d.q.length >= 5 && d.q.length <= 7, name);
+    for (const q of d.q) {
+        assert(q.o.length === 3 && q.o[q.a] && new Set(q.o).size === 3 && q.o.every(o => o.length <= 24) && q.q.length <= 48 && !asked.has(name + q.q), q.q); asked.add(name + q.q);
+        spots[q.a]++; count++; if (q.o.every((o, i) => i === q.a || o.length < q.o[q.a].length)) long++;
+    }
     assert(new Set(d.q.map(q => q.a)).size > 1, `${name}: answers all in one place`);
-    has('static/' + Korea.files[name]); has('static/remaster/thumbs/' + Korea.files[name]); has(`static/dex-v1/unknown/${d.id}.png`);
-    assert(['곤충', '무척추', '양서류', '파충류', '어류', '수중포유류', '조류(어식)', '조류(초식)', '육상포유류'].includes(Korea.types[name]), name);
-    const [habitat, hp, power, speed, ...skills] = Korea.battle[name];
+    assert(['곤충', '무척추', '양서류', '파충류', '어류', '수중포유류', '조류(어식)', '조류(초식)', '육상포유류'].includes(type), name);
+    const [habitat, hp, power, speed, ...skills] = battle;
     assert(D.HABITATS[habitat] && hp >= 80 && hp <= 140 && power >= .9 && power <= 1.15 && speed >= 1 && speed <= 10 && skills.length === 2, name);
     for (const [label, kind, why] of skills) { assert(D.KINDS[kind] && why && label.length <= 12 && !labels.has(label), label); labels.add(label); }
-    assert.equal(Korea.themes[name].split(' ').length, 2);
+    assert(skills[0][1] !== skills[1][1] && themes.split(' ').length === 2 && themes.split(' ').every(t => effects.has(t)), name);
 }
-assert.deepEqual(Object.entries(Korea.PLACES).map(([n, p]) => [n, ...p]), JSON.parse(fs.readFileSync(path.join(root, 'static/korea-v1/places.json'), 'utf8')), 'places.json');
+assert(spots.every(n => n > count * .25), 'Answers lean to one place');
+console.log(`도감 글 ${Object.keys(DATA.animals).length}개, 문제 ${count}개, 정답 자리 ${spots.join('/')}, 정답이 가장 긴 문제 ${Math.round(long / count * 100)}%`);
+// 지역마다 기획의 동물이 빠짐없이 나오고, 대장과 추가 출현은 일반 동물보다 드물다. 이야기 동물은 나오지 않는다.
+assert.deepEqual(Object.keys(DATA.places).sort(), [...Korea.PLAN].sort()); assert.deepEqual(Object.keys(DATA.leaders).sort(), [...Korea.PLAN].sort());
+for (const r of plan.regions) {
+    const sum = {}; for (const p of Object.values(DATA.places[r.name])) { const all = Object.values(p).reduce((a, b) => a + b); for (const k in p) sum[k] = (sum[k] || 0) + p[k] / all; }
+    assert.deepEqual(Object.keys(sum).sort(), [...r.others, r.leader, ...r.alsoAppears].sort(), r.name);
+    const least = Math.min(...r.others.map(k => sum[k])); for (const k of [r.leader, ...r.alsoAppears]) assert(sum[k] < least, `${r.name} ${k}`);
+    const l = DATA.leaders[r.name]; assert(l.leader === r.leader && l.team.length === 3 && l.team[2] === r.leader && l.team.every(k => k in sum) && l.badge && l.hello && l.win && l.lose && l.protect, r.name);
+}
+assert.equal(new Set(Object.values(DATA.leaders).map(l => l.badge).concat(Object.values(D.LEADERS).map(l => l.badge))).size, 19);
+for (const name of Object.keys(Korea.dex)) { has('static/' + Korea.files[name]); has('static/remaster/thumbs/' + Korea.files[name]); has(`static/dex-v1/unknown/${Korea.dex[name].id}.png`); }
 for (const key of ['files', 'types', 'battle', 'themes']) assert.deepEqual(Object.keys(Korea[key]).sort(), Object.keys(Korea.dex).sort(), key);
+assert.deepEqual(Object.entries(Korea.PLACES).map(([n, p]) => [n, ...p]), JSON.parse(fs.readFileSync(path.join(root, 'static/korea-v1/places.json'), 'utf8')), 'places.json');
 
 // 지역: 목록의 동물이 모두 걸어갈 수 있는 칸에서 나오고, 대장 곁까지 갈 수 있고, 나가는 문은 과학실 쪽뿐이다.
 for (const [id, r] of Object.entries(Korea.regions)) {
@@ -64,7 +84,7 @@ make.store = store(); make.store.setItem('beastGame_animals', '["붕어"]'); g =
 make.store.setItem('beastGame_korea', '{oops'); g = make(true); g.loadGame(); assert(g.animalDB['붕어'].isCaught && make.store.getItem('beastGame_korea_broken') === '{oops');
 
 // 대장전: 상성을 맞추면 이기기 쉬워야 한다.
-Object.assign(D.ANIMALS, Korea.battle);
+for (const k in DATA.animals) D.ANIMALS[k] = DATA.animals[k].battle;
 const R = require(path.join(root, 'static/team-battle/team-rules.js'));
 function wins(right, smart, l) {
     let n = 0; const names = Object.keys(world).filter(k => !world[k].isBoss);
@@ -84,8 +104,9 @@ function wins(right, smart, l) {
     }
     return n / 1000;
 }
-for (const [id, l] of Object.entries(Korea.leaders)) {
-    const plain = wins(.5, false, l), ready = wins(.8, true, l); console.log(`${id} 대장: 아무 팀 ${Math.round(plain * 100)}%, 상성을 맞춘 팀 ${Math.round(ready * 100)}%`);
-    assert(plain > .12 && ready > .5 && ready > plain + .1, id);
+for (const [name, l] of Object.entries(DATA.leaders)) {
+    const ready = Object.keys(Korea.regions).find(id => Korea.regions[id].name === name), x = { ...l, boost: ready ? Korea.leaders[ready].boost : l.boost };
+    const plain = wins(.5, false, x), good = wins(.8, true, x); console.log(`${name} 대장 ${l.leader}: 아무 팀 ${Math.round(plain * 100)}%, 상성을 맞춘 팀 ${Math.round(good * 100)}%`);
+    assert(plain > .12 && plain < .6 && good > .5 && good > plain + .1, name);
 }
-console.log(`PASS: ${Object.keys(Korea.regions).length} region, ${Object.keys(Korea.dex).length} new animals, saves and ranking unchanged.`);
+console.log(`PASS: ${Object.keys(Korea.regions).length} region, ${Object.keys(Korea.dex).length} Korean animals in the game, 47 written, saves and ranking unchanged.`);
