@@ -1,0 +1,20 @@
+{
+  "octopus": "static/korea-v1/leader-homigot.png",
+  "octopusPreview": "https://gpt-art.animal2.pages.dev/tools/korea-art?boss=1#homigot",
+  "script": "static/korea-awards-v1/award.js",
+  "atlas": "static/korea-awards-v1/collection.webp",
+  "width": 1800,
+  "height": 1272,
+  "awards": [
+    {
+      "id": "dex109",
+      "title": "탐험 도감 완성",
+      "url": "https://gpt-art.animal2.pages.dev/tools/korea-awards#dex109"
+    },
+    {
+      "id": "koreaguard",
+      "title": "한반도 생태 수호자",
+      "url": "https://gpt-art.animal2.pages.dev/tools/korea-awards#koreaguard"
+    }
+  ]
+}

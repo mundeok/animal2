@@ -56,7 +56,7 @@ globalThis.KoreaArt = {
  "korea-v1/leader-baekdu.png": [ 768, 768, 24, 25, 720, 718 ],
  "korea-v1/leader-cheorwon.png": [ 768, 768, 28, 24, 712, 720 ],
  "korea-v1/leader-dokdo.png": [ 768, 768, 24, 26, 720, 715 ],
- "korea-v1/leader-homigot.png": [ 768, 768, 24, 62, 720, 643 ],
+ "korea-v1/leader-homigot.png": [ 768, 768, 24, 63, 720, 641 ],
  "korea-v1/leader-jeju.png": [ 768, 768, 61, 24, 645, 720 ],
  "korea-v1/leader-jiri.png": [ 768, 768, 25, 33, 719, 701 ],
  "korea-v1/leader-seocheon.png": [ 768, 768, 63, 24, 641, 720 ],

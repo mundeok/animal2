@@ -34,6 +34,7 @@ const KoreaStories = (() => {
         }));
         panel('우리 땅 특별 이야기', seen.length === ids.length ? '이야기 5편을 모두 만났어요. 언제든 다시 볼 수 있어요.' : '우리 땅에 돌아온 동물과 사라진 동물의 이야기예요. 대장을 이기고 한국 배지를 모으면 하나씩 열려요.');
         $('#story-back').textContent = '지도로';
+        KoreaAwards.next();     // 이야기를 다 읽고 나온 뒤에 증서를 보여 준다
     }
     function play(id) {
         const s = tales[id]; now = id; GameAudio.sfx('open');

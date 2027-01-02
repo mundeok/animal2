@@ -109,9 +109,9 @@ make.store.setItem('beastGame_korea', '{oops'); g = make(true); g.loadGame(); as
 // 이야기 기록: 이야기 동물은 본 기록으로만 되살아나고, 랭킹과 포획 기록에는 들지 않는다.
 make.store = store(); g = make(true); g.animalDB['붕어'].isCaught = true; g.saveGame(); const plainRank = g.rank();
 Korea.told.add('sealion'); Korea.told.add('ibis'); g.animalDB['강치'].isCaught = true; g.saveGame();
-assert.deepEqual(saved('beastGame_korea'), { caught: [], stories: ['sealion', 'ibis'], photos: {} }); assert.deepEqual(g.rank(), plainRank, 'Stories must not change the world ranking');
+assert.deepEqual(saved('beastGame_korea'), { caught: [], stories: ['sealion', 'ibis'], photos: {}, awards: {} }); assert.deepEqual(g.rank(), plainRank, 'Stories must not change the world ranking');
 Korea.told.clear(); g = make(true); g.loadGame(); assert(g.animalDB['강치'].isCaught && !g.animalDB['따오기'].isCaught && !g.animalDB['토종여우'].isCaught && Korea.told.has('ibis'));
-make.store.setItem('beastGame_korea', '{"caught":["성게","강치"],"stories":["later"]}'); g = make(true); g.loadGame(); assert(g.animalDB['성게'].isCaught && !g.animalDB['강치'].isCaught); g.saveGame(); assert.deepEqual(saved('beastGame_korea'), { caught: ['성게'], stories: ['later'], photos: {} });
+make.store.setItem('beastGame_korea', '{"caught":["성게","강치"],"stories":["later"]}'); g = make(true); g.loadGame(); assert(g.animalDB['성게'].isCaught && !g.animalDB['강치'].isCaught); g.saveGame(); assert.deepEqual(saved('beastGame_korea'), { caught: ['성게'], stories: ['later'], photos: {}, awards: {} });
 make.store = store(); g = make(true); g.loadGame(); assert.equal(Korea.told.size, 0);
 // 목장 사진: 첫 사진만 남고, 다시 열어도 그대로이고, 다른 플레이어의 저장으로 넘어가지 않고, 랭킹이 바뀌지 않는다.
 g.saveGame(); const noPhoto = g.rank(), mine = make.store;
@@ -119,6 +119,9 @@ assert(Korea.keepPhoto('ulleung', { x: .04, y: .05, z: 1.1 }) && !Korea.keepPhot
 assert.deepEqual(saved('beastGame_korea').photos, { ulleung: { x: .04, y: .05, z: 1.1 } }); assert.deepEqual(g.rank(), noPhoto);
 make.store = store(); g = make(true); g.loadGame(); assert.deepEqual(Korea.photos, {}); g.saveGame(); assert.equal(make.store.getItem('beastGame_korea'), null);
 make.store = mine; g = make(true); g.loadGame(); assert.deepEqual(Korea.photos, { ulleung: { x: .04, y: .05, z: 1.1 } });
+// 증서 날짜도 그 플레이어의 저장에만 남는다.
+Korea.awards.koreaguard = '2027-01-02'; g.saveGame(); g = make(true); g.loadGame(); assert.deepEqual(Korea.awards, { koreaguard: '2027-01-02' });
+make.store = store(); g = make(true); g.loadGame(); assert.deepEqual(Korea.awards, {}); make.store = mine;
 make.store.setItem('beastGame_korea', '{"photos":{"ulleung":{"x":9,"y":0,"z":1.1},"jeju":{"x":0,"y":0,"z":"2"},"x":1}}'); g = make(true); g.loadGame(); assert.deepEqual(Korea.photos, {});
 
 // 대장전: 상성을 맞추면 이기기 쉬워야 한다.

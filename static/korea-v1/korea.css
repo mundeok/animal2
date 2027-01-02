@@ -59,3 +59,15 @@
 @media (prefers-reduced-motion: no-preference) { #farm-stage.flash::after { content: ''; position: absolute; inset: 0; background: #fff; pointer-events: none; animation: farm-flash .4s forwards; } @keyframes farm-flash { from { opacity: .83; } to { opacity: 0; } } #farm-pages .fresh { animation: farm-stick .7s ease-out; } @keyframes farm-stick { from { opacity: .2; transform: translateY(-28px) rotate(-6deg) scale(.86); } } }
 /* 화면이 낮은 기기에서 손가락으로 위아래로 넘길 수 있게 한다. */
 #korea-view section, #story-view section, #farm-view section { touch-action: pan-y; }
+/* 업적 증서 */
+#award-view { position: fixed; inset: 0; z-index: 8100; display: grid; place-items: center; padding: 10px; background: #071620f2; } #award-view[hidden] { display: none; }
+#award-view section { display: grid; gap: 10px; width: min(100%, calc((100dvh - 120px) * 1.415), 1100px); text-align: center; } #award-view canvas { display: block; width: 100%; background: #0d293d; }
+#award-view p { margin: 0; color: #e5fbf9; font-size: 15px; word-break: keep-all; } #award-view section > div { display: flex; justify-content: center; gap: 8px; }
+#award-view button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 4px; background: #ffd478; color: #123442; font: inherit; font-size: 15px; cursor: pointer; } #award-view button:last-child { background: var(--ink-2); color: #fff; } #award-view button[hidden] { display: none; }
+#award-view button:focus-visible { outline: 3px solid var(--sun-d); outline-offset: 2px; }
+@media (max-height: 480px) { #award-view section { gap: 5px; width: calc((100dvh - 90px) * 1.415); } #award-view p { font-size: 12px; } }
+@media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    body:has(#award-view:not([hidden])) { display: block; height: auto; background: #fff; } body:has(#award-view:not([hidden])) > :not(#award-view) { display: none !important; }
+    #award-view { position: static; display: block; padding: 0; background: none; } #award-view section { display: block; width: auto; } #award-view canvas { width: 265mm; max-width: 100%; margin: auto; } #award-view section > :is(p, div) { display: none; }
+}
