@@ -9,8 +9,9 @@ const art=atlasArt(Atlas,make,src=>new Promise((resolve,reject)=>{
 }))
 async function start(){
  const group=document.querySelector('[data-group]')?.dataset.group
- const names={ulleung:'울릉도',dokdo:'독도',baekdu:'백두산',cheorwon:'철원 평야',seorak:'설악산'}
- const areas=group==='north'?['baekdu','cheorwon','seorak']:group==='islands'?['ulleung','dokdo']:['homigot']
+ const names={seocheon:'서천 갯벌',upo:'우포늪',jiri:'지리산',jeju:'제주도',ulleung:'울릉도',dokdo:'독도',baekdu:'백두산',cheorwon:'철원 평야',seorak:'설악산'}
+ const groups={south:['seocheon','upo','jiri','jeju'],north:['baekdu','cheorwon','seorak'],islands:['ulleung','dokdo']}
+ const areas=groups[group]||['homigot']
  const param=new URLSearchParams(location.search).get('area')
  const id=areas.includes(param)?param:areas[0]
  const r=await (await fetch('static/'+id+'-v1/layout.json')).json()

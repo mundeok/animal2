@@ -1,0 +1,82 @@
+[
+  {
+    "id": "baekdu",
+    "name": "백두산",
+    "map": "static/baekdu-v1/map.webp",
+    "manifest": "static/baekdu-v1/layout.json",
+    "walkable": 190,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=baekdu"
+  },
+  {
+    "id": "cheorwon",
+    "name": "철원 평야",
+    "map": "static/cheorwon-v1/map.webp",
+    "manifest": "static/cheorwon-v1/layout.json",
+    "walkable": 265,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=cheorwon"
+  },
+  {
+    "id": "seorak",
+    "name": "설악산",
+    "map": "static/seorak-v1/map.webp",
+    "manifest": "static/seorak-v1/layout.json",
+    "walkable": 147,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/north?area=seorak"
+  },
+  {
+    "id": "seocheon",
+    "name": "서천 갯벌",
+    "map": "static/seocheon-v1/map.webp",
+    "manifest": "static/seocheon-v1/layout.json",
+    "walkable": 213,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=seocheon"
+  },
+  {
+    "id": "upo",
+    "name": "우포늪",
+    "map": "static/upo-v1/map.webp",
+    "manifest": "static/upo-v1/layout.json",
+    "walkable": 207,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=upo"
+  },
+  {
+    "id": "jiri",
+    "name": "지리산",
+    "map": "static/jiri-v1/map.webp",
+    "manifest": "static/jiri-v1/layout.json",
+    "walkable": 204,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=jiri"
+  },
+  {
+    "id": "homigot",
+    "name": "포항 호미곶",
+    "map": "static/homigot-v1/map.webp",
+    "manifest": "static/homigot-v1/layout.json",
+    "walkable": 142,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/homigot"
+  },
+  {
+    "id": "ulleung",
+    "name": "울릉도",
+    "map": "static/ulleung-v1/map.webp",
+    "manifest": "static/ulleung-v1/layout.json",
+    "walkable": 158,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=ulleung"
+  },
+  {
+    "id": "dokdo",
+    "name": "독도",
+    "map": "static/dokdo-v1/map.webp",
+    "manifest": "static/dokdo-v1/layout.json",
+    "walkable": 119,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/islands?area=dokdo"
+  },
+  {
+    "id": "jeju",
+    "name": "제주도",
+    "map": "static/jeju-v1/map.webp",
+    "manifest": "static/jeju-v1/layout.json",
+    "walkable": 231,
+    "preview": "https://gpt-art.animal2.pages.dev/tools/south?area=jeju"
+  }
+]
