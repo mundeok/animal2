@@ -8,7 +8,17 @@ const art=atlasArt(Atlas,make,src=>new Promise((resolve,reject)=>{
  img.src=src
 }))
 async function start(){
- const r=await (await fetch('static/homigot-v1/layout.json')).json()
+ const island=document.querySelector('[data-islands]')
+ const id=island?(new URLSearchParams(location.search).get('area')==='dokdo'?'dokdo':'ulleung'):'homigot'
+ const r=await (await fetch('static/'+id+'-v1/layout.json')).json()
+ if(island){
+  document.title=r.name+' · 우리 땅 생태 탐험'
+  document.querySelector('h1').textContent=r.name
+  if(id==='dokdo'){
+   $('other').textContent='울릉도로 →'
+   $('other').href='tools/islands.html?area=ulleung'
+  }
+ }
  const day=await art.terrain(r,false)
  const dark=make(cv.width,cv.height),ctx=dark.getContext('2d')
  ctx.drawImage(day.scene,0,0)
@@ -25,7 +35,7 @@ async function start(){
  const hint=msg=>$('hint').textContent=msg
  let night=false,step=0,animation,arrival
  const draw=()=>{
-  const [x,y]=s.pos, lift=.34+.38*Math.min(1,Math.max(0,x-11))*Math.max(0,1-Math.abs(y-7))
+  const [x,y]=s.pos, lift=island ? .34 : .34+.38*Math.min(1,Math.max(0,x-11))*Math.max(0,1-Math.abs(y-7))
   art.walkFrame(g,r,night?dusk:day,{...s,pos:[x,y-lift]})
  }
  function stop(){
