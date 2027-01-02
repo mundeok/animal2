@@ -1,28 +1,29 @@
 {
-  "id": "2027-01-02-korea-plan-v1-4db2501",
-  "title": "우리 땅 생태 탐험 기획 검토 · 동물 목록 102종",
+  "id": "2027-01-02-korea-expansion-v1-c3a573c",
+  "title": "한반도 동물 추가 후보 교차검토",
   "reviewedBranch": "gpt-art",
-  "reviewedCommit": "4db2501db175b5134363eeb8c762328297d25810",
+  "reviewedCommit": "c3a573c394285c658c99c4b0f5997721822cef6a",
   "comparedBranch": "new-art",
-  "comparedCommit": "bc7933d503001839828ce7a55bc5fc38212e10ee",
+  "comparedCommit": "559bf42d0caff33e4a966cf84fb9fc609c2da272",
   "implementation": "not-started",
   "integration": "hold",
-  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-plan-v1-4db2501/README.md",
+  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md",
   "files": [
     {
-      "path": "reviews/2027-01-02-korea-plan-v1-4db2501/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-plan-v1-4db2501/README.md"
+      "path": "reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md"
     },
     {
-      "path": "reviews/2027-01-02-korea-plan-v1-4db2501/animals.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-plan-v1-4db2501/animals.json"
+      "path": "reviews/2027-01-02-korea-expansion-v1-c3a573c/animals.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-expansion-v1-c3a573c/animals.json"
     }
   ],
   "previous": [
+    "reviews/2027-01-02-korea-plan-v1-4db2501/README.md",
     "reviews/2027-01-02-dex-v1-4896d08/README.md",
     "reviews/2027-01-02-skills-v1-a656897/README.md",
     "reviews/2027-01-02-catch-v1-9e5d164/README.md",
     "reviews/2027-01-01-atlas-v1-18958e0/README.md"
   ],
-  "revision": 4
+  "revision": 1
 }

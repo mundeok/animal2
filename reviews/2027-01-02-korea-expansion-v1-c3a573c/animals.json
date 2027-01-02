@@ -1,0 +1,789 @@
+{
+  "status": "review-proposal",
+  "basis": "claude-review korea-plan-v1 4판 (102) + gpt-art c3a573c docs/korea-v1/expansion-review.md",
+  "implementation": "not-started",
+  "integration": "hold",
+  "idsAssigned": false,
+  "counts": {
+    "base": 102,
+    "gptAdopted": 5,
+    "gptConditional": 4,
+    "recommendedAdopted": 2,
+    "recommendedConditional": 1,
+    "adoptedOnly": 107,
+    "withConditional": 111,
+    "adoptedPlusRecommended": 109,
+    "maximum": 114,
+    "albumOnly": [
+      "칡소",
+      "흑염소",
+      "제주마",
+      "제주 흑돼지"
+    ]
+  },
+  "regions": [
+    {
+      "name": "백두산",
+      "others": [
+        "우는토끼",
+        "검은담비",
+        "오색딱따구리"
+      ],
+      "leader": "호사비오리",
+      "alsoAppears": [],
+      "candidates": [
+        {
+          "name": "멧돼지",
+          "verdict": "채택",
+          "mode": "숲 야생",
+          "register": "dex"
+        },
+        {
+          "name": "청설모",
+          "verdict": "채택",
+          "mode": "나무 위",
+          "register": "dex"
+        }
+      ],
+      "reuseCandidates": [],
+      "recommended": []
+    },
+    {
+      "name": "철원 평야",
+      "others": [
+        "청둥오리",
+        "큰기러기",
+        "재두루미",
+        "고라니"
+      ],
+      "leader": "두루미",
+      "alsoAppears": [
+        "삵"
+      ],
+      "candidates": [],
+      "reuseCandidates": [],
+      "recommended": []
+    },
+    {
+      "name": "설악산",
+      "others": [
+        "담비",
+        "오소리",
+        "열목어"
+      ],
+      "leader": "산양",
+      "alsoAppears": [
+        "삵",
+        "하늘다람쥐"
+      ],
+      "candidates": [
+        {
+          "name": "멧돼지",
+          "verdict": "채택",
+          "mode": "숲 야생",
+          "register": "dex"
+        },
+        {
+          "name": "청설모",
+          "verdict": "채택",
+          "mode": "나무 위",
+          "register": "dex"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "name": "다람쥐",
+          "verdict": "채택",
+          "mode": "숲 바닥"
+        }
+      ],
+      "recommended": []
+    },
+    {
+      "name": "서천 갯벌",
+      "others": [
+        "칠게",
+        "흰발농게",
+        "검은머리물떼새"
+      ],
+      "leader": "저어새",
+      "alsoAppears": [],
+      "candidates": [
+        {
+          "name": "맛조개",
+          "verdict": "채택",
+          "mode": "모래 구멍에서 나옴",
+          "register": "dex"
+        },
+        {
+          "name": "바지락",
+          "verdict": "제외",
+          "mode": "설명에서만 언급",
+          "register": "none"
+        }
+      ],
+      "reuseCandidates": [],
+      "recommended": []
+    },
+    {
+      "name": "우포늪",
+      "others": [
+        "붕어",
+        "물닭",
+        "논병아리"
+      ],
+      "leader": "따오기",
+      "alsoAppears": [
+        "수달",
+        "삵",
+        "청둥오리",
+        "큰기러기"
+      ],
+      "candidates": [
+        {
+          "name": "등검은실잠자리",
+          "verdict": "조건부 채택",
+          "mode": "물가 풀 위(성충) 또는 물속(유충)",
+          "register": "dex"
+        }
+      ],
+      "reuseCandidates": [],
+      "recommended": [
+        {
+          "name": "가물치",
+          "verdict": "채택",
+          "mode": "물풀 사이"
+        },
+        {
+          "name": "남생이",
+          "verdict": "조건부 채택",
+          "mode": "물가 돌 위"
+        }
+      ]
+    },
+    {
+      "name": "지리산",
+      "others": [
+        "삵",
+        "하늘다람쥐",
+        "수달"
+      ],
+      "leader": "반달가슴곰",
+      "alsoAppears": [
+        "담비"
+      ],
+      "candidates": [
+        {
+          "name": "멧돼지",
+          "verdict": "채택",
+          "mode": "숲 야생",
+          "register": "dex"
+        }
+      ],
+      "reuseCandidates": [],
+      "recommended": []
+    },
+    {
+      "name": "포항 호미곶",
+      "others": [
+        "성게",
+        "전복",
+        "해삼"
+      ],
+      "leader": "문어",
+      "alsoAppears": [],
+      "candidates": [
+        {
+          "name": "고등어",
+          "verdict": "조건부 채택",
+          "mode": "앞바다 회유",
+          "register": "dex"
+        },
+        {
+          "name": "꽁치",
+          "verdict": "보류",
+          "mode": "없음",
+          "register": "none"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "name": "오징어",
+          "verdict": "조건부 채택",
+          "mode": "앞바다, 고등어와 같은 장면"
+        }
+      ],
+      "recommended": []
+    },
+    {
+      "name": "울릉도",
+      "others": [
+        "울도하늘소",
+        "울릉도달팽이",
+        "섬참새"
+      ],
+      "leader": "흑비둘기",
+      "alsoAppears": [
+        "슴새"
+      ],
+      "candidates": [
+        {
+          "name": "꿩",
+          "verdict": "조건부 채택",
+          "mode": "밭과 풀숲 야생화 개체",
+          "register": "dex"
+        },
+        {
+          "name": "동박새",
+          "verdict": "채택",
+          "mode": "동백꽃 둘레",
+          "register": "dex"
+        },
+        {
+          "name": "칡소",
+          "verdict": "조건부 채택",
+          "mode": "목장 사육",
+          "register": "album"
+        },
+        {
+          "name": "흑염소",
+          "verdict": "보류",
+          "mode": "목장 방목",
+          "register": "album"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "name": "괭이갈매기",
+          "verdict": "채택",
+          "mode": "바닷가 하늘, 대장 아님"
+        }
+      ],
+      "recommended": []
+    },
+    {
+      "name": "독도",
+      "others": [
+        "바다제비",
+        "슴새",
+        "오징어",
+        "뿔쇠오리"
+      ],
+      "leader": "괭이갈매기",
+      "alsoAppears": [],
+      "candidates": [
+        {
+          "name": "혹돔",
+          "verdict": "채택",
+          "mode": "연안 암초와 굴",
+          "register": "dex"
+        },
+        {
+          "name": "도화새우",
+          "verdict": "조건부 채택",
+          "mode": "깊은 바다 바닥",
+          "register": "dex"
+        }
+      ],
+      "reuseCandidates": [],
+      "recommended": []
+    },
+    {
+      "name": "제주도",
+      "others": [
+        "노루",
+        "제주도롱뇽",
+        "운문산반딧불이"
+      ],
+      "leader": "팔색조",
+      "alsoAppears": [],
+      "candidates": [
+        {
+          "name": "동박새",
+          "verdict": "채택",
+          "mode": "동백꽃 둘레",
+          "register": "dex"
+        },
+        {
+          "name": "제주마",
+          "verdict": "조건부 채택",
+          "mode": "목장 방목",
+          "register": "album"
+        },
+        {
+          "name": "제주 흑돼지",
+          "verdict": "보류",
+          "mode": "기관 사육",
+          "register": "album"
+        }
+      ],
+      "reuseCandidates": [],
+      "recommended": [
+        {
+          "name": "비바리뱀",
+          "verdict": "채택",
+          "mode": "건조한 풀밭"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "멧돼지",
+      "verdict": "채택",
+      "register": "dex",
+      "note": "짧고 단단한 몸, 긴 주둥이, 수컷의 엄니. 기존 도감에 비슷한 동물이 없다.",
+      "placements": [
+        {
+          "region": "백두산",
+          "verdict": "채택",
+          "mode": "숲 야생",
+          "place": "백두산 중국 쪽 숲",
+          "period": "2011~2012",
+          "basis": "무인카메라 조사 기록",
+          "sources": [
+            "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2014.14019"
+          ]
+        },
+        {
+          "region": "설악산",
+          "verdict": "채택",
+          "mode": "숲 야생",
+          "place": "설악산국립공원",
+          "period": "2020.7~9",
+          "basis": "무인카메라 조사, 상대풍부도 14.27로 3번째",
+          "sources": [
+            "https://www.dbpia.co.kr/journal/detail?nodeId=T15897802"
+          ]
+        },
+        {
+          "region": "지리산",
+          "verdict": "채택",
+          "mode": "숲 야생",
+          "place": "지리산국립공원",
+          "period": "2006년 기사",
+          "basis": "무인센서카메라 촬영. 세 곳 중 가장 오래된 자료",
+          "sources": [
+            "https://knnews.co.kr/news/articleView.php?idxno=557757"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "청설모",
+      "verdict": "채택",
+      "register": "dex",
+      "note": "줄무늬가 없고 귀 끝 털이 길며 꼬리가 크다. 다람쥐는 등에 줄무늬가 있고 땅에서 자주 보인다. 나란히 나오면 좋은 비교 문제가 된다.",
+      "placements": [
+        {
+          "region": "백두산",
+          "verdict": "채택",
+          "mode": "나무 위",
+          "place": "백두산 중국 쪽 숲",
+          "period": "2011~2012",
+          "basis": "무인카메라 조사 기록",
+          "sources": [
+            "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2014.14019"
+          ]
+        },
+        {
+          "region": "설악산",
+          "verdict": "채택",
+          "mode": "나무 위",
+          "place": "설악산국립공원",
+          "period": "2020.7~9",
+          "basis": "무인카메라 조사, 상대풍부도 6.34로 5번째",
+          "sources": [
+            "https://www.dbpia.co.kr/journal/detail?nodeId=T15897802"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "맛조개",
+      "verdict": "채택",
+      "register": "dex",
+      "note": "길쭉한 원통 껍데기와 타원형 구멍. 기존 조개(둥근 껍데기)와 바로 구별된다.",
+      "placements": [
+        {
+          "region": "서천 갯벌",
+          "verdict": "채택",
+          "mode": "모래 구멍에서 나옴",
+          "place": "서천 월하성 쌍도 근처, 선도리",
+          "period": "2015 갱신 관광 안내, 체험 기사",
+          "basis": "조개잡이 체험 안내. 정밀 생물 조사는 아님. 모래가 드러나는 곳에서 나오고 그 앞은 찰진 펄",
+          "sources": [
+            "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=619d5b04-0b9e-4b09-8199-3e42431aec2d",
+            "https://www.thetrippick.com/news/articleView.html?idxno=3721"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "바지락",
+      "verdict": "제외",
+      "register": "none",
+      "note": "서천에 있는 것은 맞다. 기존 조개(32번)와 그림과 배울 내용이 겹치므로 새 번호에서만 제외한다. 맛조개 설명이나 퀴즈에 이름으로 넣는다.",
+      "placements": [
+        {
+          "region": "서천 갯벌",
+          "verdict": "제외",
+          "mode": "설명에서만 언급",
+          "place": "월하성, 선도리",
+          "period": "2015 갱신 안내",
+          "basis": "씨조개를 뿌려 기른다는 설명이 있어 모두 저절로 자란 개체로 볼 수 없음",
+          "sources": [
+            "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=619d5b04-0b9e-4b09-8199-3e42431aec2d",
+            "https://www.thetrippick.com/news/articleView.html?idxno=3721"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "등검은실잠자리",
+      "verdict": "조건부 채택",
+      "register": "dex",
+      "note": "실처럼 가는 몸에 겹눈이 좌우로 떨어져 있고 앉을 때 날개를 대개 접는다. 기존 잠자리(12번)와 구별 가능.",
+      "condition": "우포에서 어른벌레를 본 기록 1건과, 자료의 학명 Cercion calamorum이 등검은실잠자리라는 국내 목록 확인. 안 되면 애벌레를 물속 장면으로 보여 준다.",
+      "placements": [
+        {
+          "region": "우포늪",
+          "verdict": "조건부 채택",
+          "mode": "물가 풀 위(성충) 또는 물속(유충)",
+          "place": "우포, 사지포, 목포, 토평천 4지점",
+          "period": "2006년 매월",
+          "basis": "물속 바닥 동물 채집에서 9개월 확인. 채집 방식으로 보아 유충 조사로 판단",
+          "sources": [
+            "https://koreascience.or.kr/article/JAKO200914035212285.page",
+            "https://www.cng.go.kr/01656/01665/01803.web"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "고등어",
+      "verdict": "조건부 채택",
+      "register": "dex",
+      "note": "등의 물결무늬와 은빛 배. 기존 도감에 등푸른 물고기가 없다.",
+      "condition": "바위 웅덩이와 분리된 앞바다(배 또는 정치망) 장면을 그릴 때만 넣는다.",
+      "placements": [
+        {
+          "region": "포항 호미곶",
+          "verdict": "조건부 채택",
+          "mode": "앞바다 회유",
+          "place": "호미곶 앞바다",
+          "period": "시기 표시 없음",
+          "basis": "해양수산부 연안 안내의 정치망 어획물. 개체 관찰 자료는 아님",
+          "sources": [
+            "https://coast.mof.go.kr/coastScene/coastWayView.do?dt2=330&road_no=31"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "꽁치",
+      "verdict": "보류",
+      "register": "none",
+      "note": "가늘고 긴 몸은 구별되지만 등푸른 회유 물고기라는 내용이 고등어와 겹친다.",
+      "condition": "2020년 이후 포항 앞바다에서 잡힌 기록이 나오면 다시 본다.",
+      "placements": [
+        {
+          "region": "포항 호미곶",
+          "verdict": "보류",
+          "mode": "없음",
+          "place": "호미곶 앞바다, 포항",
+          "period": "안내문은 시기 없음, 2020 기사",
+          "basis": "과거 대표 어획물. 2020년 기사는 거의 잡히지 않아 상업 조업을 찾기 어렵다고 함. 요즘 과메기도 먼바다나 대만산 꽁치에 기댐",
+          "sources": [
+            "https://coast.mof.go.kr/coastScene/coastWayView.do?dt2=330&road_no=31",
+            "https://www.imaeil.com/page/view/2020122415573453582",
+            "https://nocutnews.co.kr/news/6592799"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "꿩",
+      "verdict": "조건부 채택",
+      "register": "dex",
+      "note": "수컷(장끼)의 긴 꼬리와 붉은 얼굴, 암컷(까투리)의 갈색 몸. 암수 차이를 가르치기 좋다.",
+      "condition": "사람이 들여온 동물이라고 밝히고 울릉도 고유 동물처럼 쓰지 않는다. 잡는 사업의 대상이라는 말은 학생 화면에 넣지 않는다.",
+      "placements": [
+        {
+          "region": "울릉도",
+          "verdict": "조건부 채택",
+          "mode": "밭과 풀숲 야생화 개체",
+          "place": "울릉도 전역, 시작은 저동",
+          "period": "1980년대 유입, 2016 조사, 2022~2025 기사",
+          "basis": "사육하던 꿩이 달아나 퍼짐. 2016년 1만 마리 이상 추정, 2022년 806마리 포획, 최근 포획 수는 크게 줄어듦",
+          "sources": [
+            "https://www.kbmaeil.com/article/202312030378282",
+            "https://www.imaeil.com/page/view/2016011900410116724",
+            "https://go.seoul.co.kr/news/newsView.php?id=20250205021004"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "동박새",
+      "verdict": "채택",
+      "register": "dex",
+      "note": "연두색 몸과 눈 둘레 흰 띠. 동백꽃 꿀을 먹으며 꽃가루받이를 돕는 관계를 보여 준다.",
+      "placements": [
+        {
+          "region": "울릉도",
+          "verdict": "채택",
+          "mode": "동백꽃 둘레",
+          "place": "울릉도",
+          "period": "백과사전(조사 연도 없음)",
+          "basis": "흔한 텃새로 기재",
+          "sources": [
+            "https://encykorea.aks.ac.kr/Article/E0075071"
+          ]
+        },
+        {
+          "region": "제주도",
+          "verdict": "채택",
+          "mode": "동백꽃 둘레",
+          "place": "제주도",
+          "period": "백과사전(조사 연도 없음)",
+          "basis": "흔한 텃새로 기재",
+          "sources": [
+            "https://encykorea.aks.ac.kr/Article/E0075071"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "혹돔",
+      "verdict": "채택",
+      "register": "dex",
+      "note": "다 큰 수컷의 이마 혹. 어린 물고기는 혹이 없고 무늬가 달라 성장 비교 퀴즈가 된다.",
+      "placements": [
+        {
+          "region": "독도",
+          "verdict": "채택",
+          "mode": "연안 암초와 굴",
+          "place": "독도 혹돔굴",
+          "period": "2008~2010",
+          "basis": "수중 조사에서 굴 4곳 확인, 밤에 쉬는 4마리 관찰",
+          "sources": [
+            "https://www.hankookilbo.com/news/article/201105291750232750",
+            "https://www.dokdo.re.kr/home/cms/cmsCont.do?cntnts_sn=89"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "도화새우",
+      "verdict": "조건부 채택",
+      "register": "dex",
+      "note": "이름은 도화새우로 쓴다. 독도새우는 도화새우, 물렁가시붉은새우, 가시배새우를 함께 부르는 말이다.",
+      "condition": "깊은 바다(200~300m) 장면을 따로 그릴 때만 넣는다. 연안 장면에는 두지 않는다.",
+      "placements": [
+        {
+          "region": "독도",
+          "verdict": "조건부 채택",
+          "mode": "깊은 바다 바닥",
+          "place": "독도 주변 해역",
+          "period": "2016년 조사 자료, 2020-05-23 방류",
+          "basis": "국립생물자원관 자료에 독도 주변 통발 어획과 수심 200~300m로 기재. 2020년 울릉도와 독도에 어린 새우 30만 마리 방류",
+          "sources": [
+            "https://www.nibr.go.kr/aiibook/catImage/467/Dokdo2.pdf",
+            "https://www.khan.co.kr/article/202005241951001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "칡소",
+      "verdict": "조건부 채택",
+      "register": "album",
+      "note": "칡소는 줄무늬가 있는 소 품종, 약소는 울릉도 한우 상표 이름이다. 학생 화면에는 칡소만 쓴다.",
+      "condition": "목장 사진 수첩을 만들 때 넣는다. 도감 번호는 주지 않는다.",
+      "placements": [
+        {
+          "region": "울릉도",
+          "verdict": "조건부 채택",
+          "mode": "목장 사육",
+          "place": "울릉군 농가",
+          "period": "2013~2019",
+          "basis": "사육 기록. 2013년 말 400여 마리에서 2019년 약 230마리로 감소",
+          "sources": [
+            "https://www.imaeil.com/page/view/2016030922265266769",
+            "https://go.seoul.co.kr/news/newsView.php?id=20190730500008"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "흑염소",
+      "verdict": "보류",
+      "register": "album",
+      "note": "섬 비탈 목장은 흥미롭지만 품종 표기가 자료마다 다르고 야생 동물이 아니다.",
+      "condition": "칡소와 제주마로 수첩을 해 본 뒤 정한다.",
+      "placements": [
+        {
+          "region": "울릉도",
+          "verdict": "보류",
+          "mode": "목장 방목",
+          "place": "깍개등 등 목장",
+          "period": "2026년 기사",
+          "basis": "방목 사례 있음. 1,800여 마리라고 한 자료는 흑염소라고 밝히지 않음",
+          "sources": [
+            "https://www.wikitree.co.kr/articles/1146598",
+            "https://egloos.com/ebsyoutube/26801"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "제주마",
+      "verdict": "조건부 채택",
+      "register": "album",
+      "note": "몸집이 작고 튼튼한 말. 천연기념물 제347호. 제주 목장을 대표하기에 알맞다.",
+      "condition": "목장 사진 수첩을 만들 때 넣는다. 도감 번호는 주지 않는다.",
+      "placements": [
+        {
+          "region": "제주도",
+          "verdict": "조건부 채택",
+          "mode": "목장 방목",
+          "place": "제주시 용강동 보호구역",
+          "period": "백과사전(조사 연도 없음)",
+          "basis": "천연기념물 보호구역 방목",
+          "sources": [
+            "https://encykorea.aks.ac.kr/Article/E0051462"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "제주 흑돼지",
+      "verdict": "보류",
+      "register": "album",
+      "note": "천연기념물 제550호. 보호받는 무리는 연구 기관에서 기르며, 음식 이름으로 더 알려져 제주마보다 설명이 까다롭다.",
+      "condition": "제주마 다음 순서로 다시 본다.",
+      "placements": [
+        {
+          "region": "제주도",
+          "verdict": "보류",
+          "mode": "기관 사육",
+          "place": "제주 축산진흥원",
+          "period": "백과사전(조사 연도 없음)",
+          "basis": "250여 마리 사육",
+          "sources": [
+            "https://encykorea.aks.ac.kr/Article/E0076991"
+          ]
+        }
+      ]
+    }
+  ],
+  "reuseCandidates": [
+    {
+      "id": 57,
+      "name": "다람쥐",
+      "region": "설악산",
+      "verdict": "채택",
+      "mode": "숲 바닥",
+      "place": "설악산국립공원",
+      "period": "2020.7~9",
+      "basis": "무인카메라 조사에서 상대풍부도 29.34로 가장 높음",
+      "sources": [
+        "https://www.dbpia.co.kr/journal/detail?nodeId=T15897802"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "오징어",
+      "region": "포항 호미곶",
+      "verdict": "조건부 채택",
+      "mode": "앞바다, 고등어와 같은 장면",
+      "place": "호미곶 앞바다",
+      "period": "시기 표시 없음",
+      "basis": "정치망 어획물 기록. 바위 웅덩이에는 두지 않음",
+      "sources": [
+        "https://coast.mof.go.kr/coastScene/coastWayView.do?dt2=330&road_no=31"
+      ]
+    },
+    {
+      "id": null,
+      "name": "괭이갈매기",
+      "region": "울릉도",
+      "verdict": "채택",
+      "mode": "바닷가 하늘, 대장 아님",
+      "place": "울릉도 북면 관음도",
+      "period": "2019",
+      "basis": "주요 서식지, 산란철 4~7월. 대장은 독도에서만",
+      "sources": [
+        "https://m.go.seoul.co.kr/news/2019/08/09/20190809500179"
+      ]
+    }
+  ],
+  "kept": [
+    {
+      "name": "고라니",
+      "region": "철원 평야",
+      "verdict": "채택",
+      "basis": "2020-02-15 민통선 이북에서 여러 마리 관찰",
+      "sources": [
+        "https://www.khan.co.kr/article/202003052118015/amp"
+      ]
+    },
+    {
+      "name": "뿔쇠오리",
+      "region": "독도",
+      "verdict": "채택",
+      "basis": "독도에서 번식하는 새로 기재",
+      "sources": [
+        "https://www.dokdo.re.kr/home/cms/cmsCont.do?cntnts_sn=68"
+      ]
+    }
+  ],
+  "recommended": [
+    {
+      "name": "비바리뱀",
+      "verdict": "채택",
+      "note": "우리나라에서는 제주도에서만 보이는 뱀. 갈색 몸에 머리만 검다. 한국 목록에 없는 파충류를 채운다.",
+      "condition": "아주 드문 동물이므로 만나는 확률과 별개로 보호받는 동물이라고 밝힌다.",
+      "region": "제주도",
+      "mode": "건조한 풀밭",
+      "place": "제주도",
+      "period": "백과사전, 2026-05 조사 기사",
+      "basis": "국내에서는 제주도에서만 확인, 멸종위기 야생생물 I급",
+      "sources": [
+        "https://encykorea.aks.ac.kr/Article/E0075055",
+        "https://www.heraldk.com/article/2026050701200059174"
+      ]
+    },
+    {
+      "name": "가물치",
+      "verdict": "채택",
+      "note": "긴 몸과 얼룩무늬. 공기 호흡을 해서 물이 얕은 늪에서도 견딘다. 새가 많은 우포에 사냥하는 물고기를 더한다.",
+      "condition": null,
+      "region": "우포늪",
+      "mode": "물풀 사이",
+      "place": "우포늪",
+      "period": "2024-11-28",
+      "basis": "환경부 발표 기사에 우포에 사는 물고기로 소개",
+      "sources": [
+        "https://m.korea.kr/news/policyNewsView.do?newsId=148936815",
+        "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003090801"
+      ]
+    },
+    {
+      "name": "남생이",
+      "verdict": "조건부 채택",
+      "note": "등에 솟은 줄 세 개, 머리 옆 녹색 줄무늬. 멸종위기 야생생물 II급이자 천연기념물.",
+      "condition": "우포 현장 조사 자료 1건을 더 찾는다. 지금은 기사 한 줄뿐이다.",
+      "region": "우포늪",
+      "mode": "물가 돌 위",
+      "place": "우포늪",
+      "period": "2024-12 기사",
+      "basis": "기사에 우포의 파충류로 소개",
+      "sources": [
+        "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003090801",
+        "https://encykorea.aks.ac.kr/Article/E0011967"
+      ]
+    }
+  ]
+}
