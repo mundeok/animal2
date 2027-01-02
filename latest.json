@@ -1,23 +1,21 @@
 {
-  "id": "2027-01-02-dex-v1-4896d08",
-  "title": "탐험 도감 시험판 통합 결과",
+  "id": "2027-01-02-korea-plan-v1-4db2501",
+  "title": "우리 땅 생태 탐험 기획 검토",
   "reviewedBranch": "gpt-art",
-  "reviewedCommit": "4896d0809245e0aecec50fba6600d556dd02c96a",
-  "appliedBranch": "new-art",
-  "appliedCommit": "3e902a2637dcdc51c9a17d30510d99dab8f53b99",
+  "reviewedCommit": "4db2501db175b5134363eeb8c762328297d25810",
+  "comparedBranch": "new-art",
+  "comparedCommit": "bc7933d503001839828ce7a55bc5fc38212e10ee",
+  "implementation": "not-started",
   "integration": "hold",
-  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-dex-v1-4896d08/README.md",
+  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-plan-v1-4db2501/README.md",
   "files": [
     {
-      "path": "reviews/2027-01-02-dex-v1-4896d08/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-dex-v1-4896d08/README.md"
-    },
-    {
-      "path": "reviews/2027-01-02-dex-v1-4896d08/dex.png",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-dex-v1-4896d08/dex.png"
+      "path": "reviews/2027-01-02-korea-plan-v1-4db2501/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-plan-v1-4db2501/README.md"
     }
   ],
   "previous": [
+    "reviews/2027-01-02-dex-v1-4896d08/README.md",
     "reviews/2027-01-02-skills-v1-a656897/README.md",
     "reviews/2027-01-02-catch-v1-9e5d164/README.md",
     "reviews/2027-01-01-atlas-v1-18958e0/README.md"
