@@ -8,34 +8,38 @@ const art=atlasArt(Atlas,make,src=>new Promise((resolve,reject)=>{
  img.src=src
 }))
 async function start(){
- const island=document.querySelector('[data-islands]')
- const id=island?(new URLSearchParams(location.search).get('area')==='dokdo'?'dokdo':'ulleung'):'homigot'
+ const group=document.querySelector('[data-group]')?.dataset.group
+ const names={ulleung:'울릉도',dokdo:'독도',baekdu:'백두산',cheorwon:'철원 평야',seorak:'설악산'}
+ const areas=group==='north'?['baekdu','cheorwon','seorak']:group==='islands'?['ulleung','dokdo']:['homigot']
+ const param=new URLSearchParams(location.search).get('area')
+ const id=areas.includes(param)?param:areas[0]
  const r=await (await fetch('static/'+id+'-v1/layout.json')).json()
- if(island){
+ if(group){
   document.title=r.name+' · 우리 땅 생태 탐험'
   document.querySelector('h1').textContent=r.name
-  if(id==='dokdo'){
-   $('other').textContent='울릉도로 →'
-   $('other').href='tools/islands.html?area=ulleung'
-  }
+  const next=areas[(areas.indexOf(id)+1)%areas.length]
+  $('other').textContent=names[next]+' →'
+  $('other').href='tools/'+group+'.html?area='+next
  }
  const day=await art.terrain(r,false)
  const dark=make(cv.width,cv.height),ctx=dark.getContext('2d')
  ctx.drawImage(day.scene,0,0)
  ctx.fillStyle='#08184299'
  ctx.fillRect(0,0,cv.width,cv.height)
- const [x,y]=r.lamp.map(n=>n*day.c)
- const light=ctx.createRadialGradient(x,y,0,x,y,day.c*2.2)
- light.addColorStop(0,'#fffad4')
- light.addColorStop(.2,'#ffcd62aa')
- light.addColorStop(1,'#ffb04900')
- ctx.fillStyle=light
- ctx.fillRect(0,0,cv.width,cv.height)
+ if(r.lamp){
+  const [x,y]=r.lamp.map(n=>n*day.c)
+  const light=ctx.createRadialGradient(x,y,0,x,y,day.c*2.2)
+  light.addColorStop(0,'#fffad4')
+  light.addColorStop(.2,'#ffcd62aa')
+  light.addColorStop(1,'#ffb04900')
+  ctx.fillStyle=light
+  ctx.fillRect(0,0,cv.width,cv.height)
+ }
  const dusk={...day,scene:dark},s={pos:r.spawn,dir:3,frame:0,route:[],girl:false,mask:false,guided:true}
  const hint=msg=>$('hint').textContent=msg
  let night=false,step=0,animation,arrival
  const draw=()=>{
-  const [x,y]=s.pos, lift=island ? .34 : .34+.38*Math.min(1,Math.max(0,x-11))*Math.max(0,1-Math.abs(y-7))
+  const [x,y]=s.pos, lift=group ? .34 : .34+.38*Math.min(1,Math.max(0,x-11))*Math.max(0,1-Math.abs(y-7))
   art.walkFrame(g,r,night?dusk:day,{...s,pos:[x,y-lift]})
  }
  function stop(){
