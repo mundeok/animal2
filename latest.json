@@ -1,36 +1,47 @@
 {
-  "id": "skills-v1",
-  "title": "팀 배틀 62종 124기술 검수와 동작 비교",
+  "id": "dex-v1",
+  "title": "탐험 도감 리마스터 · 62종 관찰과 비교",
   "integration": "hold",
   "reviewSource": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/latest.json",
   "sourceBranch": "new-art",
-  "sourceCommit": "576c58e3ab2f72bd2e26f982abbf4f9055c41031",
-  "report": "tools/skills-v1/README.md",
-  "manifest": "static/skills-v1/moves.json",
-  "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
+  "sourceCommit": "a2a97a18fdc55e9fa40df443ef02bf1f708194ff",
+  "report": "static/dex-v1/README.md",
+  "manifest": "static/dex-v1/sample.json",
+  "preview": "https://gpt-art.animal2.pages.dev/tools/dex",
   "previous": {
-    "id": "guardians-v1",
-    "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
-    "report": "static/guardians-v1/README.md",
-    "manifest": "static/guardians-v1/manifest.json",
-    "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
+    "id": "skills-v1",
+    "preview": "https://gpt-art.animal2.pages.dev/tools/skill-compare",
+    "report": "tools/skills-v1/README.md",
+    "manifest": "static/skills-v1/moves.json",
+    "commit": "a6568970af5244e92d09e8dcad52e6a2da8e0f28",
+    "previous": {
+      "id": "guardians-v1",
+      "preview": "https://gpt-art.animal2.pages.dev/tools/guardians",
+      "report": "static/guardians-v1/README.md",
+      "manifest": "static/guardians-v1/manifest.json",
+      "commit": "2fb7201a910e1879270ab65aa97d0a3e15917304"
+    }
   },
   "files": [
     {
-      "path": "tools/skills-v1/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/skills-v1/README.md"
+      "path": "static/dex-v1/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/README.md"
     },
     {
-      "path": "tools/skill-compare.html",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/skill-compare.html"
+      "path": "tools/dex.html",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/tools/dex.html"
     },
     {
-      "path": "static/skills-v1/fx.js",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/fx.js"
+      "path": "static/dex-v1/dex.js",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/dex.js"
     },
     {
-      "path": "static/skills-v1/moves.json",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/skills-v1/moves.json"
+      "path": "static/dex-v1/dex.css",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/dex.css"
+    },
+    {
+      "path": "static/dex-v1/sample.json",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/gpt-art/static/dex-v1/sample.json"
     }
   ]
 }

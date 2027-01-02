@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../"><title>동물의 세계 · 탐험 도감</title>
+<style>
+@font-face{font-family:Galmuri;src:url(static/remaster/font/Galmuri11.woff2)}
+@font-face{font-family:Galmuri;font-weight:bold;src:url(static/remaster/font/Galmuri11-Bold.woff2)}
+body{margin:0;background:#122f2b;color:white;font-family:Galmuri,sans-serif}
+</style></head><body>
+<div id="book">도감을 펼치는 중…</div>
+<script src="static/dex-v1/dex.js"></script>
+<script>
+const host=document.querySelector('#book')
+fetch('static/dex-v1/sample.json').then(r=>r.json()).then(data=>{
+ function open(sample){
+  const rows=data.map(a=>({...a,caught:!sample||a.id%3!==0,gold:sample&&a.name==='사막여우'}))
+  mountAnimalBook(host,rows,{sample,change:()=>open(!sample),start:'사막여우'})
+ }
+ open(false)
+}).catch(()=>host.textContent='도감을 열지 못했어요. 새로고침해 주세요.')
+</script></body></html>
