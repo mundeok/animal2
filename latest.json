@@ -1,20 +1,21 @@
 {
-  "id": "2027-01-02-korea-animals-v1-bc9e20c",
-  "title": "한국 동물 그림 검토",
+  "id": "2027-01-02-korea-game-art-v1-e31abf6",
+  "title": "한국 시험판 그림 74개 적용 결과",
   "reviewedBranch": "gpt-art",
-  "reviewedCommit": "bc9e20c105998990ba1211ff10d623232a0a9b4b",
+  "reviewedCommit": "e31abf63a83177aba74e08fbd6b554f229649810",
   "comparedBranch": "korea-v1",
-  "comparedCommit": "7ada8183e1d05fb87f3e5c226623d75c9a3751d4",
+  "comparedCommit": "e51cf2e1a26eb6e8c6c36f2a7fcb0ff4966e0821",
   "implementation": "applied-to-korea-v1",
   "integration": "hold",
-  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-animals-v1-bc9e20c/README.md",
+  "report": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-game-art-v1-e31abf6/README.md",
   "files": [
     {
-      "path": "reviews/2027-01-02-korea-animals-v1-bc9e20c/README.md",
-      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-animals-v1-bc9e20c/README.md"
+      "path": "reviews/2027-01-02-korea-game-art-v1-e31abf6/README.md",
+      "url": "https://raw.githubusercontent.com/mundeok/animal2/claude-review/reviews/2027-01-02-korea-game-art-v1-e31abf6/README.md"
     }
   ],
   "previous": [
+    "reviews/2027-01-02-korea-animals-v1-bc9e20c/README.md",
     "reviews/2027-01-02-korea-expansion-v1-c3a573c/README.md",
     "reviews/2027-01-02-korea-plan-v1-4db2501/README.md",
     "reviews/2027-01-02-dex-v1-4896d08/README.md",
