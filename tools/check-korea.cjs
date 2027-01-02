@@ -61,8 +61,22 @@ for (const [id, r] of Object.entries(Korea.regions)) {
     const l = Korea.leaders[id]; assert(l && l.team.length === 3 && l.team.every(k => here.includes(k))); has(l.art); has(l.medal);
     assert([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => reach.has(`${l.at[0] + x},${l.at[1] + y}`)), `${id}: leader out of reach`);
 }
-assert.equal(Object.keys(Korea.regions).length, 10); assert.equal(Object.keys(Korea.dex).length, 44);
+assert.equal(Object.keys(Korea.regions).length, 10); assert.equal(Object.keys(Korea.dex).length, 47); assert.equal(Object.keys(Korea.dex).filter(k => !Korea.isStory(k)).length, 44);
 assert.equal(Korea.encounter('garden', 1, .5), '');
+
+// 특별 이야기: 기획과 지피티 자료, 게임의 여는 조건이 같고, 그림에서 동물이 그려진 자리가 맞아야 한다.
+const tales = JSON.parse(fs.readFileSync(path.join(root, 'static/korea-stories-v1/stories.json'), 'utf8')), art = require(path.join(root, 'static/korea-v1/art.js')), id = name => Object.keys(Korea.regions).find(k => Korea.regions[k].name === name);
+assert.deepEqual(tales.map(t => t.id), Object.keys(Korea.stories));
+tales.forEach((t, i) => {
+    for (const k in plan.stories[i]) assert.deepEqual(t[k], plan.stories[i][k], `${t.id} ${k}`);
+    const s = Korea.stories[t.id]; assert.equal(s.place, t.place); assert.equal(s.win, t.unlock.wonRegion && id(t.unlock.wonRegion)); assert.equal(s.badges, t.unlock.minKoreaBadges);
+    assert.equal(s.gift, t.newEntry ? t.animal : undefined); assert.equal(Korea.isMemory(t.animal), t.memory); assert.equal(Korea.isStory(t.animal), t.newEntry);
+    assert(t.choices[t.answer] && t.question && t.lesson && t.reward); has(t.sprite); has(t.background); assert(art[t.sprite.replace('static/', '')].slice(2).every((v, n) => Math.abs(v - t.crop[n]) <= 2), t.id);
+});
+// 배지 수마다 열리는 이야기. 어떤 순서로 받아도 같다.
+const won = (...ids) => Object.fromEntries(ids.map(k => [k, 1])), list = Object.keys(Korea.leaders), opens = (...ids) => Korea.openStories(won(...ids)).join();
+assert.equal(opens(), ''); assert.equal(opens('jeju', 'baekdu'), ''); assert.equal(opens('jeju', 'upo'), 'ibis'); assert.equal(opens('jeju', 'baekdu', 'dokdo'), 'fox,sealion'); assert.equal(opens('dokdo', 'baekdu', 'jeju'), 'fox,sealion');
+assert.equal(opens('garden', 'pond', 'sea', 'forest'), '', 'World badges do not count'); assert.equal(opens(...list.slice(0, 9)).includes('tiger'), false); assert.equal(opens(...list), 'ibis,bear,fox,sealion,tiger');
 
 // 저장: 게임의 saveGame, loadGame을 그대로 돌린다.
 const make = korean => Function('localStorage', 'console', 'Korea', `let pLevel=1,pExp=0,maxExp=100,inventory={},earnedBadges=[],playerName='a',isTutorialDone=true,hardMode=false,reEncounterMode=true,finalQuizBestScore=9,shinyDB={},mapName='lab',px=7,py=12,charDir=0,playerChar='boy',curMap;const lab=1,garden=1,pond=1,desert=1,polar=1,sea=1,underground=1,jungle=1,deepsea=1,forest=1;
@@ -87,6 +101,14 @@ make.store.setItem('beastGame_animals', JSON.stringify(['붕어'])); g = make(tr
 // 한국 칸이 없는 옛 저장과 깨진 한국 칸
 make.store = store(); make.store.setItem('beastGame_animals', '["붕어"]'); g = make(true); g.loadGame(); g.saveGame(); assert(g.animalDB['붕어'].isCaught && make.store.getItem('beastGame_korea') === null);
 make.store.setItem('beastGame_korea', '{oops'); g = make(true); g.loadGame(); assert(g.animalDB['붕어'].isCaught && make.store.getItem('beastGame_korea_broken') === '{oops');
+
+// 이야기 기록: 이야기 동물은 본 기록으로만 되살아나고, 랭킹과 포획 기록에는 들지 않는다.
+make.store = store(); g = make(true); g.animalDB['붕어'].isCaught = true; g.saveGame(); const plainRank = g.rank();
+Korea.told.add('sealion'); Korea.told.add('ibis'); g.animalDB['강치'].isCaught = true; g.saveGame();
+assert.deepEqual(saved('beastGame_korea'), { caught: [], stories: ['sealion', 'ibis'] }); assert.deepEqual(g.rank(), plainRank, 'Stories must not change the world ranking');
+Korea.told.clear(); g = make(true); g.loadGame(); assert(g.animalDB['강치'].isCaught && !g.animalDB['따오기'].isCaught && !g.animalDB['토종여우'].isCaught && Korea.told.has('ibis'));
+make.store.setItem('beastGame_korea', '{"caught":["성게","강치"],"stories":["later"]}'); g = make(true); g.loadGame(); assert(g.animalDB['성게'].isCaught && !g.animalDB['강치'].isCaught); g.saveGame(); assert.deepEqual(saved('beastGame_korea'), { caught: ['성게'], stories: ['later'] });
+make.store = store(); g = make(true); g.loadGame(); assert.equal(Korea.told.size, 0);
 
 // 대장전: 상성을 맞추면 이기기 쉬워야 한다.
 for (const k in DATA.animals) D.ANIMALS[k] = DATA.animals[k].battle;
@@ -114,4 +136,4 @@ for (const [name, l] of Object.entries(DATA.leaders)) {
     const plain = wins(.5, false, x), good = wins(.8, true, x); console.log(`${name} 대장 ${l.leader}: 아무 팀 ${Math.round(plain * 100)}%, 상성을 맞춘 팀 ${Math.round(good * 100)}%`);
     assert(plain > .12 && plain < .6 && good > .5 && good > plain + .1, name);
 }
-console.log(`PASS: ${Object.keys(Korea.regions).length} regions, ${Object.keys(Korea.dex).length} Korean animals in the game, 47 written, saves and ranking unchanged.`);
+console.log(`PASS: ${Object.keys(Korea.regions).length} regions, ${Object.keys(Korea.dex).length} Korean entries (44 wild, 3 from stories), 5 stories, saves and ranking unchanged.`);

@@ -1074,7 +1074,9 @@
             "explorer":   { icon: "🗺️", name: "세계 탐험가",    check: () => ['garden','underground','pond','desert','polar','sea','deepsea','jungle','forest'].every(m => localStorage.getItem('visited_'+m)) },
             "perfectbattle": { icon: "💯", name: "완벽한 배틀",  check: () => parseInt(localStorage.getItem('perfectBattle')||'0') >= 1 },
             "quiz50":     { icon: "📚", name: "퀴즈 박사",       check: () => parseInt(localStorage.getItem('quizCorrect')||'0') >= 50 },
-            "lv5":        { icon: "⭐", name: "Lv.5 탐험가",     check: () => pLevel >= 5 }
+            "lv5":        { icon: "⭐", name: "Lv.5 탐험가",     check: () => pLevel >= 5 },
+            "koreaguard": { icon: "🐅", name: "한반도 생태 수호자", check: () => Korea.told.has('tiger') },
+            "dex109":     { icon: "📖", name: "탐험 도감 완성",   check: () => Object.values(animalDB).every(d => d.isCaught) }
         };
 
         let earnedBadges = [];
@@ -1286,7 +1288,7 @@
         function openStats() {
             const caught = worldAnimals().filter(a => a.isCaught).length;
             const total  = worldAnimals().length;
-            const korean = Object.keys(Korea.dex);
+            const korean = Object.keys(Korea.dex).filter(k => !Korea.isStory(k));
             const correct = parseInt(localStorage.getItem('quizCorrect') || '0');
             const perfect = parseInt(localStorage.getItem('perfectBattle') || '0');
             const hardCatch = parseInt(localStorage.getItem('hardModeCatch') || '0');
@@ -1307,6 +1309,7 @@
                 <div class="stat-row"><span>🎖️ 대장 배지</span><span class="stat-val">${TeamBattle.badgeCount()} / 9개</span></div>
                 <div class="stat-row"><span>🗺️ 한국 동물</span><span class="stat-val">${korean.filter(k => animalDB[k].isCaught).length} / ${korean.length}마리</span></div>
                 <div class="stat-row"><span>🌅 한국 배지</span><span class="stat-val">${TeamBattle.koreaBadgeCount()} / ${Korea.PLAN.length}개</span></div>
+                <div class="stat-row"><span>📖 특별 이야기</span><span class="stat-val">${Object.keys(Korea.stories).filter(id => Korea.told.has(id)).length} / ${Object.keys(Korea.stories).length}편</span></div>
                 <div class="stat-row"><span>📋 퀘스트 완료</span><span class="stat-val">${questDone} / ${questTotal}</span></div>
                 <div class="stat-row"><span>❌ 틀린 문제 기록</span><span class="stat-val">${wrongCount}개</span></div>
             `;
@@ -1789,13 +1792,13 @@
         let strangers = [];     // 이 판이 모르는 동물 이름. 더 새로운 판에서 잡은 것이므로 지우지 않고 그대로 다시 저장한다.
         function saveGame() {
             const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught && Korea.isWorld(animalDB[k]));
-            const korea = Object.keys(Korea.dex).filter(k => animalDB[k].isCaught);
+            const korea = Object.keys(Korea.dex).filter(k => animalDB[k].isCaught && !Korea.isStory(k)), stories = [...Korea.told];
             const data = { pLevel, pExp, maxExp, inventory, earnedBadges, playerName, isTutorialDone, hardMode, reEncounterMode, finalQuizBestScore, shinyDB,
                            mapName, px, py, charDir, playerChar, explorerId: playerChar }; // ★ 맵 위치, 주인공 저장
             try {
                 localStorage.setItem('beastGame_animals', JSON.stringify([...caught, ...strangers]));
                 // 한국 기록은 다른 칸에 둔다. 예전 판이 이 저장을 열고 다시 저장해도 지워지지 않는다.
-                if (korea.length) localStorage.setItem('beastGame_korea', JSON.stringify({ caught: korea }));
+                if (korea.length || stories.length) localStorage.setItem('beastGame_korea', JSON.stringify({ caught: korea, stories }));
                 localStorage.setItem('beastGame_player', JSON.stringify(data));
             } catch (e) { console.warn('저장하지 못했습니다.', e); }   // 저장이 막힌 기기에서도 놀이는 멈추지 않는다
             updateRanking();
@@ -1815,7 +1818,10 @@
                 const sData = read('beastGame_player');
                 const sKorea = read('beastGame_korea'), names = [sAnimals, sKorea?.caught].flatMap(a => Array.isArray(a) ? a : []).filter(k => typeof k === 'string');
                 strangers = [...new Set(names.filter(k => !Object.hasOwn(animalDB, k)))];
-                names.forEach(k => { if (Object.hasOwn(animalDB, k)) animalDB[k].isCaught = true; });
+                names.forEach(k => { if (Object.hasOwn(animalDB, k) && !Korea.isStory(k)) animalDB[k].isCaught = true; });
+                Korea.told.clear();     // 이야기에서 만난 동물은 이야기를 본 기록으로만 되살린다
+                if (Array.isArray(sKorea?.stories)) sKorea.stories.forEach(id => { if (typeof id === 'string') Korea.told.add(id); });
+                for (const [id, s] of Object.entries(Korea.stories)) if (s.gift && Korea.told.has(id) && animalDB[s.gift]) animalDB[s.gift].isCaught = true;
                 if (sData) {
                     pLevel = sData.pLevel || 1; pExp = sData.pExp || 0; maxExp = sData.maxExp || 100;
                     // 인벤토리: 키 순서 보장 + 낚싯대 없는 구세이브 마이그레이션
@@ -3484,7 +3490,7 @@
                 // 못 잡은 동물은 번호, 서식지, 검은 그림자만 넘긴다. 이름과 설명, 원래 그림 주소는 화면 쪽에 아예 주지 않는다.
                 if (!d.isCaught) return { name: '???', id: d.id, habitat: d.habitat, caught: false, quiz: [], file: `../../dex-v1/unknown/${d.id}.png` };
                 const wrong = i => { try { return !!localStorage.getItem('wrongQ_' + name + '_' + i); } catch (e) { return false; } };
-                return { name, id: d.id, habitat: d.habitat, look: d.look, move: d.move, trait: d.trait, file: fullFileMap[name],
+                return { name, id: d.id, habitat: d.habitat, look: d.look, move: d.move, trait: d.trait + (Korea.told.has({ '따오기': 'ibis', '반달가슴곰': 'bear' }[name]) ? ' 🌿 복원 이야기를 보았어요.' : ''), file: fullFileMap[name],
                     caught: true, rare: !!d.isBoss, gold: !!shinyDB[name], quiz: d.q.map((q, i) => [q.q, q.o[q.a], wrong(i)]) };
             });
         }
@@ -3518,7 +3524,7 @@
             if (!dexOpen()) return;
             const rows = dexRows();
             wait.hidden = true; book.hidden = false;
-            mountAnimalBook(book, rows, { close: closePokedex, regions: Object.values(Korea.regions).map(r => ({ name: r.name, scene: r.scene, ids: r.animals.map(k => animalDB[k].id) })), start: rows.find(a => a.caught)?.name });
+            mountAnimalBook(book, rows, { close: closePokedex, regions: Object.values(Korea.regions).map(r => ({ name: r.name, scene: r.scene, ids: r.animals.map(k => animalDB[k].id) })).concat(['fox', 'tiger'].map(id => ({ name: Korea.stories[id].place, scene: 'korea-stories-v1/' + id, ids: [animalDB[Korea.stories[id].gift].id] }))), start: rows.find(a => a.caught)?.name });
             book.scrollTop = 0;
         }
         function hidePokedex() { document.getElementById('pokedex-view').style.display = 'none'; document.getElementById('map-view').style.display = 'grid'; }
@@ -3656,7 +3662,7 @@
                 const _rankBak2 = localStorage.getItem('beastGame_rankings');
                 localStorage.clear();
                 if (_rankBak2) localStorage.setItem('beastGame_rankings', _rankBak2);
-                Object.values(animalDB).forEach(d => d.isCaught = false); strangers = [];
+                Object.values(animalDB).forEach(d => d.isCaught = false); strangers = []; Korea.told.clear();
                 inventory = { "포충망": 0, "낚싯대": 3, "물고기 떡밥": 10, "특제 영양식": 10, "마스터 포충망": 0 };
                 pLevel = 1; pExp = 0; maxExp = 100; earnedBadges = [];
                 mapName = 'lab'; px = 7; py = 12; charDir = 0; curMap = lab;
@@ -3921,6 +3927,7 @@
     <script src="static/arena-v1/entrance.js"></script>
     <script src="static/team-battle/team-battle.js"></script>
     <script src="static/korea-v1/map.js"></script>
+    <script src="static/korea-stories-v1/book.js"></script>
     <script src="static/remaster/remaster.js"></script>
     <script>startGame();</script>
 

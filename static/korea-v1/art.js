@@ -1,5 +1,8 @@
 // Made by tools/build-korea-art.py: [너비, 높이, 그려진 곳의 왼쪽, 위, 너비, 높이]
 globalThis.KoreaArt = {
+ "korea-stories-v1/fox.png": [ 384, 384, 21, 16, 341, 352 ],
+ "korea-stories-v1/sealion.png": [ 384, 384, 16, 49, 352, 286 ],
+ "korea-stories-v1/tiger.png": [ 384, 384, 27, 16, 330, 352 ],
  "korea-v1/abalone.png": [ 384, 384, 16, 63, 352, 257 ],
  "korea-v1/badger.png": [ 384, 384, 16, 81, 352, 222 ],
  "korea-v1/beangoose.png": [ 384, 384, 16, 52, 352, 280 ],

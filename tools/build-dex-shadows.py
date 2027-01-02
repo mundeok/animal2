@@ -11,7 +11,7 @@ ids = dict(re.findall(r'"([^"]+)": \{ id: (\d+), icon:', html))
 block = html[html.index('const fullFileMap = {'):]
 files = dict(re.findall(r'"([^"]+)": "([^"]+\.png)"', block[:block.index('};')]))
 korea = (root / 'static/korea-v1/korea.js').read_text(encoding='utf8')      # Korean animals live in their own file
-ready = dict(re.findall(r"'([^']+)': '(korea-v1/[^']+\.png)'", korea))      # only the animals whose pictures exist
+ready = dict(re.findall(r"'([^']+)': '(korea-(?:stories-)?v1/[^']+\.png)'", korea))      # only the animals whose pictures exist
 records = (root / 'static/korea-v1/animals.js').read_text(encoding='utf8')
 ids |= {k: n for k, n in re.findall(r"^        '([^']+)': \{$.*?dex: \{ id: (\d+)", records, re.S | re.M) if k in ready}
 files |= ready

@@ -1,0 +1,177 @@
+[
+  {
+    "animal": "따오기",
+    "place": "우포늪",
+    "unlock": {
+      "wonRegion": "우포늪"
+    },
+    "newEntry": false,
+    "reward": "따오기 복원 기록",
+    "battleRequires": "wildCatch",
+    "memory": false,
+    "id": "ibis",
+    "title": "돌아온 따오기",
+    "intro": "물안개 속에서 들려오는 소리, 따옥따옥!",
+    "body": "오랫동안 우리나라 들판에서 볼 수 없던 따오기가 우포늪으로 돌아왔어요. 사람들이 따오기를 정성껏 돌보고 자연으로 돌려보냈지요.",
+    "question": "따오기가 긴 부리로 먹이를 찾기 좋은 곳은 어디일까요?",
+    "choices": [
+      "물이 얕은 논과 늪",
+      "물이 깊은 바다"
+    ],
+    "answer": 0,
+    "lesson": "따오기는 얕은 물이나 진흙 속을 부리로 더듬어 먹이를 찾아요. 논과 습지를 지키면 따오기의 밥상도 지킬 수 있어요.",
+    "sprite": "static/korea-v1/ibis.png",
+    "crop": [
+      21,
+      16,
+      341,
+      352
+    ],
+    "background": "static/korea-stories-v1/ibis.webp",
+    "foot": [
+      0.52,
+      0.78
+    ],
+    "size": 0.48
+  },
+  {
+    "animal": "반달가슴곰",
+    "place": "지리산",
+    "unlock": {
+      "wonRegion": "지리산"
+    },
+    "newEntry": false,
+    "reward": "반달가슴곰 복원 기록",
+    "battleRequires": "wildCatch",
+    "memory": false,
+    "id": "bear",
+    "title": "반달가슴곰의 귀환",
+    "intro": "숲에 햇빛이 들자 하얀 반달이 보여요.",
+    "body": "지리산에 반달가슴곰이 아주 조금밖에 남지 않았어요. 사람들이 곰을 다시 숲으로 돌려보내고, 곰들이 어디로 다니는지 살폈어요.",
+    "question": "곰이 먹이를 찾아 다른 숲으로 가려 해요. 어떤 길이 좋을까요?",
+    "choices": [
+      "차가 빠르게 달리는 도로",
+      "숲과 숲을 잇는 생태 통로"
+    ],
+    "answer": 1,
+    "lesson": "생태 통로는 동물이 도로를 피해 이동할 수 있는 길이에요. 떨어진 두 숲을 이어 주지요.",
+    "sprite": "static/asiatic_bear.png",
+    "crop": [
+      9,
+      5,
+      238,
+      268
+    ],
+    "background": "static/korea-stories-v1/bear.webp",
+    "foot": [
+      0.52,
+      0.78
+    ],
+    "size": 0.46
+  },
+  {
+    "animal": "토종여우",
+    "place": "소백산",
+    "unlock": {
+      "minKoreaBadges": 3
+    },
+    "newEntry": true,
+    "reward": "여우 관찰 기록",
+    "battleRequires": "storyComplete",
+    "memory": false,
+    "id": "fox",
+    "title": "소백산의 토종여우",
+    "intro": "풀잎 사이로 뾰족한 귀가 쫑긋!",
+    "body": "우리나라 산에서 보기 힘들어진 토종여우가 소백산으로 돌아오고 있어요. 여우는 풀숲에서 귀를 기울이고 작은 동물이 움직이는 소리를 들어요.",
+    "question": "풀에 가려 보이지 않는 들쥐의 움직임을 어떤 감각으로 알아챌까요?",
+    "choices": [
+      "소리를 듣는 청각",
+      "맛을 느끼는 미각"
+    ],
+    "answer": 0,
+    "lesson": "여우는 커다란 귀로 바스락거리는 소리를 들어요. 풀숲에는 여우와 들쥐가 함께 살아가요.",
+    "sprite": "static/korea-stories-v1/fox.png",
+    "crop": [
+      21,
+      16,
+      341,
+      352
+    ],
+    "background": "static/korea-stories-v1/fox.webp",
+    "foot": [
+      0.52,
+      0.78
+    ],
+    "size": 0.44
+  },
+  {
+    "animal": "강치",
+    "place": "독도",
+    "unlock": {
+      "wonRegion": "독도"
+    },
+    "newEntry": true,
+    "reward": "강치 기억의 결정",
+    "battleRequires": "storyComplete",
+    "memory": true,
+    "id": "sealion",
+    "title": "독도에서 사라진 강치",
+    "intro": "오래전 독도의 바위섬을 떠올려 봐요.",
+    "body": "예전에는 강치들이 독도 바위 위에서 무리 지어 쉬었어요. 사람들이 너무 많이 잡아 수가 줄었고, 지금은 지구 어디에서도 만날 수 없어요.",
+    "question": "지금 화면에 나타난 강치는 어떤 모습일까요?",
+    "choices": [
+      "오늘 독도에 살고 있는 모습",
+      "옛 기록을 바탕으로 그린 모습"
+    ],
+    "answer": 1,
+    "lesson": "강치는 지구에서 사라졌어요. 지금 바다에 사는 다른 동물들을 지키려면 우리가 무엇을 할 수 있을까요?",
+    "sprite": "static/korea-stories-v1/sealion.png",
+    "crop": [
+      16,
+      49,
+      352,
+      286
+    ],
+    "background": "static/korea-stories-v1/sealion.webp",
+    "foot": [
+      0.52,
+      0.78
+    ],
+    "size": 0.49
+  },
+  {
+    "animal": "한국호랑이",
+    "place": "경주 대덕산",
+    "unlock": {
+      "minKoreaBadges": 10
+    },
+    "newEntry": true,
+    "reward": "한국호랑이 기억의 결정",
+    "battleRequires": "storyComplete",
+    "memory": true,
+    "id": "tiger",
+    "title": "경주에 살았던 호랑이",
+    "intro": "눈 위에 남은 발자국을 따라 1921년으로 가 봐요.",
+    "body": "1921년 경주 대덕산에서 호랑이가 기록됐어요. 옛 기록을 따라 그때 이 산에 살았던 호랑이를 만나 봐요.",
+    "question": "경주에서 야생 호랑이를 볼 수 없다는 건 어떤 뜻일까요?",
+    "choices": [
+      "지구에서 호랑이가 모두 사라졌어요",
+      "이곳에서 사라졌지만 다른 곳에는 살아요"
+    ],
+    "answer": 1,
+    "lesson": "호랑이는 지금도 다른 지역의 숲에서 살아요. 한 지역에서 사라지는 것과 지구 전체에서 사라지는 것은 달라요.",
+    "sprite": "static/korea-stories-v1/tiger.png",
+    "crop": [
+      27,
+      16,
+      330,
+      352
+    ],
+    "background": "static/korea-stories-v1/tiger.webp",
+    "foot": [
+      0.52,
+      0.78
+    ],
+    "size": 0.48
+  }
+]

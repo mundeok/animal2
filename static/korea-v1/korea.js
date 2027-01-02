@@ -20,7 +20,7 @@ globalThis.Korea = (() => {
     };
     const PLAN = Object.keys(PLACES);
     const WORLD_LAST = 62;
-    // 그림이 준비된 동물. 여기에 적힌 동물만 도감과 탐험에 나온다. 이야기에서만 만나는 토종여우, 강치, 한국호랑이는 아직 없다.
+    // 그림이 준비된 동물. 여기에 적힌 동물만 도감과 탐험에 나온다. 토종여우, 강치, 한국호랑이는 특별 이야기에서만 만난다.
     const files = { '성게': 'korea-v1/urchin.png', '전복': 'korea-v1/abalone.png', '해삼': 'korea-v1/cucumber.png',
         '우는토끼': 'korea-v1/pika.png', '검은담비': 'korea-v1/sable.png', '오색딱따구리': 'korea-v1/woodpecker.png', '호사비오리': 'korea-v1/merganser.png',
         '청둥오리': 'korea-v1/mallard.png', '큰기러기': 'korea-v1/beangoose.png', '재두루미': 'korea-v1/napedcrane.png', '두루미': 'korea-v1/redcrane.png',
@@ -32,7 +32,8 @@ globalThis.Korea = (() => {
         '노루': 'korea-v1/roedeer.png', '제주도롱뇽': 'korea-v1/jejusalamander.png', '운문산반딧불이': 'korea-v1/firefly.png', '팔색조': 'korea-v1/pitta.png',
         '고라니': 'korea-v1/waterdeer.png', '뿔쇠오리': 'korea-v1/murrelet.png', '멧돼지': 'korea-v1/boar.png', '청설모': 'korea-v1/redsquirrel.png',
         '맛조개': 'korea-v1/razorclam.png', '동박새': 'korea-v1/whiteeye.png', '혹돔': 'korea-v1/wrasse.png', '비바리뱀': 'korea-v1/blackheadsnake.png',
-        '가물치': 'korea-v1/snakehead.png' };
+        '가물치': 'korea-v1/snakehead.png',
+        '토종여우': 'korea-stories-v1/fox.png', '강치': 'korea-stories-v1/sealion.png', '한국호랑이': 'korea-stories-v1/tiger.png' };
     // 세계 도감과 함께 쓰는 동물의 그림
     const shared = { '붕어': 'carp.png', '수달': 'otter.png', '오징어': 'squid.png', '다람쥐': 'squirrel.png', '문어': 'octopus.png', '반달가슴곰': 'asiatic_bear.png' };
     // 지피티 지도 위에서 걷고 만나는 지역. 걷는 칸은 지피티의 layout.json과 같고, 그 안에서 길(0), 과학실로 가는 문(5), 장소 번호를 나누었다.
@@ -169,6 +170,13 @@ scenes: { field: 'static/korea-v1/scene-homigot.webp', under: 'static/deepsea-v1
     }
     const leaders = Object.fromEntries(Object.entries(stands).map(([id, x]) => [id, { ...DATA.leaders[regions[id].name], ...x }]));
     const isWorld = d => d.id <= WORLD_LAST;
+    // 특별 이야기 5편. 글과 그림은 static/korea-stories-v1/stories.json에 있고, 여기에는 여는 조건만 둔다.
+    // win은 그 지역 대장을 이겨야, badges는 한국 배지를 그만큼 모아야 열린다. gift는 이야기를 마치면 도감에 들어오는 동물이다.
+    const stories = { ibis: { place: '우포늪', win: 'upo' }, bear: { place: '지리산', win: 'jiri' }, fox: { place: '소백산', badges: 3, gift: '토종여우' },
+        sealion: { place: '독도', win: 'dokdo', gift: '강치' }, tiger: { place: '경주 대덕산', badges: 10, gift: '한국호랑이' } };
+    const told = new Set();     // 끝까지 본 이야기. beastGame_korea의 stories에 저장하고, 이야기 동물의 도감과 팀 자격은 늘 여기서 되살린다.
+    const isStory = name => !!DATA.animals[name]?.story, isMemory = name => !!DATA.animals[name]?.memory;     // 기억의 동물(강치, 한국호랑이)은 한 팀에 한 마리만
+    const openStories = won => { const n = Object.keys(leaders).filter(id => won[id]).length; return Object.keys(stories).filter(id => stories[id].win ? won[stories[id].win] : n >= stories[id].badges); };
     // 비율에 맞추어 한 마리를 고른다. ran은 0 이상 1 미만이다.
     function encounter(area, tile, ran) {
         const list = Object.entries(regions[area]?.find[tile] || {}); let left = ran * list.reduce((t, x) => t + x[1], 0);
@@ -177,7 +185,7 @@ scenes: { field: 'static/korea-v1/scene-homigot.webp', under: 'static/deepsea-v1
     }
     const layouts = () => Object.entries(regions).map(([id, r]) => ({ id, name: r.name, map: r.map, tiles: r.tiles, spawn: r.spawn, scenes: r.scenes, feet: r.feet, actors: r.actors }));
     const maps = Object.fromEntries(Object.entries(regions).map(([id, r]) => [id, r.tiles.map(row => [...row].map(c => parseInt(c, 36)))]));
-    return { PLACES, PLAN, WORLD_LAST, regions, dex, files, types, battle, themes, leaders, maps, isWorld, encounter, layouts };
+    return { PLACES, PLAN, WORLD_LAST, regions, dex, files, types, battle, themes, leaders, maps, isWorld, stories, told, isStory, isMemory, openStories, encounter, layouts };
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.Korea;
 // 지도와 장면 목록에 한국 지역을 더한다. layout.js 다음, field.js 앞에서 불러온다.

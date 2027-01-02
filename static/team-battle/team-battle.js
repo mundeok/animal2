@@ -83,6 +83,8 @@ const TeamBattle = (() => {
     const keep = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
     const caught = () => Object.keys(animalDB).filter(k => animalDB[k].isCaught && ANIMALS[k]);
     // 친구와 겨룰 때는 아직 세계 동물만 쓴다. 한국 동물을 모르는 예전 판의 친구에게는 그 팀이 보이지 않기 때문이다.
+    // 한 팀에 기억의 동물(강치, 한국호랑이)은 한 마리만 들어간다. 그래서 내보낼 수 있는 수를 따로 센다.
+    const memory = k => Korea.isMemory(k), teamMax = roster => Math.min(3, roster.filter(k => !memory(k)).length + (roster.some(memory) ? 1 : 0));
     const shared = () => caught().filter(k => Korea.isWorld(animalDB[k]));
 
     /* ---------- 라이벌 팀: 두 마리는 그 지역에서, 한 마리는 다른 곳에서 ---------- */
@@ -107,8 +109,8 @@ const TeamBattle = (() => {
         loadSkills();
         job = next;
         const saved = job.demo ? job.roster.slice(0, 3) : record().team.filter(k => job.roster.includes(k));
-        picked = saved.slice(0, job.size);
-        for (const k of job.roster) if (picked.length < job.size && !picked.includes(k)) picked.push(k);
+        picked = [];
+        for (const k of [...saved, ...job.roster]) if (picked.length < job.size && !picked.includes(k) && !(memory(k) && picked.some(memory))) picked.push(k);
         tab = 'all'; shown = picked[0] || null;
         $('#tb-pick-title').textContent = job.rival ? title(job) : job.mode ? '실시간 대결에 나갈 팀' : job.register ? '대결장에 등록할 팀' : '내 동물 팀';
         $('#tb-pick-sub').textContent = job.rival
@@ -140,6 +142,7 @@ const TeamBattle = (() => {
             b.onclick = () => {
                 shown = k;
                 if (picked.includes(k)) picked = picked.filter(x => x !== k);
+                else if (memory(k) && picked.some(memory)) picked[picked.findIndex(memory)] = k;      // 기억의 동물끼리는 자리를 바꾼다
                 else if (picked.length < job.size) picked.push(k);
                 else picked[job.size - 1] = k;      // 자리가 차 있으면 마지막 자리를 바꾼다
                 drawPick();
@@ -150,7 +153,7 @@ const TeamBattle = (() => {
         const info = $('#tb-info');
         if (shown) {
             const [h, hp, power, speed, small, big] = ANIMALS[shown], bar = (n, v) => `<span>${n}<i><u style="width:${Math.round(v * 100)}%"></u></i></span>`;
-            info.innerHTML = `<div class="tb-stats"><b>${shown}</b>${tag(h)}${bar('체력', (hp - 70) / 70)}${bar('힘', (power - .85) / .3)}${bar('빠르기', speed / 10)}</div>`
+            info.innerHTML = (memory(shown) ? '<p><b>💎 기억의 동물</b> <em>한 팀에 한 마리만 들어가요</em></p>' : '') + `<div class="tb-stats"><b>${shown}</b>${tag(h)}${bar('체력', (hp - 70) / 70)}${bar('힘', (power - .85) / .3)}${bar('빠르기', speed / 10)}</div>`
                 + [small, big].map(([label, kind, why], i) => `<p><b>${i ? '★ ' : ''}${label}</b> <em>${KINDS[kind].name}: ${KINDS[kind].note}</em><br><small>${why}.</small></p>`).join('');
         } else info.innerHTML = '<p>동물을 누르면 기술을 볼 수 있어요.</p>';
         const go = $('#tb-go');
@@ -485,7 +488,7 @@ const TeamBattle = (() => {
         behind(() => { document.getElementById('map-view').style.display = 'none'; openPick(next); });
     }
     function challenge(who, ambush) {
-        const roster = caught(), size = Math.min(3, roster.length);
+        const roster = caught(), size = teamMax(roster);
         open({ rival: RIVALS[who], area: mapName, ambush, roster, size, foes: rivalTeam(mapName, size, roster.length >= 20) });
     }
     const canBattle = () => caught().length > 0;
@@ -494,7 +497,7 @@ const TeamBattle = (() => {
         if (locked || isMoving) return;
         const roster = caught();
         if (!roster.length) return msg('🐾 아직 팀을 만들 동물이 없어요. 풀밭에서 동물을 먼저 잡아 보세요!');
-        open({ roster, size: Math.min(3, roster.length) });
+        open({ roster, size: teamMax(roster) });
     }
     function demo() {
         const roster = ['개구리', '벌', '두더지', '북극여우', '고슴도치', '독수리', '상어', '반달가슴곰', '전갈', '게', '문어', '카멜레온'];
@@ -521,16 +524,18 @@ const TeamBattle = (() => {
         rival: { name: '박사님', sprite: 'static/lab-gpt-v1/professor.png', style: { swap: .45, big: .8 }, hello: CHAMPION.hello, win: CHAMPION.win, lose: CHAMPION.lose } });
     const challengeChampion = () => { GameAudio.play('boss'); sfx('encounter'); openPick(champJob()); };
     function meetLeader(area) {
-        const n = caught().length;
+        const n = teamMax(caught());
         if (n < 3) return msg(`👑 ${MAP_LABELS[area]} 대장 <b>${ace(area)}</b>: 동물 친구를 3마리 데려오면 도전을 받아 주지! (지금 ${n}마리)`);
         open(leaderJob(area));
     }
     function earnBadge(j) {
         const r = record(); j.fresh = !r.badges[j.leader];
         if (!j.fresh) return ['이미 받은 배지예요. 대장이 또 겨뤄 줘서 고맙대요!'];
+        const before = Korea.openStories(r.badges).length;
         r.badges[j.leader] = 1; keep(r);
+        const opened = Korea.openStories(r.badges).length > before;
         inventory['특제 영양식'] += 3; inventory['물고기 떡밥'] += 3; saveGame();
-        if (Korea.leaders[j.leader]) return ['🎁 특제 영양식 3개, 물고기 떡밥 3개', `🗺️ 모은 한국 배지 ${koreaBadgeCount()} / ${Korea.PLAN.length}`];
+        if (Korea.leaders[j.leader]) return ['🎁 특제 영양식 3개, 물고기 떡밥 3개', `🗺️ 모은 한국 배지 ${koreaBadgeCount()} / ${Korea.PLAN.length}`, ...(opened ? ['📖 새 특별 이야기가 열렸어요! 과학실의 한국 지도에서 만나요.'] : [])];
         const n = badgeCount();
         return ['🎁 특제 영양식 3개, 물고기 떡밥 3개', n === AREAS.length ? '👑 배지를 모두 모았어요! 챔피언전이 열렸어요!' : `🎖️ 모은 배지 ${n} / ${AREAS.length}`];
     }
@@ -546,7 +551,7 @@ const TeamBattle = (() => {
         show('leaders'); drawLeaders();
     }
     function drawLeaders() {
-        const r = record(), n = badgeCount(), box = $('#tb-champ'), info = $('#tb-leader-info'), team = caught().length >= 3;
+        const r = record(), n = badgeCount(), box = $('#tb-champ'), info = $('#tb-leader-info'), team = teamMax(caught()) >= 3;
         box.innerHTML = `<img src="static/lab-gpt-v1/professor.png" alt=""><span><b>${r.champion ? `👑 챔피언 ${'<u></u>'}` : '챔피언전'}</b><small>${champReady() ? '대장 셋을 이끄는 박사님과 겨뤄요. 상대 팀은 매번 바뀌어요.' : `배지 9개를 모으면 박사님과 겨룰 수 있어요. 지금 ${n}개예요.`}</small></span>`;
         if (r.champion) box.querySelector('u').textContent = playerName;
         const go = el('button', '', r.champion ? '다시 도전' : '도전하기'); go.type = 'button'; go.disabled = !champReady() || !team; go.onclick = challengeChampion; box.append(go);
@@ -670,7 +675,7 @@ const TeamBattle = (() => {
         box.replaceChildren(quick, ...rows); box.scrollTop = top;
     }
     function duel(rival, team, friend) {
-        const areas = Object.keys(SPOTS), roster = caught(), size = Math.min(3, roster.length);
+        const areas = Object.keys(SPOTS), roster = caught(), size = teamMax(roster);
         // 친구의 첫 동물이 사는 곳에서 겨룬다.
         const area = team && areas.find(a => MAP_LABELS[a] === animalDB[team[0]].habitat) || areas[Math.floor(Math.random() * areas.length)];
         notice = ''; sfx('encounter');
@@ -869,5 +874,5 @@ const TeamBattle = (() => {
         else if ((e.key === ' ' || e.key === 'Enter') && skip) { e.preventDefault(); skip(); }
     }, true);
 
-    return { SPOTS, ambush, canBattle, badgeCount, koreaBadgeCount, hasBadge: area => !!record().badges[area], demo, meet, openArena, openLeaders, openTeam, placeRival };
+    return { SPOTS, ambush, canBattle, badgeCount, koreaBadgeCount, badges: () => record().badges, hasBadge: area => !!record().badges[area], demo, meet, openArena, openLeaders, openTeam, placeRival };
 })();

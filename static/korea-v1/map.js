@@ -8,6 +8,7 @@ const KoreaMap = (() => {
         <h2 id="korea-title">우리 땅 생태 탐험</h2><p id="korea-count"></p>
         <nav><button type="button" aria-label="이전 지역">◀</button><h3 aria-live="polite"></h3><button type="button" aria-label="다음 지역">▶</button></nav>
         <p id="korea-quest"></p><p id="korea-animals"></p>
+        <button type="button" id="korea-tales"></button>
         <footer><button type="button" id="korea-go"></button><button type="button" id="korea-close">닫기</button></footer></div></section>`;
     document.body.append(view);
     const $ = s => view.querySelector(s), names = Korea.PLAN, svg = $('svg');
@@ -38,7 +39,13 @@ const KoreaMap = (() => {
         $('#korea-map').style.backgroundImage = "url('static/korea-v1/peninsula.png')";    // 처음 열 때 불러온다
         $('#korea-count').textContent = `모은 한국 배지 ${TeamBattle.koreaBadgeCount()} / ${names.length}`;
         pins.forEach((p, n) => { const id = idOf(names[n]); p.classList.toggle('soon', !id); p.classList.toggle('won', !!id && TeamBattle.hasBadge(id)); });
-        show(at); view.hidden = false; $('#korea-go').focus();
+        show(at); tales(); view.hidden = false; $('#korea-go').focus();
+    }
+    // 이야기 단추: 아직 안 본 열린 이야기가 있으면 알려 준다.
+    function tales() {
+        const open = Korea.openStories(TeamBattle.badges()), fresh = open.filter(id => !Korea.told.has(id)).length, all = Object.keys(Korea.stories);
+        $('#korea-tales').textContent = `📖 특별 이야기 ${all.filter(id => Korea.told.has(id)).length} / ${all.length}${fresh ? ` · 새 이야기 ${fresh}편` : ''}`;
+        $('#korea-tales').classList.toggle('new', fresh > 0);
     }
     function close() { view.hidden = true; locked = false; }
     function enter(id) {
@@ -55,6 +62,7 @@ const KoreaMap = (() => {
     }
     $('#korea-go').onclick = () => enter(idOf(names[at]));
     $('#korea-close').onclick = close;
+    $('#korea-tales').onclick = () => KoreaStories.open(() => { tales(); show(at); $('#korea-tales').focus(); });
     $('nav button').onclick = () => show(at - 1); $('nav button:last-child').onclick = () => show(at + 1);
     view.onclick = e => { if (e.target === view) close(); };
     view.addEventListener('keydown', e => {
