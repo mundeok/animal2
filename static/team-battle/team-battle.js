@@ -92,7 +92,13 @@ const TeamBattle = (() => {
 
     /* ---------- 팀 고르기 ---------- */
     let job = null, picked = [], tab = 'all', shown = null;
+    // 기술 연출은 첫 화면을 늦추지 않게 팀을 고를 때 불러온다. 못 불러오면 예전 불꽃(effect)으로 보여 준다.
+    const loadSkills = () => ['fx', 'play'].forEach(f => {
+        if (document.querySelector(`script[src="static/skills-v1/${f}.js"]`)) return;
+        const s = el('script'); s.src = `static/skills-v1/${f}.js`; s.onerror = () => s.remove(); document.head.append(s);
+    });
     function openPick(next) {
+        loadSkills();
         job = next;
         const saved = job.demo ? job.roster.slice(0, 3) : record().team.filter(k => job.roster.includes(k));
         picked = saved.slice(0, job.size);
@@ -329,15 +335,16 @@ const TeamBattle = (() => {
         sfx(skill.kind === 'swift' ? 'portal' : 'toss');
         await wait(620);
         pulse(spot(who), skill.kind === 'swift' ? 'dash' : 'lunge', 460);
+        const strike = window.SkillFx?.start($('#tb-stage'), who, me.name, index, skill.kind);
         await wait(190);
         const r = R.use(sides, who, index, crit, dice);
         if (stars && skill.big) stars[who]--;
-        sfx('hit'); pulse(spot(foeSide), 'hurt', 450); effect(foeSide, crit ? 'crit' : 'hit');
+        sfx('hit'); pulse(spot(foeSide), 'hurt', 450); if (strike) strike(r); else effect(foeSide, crit ? 'crit' : 'hit');
         if (crit) pulse($('#tb-stage'), 'shake', 420);
         float(foeSide, '-' + r.dmg, crit ? 'crit' : '');
-        if (r.healed) { float(who, '+' + r.healed, 'heal'); effect(who, 'heal'); setTimeout(() => sfx('item'), 200); }
-        if (skill.kind === 'guard') effect(who, 'guard');
-        if (skill.kind === 'daze' && !r.down) effect(foeSide, 'daze');
+        if (r.healed) { float(who, '+' + r.healed, 'heal'); if (!strike) effect(who, 'heal'); setTimeout(() => sfx('item'), 200); }
+        if (!strike && skill.kind === 'guard') effect(who, 'guard');
+        if (!strike && skill.kind === 'daze' && !r.down) effect(foeSide, 'daze');
         drawTop();
         const notes = [];
         if (crit) notes.push('<b class="good">결정타!</b>');
@@ -352,6 +359,7 @@ const TeamBattle = (() => {
         return r.down;
     }
     async function change(i, to, first) {
+        window.SkillFx?.stop();
         R.swap(sides[i], to); delete $$('.tb-side')[i].dataset.pct;
         drawTop(); sfx('open'); await enter(i);
         const f = R.active(sides[i]);
@@ -365,7 +373,7 @@ const TeamBattle = (() => {
         const id = ++run, boost = job.boost ? job.boost : job.demo || job.arena || pLevel >= 6 ? 1 : pLevel < 3 ? .88 : .95;
         sides = [R.side(mine, 1), R.side(job.foes, boost)]; names = [job.demo ? '나' : playerName, job.rival.name];
         deck = {}; turnNo = 0; live = job.live || null; stars = live ? [TeamLive.BIG_LIMIT, TeamLive.BIG_LIMIT] : null; dice = live ? live.rng() : Math.random;
-        $$('.tb-side').forEach(b => delete b.dataset.pct); window.LeaderEntrance?.stop($('#tb-stage')); $('#tb-show').hidden = true;
+        $$('.tb-side').forEach(b => delete b.dataset.pct); window.LeaderEntrance?.stop($('#tb-stage')); window.SkillFx?.stop(); $('#tb-show').hidden = true;
         $('#tb-stage').dataset.area = job.area; $('#tb-stage').dataset.arena = job.leader ? 'leader' : job.champion ? 'champion' : 'team'; $('#tb-stage').dataset.rival = job.rival === RIVALS.sujin ? 'sujin' : '';
         $('#tb-choices').replaceChildren(); $$('.tb-spot').forEach(s => { s.classList.remove('in', 'down'); s.style.visibility = 'hidden'; });
         const rival = $('#tb-rival'); rival.src = job.rival.sprite; rival.className = 'in';
@@ -399,7 +407,7 @@ const TeamBattle = (() => {
     async function finish(won) {
         const j = job, rival = $('#tb-rival');
         const gift = won && j.leader && !record().badges[j.leader];     // 처음 이겼을 때만 배지를 건넨다
-        window.LeaderEntrance?.stop($('#tb-stage'));
+        window.LeaderEntrance?.stop($('#tb-stage')); window.SkillFx?.stop();
         rival.className = j.leader ? '' : 'in'; spot(1).style.visibility = 'hidden';
         say(`${title(j, true)}: “${won ? j.rival.win : j.rival.lose}”`);
         if (j.leader) await leaderShow(j.leader, gift ? 'gift' : won ? 'again' : 'lose');
