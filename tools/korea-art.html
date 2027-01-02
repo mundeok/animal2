@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>우리 땅 동물과 대장 · 그림 미리보기</title>
+<link rel="stylesheet" href="static/korea-v1/map.css">
+<style>
+main{max-width:900px}
+a{color:#c3ede2;font-size:13px}
+nav{margin-bottom:14px;gap:6px}
+select{font:inherit;padding:8px;background:#fff1c9;color:#163647;border:2px solid #d9a758;flex:1;min-width:0}
+button{min-height:44px}
+.hero{position:relative;overflow:hidden;aspect-ratio:3/2}
+.hero img{position:absolute}
+#field{inset:0;width:100%;height:100%;image-rendering:auto}
+#kid{width:18%;left:23%;bottom:14%;transform:translateX(-50%);filter:drop-shadow(0 3px 1px #112d354d)}
+#subject{width:31%;left:68%;bottom:44%;transform:translateX(-50%);filter:drop-shadow(0 4px 1px #112d354d)}
+#subject.boss{width:45%;bottom:18%;left:64%}
+#medal{width:16%;left:3%;top:4%;filter:drop-shadow(1px 4px 1px #12213966)}
+#caption{position:absolute;bottom:3%;right:2%;color:#fff3cf;background:#10293dec;padding:4px 10px;border:2px solid #e3be72;font-size:clamp(12px,2vw,17px)}
+#animals{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0}
+#animals button{background:#fff2d2;color:#22384b;font-size:13px}
+#animals img{max-width:102px;margin:auto}
+#animals [aria-pressed=true],#boss[aria-pressed=true]{background:#ffce61;color:#173649;border-color:#fe9e35}
+#boss{display:flex;align-items:center;width:100%;justify-content:space-around;margin-top:14px;font-size:clamp(12px,2vw,17px)}
+#boss img{width:50px}
+#status{text-align:center;color:#ffde92;margin-top:8px;font-size:13px}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><h1>우리 땅 동물과 대장</h1><a href="tools/korea.html">지도 ↗</a></header>
+<nav><button id="prev" aria-label="이전 지역">◀</button><select id="region" aria-label="지역 선택"></select><button id="next" aria-label="다음 지역">▶</button></nav>
+<div class="frame"><div class="hero">
+<img id="field" alt="">
+<img id="kid" src="static/characters/boy/2-0.png" alt="탐험가">
+<img id="subject" alt="">
+<img id="medal" alt="" hidden>
+<div id="caption"></div>
+</div></div>
+<button id="boss"></button>
+<div id="animals"></div>
+<p id="status">그림을 불러오는 중이에요.</p>
+<footer>그림 검수용 · 실제 크기와 출현 확률은 반영하지 않았어요.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),base='static/korea-v1/'
+async function start(){
+ const {regions}=await (await fetch(base+'encounters.json')).json()
+ const menu=$('region')
+ for(const r of regions)menu.add(new Option(r.name,r.id))
+ let cur
+ function draw(n){
+  cur=(n+regions.length)%regions.length
+  const r=regions[cur]
+  menu.selectedIndex=cur
+  history.replaceState(null,'','#'+r.id)
+  const b=$('boss')
+  b.innerHTML='<img alt="" src="'+base+r.leaderFile+'"><b>대장 '+r.leader+'</b><img alt="" src="'+base+r.badgeFile+'">'+r.badge
+  function show(a){
+   const boss=!a
+   $('field').src=base+r.scene
+   $('subject').src=base+(boss?r.leaderFile:a.file)
+   $('subject').className=boss?'boss':''
+   $('subject').alt=boss?r.leader:a.name
+   $('medal').hidden=!boss
+   if(boss)$('medal').src=base+r.badgeFile
+   $('caption').textContent=boss?r.name+' 대장 · '+r.leader:'#'+a.no+' '+a.name
+   b.setAttribute('aria-pressed',boss)
+   Array.from($('animals').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',r.animals[i]===a))
+   $('status').textContent=boss?'대장 전용 일러스트 · '+r.badge:'신규 야생 동물 '+r.animals.length+'종 · 그림을 누르면 장면이 바뀌어요.'
+  }
+  b.onclick=()=>show(null)
+  $('animals').replaceChildren(...r.animals.map(a=>{
+   const btn=document.createElement('button')
+   btn.innerHTML='<img alt="" src="'+base+a.file+'">'+a.name
+   btn.onclick=()=>show(a)
+   return btn
+  }))
+  show(r.animals[0])
+ }
+ menu.onchange=()=>draw(menu.selectedIndex)
+ $('prev').onclick=()=>draw(cur-1)
+ $('next').onclick=()=>draw(cur+1)
+ draw(Math.max(0,regions.findIndex(r=>r.id===location.hash.slice(1))))
+}
+start().catch(e=>{$('status').textContent='새로고침해 주세요.';console.error(e)})
+</script>
+</html>

@@ -1,0 +1,399 @@
+{
+  "regions": [
+    {
+      "name": "백두산",
+      "id": "baekdu",
+      "scene": "scene-baekdu.webp",
+      "leader": "호사비오리",
+      "leaderFile": "leader-baekdu.png",
+      "badge": "천지 배지",
+      "badgeFile": "badge-baekdu.png",
+      "animals": [
+        {
+          "name": "우는토끼",
+          "no": 63,
+          "file": "pika.png"
+        },
+        {
+          "name": "검은담비",
+          "no": 64,
+          "file": "sable.png"
+        },
+        {
+          "name": "오색딱따구리",
+          "no": 65,
+          "file": "woodpecker.png"
+        },
+        {
+          "name": "호사비오리",
+          "no": 66,
+          "file": "merganser.png"
+        },
+        {
+          "name": "멧돼지",
+          "no": 103,
+          "file": "boar.png"
+        },
+        {
+          "name": "청설모",
+          "no": 104,
+          "file": "redsquirrel.png"
+        }
+      ]
+    },
+    {
+      "name": "철원 평야",
+      "id": "cheorwon",
+      "scene": "scene-cheorwon.webp",
+      "leader": "두루미",
+      "leaderFile": "leader-cheorwon.png",
+      "badge": "겨울 들녘 배지",
+      "badgeFile": "badge-cheorwon.png",
+      "animals": [
+        {
+          "name": "청둥오리",
+          "no": 67,
+          "file": "mallard.png"
+        },
+        {
+          "name": "큰기러기",
+          "no": 68,
+          "file": "beangoose.png"
+        },
+        {
+          "name": "재두루미",
+          "no": 69,
+          "file": "napedcrane.png"
+        },
+        {
+          "name": "두루미",
+          "no": 70,
+          "file": "redcrane.png"
+        },
+        {
+          "name": "삵",
+          "no": 82,
+          "file": "leopardcat.png"
+        },
+        {
+          "name": "고라니",
+          "no": 101,
+          "file": "waterdeer.png"
+        }
+      ]
+    },
+    {
+      "name": "설악산",
+      "id": "seorak",
+      "scene": "scene-seorak.webp",
+      "leader": "산양",
+      "leaderFile": "leader-seorak.png",
+      "badge": "바위 봉우리 배지",
+      "badgeFile": "badge-seorak.png",
+      "animals": [
+        {
+          "name": "담비",
+          "no": 71,
+          "file": "marten.png"
+        },
+        {
+          "name": "오소리",
+          "no": 72,
+          "file": "badger.png"
+        },
+        {
+          "name": "열목어",
+          "no": 73,
+          "file": "lenok.png"
+        },
+        {
+          "name": "산양",
+          "no": 74,
+          "file": "goral.png"
+        },
+        {
+          "name": "삵",
+          "no": 82,
+          "file": "leopardcat.png"
+        },
+        {
+          "name": "하늘다람쥐",
+          "no": 83,
+          "file": "flyingsquirrel.png"
+        },
+        {
+          "name": "멧돼지",
+          "no": 103,
+          "file": "boar.png"
+        },
+        {
+          "name": "청설모",
+          "no": 104,
+          "file": "redsquirrel.png"
+        }
+      ]
+    },
+    {
+      "name": "서천 갯벌",
+      "id": "seocheon",
+      "scene": "scene-seocheon.webp",
+      "leader": "저어새",
+      "leaderFile": "leader-seocheon.png",
+      "badge": "갯벌 배지",
+      "badgeFile": "badge-seocheon.png",
+      "animals": [
+        {
+          "name": "칠게",
+          "no": 75,
+          "file": "mudcrab.png"
+        },
+        {
+          "name": "흰발농게",
+          "no": 76,
+          "file": "fiddler.png"
+        },
+        {
+          "name": "검은머리물떼새",
+          "no": 77,
+          "file": "oystercatcher.png"
+        },
+        {
+          "name": "저어새",
+          "no": 78,
+          "file": "spoonbill.png"
+        },
+        {
+          "name": "맛조개",
+          "no": 105,
+          "file": "razorclam.png"
+        }
+      ]
+    },
+    {
+      "name": "우포늪",
+      "id": "upo",
+      "scene": "scene-upo.webp",
+      "leader": "따오기",
+      "leaderFile": "leader-upo.png",
+      "badge": "물안개 배지",
+      "badgeFile": "badge-upo.png",
+      "animals": [
+        {
+          "name": "청둥오리",
+          "no": 67,
+          "file": "mallard.png"
+        },
+        {
+          "name": "큰기러기",
+          "no": 68,
+          "file": "beangoose.png"
+        },
+        {
+          "name": "물닭",
+          "no": 79,
+          "file": "coot.png"
+        },
+        {
+          "name": "논병아리",
+          "no": 80,
+          "file": "grebe.png"
+        },
+        {
+          "name": "따오기",
+          "no": 81,
+          "file": "ibis.png"
+        },
+        {
+          "name": "삵",
+          "no": 82,
+          "file": "leopardcat.png"
+        },
+        {
+          "name": "가물치",
+          "no": 109,
+          "file": "snakehead.png"
+        }
+      ]
+    },
+    {
+      "name": "지리산",
+      "id": "jiri",
+      "scene": "scene-jiri.webp",
+      "leader": "반달가슴곰",
+      "leaderFile": "leader-jiri.png",
+      "badge": "지리산 반달 배지",
+      "badgeFile": "badge-jiri.png",
+      "animals": [
+        {
+          "name": "담비",
+          "no": 71,
+          "file": "marten.png"
+        },
+        {
+          "name": "삵",
+          "no": 82,
+          "file": "leopardcat.png"
+        },
+        {
+          "name": "하늘다람쥐",
+          "no": 83,
+          "file": "flyingsquirrel.png"
+        },
+        {
+          "name": "멧돼지",
+          "no": 103,
+          "file": "boar.png"
+        }
+      ]
+    },
+    {
+      "name": "포항 호미곶",
+      "id": "homigot",
+      "scene": "scene-homigot.webp",
+      "leader": "문어",
+      "leaderFile": "leader-homigot.png",
+      "badge": "해돋이 배지",
+      "badgeFile": "badge-homigot.png",
+      "animals": [
+        {
+          "name": "성게",
+          "no": 84,
+          "file": "urchin.png"
+        },
+        {
+          "name": "전복",
+          "no": 85,
+          "file": "abalone.png"
+        },
+        {
+          "name": "해삼",
+          "no": 86,
+          "file": "cucumber.png"
+        }
+      ]
+    },
+    {
+      "name": "울릉도",
+      "id": "ulleung",
+      "scene": "scene-ulleung.webp",
+      "leader": "흑비둘기",
+      "leaderFile": "leader-ulleung.png",
+      "badge": "섬숲 배지",
+      "badgeFile": "badge-ulleung.png",
+      "animals": [
+        {
+          "name": "울도하늘소",
+          "no": 87,
+          "file": "longhorn.png"
+        },
+        {
+          "name": "울릉도달팽이",
+          "no": 88,
+          "file": "ulleungsnail.png"
+        },
+        {
+          "name": "섬참새",
+          "no": 89,
+          "file": "russetsparrow.png"
+        },
+        {
+          "name": "흑비둘기",
+          "no": 90,
+          "file": "woodpigeon.png"
+        },
+        {
+          "name": "슴새",
+          "no": 92,
+          "file": "shearwater.png"
+        },
+        {
+          "name": "괭이갈매기",
+          "no": 93,
+          "file": "gull.png"
+        },
+        {
+          "name": "동박새",
+          "no": 106,
+          "file": "whiteeye.png"
+        }
+      ]
+    },
+    {
+      "name": "독도",
+      "id": "dokdo",
+      "scene": "scene-dokdo.webp",
+      "leader": "괭이갈매기",
+      "leaderFile": "leader-dokdo.png",
+      "badge": "바위섬 배지",
+      "badgeFile": "badge-dokdo.png",
+      "animals": [
+        {
+          "name": "바다제비",
+          "no": 91,
+          "file": "stormpetrel.png"
+        },
+        {
+          "name": "슴새",
+          "no": 92,
+          "file": "shearwater.png"
+        },
+        {
+          "name": "괭이갈매기",
+          "no": 93,
+          "file": "gull.png"
+        },
+        {
+          "name": "뿔쇠오리",
+          "no": 102,
+          "file": "murrelet.png"
+        },
+        {
+          "name": "혹돔",
+          "no": 107,
+          "file": "wrasse.png"
+        }
+      ]
+    },
+    {
+      "name": "제주도",
+      "id": "jeju",
+      "scene": "scene-jeju.webp",
+      "leader": "팔색조",
+      "leaderFile": "leader-jeju.png",
+      "badge": "무지개 깃 배지",
+      "badgeFile": "badge-jeju.png",
+      "animals": [
+        {
+          "name": "노루",
+          "no": 94,
+          "file": "roedeer.png"
+        },
+        {
+          "name": "제주도롱뇽",
+          "no": 95,
+          "file": "jejusalamander.png"
+        },
+        {
+          "name": "운문산반딧불이",
+          "no": 96,
+          "file": "firefly.png"
+        },
+        {
+          "name": "팔색조",
+          "no": 97,
+          "file": "pitta.png"
+        },
+        {
+          "name": "동박새",
+          "no": 106,
+          "file": "whiteeye.png"
+        },
+        {
+          "name": "비바리뱀",
+          "no": 108,
+          "file": "blackheadsnake.png"
+        }
+      ]
+    }
+  ]
+}
