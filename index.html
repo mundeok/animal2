@@ -1016,6 +1016,9 @@
             "반달가슴곰": { id: 62, icon: "🐻", isCaught: false, isBoss: true, habitat: "숲", look: "검은 몸, 가슴의 흰 반달 무늬", move: "걷기·나무 타기·수영", trait: "가슴에 흰 반달 모양 무늬가 있는 한국의 멸종위기 1급 포유류로, 현재 지리산 등에서 복원 사업이 진행 중입니다.", q: [{ q: "반달가슴곰 이름의 유래는?", o: ["달처럼 동그래서", "가슴에 반달 모양 흰 무늬가 있어서", "밤에만 활동해서"], a: 1 }, { q: "반달가슴곰은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 0 }, { q: "반달가슴곰이 겨울에 하는 것은?", o: ["따뜻한 나라로 이동", "겨울잠(동면)", "물속에서 생활"], a: 1 }, { q: "반달가슴곰이 줄어드는 이유는?", o: ["먹이가 너무 많아서", "서식지 파괴와 밀렵 때문에", "날씨가 더워서"], a: 1 }, { q: "한국에서 반달가슴곰 복원 사업이 진행 중인 곳은?", o: ["한라산", "지리산", "설악산"], a: 1 }] }
         };
 
+        // 대장 표시: 황쏘가리는 멸종위기종이 아니라 천연기념물이다
+        const rareLabel = name => name === '황쏘가리' ? '천연기념물' : '멸종위기종';
+
         const fullFileMap = {
             "배추흰나비": "butterfly.png", "달팽이": "snail.png", "벌": "bee.png", "메뚜기": "grasshopper.png", "무당벌레": "ladybug.png", "사마귀": "mantis.png",
             "개미": "ant.png", "지렁이": "worm.png", "땅강아지": "molecricket.png", "매미 애벌레": "cicada_nymph.png", "두더지": "mole.png",
@@ -1630,8 +1633,8 @@
             if (normals.length === 0 || !normals.every(d => d.isCaught)) return;
             localStorage.setItem(key, '1');
             const emoji = { '화단':'🌸','땅속':'⛏️','연못':'💧','사막':'🏜️','극지':'❄️','바다':'🌊','바닷속':'🐙','열대우림':'🌴','숲':'🌲' };
-            const boss = Object.values(animalDB).find(d => d.habitat === hab && d.isBoss);
-            const bossMsg = (boss && !boss.isCaught) ? `<br><span style="color:#dc2626;font-size:14px">⚠️ 멸종위기종은 아직 미발견!</span>` : '';
+            const bossName = Object.keys(animalDB).find(k => animalDB[k].habitat === hab && animalDB[k].isBoss), boss = animalDB[bossName];
+            const bossMsg = (boss && !boss.isCaught) ? `<br><span style="color:#dc2626;font-size:14px">⚠️ ${rareLabel(bossName)}은 아직 미발견!</span>` : '';
             const pop = document.getElementById('badge-popup');
             if (pop) {
                 pop.innerHTML = `🎉 <b>${emoji[hab]} ${hab} 일반 동물 완료!</b><br>서식지 일반 동물을 모두 포획했습니다!${bossMsg}`;
@@ -2704,7 +2707,7 @@
             const container = document.querySelector('.battle-container');
             if (isBossEncounter) container.classList.add('is-boss'); else container.classList.remove('is-boss');
             const bossInd = document.getElementById('boss-indicator');
-            if (bossInd) bossInd.style.display = isBossEncounter ? 'block' : 'none';
+            if (bossInd) { bossInd.textContent = `⚠️ ${rareLabel(a)}!`; bossInd.style.display = isBossEncounter ? 'block' : 'none'; }
 
             const enemySprite = document.getElementById('enemy-sprite');
             const playerSprite = document.getElementById('player-sprite');
@@ -2718,7 +2721,7 @@
             void enemySprite.offsetWidth;       // reflow → 애니메이션 재시작
             enemySprite.classList.add('enemy-entrance');
             setTimeout(() => { enemySprite.classList.remove('enemy-entrance'); enemySprite.classList.add('enemy-floating'); }, 820);
-            document.getElementById('enemy-name').innerText = isBossEncounter ? `⚠️ 멸종위기 ${a}` : `야생의 ${a}`;
+            document.getElementById('enemy-name').innerText = isBossEncounter ? `⚠️ ${rareLabel(a).replace('위기종', '위기')} ${a}` : `야생의 ${a}`;
 
             const weatherLayer = document.getElementById('weather-layer');
             if (!weatherLayer) {
@@ -2769,7 +2772,7 @@
             }
 
             const j = (a.charCodeAt(a.length - 1) - 44032) % 28 > 0 ? '이' : '가';
-            const introMsg = isBossEncounter ? `🚨 멸종위기종\n${a}${j}\n나타났다!`
+            const introMsg = isBossEncounter ? `🚨 ${rareLabel(a)}\n${a}${j}\n나타났다!`
                            : isShinyBattle   ? `✨ 색이 다른\n${a}${j}\n나타났다!`
                            : isReviewBattle  ? `⚔️ ${a}${j}\n다가왔다!\n4문제 도전!`
                            :                   `앗! 야생의\n${a}${j}\n나타났다!`;
@@ -3320,7 +3323,7 @@
                 }
                 setTimeout(() => checkQuestOnCatch(curA), 1500);
                 const hardBonus  = hardMode        ? '<br><span style="color:#a78bfa;font-size:16px">[🔬 박사 모드 포획!]</span>' : '';
-                const bossBonus  = isBossEncounter ? '<br><span style="color:#dc2626;font-size:16px">[⚠️ 멸종위기종 포획!]</span>' : '';
+                const bossBonus  = isBossEncounter ? `<br><span style="color:#dc2626;font-size:16px">[⚠️ ${rareLabel(curA)} 포획!]</span>` : '';
                 const shinyBonus = isShinyBattle   ? '<br><span style="color:#ffd700;font-size:16px">✨ 색다른 표본 획득!</span>' : '';
                 if (isShinyBattle) shinyDB[curA] = true;
                 m.innerHTML = `${isShinyBattle ? '✨ 색다른 표본!' : '신난다!'}<br>${curA} 포획!<br><span style="color:#4ade80;font-size:20px">[도감 등록]</span>${hardBonus}${bossBonus}${shinyBonus}`;
@@ -3333,7 +3336,8 @@
                     const bcnt = parseInt(localStorage.getItem('bossCatch') || '0') + 1;
                     localStorage.setItem('bossCatch', String(bcnt));
                     inventory["마스터 포충망"] += 1;
-                    setTimeout(() => msg(`🏆 멸종위기종 포획! <span style='color:#facc15;'>[마스터 포충망 ×1]</span> 획득!`), 1800);
+                    const caughtLabel = rareLabel(curA);
+                    setTimeout(() => msg(`🏆 ${caughtLabel} 포획! <span style='color:#facc15;'>[마스터 포충망 ×1]</span> 획득!`), 1800);
                     saveGame();
                 }
                 const baseExp = isBossEncounter ? 150 : (hardMode ? 80 : 50);
