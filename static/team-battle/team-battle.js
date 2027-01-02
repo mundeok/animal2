@@ -845,7 +845,9 @@ const TeamBattle = (() => {
         _mapScenery = [..._mapScenery, prop];
         const e = sceneryElement(prop, w, h); e.classList.add('tb-npc', 'tb-boss');
         const c = el('b', record().badges[mapName] ? 'done' : '');
-        c.style.cssText = `background-image:url('${GUARDIAN.crown}');bottom:${(side + ph) / 2 / side * 100}%`; e.appendChild(c);
+        c.style.cssText = `background-image:url('${GUARDIAN.crown}');bottom:${(side + ph) / 2 / side * 100}%`;
+        if (Korea.leaders[mapName]) { c.style.left = `${((side - pw) / 2 + l.crown[0] * pw) / side * 100}%`; c.style.bottom = `${((side - ph) / 2 + (1 - l.crown[1]) * ph) / side * 100}%`; }     // 한국 대장은 머리 위에 맞춘다
+        e.appendChild(c);
         grid.appendChild(e);
     }
     // 라이벌이나 대장이 선 칸으로 걸어가면 말을 건다. 걸음을 막았으면 true.

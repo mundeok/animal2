@@ -17,3 +17,14 @@
 #korea-view button:focus-visible { outline: 3px solid var(--sun-d); outline-offset: 2px; }
 @media (max-height: 480px) { #korea-side { padding: 10px 12px; gap: 6px; } #korea-side h2 { font-size: 16px; } #korea-side h3 { font-size: 17px; } #korea-side p { font-size: 13px; line-height: 1.4; } #korea-side nav { padding-top: 6px; } #korea-quest { min-height: 0; } #korea-side footer { grid-template-columns: 1.6fr 1fr; } }
 @media (orientation: portrait) and (max-width: 700px) { #korea-view section { --mw: min(calc(100vw - 32px), calc((100dvh - 290px) * .8533)); grid-template-columns: 1fr; width: calc(100vw - 32px); } #korea-map { width: var(--mw); justify-self: center; } #korea-side { padding: 12px; gap: 8px; } #korea-side h2 { font-size: 17px; } #korea-side nav { padding-top: 8px; } #korea-quest { min-height: 3em; } #korea-side footer { grid-template-columns: 1.6fr 1fr; } }
+/* 한국 대장전과 라이벌 대결의 배경 */
+:is(#tb-stage, #tb-show)[data-area="homigot"] { background: url("scene-homigot.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="baekdu"] { background: url("scene-baekdu.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="cheorwon"] { background: url("scene-cheorwon.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="seorak"] { background: url("scene-seorak.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="seocheon"] { background: url("scene-seocheon.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="upo"] { background: url("scene-upo.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="jiri"] { background: url("scene-jiri.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="ulleung"] { background: url("scene-ulleung.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="dokdo"] { background: url("scene-dokdo.webp") center 70% / cover; image-rendering: auto; }
+:is(#tb-stage, #tb-show)[data-area="jeju"] { background: url("scene-jeju.webp") center 70% / cover; image-rendering: auto; }

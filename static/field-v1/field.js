@@ -170,6 +170,8 @@ const FieldView = (() => {
     let session = 0, now = null, raf = 0;
     const live = () => !!now;
     function find(name) {
+        const korea = Korea.regions[mapName];      // 한국 지역에는 선 자리에 따라 장면이 달라지는 곳이 있다
+        if (korea?.at && korea.animals.includes(name)) return [areas[mapName], korea.at(name, curMap[py][px])];
         for (const r of [areas[mapName], ...FieldLayout]) { const a = r?.actors.find(a => a.name === name); if (a) return [r, a]; }
         return null;
     }

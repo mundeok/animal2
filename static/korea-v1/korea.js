@@ -34,7 +34,7 @@ globalThis.Korea = (() => {
         '맛조개': 'korea-v1/razorclam.png', '동박새': 'korea-v1/whiteeye.png', '혹돔': 'korea-v1/wrasse.png', '비바리뱀': 'korea-v1/blackheadsnake.png',
         '가물치': 'korea-v1/snakehead.png' };
     // 세계 도감과 함께 쓰는 동물의 그림
-    const shared = { '붕어': 'carp.png', '수달': 'otter.png', '오징어': 'squid.png', '다람쥐': 'squirrel.png', '반달가슴곰': 'asiatic_bear.png' };
+    const shared = { '붕어': 'carp.png', '수달': 'otter.png', '오징어': 'squid.png', '다람쥐': 'squirrel.png', '문어': 'octopus.png', '반달가슴곰': 'asiatic_bear.png' };
     // 지피티 지도 위에서 걷고 만나는 지역. 걷는 칸은 지피티의 layout.json과 같고, 그 안에서 길(0), 과학실로 가는 문(5), 장소 번호를 나누었다.
     // animals는 지역 완주에 드는 동물과 대장, also는 가끔 나타나는 다른 지역 동물이다. wet에 적힌 동물은 물 장면에서 만난다.
     const field = (id, r) => ({ map: `static/${id}-v1/map.webp`, scene: `korea-v1/scene-${id}`, feet: [.233, .859], lift: () => .34, items: ['포충망', '낚싯대', '물고기 떡밥', '특제 영양식'], ...r,
@@ -42,7 +42,8 @@ globalThis.Korea = (() => {
     // 만나는 장면에서 가장 클 때의 너비와 높이(화면 비율). 적지 않은 동물은 보통 크기다.
     const SIZE = { '운문산반딧불이': [.13, .14], '울도하늘소': [.17, .2], '울릉도달팽이': [.15, .15], '동박새': [.17, .18], '섬참새': [.17, .18], '우는토끼': [.17, .18], '칠게': [.18, .18], '흰발농게': [.17, .18], '맛조개': [.19, .14],
         '제주도롱뇽': [.19, .14], '논병아리': [.18, .19], '하늘다람쥐': [.19, .19], '청설모': [.19, .23], '오색딱따구리': [.2, .32], '바다제비': [.19, .2], '뿔쇠오리': [.18, .2], '팔색조': [.19, .21], '비바리뱀': [.22, .2],
-        '두루미': [.26, .4], '재두루미': [.26, .39], '저어새': [.25, .33], '산양': [.27, .33], '노루': [.25, .36], '고라니': [.24, .33], '멧돼지': [.3, .32], '반달가슴곰': [.283, .34], '혹돔': [.28, .32], '다람쥐': [.16, .18] };
+        '두루미': [.26, .4], '재두루미': [.26, .39], '저어새': [.25, .33], '산양': [.27, .33], '노루': [.25, .36], '고라니': [.24, .33], '멧돼지': [.3, .32], '반달가슴곰': [.283, .34], '혹돔': [.28, .32], '다람쥐': [.16, .18],
+        '성게': [.17, .2], '전복': [.19, .18], '해삼': [.21, .15], '문어': [.23, .29] };
     // 그림의 크기와 그려진 자리는 art.js에 재어 두었다. 그림을 바꾸면 tools/build-korea-art.py를 다시 돌린다.
     function actor(name, wet) {
         const file = files[name] || shared[name], [w, h, ...rect] = ART[file], [mw, mh] = SIZE[name] || [.23, .25], air = ['운문산반딧불이', '하늘다람쥐', '바다제비'].includes(name), sink = { '호사비오리': .05, '물닭': .05, '청둥오리': .05, '논병아리': .02 }[name] || 0;      // 물에 뜬 새는 다리가 잠긴다
@@ -51,7 +52,7 @@ globalThis.Korea = (() => {
     }
     const regions = {
         homigot: {
-            name: '포항 호미곶', song: 'sea', color: '#b49d70', scene: 'deepsea-v1/reef',
+            name: '포항 호미곶', song: 'sea', color: '#b49d70', scene: 'korea-v1/scene-homigot',
             animals: ['성게', '전복', '해삼', '문어'],
             hint: '바위 가까이와 바다 전망대를 걸으면 동물을 만날 수 있어요.',
             hello: '🌅 포항 호미곶에 왔다! 바위 사이를 잘 살펴보자.',
@@ -62,17 +63,14 @@ globalThis.Korea = (() => {
             stops: [[3, 6, '등대', '등대에 도착했어요. 밤에 다시 오면 불빛이 켜져요.'], [20, 7, '상생의 손', '전망대에서 바다 위로 솟은 상생의 손과 갈매기를 찾아봐요.'], [11, 14, '조수 웅덩이', '바닷물이 빠진 뒤 바위 사이에 남은 물에는 어떤 동물이 있을까요?']],
             spawn: [8, 18], map: 'static/homigot-v1/map.webp', lamp: [3.4, 1.45],
             lift: (x, y) => .34 + .38 * Math.min(1, Math.max(0, x - 11)) * Math.max(0, 1 - Math.abs(y - 7)),
-            scenes: { under: 'static/deepsea-v1/reef.webp' }, feet: [.233, .859],    // 장면은 바닷속 그림을 빌려 쓴다
+scenes: { field: 'static/korea-v1/scene-homigot.webp', under: 'static/deepsea-v1/reef.webp' }, feet: [.233, .859],
             tiles: ['333333333333333333333333', '333333333333333333333333', '333333333333333333333333', '333333333333333333333333', '3333333rr333333333333333',
                 '3333300rrr33333333333333', '33000000rrr3333333333333', '300000000000ccccccccc333', '300000000rrr333333333333', '300000000rrr333333333333',
                 '000000000rrr333333333333', '0000000000rrr33333333333', '33000000000rrr3333333333', '3330000000rrr33333333333', '333300000rrr333333333333',
                 '333330000rrr333333333333', '33333300000rrr3333333333', '333330000r33333333333333', '3333330000r3333333333333', '333333055033333333333333'],
-            actors: [
-                { name: '성게', file: 'static/korea-v1/urchin.png', scene: 'under', type: 'ground', sourcePx: [384, 384], visibleRectPx: [40, 56, 304, 312], anchor: [.67, .564], maxVisibleWidth: .2, maxVisibleHeight: .25, flipX: false },
-                { name: '전복', file: 'static/korea-v1/abalone.png', scene: 'under', type: 'ground', sourcePx: [384, 384], visibleRectPx: [24, 96, 336, 240], anchor: [.67, .564], maxVisibleWidth: .22, maxVisibleHeight: .22, flipX: false },
-                { name: '해삼', file: 'static/korea-v1/cucumber.png', scene: 'under', type: 'ground', sourcePx: [384, 384], visibleRectPx: [24, 136, 352, 176], anchor: [.67, .564], maxVisibleWidth: .25, maxVisibleHeight: .2, flipX: false },
-                { name: '문어', file: 'static/octopus.png', scene: 'under', type: 'ground', sourcePx: [489, 510], visibleRectPx: [1, 0, 480, 510], anchor: [.67, .564], maxVisibleWidth: .228, maxVisibleHeight: .286, flipX: false }
-            ]
+            // 같은 동물도 만난 자리에 따라 장면이 다르다. 바위 곁에서는 바닷물이 고인 해안, 전망대에서는 물속이다.
+            at: (name, tile) => tile === 12 ? { ...actor(name, 'under'), type: 'ground' } : { ...actor(name), type: 'surface' },
+            actors: ['성게', '전복', '해삼', '문어'].map(name => actor(name))
         },
         baekdu: field('baekdu', {
             name: '백두산', song: 'pond', color: '#8fa36a', hello: '⛰️ 백두산에 왔다! 꼭대기 호수를 보러 가자.',
@@ -153,22 +151,21 @@ globalThis.Korea = (() => {
     for (const r of Object.values(regions)) r.find = Object.fromEntries(Object.entries(r.places).map(([tile, place]) => [tile, DATA.places[r.name][place]]));
     // 지도 위의 자리와 그림. 나머지는 team-data.js의 LEADERS와 같은 형식이다. 배지는 세계 배지 9개와 따로 센다.
     const stands = {
-        homigot: { at: [12, 14], shape: [1.3, 1.3, .9], swim: true, boost: 1, arena: 'deepsea', crown: [.5, .03, .34],
-            art: 'static/korea-v1/leader-homigot.png', medal: 'static/korea-v1/badge-homigot.png' },
-        baekdu: { at: [13, 10], arena: 'pond', crown: [.3, .05, .2] },
-        cheorwon: { at: [15, 9], arena: 'garden', crown: [.39, .04, .26] },
-        seorak: { at: [11, 7], arena: 'forest', crown: [.2, .13, .2] },
-        seocheon: { at: [13, 8], arena: 'sea', crown: [.33, .05, .22] },
-        upo: { at: [13, 10], arena: 'pond', crown: [.33, .06, .2] },
-        jiri: { at: [14, 10], arena: 'forest', crown: [.26, .05, .28] },
-        ulleung: { at: [11, 9], arena: 'garden', crown: [.18, .04, .2] },
-        dokdo: { at: [15, 9], arena: 'sea', crown: [.25, .04, .2] },
-        jeju: { at: [14, 7], arena: 'garden', crown: [.35, .04, .25] }
+        homigot: { at: [12, 14], big: 1.35, boost: 1, crown: [.7, .05, .22] },
+        baekdu: { at: [13, 10], big: 1.2, crown: [.27, .05, .2] },
+        cheorwon: { at: [15, 9], big: 1.6, crown: [.35, .04, .15] },
+        seorak: { at: [11, 7], big: 1.45, crown: [.25, .04, .17] },
+        seocheon: { at: [13, 8], big: 1.35, crown: [.31, .07, .17] },
+        upo: { at: [13, 10], big: 1.3, crown: [.32, .07, .17] },
+        jiri: { at: [14, 10], big: 1.55, crown: [.25, .08, .2] },
+        ulleung: { at: [11, 9], big: 1.1, crown: [.2, .03, .2] },
+        dokdo: { at: [15, 9], big: 1.15, crown: [.25, .03, .19] },
+        jeju: { at: [14, 7], big: 1, crown: [.33, .04, .22] }
     };
     // 그리는 크기는 그림의 모양에 맞추고, 그림 파일은 지역 id로 찾는다.
-    for (const [id, x] of Object.entries(stands)) if (!x.shape) {
-        const art = `korea-v1/leader-${id}.png`, [, , , , w, h] = ART[art], k = 1.35 / Math.max(w, h);
-        Object.assign(x, { shape: [w * k, h * k], art: 'static/' + art, medal: `static/korea-v1/badge-${id}.png` });
+    for (const [id, x] of Object.entries(stands)) {
+        const art = `korea-v1/leader-${id}.png`, [, , , , w, h] = ART[art], k = x.big / Math.max(w, h);
+        Object.assign(x, { arena: id, shape: [w * k, h * k], art: 'static/' + art, medal: `static/korea-v1/badge-${id}.png` });
     }
     const leaders = Object.fromEntries(Object.entries(stands).map(([id, x]) => [id, { ...DATA.leaders[regions[id].name], ...x }]));
     const isWorld = d => d.id <= WORLD_LAST;
