@@ -17,6 +17,7 @@ button{min-height:44px}
 #kid{width:18%;left:23%;bottom:14%;transform:translateX(-50%);filter:drop-shadow(0 3px 1px #112d354d)}
 #subject{width:31%;left:68%;bottom:44%;transform:translateX(-50%);filter:drop-shadow(0 4px 1px #112d354d)}
 #subject.boss{width:45%;bottom:18%;left:64%}
+#crown{width:9.9%;left:72%;bottom:77.5%;transform:translateX(-50%)}
 #medal{width:16%;left:3%;top:4%;filter:drop-shadow(1px 4px 1px #12213966)}
 #caption{position:absolute;bottom:3%;right:2%;color:#fff3cf;background:#10293dec;padding:4px 10px;border:2px solid #e3be72;font-size:clamp(12px,2vw,17px)}
 #animals{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0}
@@ -35,6 +36,7 @@ button{min-height:44px}
 <img id="field" alt="">
 <img id="kid" src="static/characters/boy/2-0.png" alt="탐험가">
 <img id="subject" alt="">
+<img id="crown" src="static/guardians-v1/crown.png" alt="왕관" hidden>
 <img id="medal" alt="" hidden>
 <div id="caption"></div>
 </div></div>
@@ -54,7 +56,7 @@ async function start(){
   cur=(n+regions.length)%regions.length
   const r=regions[cur]
   menu.selectedIndex=cur
-  history.replaceState(null,'','#'+r.id)
+  history.replaceState(null,'',location.pathname+location.search+'#'+r.id)
   const b=$('boss')
   b.innerHTML='<img alt="" src="'+base+r.leaderFile+'"><b>대장 '+r.leader+'</b><img alt="" src="'+base+r.badgeFile+'">'+r.badge
   function show(a){
@@ -63,6 +65,7 @@ async function start(){
    $('subject').src=base+(boss?r.leaderFile:a.file)
    $('subject').className=boss?'boss':''
    $('subject').alt=boss?r.leader:a.name
+   $('crown').hidden=!boss||r.id!=='homigot'
    $('medal').hidden=!boss
    if(boss)$('medal').src=base+r.badgeFile
    $('caption').textContent=boss?r.name+' 대장 · '+r.leader:'#'+a.no+' '+a.name
@@ -77,7 +80,7 @@ async function start(){
    btn.onclick=()=>show(a)
    return btn
   }))
-  show(r.animals[0])
+  show(new URLSearchParams(location.search).has('boss')?null:r.animals[0])
  }
  menu.onchange=()=>draw(menu.selectedIndex)
  $('prev').onclick=()=>draw(cur-1)

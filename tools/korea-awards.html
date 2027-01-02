@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탐험가의 증서 · 동물의 세계</title>
+<link rel="stylesheet" href="static/korea-v1/map.css">
+<style>
+main{max-width:880px}
+header a{color:#ceebdf;font-size:14px}
+nav,.bar,.tools{display:flex;gap:10px;align-items:center}
+nav{margin:0 0 12px}
+nav button,.tools>*{flex:1}
+button, #save{min-height:44px}
+nav button[aria-pressed=true]{background:#ffcf69;color:#142c40;border-color:#d69831}
+#stage{position:relative;background:#0d293d;box-shadow:0 5px 10px #071d2c}
+canvas{width:100%;display:block}
+#skip{position:absolute;right:2%;bottom:2%;font-size:13px}
+#info{margin:12px 0;font-size:14px;text-align:center;color:#e5fbf9}
+.bar{justify-content:center;margin:12px 0;flex-wrap:wrap}
+input{background:#fff6da;color:#153847;padding:9px;font:inherit;border:2px solid #c69d57;width:14em;max-width:100%;min-width:0}
+.tools{display:grid;grid-template-columns:1fr 1fr 2fr}
+#save{display:grid;place-items:center;text-decoration:none;background:#ffd478;color:#123442;font-weight:bold;border:2px solid #ac792a;box-shadow:0 2px #0c2232}
+#save[aria-disabled=true]{opacity:.6;pointer-events:none}
+@media(max-width:460px){button,header a,#save{font-size:13px}nav,.tools{gap:5px}#info{font-size:13px}input{width:11em}.tools{grid-template-columns:1fr 1fr}#save{grid-column:1/-1}}
+@page{size:A4 landscape;margin:8mm}
+@media print{body{background:white;min-height:0}main{padding:0;max-width:none}main>*:not(#stage),#skip{display:none!important}#stage{box-shadow:none}canvas{width:270mm;max-width:100%;margin:auto}}
+</style>
+<main>
+<header><h1>탐험가의 증서</h1><a href="tools/korea.html">한국 지도 ↗</a></header>
+<nav aria-label="업적 미리보기"><button id="dex109">탐험 도감 완성</button><button id="koreaguard">한반도 생태 수호자</button></nav>
+<div id="stage"><canvas width="1800" height="1272" aria-label="축하 장면과 증서"></canvas><button id="skip" hidden>건너뛰기</button></div>
+<p id="info" role="status">그림을 불러오고 있어요.</p>
+<div class="bar"><label for="name">탐험가 이름</label><input id="name" maxlength="12" autocomplete="off" placeholder="별명 입력 · 선택"></div>
+<div class="tools"><button id="replay">다시 보기</button><button id="print">인쇄</button><a id="save" aria-disabled="true">증서 PNG 저장 ↓</a></div>
+<footer>두 업적을 미리 볼 수 있어요. 입력한 이름은 이 페이지에서만 사용해요.</footer>
+</main>
+<script src="static/korea-awards-v1/award.js"></script>
+<script src="static/korea-awards-v1/preview.js"></script>
+</html>
